@@ -118,7 +118,10 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   with links or a small form), `Modal` and `Drawer` (blocking tasks), `Select`
   (one choice; `searchable` for long lists), `MultiSelect` from the same
   import (several choices from a long or server-searched list, such as people
-  to invite, with an array `value` shown as removable tags), `CheckboxGroup` and `RadioGroup`,
+  to invite, with an array `value` shown as removable tags), `TextField` with
+  `suggestions` (free text with values to pick from, such as a server address
+  or a model name: anything typed still stands; pass `[]` while a fetched list
+  loads), `CheckboxGroup` and `RadioGroup`,
   `Fieldset`, `Textarea`, `Tag` (removable labels), `IconButton` (icon-only
   actions, named by `label`), `Breadcrumb`, `Pagination` and `NavList` (an
   app's or section's page navigation: `label`, `items` with `id`, `label`,

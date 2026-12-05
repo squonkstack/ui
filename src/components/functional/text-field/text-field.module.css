@@ -99,4 +99,10 @@
   }
 
   .message[slot="errorMessage"] { color: var(--squonk-roles-color-invalid); }
+
+  /* With suggestions, the searchable Select's box with room for one button
+     (doubled: it overrides that root's own value whatever the load order). */
+  .suggesting.suggesting {
+    --combobox-actions: calc(var(--squonk-components-select-actions-inset) + var(--squonk-presentation-control-height-compact));
+  }
 }

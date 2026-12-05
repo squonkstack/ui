@@ -64,6 +64,16 @@ A disabled input has a subtle background tint and is removed from keyboard Tab n
   <TextField label="Workspace ID" defaultValue="wks_3aF2nQ" disabled />
 </InlineCodeExample>
 
+## Suggestions
+
+`suggestions` offers values to pick from while the text stays free: a click or Arrow Down opens the list, typing filters it by label, value and description, and Enter keeps what was typed unless a row is highlighted. Picking a row writes its value into the field and fires `onChange` as typing does, so a controlled field needs nothing extra. Give a suggestion a `label` when its value is long (an address), and a `description` for a second line. Suggestions fetched from a server: pass `[]` while they load, so the field keeps its focus when they arrive. To accept only values from a list, use `Select` with `searchable`.
+
+<ResizableCanvas of={TextFieldStories.WithSuggestions} />
+
+<InlineCodeExample>
+  <TextField label="Model" placeholder="gpt-5.4-mini" suggestions={["gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"]} />
+</InlineCodeExample>
+
 ## Input types
 
 Pass any standard input `type` — `email`, `url`, `password`, `number`, `search`, `tel`. Mobile keyboards adapt automatically.
@@ -111,6 +121,7 @@ Helper and error text are exposed as descriptions, separate from the visible lab
 - The label is a real `<label>` associated with the input by `for`/`id` (pass `id` to choose it), so a label click focuses the input. `required`, `disabled` and `readOnly` reach the input, and an error message is announced politely when it appears.
 - `error` sets `aria-invalid="true"` on the input; the error text is connected with `aria-describedby` and kept separate from the field’s accessible name.
 - The focus ring uses `--squonk-colors-border-focus` with a 2px box-shadow halo — visible against light and dark backgrounds.
+- With `suggestions` the input is a WAI-ARIA combobox (React Aria's ComboBox): the list is a listbox, the arrows move through it, Enter picks the highlighted row and Escape closes it, keeping the text.
 - All standard `<input>` props (`autoComplete`, `inputMode`, `pattern`, `required`) are forwarded — accessibility hints work as expected.
 
 ## Common pitfalls

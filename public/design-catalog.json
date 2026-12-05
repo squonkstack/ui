@@ -6767,9 +6767,9 @@
       "documentation": "src/components/functional/text-field/text-field.mdx",
       "storySource": "src/components/functional/text-field/text-field.stories.tsx",
       "hashes": {
-        "source": "c1743da6e09b95871dec2d89a344b21172510f3bd00edb367e2f4a89e0f05a6d",
-        "documentation": "4db954d0dffa1e12d42dcae63944b278dd5fede5e7bc2f6ee43d872e42f07252",
-        "stories": "952d83cd90bd14f2d1d46ed10852083af0814d58d2fe3d230cd95f79dc404c13"
+        "source": "5c2d7579b4e4891805b0cbc04f3158c0099e1bd0fb44b547c2432c036cce01d2",
+        "documentation": "e02c1a18895fa431c8ddc90fcf4c2f77ff49e1d82596d02aba2bd7e04b050517",
+        "stories": "648014713db971bb0483a8ac75d5ff122a2030e6144beeae023c44ee0b92aa29"
       },
       "docsUrl": "?path=/docs/functional-text-field--docs",
       "purpose": "`TextField` is the canonical single-line text input — email, password, URL, search, anything that fits on one row. The `<label>` is associated with the input, so clicking it focuses the field; `error` switches the input into a validated state with `aria-invalid` set. For multi-line text use a `Textarea`; for one-of-many use `Select` or `RadioGroup`.",
@@ -6777,7 +6777,7 @@
         {
           "path": "src/components/functional/text-field/text-field.test.tsx",
           "kind": "Playwright component",
-          "sha256": "3f51298d33e1316c43007034c3d4ad2cfac6135f5dd2804ef231543955620c85"
+          "sha256": "2ac6ac6314e8eb4d46b534c436f7a7e327c55c235f4c0ca63e842e2f07436a77"
         }
       ],
       "patterns": [
@@ -6803,6 +6803,7 @@
         "Helper text",
         "Error",
         "Disabled",
+        "Suggestions",
         "Input types",
         "Sizing via Presentation",
         "Not full-width",
@@ -6812,7 +6813,7 @@
         "UX guidance"
       ],
       "guidance": {
-        "Accessibility": "Helper and error text are exposed as descriptions, separate from the visible label. A supplied `aria-describedby` is preserved and combined with the component’s message.\n\n- The label is a real `<label>` associated with the input by `for`/`id` (pass `id` to choose it), so a label click focuses the input. `required`, `disabled` and `readOnly` reach the input, and an error message is announced politely when it appears.\n- `error` sets `aria-invalid=\"true\"` on the input; the error text is connected with `aria-describedby` and kept separate from the field’s accessible name.\n- The focus ring uses `--squonk-colors-border-focus` with a 2px box-shadow halo — visible against light and dark backgrounds.\n- All standard `<input>` props (`autoComplete`, `inputMode`, `pattern`, `required`) are forwarded — accessibility hints work as expected.",
+        "Accessibility": "Helper and error text are exposed as descriptions, separate from the visible label. A supplied `aria-describedby` is preserved and combined with the component’s message.\n\n- The label is a real `<label>` associated with the input by `for`/`id` (pass `id` to choose it), so a label click focuses the input. `required`, `disabled` and `readOnly` reach the input, and an error message is announced politely when it appears.\n- `error` sets `aria-invalid=\"true\"` on the input; the error text is connected with `aria-describedby` and kept separate from the field’s accessible name.\n- The focus ring uses `--squonk-colors-border-focus` with a 2px box-shadow halo — visible against light and dark backgrounds.\n- With `suggestions` the input is a WAI-ARIA combobox (React Aria's ComboBox): the list is a listbox, the arrows move through it, Enter picks the highlighted row and Escape closes it, keeping the text.\n- All standard `<input>` props (`autoComplete`, `inputMode`, `pattern`, `required`) are forwarded — accessibility hints work as expected.",
         "Common pitfalls": "- **Don't use the placeholder as a label.** Placeholders disappear on focus and are low-contrast — always pair them with a real `label`.\n- **Don't put validation results in `helperText`.** Use `error` so the field gets `aria-invalid` and the styling switches; helper text is for format hints only.\n- **Don't forget `type` for non-text fields.** `type=\"email\"` triggers the right mobile keyboard and gives free browser validation; `type=\"password\"` masks the value.\n- **Don't disable a field without explanation.** Pair with a tooltip or helper text so the user knows why it's locked.",
         "Validation and submission ownership": "`TextField` renders the supplied error; it does not validate data, decide when an error appears, submit requests or focus the first invalid field. Keep entered values when submission fails, explain how to correct each invalid value, and connect a form-level error summary to the affected fields when several errors occur. Use persistent [Alert](?path=/docs/functional-alert--docs) feedback for a failed save; a disappearing toast should not be the only recovery instruction. See [WAI form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/)."
       },
@@ -6851,6 +6852,16 @@
           "export": "WithLabel",
           "id": "functional-text-field--with-label",
           "url": "?path=/story/functional-text-field--with-label"
+        },
+        {
+          "export": "WithStringSuggestions",
+          "id": "functional-text-field--with-string-suggestions",
+          "url": "?path=/story/functional-text-field--with-string-suggestions"
+        },
+        {
+          "export": "WithSuggestions",
+          "id": "functional-text-field--with-suggestions",
+          "url": "?path=/story/functional-text-field--with-suggestions"
         }
       ],
       "importPath": "@squonkstack/ui/text-field",
@@ -6859,7 +6870,8 @@
         "TextField"
       ],
       "types": [
-        "TextFieldProps"
+        "TextFieldProps",
+        "TextFieldSuggestion"
       ]
     },
     {

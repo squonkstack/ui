@@ -1,3 +1,4 @@
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { TextField } from "./text-field";
 import { Presentation } from "../../style/presentation/presentation";
@@ -71,4 +72,32 @@ export const Large: Story = {
 
 export const Disabled: Story = {
   args: { label: "Email", defaultValue: "ada@example.com", disabled: true },
+};
+
+/** Values to pick from that leave the text free: a click opens the list, typing filters it, and anything typed stands. */
+export const WithSuggestions: Story = {
+  args: {
+    label: "Server address",
+    helperText: "Pick a server or type another address.",
+    suggestions: [
+      { value: "https://api.openai.com/v1", label: "OpenAI" },
+      { value: "https://openrouter.ai/api/v1", label: "OpenRouter" },
+      { value: "http://localhost:11434/v1", label: "Ollama", description: "On this computer" },
+      { value: "http://localhost:1234/v1", label: "LM Studio", description: "On this computer" },
+    ],
+  },
+  render: function Render(args) {
+    const [value, setValue] = React.useState("");
+    return (
+      <div style={{ display: "grid", gap: 8 }}>
+        <TextField {...args} value={value} onChange={(e) => setValue(e.target.value)} />
+        <span>Value: {value || "(empty)"}</span>
+      </div>
+    );
+  },
+};
+
+/** Plain strings are their own labels. */
+export const WithStringSuggestions: Story = {
+  args: { label: "Model", placeholder: "gpt-5.4-mini", suggestions: ["gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano", "o4-mini"] },
 };
