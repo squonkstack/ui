@@ -78,7 +78,9 @@ and commit the updated `COMPONENT_LIST.md` and `public/design-catalog.json`.
 All commits are **Conventional Commits**, enforced by commitlint (the husky
 `commit-msg` hook will reject a malformed header). `fix:`/`perf:` → patch, `feat:` →
 minor, `!` or a `BREAKING CHANGE:` footer → major. Header ≤72 chars, lowercase
-subject, scope from the allowlist.
+subject, scope from the allowlist. Dependabot's commits (`chore(deps):`,
+`chore(deps-dev):`, `ci:`) never release, even when the upstream changelog in
+their body says `BREAKING CHANGE`; `.releaserc.js` sets this.
 
 Choose the type by its effect on the published package. Changes that touch only the
 documentation site, Storybook, stories, MDX, tests, scripts or CI use `docs:`,
