@@ -230,7 +230,7 @@ Push feature branches freely:
 git push -u origin <branch>
 ```
 
-Never push to `main`: changes land through GitHub pull requests. When the merged commits call for a release (`feat:`, `fix:`, `perf:`, a breaking change), the CI workflow's `release` job publishes to npm, tags and creates the GitHub Release; `docs:`, `test:`, `ci:` and `chore:` alone release nothing. Say what the merge will release:
+Never push to `main`: changes land through GitHub pull requests. When the merged commits call for a release (`feat:`, `fix:`, `perf:`, a breaking change), the CI workflow's `release` job publishes to npm, tags and creates the GitHub Release; `docs:`, `test:`, `ci:` and `chore:` alone release nothing. Dependabot's `chore(deps)`, `chore(deps-dev)` and `ci` commits release nothing even when their body quotes `BREAKING CHANGE` (`.releaserc.js`), so a dependency upgrade that breaks the API needs a commit of its own. Say what the merge will release:
 
 > "This is a `<predicted-version>` release — `semantic-release` will publish when it merges."
 
