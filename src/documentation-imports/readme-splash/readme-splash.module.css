@@ -1,0 +1,13 @@
+/* Fixed stage for the README splash. The padding is room for the tilted
+   cards and their shadows; the generator trims the clear margin afterwards.
+   Width is the cluster's layout width (container queries see this, not the
+   padding), chosen so a 2× screenshot lands near 2048px after the trim. */
+
+.root {
+  /* Content-box: this width is the cluster, and the padding is extra room
+     for the tilt and the shadows so the capture does not clip them. */
+  width: 1024px;
+  padding: 260px 240px 280px;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}

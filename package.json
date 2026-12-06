@@ -494,6 +494,7 @@
     "prepare": "husky || true",
     "pre-commit": "lint-staged && tsc --noEmit",
     "generate": "yo ./generators/component",
+    "generate:readme-media": "node scripts/generate-readme-media.mjs",
     "test:package": "node scripts/check-packed-consumers.mjs",
     "test:scripts": "node --test scripts/*.test.mjs eslint/*.test.mjs bin/*.test.mjs",
     "typecheck": "tsc --noEmit",

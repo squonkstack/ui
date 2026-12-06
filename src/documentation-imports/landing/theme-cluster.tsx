@@ -227,6 +227,15 @@ function ThemedCard({ group }: { group: Group }) {
   );
 }
 
+interface ThemeClusterProps {
+  /**
+   * Paint the coloured glow and rays behind the cards. Off for a transparent
+   * canvas, such as the README splash, where only the cards and their shadows
+   * should paint.
+   */
+  backdrop?: boolean;
+}
+
 /**
  * Real components in seven example themes and three sizes, in the page's
  * colour mode, scattered on a tilted plane with a glow behind them. The cards
@@ -235,17 +244,22 @@ function ThemedCard({ group }: { group: Group }) {
  * as they go, each with its own theme's motion, and every one is lit from the
  * same direction.
  */
-export function ThemeCluster() {
+export function ThemeCluster({ backdrop = true }: ThemeClusterProps) {
   useExampleThemeFonts();
   const { mode: pageMode } = useSquonkTheme();
   return (
     <figure
       className={styles.cluster}
       data-mode={pageMode}
-      aria-label="The same components in seven themes and three sizes, lit from one direction"
+      data-backdrop={backdrop ? undefined : "off"}
+      aria-label={
+        backdrop
+          ? "The same components in seven themes and three sizes, lit from one direction"
+          : "Seven interface examples, each in a different example theme"
+      }
     >
-      <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.rays} aria-hidden="true" />
+      {backdrop && <div className={styles.glow} aria-hidden="true" />}
+      {backdrop && <div className={styles.rays} aria-hidden="true" />}
       <div className={styles.stage}>
         <div className={styles.plane}>
           <Motion.Stagger>

@@ -17,23 +17,13 @@
   <a href="https://ui.squonkstack.io/"><img src="https://img.shields.io/badge/docs-ui.squonkstack.io-0b5fff" alt="Documentation"></a>
 </p>
 
+<p align="center">
+  <img src="media/readme/splash.png" alt="Seven Squonk UI cards in different example themes, overlapping on a clear background: a field journal, an archive question, November dues with a sparkline, a greeting with a progress bar and switch, a sighting log, a night-watch poster, and a short radio form." width="920">
+</p>
+
 # @squonkstack/ui
 
 **Documentation, live examples and design guides: [ui.squonkstack.io](https://ui.squonkstack.io/)**
-
-<p align="center">
-  <img src="media/readme/component-gallery.jpg" alt="The Squonk UI documentation site, open on the component overview: live Button, IconButton, Link, TextField, Select, Checkbox and Radio examples in the light theme." width="920">
-</p>
-
-<p align="center">
-  <img src="media/readme/member-dashboard-light.jpg" alt="Member dashboard example on ui.squonkstack.io in the light theme: dues alert, stat cards and a membership table." width="920">
-</p>
-
-<p align="center">
-  <img src="media/readme/member-dashboard-dark.jpg" alt="The same member dashboard on ui.squonkstack.io in the dark theme." width="920">
-</p>
-
-The pictures are the published docs site, [ui.squonkstack.io](https://ui.squonkstack.io/): the [component overview](https://ui.squonkstack.io/?path=/docs/components-overview--docs) and the [member dashboard](https://ui.squonkstack.io/?path=/story/examples-member-dashboard--overview) in light and dark.
 
 ## Why Squonk UI
 
@@ -190,6 +180,10 @@ node -p "require.resolve('@squonkstack/ui/catalog.json')"  # component catalog f
 library's **stories with live controls**, rendered with your app's installed
 components: inside the chat in hosts that support MCP Apps, and at a local URL
 elsewhere. See [Working with your agent](https://ui.squonkstack.io/?path=/docs/get-started-working-with-your-agent--docs).
+
+<p align="center">
+  <img src="media/readme/docs-display.png" alt="The Squonk UI documentation site on the Button page, in a plain display frame: the sidebar, a live Save changes example, and the controls and props table." width="860">
+</p>
 
 The docs site also publishes [llms.txt](https://ui.squonkstack.io/llms.txt) and
 [llms-full.txt](https://ui.squonkstack.io/llms-full.txt): the same install notes,
