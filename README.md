@@ -182,6 +182,21 @@ To wire it up by hand, point your agent at the installed skill rather than
 copying it, for example: "When the project depends on `@squonkstack/ui`, read
 the skill at `require.resolve('@squonkstack/ui/skill')` and follow it."
 
+### Install as an agent plugin
+
+`npx @squonkstack/ui` remains the primary setup for a project. The same
+instructions are also published from this repository as a skills-only plugin:
+
+- Claude Code: `/plugin marketplace add squonkstack/ui` then `/plugin install squonk-ui@squonk`
+- Codex: `codex plugin marketplace add squonkstack/ui`
+- VS Code / Copilot CLI: add `squonkstack/ui` to `chat.plugins.marketplaces`, or `/plugin marketplace add squonkstack/ui`
+- Cursor: install `squonk-ui` from the Cursor marketplace
+- Gemini CLI: `gemini extensions install https://github.com/squonkstack/ui`
+- Any agent skills host: `npx skills add squonkstack/ui --skill use-squonk-ui`
+
+The plugin adds the `use-squonk-ui` skill. Project setup, including the
+`squonk-ui` MCP server, stays `npx @squonkstack/ui`.
+
 ## Versioning
 
 `@squonkstack/ui` follows [semantic versioning](https://semver.org/).

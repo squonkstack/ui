@@ -1,0 +1,12 @@
+{
+  "name": "squonk",
+  "interface": { "displayName": "Squonk" },
+  "plugins": [
+    {
+      "name": "squonk-ui",
+      "source": { "source": "local", "path": "./plugins/squonk-ui" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

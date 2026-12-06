@@ -1,0 +1,19 @@
+{
+  "name": "squonk",
+  "description": "Agent plugins for the Squonk UI React component library",
+  "owner": { "name": "Squonk", "url": "https://github.com/squonkstack" },
+  "plugins": [
+    {
+      "name": "squonk-ui",
+      "source": "./plugins/squonk-ui",
+      "description": "Teaches your coding agent to build UI with @squonkstack/ui: real component lookup, design guides, scoped theming and lint rules.",
+      "version": "1.0.0",
+      "author": { "name": "Squonk" },
+      "homepage": "https://ui.squonkstack.io/",
+      "repository": "https://github.com/squonkstack/ui",
+      "license": "MIT",
+      "keywords": ["react", "react-aria", "design-system", "agent-skills"],
+      "category": "development"
+    }
+  ]
+}

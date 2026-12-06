@@ -1,0 +1,11 @@
+{
+  "name": "squonk-ui",
+  "displayName": "Squonk UI",
+  "version": "1.0.0",
+  "description": "Teaches your coding agent to build UI with the @squonkstack/ui React component library: find real components in the catalog, follow the design guides, theme by scope, and pass the library's lint rules.",
+  "author": { "name": "Squonk", "url": "https://github.com/squonkstack" },
+  "homepage": "https://ui.squonkstack.io/",
+  "repository": "https://github.com/squonkstack/ui",
+  "license": "MIT",
+  "keywords": ["react", "react-aria", "design-system", "component-library", "theming", "accessibility", "storybook", "agent-skills"]
+}

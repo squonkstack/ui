@@ -1,0 +1,8 @@
+{
+  "name": "squonk",
+  "owner": { "name": "Squonk" },
+  "metadata": { "description": "Agent plugins for the Squonk UI React component library" },
+  "plugins": [
+    { "name": "squonk-ui", "source": "plugins/squonk-ui", "description": "Teaches your coding agent to build UI with @squonkstack/ui: real component lookup, design guides, scoped theming and lint rules." }
+  ]
+}
