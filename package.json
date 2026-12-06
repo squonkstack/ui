@@ -19,7 +19,18 @@
     "storybook",
     "mcp",
     "ai-agents",
-    "typescript"
+    "typescript",
+    "react-aria-components",
+    "nextjs",
+    "app-router",
+    "rsc",
+    "model-context-protocol",
+    "claude-code",
+    "cursor",
+    "tanstack",
+    "dashboard",
+    "squonk",
+    "squonkstack"
   ],
   "type": "module",
   "workspaces": [
@@ -519,9 +530,6 @@
     "react-is": "^19.3.1",
     "react-qr-code": "^2.2.0",
     "recharts": "^3.10.1"
-  },
-  "engines": {
-    "node": "^22.14.0 || >=24.10.0"
   },
   "peerDependencies": {
     "eslint": ">=9.0.0",
