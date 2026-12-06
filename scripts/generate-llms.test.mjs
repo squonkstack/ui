@@ -37,8 +37,8 @@ test("MCP resource links become docs URLs", () => {
     "See [Theme](squonk-ui://guides/foundations-theme) and [Button](squonk-ui://components/button). The catalog resource stays squonk-ui://catalog.",
     links
   );
-  assert.match(text, new RegExp(`${SITE}\\?path=/docs/foundations-theme--docs`));
-  assert.match(text, new RegExp(`${SITE}\\?path=/docs/functional-button--docs`));
+  assert.ok(text.includes(`${SITE}?path=/docs/foundations-theme--docs`));
+  assert.ok(text.includes(`${SITE}?path=/docs/functional-button--docs`));
   assert.match(text, /squonk-ui:\/\/catalog/);
   assert.doesNotMatch(text, /squonk-ui:\/\/guides\//);
   assert.doesNotMatch(text, /squonk-ui:\/\/components\//);
@@ -57,11 +57,8 @@ test("the index and the full file describe install, Node and the real catalog", 
   assert.match(index, /Node 20\.12 or later/);
   assert.match(index, /@squonkstack\/ui\/button/);
   assert.match(index, /preview_story/);
-  assert.match(
-    index,
-    new RegExp(`${SITE}\\?path=/docs/functional-button--docs`)
-  );
-  assert.match(index, new RegExp(`${SITE}llms-full\\.txt`));
+  assert.ok(index.includes(`${SITE}?path=/docs/functional-button--docs`));
+  assert.ok(index.includes(`${SITE}llms-full.txt`));
   assert.equal(index.split("\n").filter((line) => line.startsWith("- [")).length, catalog.components.length + guides.guides.length);
 
   const full = llmsFull(catalog, guides);
