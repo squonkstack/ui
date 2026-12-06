@@ -21,47 +21,51 @@
 
 **Documentation, live examples and design guides: [ui.squonkstack.io](https://ui.squonkstack.io/)**
 
-- **Accessible by default.** Interactive components are built on
-  [React Aria](https://react-spectrum.adobe.com/react-aria/), so keyboard,
-  focus and screen-reader behaviour come from a well-tested base.
-- **Light and dark, themeable.** Every component and colour token supports both
-  modes, and any subtree can switch. Styles are CSS Modules bound to purpose
-  tokens exposed as `--squonk-*` CSS variables.
-- **No styling runtime.** One static stylesheet, no CSS-in-JS and no style
-  registry, so it works with server rendering and the Next.js App Router.
-  `"use client"` boundaries are preserved in the build.
-- **Import only what you use.** Every component is its own entry point
-  (`@squonkstack/ui/button`), fully typed, with JSDoc on every public prop.
-- **Forms and tables included.** Form fields on TanStack Form and data tables
-  on TanStack Table, styled to match.
-- **Ready for coding agents.** The package ships a skill and a machine-readable
-  component catalog, and [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md)
-  lets Claude Code, Codex, VS Code and Cursor look up components and show you
-  live stories.
+<p align="center">
+  <img src="media/readme/component-gallery.jpg" alt="The Squonk UI documentation site, open on the component overview: live Button, IconButton, Link, TextField, Select, Checkbox and Radio examples in the light theme." width="920">
+</p>
+
+<p align="center">
+  <img src="media/readme/member-dashboard-light.jpg" alt="Member dashboard example on ui.squonkstack.io in the light theme: dues alert, stat cards and a membership table." width="920">
+</p>
+
+<p align="center">
+  <img src="media/readme/member-dashboard-dark.jpg" alt="The same member dashboard on ui.squonkstack.io in the dark theme." width="920">
+</p>
+
+The pictures are the published docs site, [ui.squonkstack.io](https://ui.squonkstack.io/): the [component overview](https://ui.squonkstack.io/?path=/docs/components-overview--docs) and the [member dashboard](https://ui.squonkstack.io/?path=/story/examples-member-dashboard--overview) in light and dark.
+
+## Why Squonk UI
+
+- **Agent-ready.** The package ships a skill (`@squonkstack/ui/skill`) and a machine-readable catalog (`@squonkstack/ui/catalog.json`). [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md) connects Claude Code, Codex, VS Code and Cursor to that catalog and shows the library's stories with live controls, rendered with the components your app has installed.
+- **Accessible by default.** Interactive components are built on [React Aria](https://react-spectrum.adobe.com/react-aria/), so keyboard, focus and screen-reader behaviour come from a well-tested base.
+- **No styling runtime.** Styles are CSS Modules, published as one static stylesheet. There is no CSS-in-JS and no style registry, so server rendering and the Next.js App Router need no extra setup. `"use client"` boundaries are preserved in the build, so a page or layout can stay a Server Component.
+- **Import only what you use.** Every component is its own entry point (`@squonkstack/ui/button`), fully typed, with JSDoc on every public prop.
+- **Forms and tables included.** Form fields on TanStack Form, validated with a [Zod](https://zod.dev/) schema your app installs, and data tables on TanStack Table, styled to match.
+- **Themes.** Light and dark are both built in, and any subtree can switch. Components bind to purpose tokens (`--squonk-roles-*`, `--squonk-components-*`) exposed as `--squonk-*` CSS variables.
+
+## How it compares
+
+A map of what each project documents, not a ranking. Checked December 2026.
+
+| | Squonk UI | shadcn/ui | Mantine | React Spectrum |
+| --- | --- | --- | --- | --- |
+| What you add | An npm package. Import `@squonkstack/ui/button`. | The CLI copies each component's source into the app. You own that code. | npm packages such as `@mantine/core`. | npm packages. React Spectrum is the styled set; React Aria Components are the unstyled behaviour this library builds on. |
+| Accessible behaviour | [React Aria Components](https://react-spectrum.adobe.com/react-aria/). | [Base UI](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default) by default for new projects. Radix remains supported. | Mantine's own components, [documented as following WAI-ARIA](https://help.mantine.dev/q/are-mantine-components-accessible). | [React Aria](https://react-aria.adobe.com/). |
+| Styles | CSS Modules, one static stylesheet, no CSS-in-JS runtime. | [Tailwind CSS](https://ui.shadcn.com/docs/installation/manual) in the copied source. | [CSS Modules shipped as CSS](https://mantine.dev/styles/css-modules/), no runtime style engine. | [Spectrum's theme](https://react-spectrum.adobe.com/v3/theming.html). React Aria Components ship no styles. |
+| App Router | Static CSS, so no style registry. Entry points keep `"use client"`. A Server Component can render a component that does not need your own callbacks. | [`rsc: true`](https://ui.shadcn.com/docs/components-json) makes the CLI add `"use client"` to client components. | [Package entries include `"use client"`](https://help.mantine.dev/q/server-components). They are client components, not Server Components. | [Client-only](https://github.com/adobe/react-spectrum/pull/5826). Import them from a client component. |
+| Light and dark | Both modes, and any subtree can switch. | [CSS variables, with dark mode via a `.dark` class](https://ui.shadcn.com/docs/theming). | [Colour scheme](https://mantine.dev/llms/guides-next.md) via `MantineProvider`. | [Light and dark colour schemes](https://react-spectrum.adobe.com/v3/theming.html). |
+| Coding agents | A skill and `catalog.json` in the package, and an MCP server that renders the library's stories with live controls. | A CLI, plus agent skills in the [shadcn/ui repository](https://github.com/shadcn-ui/ui/tree/main/skills). | Docs, including [Markdown for agents](https://mantine.dev/llms/guides-next.md). | Docs, plus a Spectrum 2 skill in the [react-spectrum repository](https://github.com/adobe/react-spectrum/tree/main/packages/dev/s2-docs/skills). |
 
 ## Quick start
 
-In your app's folder:
+In an existing React 19 app:
 
 ```sh
-npx @squonkstack/ui
+npm install @squonkstack/ui
 ```
 
-It asks before each step, then:
-
-- installs `@squonkstack/ui` (and, unless you pass `--no-mcp`,
-  [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md))
-- connects the `squonk-ui` MCP server to Claude Code, Codex, VS Code or Cursor
-- adds a short `@squonkstack/ui` section to `AGENTS.md` that points agents at
-  the skill shipped in the package
-
-Pass `--yes` to accept every default, or `--help` for the other options. It
-only changes files in your app's folder. Claude Desktop's settings are
-user-wide, so it sets that up only when you tick it in the list or pass
-`--agents claude-desktop`, never under `--yes`.
-
-Then import the styles once at your app root and wrap the app in the theme
-provider:
+Import the styles once at the app root, wrap the tree, and render a component:
 
 ```tsx
 import { Button } from "@squonkstack/ui/button";
@@ -78,14 +82,40 @@ export function App() {
 }
 ```
 
+React and React DOM 19.2 or later, within 19.x. There is nothing to sign in to.
+
+To try it without a local app, open the starter in this repository. It installs the published package:
+
+- [StackBlitz](https://stackblitz.com/github/squonkstack/ui/tree/main/examples/starter?file=src/App.tsx)
+- [CodeSandbox](https://codesandbox.io/p/github/squonkstack/ui/tree/main/examples/starter?file=src/App.tsx)
+
+The links use `main`. From a checkout: `cd examples/starter && npm install && npm run dev`.
+
+To also connect coding agents, in the app's folder:
+
+```sh
+npx @squonkstack/ui --yes
+```
+
+It installs `@squonkstack/ui` (and, unless you pass `--no-mcp`, [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md)), connects the `squonk-ui` MCP server to Claude Code, Codex, VS Code or Cursor, and adds a short `@squonkstack/ui` section to `AGENTS.md` that points agents at the skill shipped in the package. It only changes files in the app's folder. Claude Desktop's settings are user-wide, so it sets that up only when you tick it in the list or pass `--agents claude-desktop`, never under `--yes`. Pass `--help` for the other options.
+
+## Node.js
+
+Three different floors, because three different things run on Node:
+
+| | Node |
+| --- | --- |
+| Importing components in an app | No Node floor. They run in the browser and in your framework's server render. Use whatever Node version that framework requires. |
+| `npx @squonkstack/ui` and `@squonkstack/ui-mcp` | **20.12 or later.** `@clack/prompts` declares `>=20.12.0`, and the MCP SDK declares `>=20`. `@squonkstack/ui-mcp` publishes that floor in `engines`. |
+| Working in this repository, and publishing | The version in [`.nvmrc`](.nvmrc). semantic-release, a devDependency, requires `^22.14.0 \|\| >=24.10.0`. That range is not copied onto the library package. |
+
+`@squonkstack/ui` does not set `engines`. The old `^22.14.0 \|\| >=24.10.0` range was the release tool's requirement, and it made npm warn on install for apps that never run that tool.
+
 ## Installing by hand
 
 ```sh
 npm install @squonkstack/ui
 ```
-
-**Requirements:** React and React DOM 19.2 or later within 19.x. The setup
-commands need Node 22.14+ (22.x) or 24.10+.
 
 **Styles.** Import the component stylesheet once at your app root. It declares
 every `--squonk-*` theme variable; without it, components render unstyled.
@@ -160,6 +190,12 @@ node -p "require.resolve('@squonkstack/ui/catalog.json')"  # component catalog f
 library's **stories with live controls**, rendered with your app's installed
 components: inside the chat in hosts that support MCP Apps, and at a local URL
 elsewhere. See [Working with your agent](https://ui.squonkstack.io/?path=/docs/get-started-working-with-your-agent--docs).
+
+The docs site also publishes [llms.txt](https://ui.squonkstack.io/llms.txt) and
+[llms-full.txt](https://ui.squonkstack.io/llms-full.txt): the same install notes,
+component list and design guides, for an agent that fetches the site. They are
+generated from the catalog when the site is built. The installed package is
+still the copy that matches your version.
 
 To wire it up by hand, point your agent at the installed skill rather than
 copying it, for example: "When the project depends on `@squonkstack/ui`, read

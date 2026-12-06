@@ -141,7 +141,11 @@ npm install @squonkstack/ui "react@^19.2.0" "react-dom@^19.2.0"
 npm install --save-dev @squonkstack/ui-mcp
 ```
 
-React and React DOM 19.2 or later are required, on Node 22.14+ or 24.10+.
+React and React DOM 19.2 or later are required. The components run in the
+browser and in your framework's server render, so they do not need a
+particular Node version. The setup command and the MCP server run on Node
+and need Node 20.12 or later. Building this repository needs the version in
+`.nvmrc`.
 
 ## Where next
 

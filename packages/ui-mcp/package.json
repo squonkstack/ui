@@ -13,7 +13,11 @@
     "codex",
     "cursor",
     "copilot",
-    "ai-agents"
+    "ai-agents",
+    "squonk",
+    "squonkstack",
+    "react-aria-components",
+    "storybook"
   ],
   "type": "module",
   "bin": {
@@ -55,7 +59,7 @@
     }
   },
   "engines": {
-    "node": "^22.14.0 || >=24.10.0"
+    "node": ">=20.12.0"
   },
   "publishConfig": {
     "access": "public",
