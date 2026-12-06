@@ -244,3 +244,48 @@
 .card {
   box-sizing: border-box;
 }
+
+/* A transparent render (the README splash): no glow, cards held still, and
+   a shadow that still reads on white and on GitHub's dark canvas (#0d1117).
+   The dark pool is strong enough to sit under a near-black page; the hairline
+   light edge separates a dark card from that same page, and disappears on white. */
+.cluster[data-backdrop="off"] .stage {
+  padding-block: 0;
+}
+
+.cluster[data-backdrop="off"] .plane {
+  transform: rotateX(11deg) rotateY(-16deg) rotateZ(3deg) scale(1);
+}
+
+.cluster[data-backdrop="off"] .flight {
+  animation: none;
+}
+
+.cluster[data-backdrop="off"] .flight::before {
+  inset: 8% 4% -10% 10%;
+  border-radius: 28px;
+  background: rgb(0 0 0 / 0.58);
+  filter: blur(28px);
+  transform: translate(20px, 32px);
+}
+
+.cluster[data-backdrop="off"] .flight::after {
+  content: "";
+  position: absolute;
+  inset: 16% 12% 4% 18%;
+  z-index: -1;
+  border-radius: 22px;
+  background: rgb(0 0 0 / 0.45);
+  filter: blur(14px);
+  transform: translate(8px, 14px);
+  pointer-events: none;
+}
+
+.cluster[data-backdrop="off"] .card {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--squonk-roles-color-surface);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
