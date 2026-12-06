@@ -27,25 +27,12 @@
 
 ## Why Squonk UI
 
-- **Agent-ready.** The package ships a skill (`@squonkstack/ui/skill`) and a machine-readable catalog (`@squonkstack/ui/catalog.json`). [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md) connects Claude Code, Codex, VS Code and Cursor to that catalog and shows the library's stories with live controls, rendered with the components your app has installed.
-- **Accessible by default.** Interactive components are built on [React Aria](https://react-spectrum.adobe.com/react-aria/), so keyboard, focus and screen-reader behaviour come from a well-tested base.
-- **No styling runtime.** Styles are CSS Modules, published as one static stylesheet. There is no CSS-in-JS and no style registry, so server rendering and the Next.js App Router need no extra setup. `"use client"` boundaries are preserved in the build, so a page or layout can stay a Server Component.
+- **Agent-ready.** The package ships a skill (`@squonkstack/ui/skill`) and a machine-readable catalog (`@squonkstack/ui/catalog.json`). [`@squonkstack/ui-mcp`](./packages/ui-mcp/README.md) connects Claude Code, Codex, VS Code and Cursor to that catalog and renders the library's stories with live controls, using the components your app has installed.
+- **Accessible by default.** Interactive components are built on [React Aria Components](https://react-spectrum.adobe.com/react-aria/), so keyboard, focus and screen-reader behaviour come from a well-tested base.
+- **No styling runtime.** Styles are CSS Modules, published as one static stylesheet, with no CSS-in-JS runtime. That CSS is static, so server rendering and the Next.js App Router need no style registry. Entry points keep `"use client"`, so a page or layout can stay a Server Component and render a component that does not need your own callbacks.
 - **Import only what you use.** Every component is its own entry point (`@squonkstack/ui/button`), fully typed, with JSDoc on every public prop.
 - **Forms and tables included.** Form fields on TanStack Form, validated with a [Zod](https://zod.dev/) schema your app installs, and data tables on TanStack Table, styled to match.
 - **Themes.** Light and dark are both built in, and any subtree can switch. Components bind to purpose tokens (`--squonk-roles-*`, `--squonk-components-*`) exposed as `--squonk-*` CSS variables.
-
-## How it compares
-
-A map of what each project documents, not a ranking. Checked December 2026.
-
-| | Squonk UI | shadcn/ui | Mantine | React Spectrum |
-| --- | --- | --- | --- | --- |
-| What you add | An npm package. Import `@squonkstack/ui/button`. | The CLI copies each component's source into the app. You own that code. | npm packages such as `@mantine/core`. | npm packages. React Spectrum is the styled set; React Aria Components are the unstyled behaviour this library builds on. |
-| Accessible behaviour | [React Aria Components](https://react-spectrum.adobe.com/react-aria/). | [Base UI](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default) by default for new projects. Radix remains supported. | Mantine's own components, [documented as following WAI-ARIA](https://help.mantine.dev/q/are-mantine-components-accessible). | [React Aria](https://react-aria.adobe.com/). |
-| Styles | CSS Modules, one static stylesheet, no CSS-in-JS runtime. | [Tailwind CSS](https://ui.shadcn.com/docs/installation/manual) in the copied source. | [CSS Modules shipped as CSS](https://mantine.dev/styles/css-modules/), no runtime style engine. | [Spectrum's theme](https://react-spectrum.adobe.com/v3/theming.html). React Aria Components ship no styles. |
-| App Router | Static CSS, so no style registry. Entry points keep `"use client"`. A Server Component can render a component that does not need your own callbacks. | [`rsc: true`](https://ui.shadcn.com/docs/components-json) makes the CLI add `"use client"` to client components. | [Package entries include `"use client"`](https://help.mantine.dev/q/server-components). They are client components, not Server Components. | [Client-only](https://github.com/adobe/react-spectrum/pull/5826). Import them from a client component. |
-| Light and dark | Both modes, and any subtree can switch. | [CSS variables, with dark mode via a `.dark` class](https://ui.shadcn.com/docs/theming). | [Colour scheme](https://mantine.dev/llms/guides-next.md) via `MantineProvider`. | [Light and dark colour schemes](https://react-spectrum.adobe.com/v3/theming.html). |
-| Coding agents | A skill and `catalog.json` in the package, and an MCP server that renders the library's stories with live controls. | A CLI, plus agent skills in the [shadcn/ui repository](https://github.com/shadcn-ui/ui/tree/main/skills). | Docs, including [Markdown for agents](https://mantine.dev/llms/guides-next.md). | Docs, plus a Spectrum 2 skill in the [react-spectrum repository](https://github.com/adobe/react-spectrum/tree/main/packages/dev/s2-docs/skills). |
 
 ## Quick start
 
