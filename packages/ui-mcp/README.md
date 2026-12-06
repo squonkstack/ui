@@ -5,6 +5,10 @@ Connects coding agents to [`@squonkstack/ui`](../../README.md). It has two parts
 - **An MCP server** with component lookup, the design guides, and the library's own Storybook stories, which it shows with live controls, rendered with the app's installed components.
 - **A setup command** that installs everything and registers the server with your agents.
 
+## Requirements
+
+Node.js 20.12 or later. The setup prompts use `@clack/prompts`, which declares that floor, and the MCP SDK declares Node 20 or later. This package runs on Node; it is not a browser library. Apps that only import `@squonkstack/ui` components are not held to it.
+
 ## Set up an app
 
 The packages are on the public npm registry, so there's nothing to sign in to. Run this in the app's folder:
