@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.squonkstack/ui-mcp",
+  "title": "Squonk UI",
+  "description": "Component lookup, design guides and live Storybook stories for @squonkstack/ui, for coding agents.",
+  "websiteUrl": "https://ui.squonkstack.io/?path=/docs/get-started-working-with-your-agent--docs",
+  "repository": {
+    "url": "https://github.com/squonkstack/ui",
+    "source": "github",
+    "subfolder": "packages/ui-mcp"
+  },
+  "version": "0.0.0-development",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@squonkstack/ui-mcp",
+      "version": "0.0.0-development",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SQUONK_UI_ROOT",
+          "description": "Folder of the app whose installed @squonkstack/ui the server reads. Defaults to the working directory. Set it for hosts that don't start servers in the project, such as Claude Desktop.",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "SQUONK_UI_PREVIEW_PORT",
+          "description": "Port for the local story preview page. Defaults to a free port picked each session.",
+          "isRequired": false,
+          "format": "number"
+        }
+      ]
+    }
+  ]
+}
