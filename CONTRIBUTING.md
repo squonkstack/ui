@@ -116,7 +116,16 @@ Every merge to `main` runs semantic-release in the CI workflow's `release` job.
 When the commits call for it, it publishes `@squonkstack/ui` and `@squonkstack/ui-mcp`
 together at one version to the public npm registry with provenance, tags it
 (`vX.Y.Z`) and creates a GitHub Release with the notes. It commits nothing back
-to `main`. So:
+to `main`. When this run created that tag, the same job then publishes
+`@squonkstack/ui-mcp` to the [MCP Registry](https://registry.modelcontextprotocol.io)
+as `io.github.squonkstack/ui-mcp`. `packages/ui-mcp/server.json` keeps
+`0.0.0-development` in git; the job stamps both version fields from the new tag
+after semantic-release, then authenticates with GitHub OIDC
+(`mcp-publisher login github-oidc`). The registry step uses `continue-on-error`
+so a preview-registry failure cannot fail an npm release that already
+published. `mcpName` in `packages/ui-mcp/package.json` is what the registry
+reads from the published tarball, so the commit that adds or changes it has to
+be a `fix` or `feat` (a `ci` or `chore` commit does not publish a version). So:
 
 - Leave `0.0.0-development` as the `version` in both `package.json` files.
 - Don't add to `CHANGELOG.md`; release notes live on GitHub Releases.
