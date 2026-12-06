@@ -23,7 +23,9 @@ are reported privately (see [SECURITY.md](SECURITY.md)).
 
 You need Node at the version in [`.nvmrc`](.nvmrc) and, for the component
 tests, Docker Desktop: snapshots are taken in a Playwright container so font
-rendering matches CI.
+rendering matches CI. That Node version is for working in this repository.
+Apps that only install the components are not held to it, and the setup
+command and MCP server need Node 20.12 or later. See the README.
 
 ```bash
 git clone https://github.com/squonkstack/ui.git
@@ -49,7 +51,8 @@ and setup command in `packages/ui-mcp/`, and the theme devtools extension in
 `packages/ui-devtools/`. `public/brand/` holds the Squonk logos;
 `public/squonk-ui*.svg` are the SquonkUI lockups in the Storybook sidebar, and
 `public/og.png` is the link preview card (`node scripts/generate-og-image.mjs`
-renders it again).
+renders it again). `npm run build-storybook` also writes `llms.txt` and
+`llms-full.txt` into the built site.
 
 ## Before you open a pull request
 

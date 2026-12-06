@@ -39,6 +39,10 @@ test("the head carries everything a link preview reads", () => {
     assert.ok(content("name", name), `${name} is missing`);
   }
   assert.equal(content("property", "og:url"), SITE);
+  assert.match(
+    head,
+    /<link\s+rel="alternate"\s+type="text\/plain"\s+href="https:\/\/ui\.squonkstack\.io\/llms\.txt"/
+  );
   assert.equal(content("name", "twitter:card"), "summary_large_image");
   assert.equal(
     content("name", "twitter:image"),
