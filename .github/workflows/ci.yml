@@ -206,6 +206,8 @@ jobs:
   # not listed it yet. Re-running the release job will not try again: the tag
   # is already on that commit. Dispatch this workflow with mcp_registry_version
   # set to publish that existing version. This job fails if publish fails.
+  # Check out the dispatched branch, not the release tag: the tag does not
+  # contain this script. server.json is taken from the tag and stamped.
   registry-republish:
     name: Publish an existing version to the MCP Registry
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.mcp_registry_version != ''
@@ -218,7 +220,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: v${{ inputs.mcp_registry_version }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -228,7 +229,15 @@ jobs:
         env:
           MCP_PUBLISHER_VERSION: v1.8.23
           VERSION: ${{ inputs.mcp_registry_version }}
-        run: .github/scripts/publish-mcp-registry.sh "$VERSION"
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing version '${VERSION}'." >&2
+            exit 1
+          fi
+          git fetch --depth 1 origin "refs/tags/v${VERSION}:refs/tags/v${VERSION}"
+          git show "v${VERSION}:packages/ui-mcp/server.json" > packages/ui-mcp/server.json
+          .github/scripts/publish-mcp-registry.sh "$VERSION"
 
   docs:
     name: Build documentation site
