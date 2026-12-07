@@ -1,0 +1,61 @@
+# Publish an already-released @squonkstack/ui-mcp version to the MCP Registry.
+#
+# The release job in CI only publishes a version that same run tagged. v2.1.1
+# was tagged and published to npm, then the registry returned 400 because npm
+# had not listed the version yet, and that job does not try the same tag again.
+# This workflow sends an existing version. It runs when this file changes on
+# main, and when someone dispatches it. A version the registry already has is
+# left as it is.
+name: Publish MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-mcp-registry.yml
+  workflow_dispatch:
+    inputs:
+      mcp_registry_version:
+        description: Already-released version to send to the MCP Registry, such as 2.1.1.
+        required: false
+        default: "2.1.1"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish an existing version to the MCP Registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.23
+          VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mcp_registry_version || '2.1.1' }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing version '${VERSION}'." >&2
+            exit 1
+          fi
+          code="$(curl --silent --show-error --output /tmp/mcp-registry-version.json --write-out "%{http_code}" "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.squonkstack%2Fui-mcp/versions/${VERSION}")"
+          if [[ "$code" == "200" ]]; then
+            echo "Version ${VERSION} is already in the MCP Registry."
+            exit 0
+          fi
+          git fetch --depth 1 https://github.com/squonkstack/ui.git "refs/tags/v${VERSION}:refs/tags/v${VERSION}"
+          git show "v${VERSION}:packages/ui-mcp/server.json" > packages/ui-mcp/server.json
+          .github/scripts/publish-mcp-registry.sh "$VERSION"

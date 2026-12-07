@@ -30,6 +30,23 @@ const COMPONENT_URI = "squonk-ui://components/{id}";
 const GUIDES_URI = "squonk-ui://guides";
 const GUIDE_URI = "squonk-ui://guides/{id}";
 
+/**
+ * Hosts read these when deciding whether to run a tool on their own.
+ * Lookup tools only read the installed catalog, guides, stories or theme
+ * modules. The server may warm a story-page cache on first use; that write
+ * is under node_modules/.cache, is ignored if it fails, and is not the
+ * tool's result.
+ */
+const LOOKUP_HINTS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+/**
+ * preview_story binds 127.0.0.1 for the session and writes that same cache.
+ * The write is additive (an existing file is reused) and a repeat call does
+ * not write again. It does not change the app's source or call another
+ * service. A browser that opens the page may request a theme's web fonts;
+ * this handler does not.
+ */
+const PREVIEW_HINTS = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
 const INSTRUCTIONS = `Tools for building UI with @squonkstack/ui, the app's React component library.
 Before writing UI: find_components to see what exists, then get_component for props, guidance and pitfalls. Compose library components; don't restyle them or rebuild what exists.
 Before designing a screen, a form or anything with status, labels or overlays: find_guidance for the design system's rules (Foundations, Patterns, Forms), then get_guide to read the one that applies. Follow it.
@@ -92,7 +109,7 @@ export function createServer(root: string) {
       description:
         "Search the installed @squonkstack/ui catalog. Returns each match's import path, exported names, one-line purpose and the UX patterns it belongs to. Leave `query` empty to list every component. Use before writing any UI so you compose what exists instead of rebuilding it.",
       inputSchema: { query: z.string().optional().describe("Words describing the need, e.g. 'date input', 'confirmation dialog', 'empty list'.") },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(({ query }: { query?: string }, { catalog, project }) => {
       const matches = findComponents(catalog, query);
@@ -108,7 +125,7 @@ export function createServer(root: string) {
       description:
         "Full catalog entry for one component or composition recipe: import path, exports and types, purpose, documented sections, accessibility guidance and common pitfalls. Accepts an id ('text-field'), a title ('Text Field') or an export name ('TextField').",
       inputSchema: { id: z.string().describe("Component id, title or export name.") },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(({ id }: { id: string }, { catalog, guides }) => {
       const entry = getComponent(catalog, id);
@@ -123,7 +140,7 @@ export function createServer(root: string) {
       description:
         "Search the design system's guides: Foundations (colour, type, space, shape, motion, icons, accessibility, theme, purpose tokens), Patterns (choosing components, page layouts and app shells, navigation, overlays, menus, search and filters, lists, tables and cards, dashboards, settings, loading, empty states, onboarding, destructive actions, labels such as Badge or Tag, imagery, writing, density) and Forms. Returns each match's id, summary and section headings. Leave `query` empty to list every guide. Use before designing a screen, then read the guide with get_guide.",
       inputSchema: { query: z.string().optional().describe("What you're designing or deciding, e.g. 'badge or tag', 'form errors', 'confirm delete', 'spacing'.") },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(({ query }: { query?: string }, { guides }) => {
       if (guides.length === 0) return text("This version of @squonkstack/ui ships no guides. Update @squonkstack/ui to read them.");
@@ -140,7 +157,7 @@ export function createServer(root: string) {
       description:
         "One design guide in full, as markdown: the rules, do and don't examples with their JSX, and links to the components involved (squonk-ui://components/{id}) and other guides (squonk-ui://guides/{id}). Accepts an id ('patterns-labels-badge-or-tag') or a title ('Labels: Badge or Tag').",
       inputSchema: { id: z.string().describe("Guide id or title, from find_guidance.") },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(({ id }: { id: string }, { guides }) => {
       const guide = getGuide(guides, id);
@@ -161,7 +178,7 @@ export function createServer(root: string) {
         component: z.string().optional().describe("Only this component's stories: an id ('nav-list'), title ('Nav List') or export name ('NavList'), or a demo's id."),
         limit: z.number().int().min(1).optional().describe("At most this many matches. Absent lists them all."),
       },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(({ query, component, limit }: { query?: string; component?: string; limit?: number }, { catalog, stories, project }) => {
       if (!stories) return text(NO_STORIES);
@@ -215,6 +232,7 @@ Returns a local URL to the same page for hosts that can't show it inline. Set sc
           .describe("A theme the user is designing: a theme document, optionally basedOn an example theme. Validated with the installed library's parser; errors come back to you. Get a starting point from get_theme. Takes precedence over exampleTheme."),
         screenshot: z.boolean().optional().describe("Also return a PNG of the rendered story, and whether it rendered without errors."),
       },
+      annotations: PREVIEW_HINTS,
       _meta: { ui: { resourceUri: STORY_URI } },
     },
     guarded(async ({ screenshot, ...input }: { storyId: string; theme?: "light" | "dark"; width?: number; args?: Record<string, unknown>; exampleTheme?: string; customTheme?: CustomTheme; screenshot?: boolean }, ctx) => {
@@ -260,7 +278,7 @@ Returns a local URL to the same page for hosts that can't show it inline. Set sc
       inputSchema: {
         id: z.string().optional().describe("An example theme's id. Absent returns the starter."),
       },
-      annotations: { readOnlyHint: true },
+      annotations: LOOKUP_HINTS,
     },
     guarded(async ({ id }: { id?: string }, { project, stories }) => {
       if (!id) return text(JSON.stringify(await starterTheme(project, stories)));

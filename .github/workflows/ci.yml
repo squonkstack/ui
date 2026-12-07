@@ -3,7 +3,9 @@
 #
 # Pull requests and the merge queue: checks, commitlint and component tests.
 # main: the same, then semantic-release publishes @squonkstack/ui and
-# @squonkstack/ui-mcp to npm and the Storybook site is deployed to GitHub Pages.
+# @squonkstack/ui-mcp to npm, the MCP server's metadata is published to the
+# MCP Registry when this run tagged a new version, and the Storybook site
+# is deployed to GitHub Pages.
 name: CI
 
 on:
@@ -12,6 +14,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mcp_registry_version:
+        description: "Already-released version to send to the MCP Registry, such as 2.1.1. Leave empty to run the normal workflow only."
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -24,6 +31,8 @@ concurrency:
 jobs:
   checks:
     name: Lint, typecheck, unit tests and build
+    # A dispatch that only republishes an existing version does not need the suite.
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mcp_registry_version == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -85,6 +94,7 @@ jobs:
 
   component-tests:
     name: Component tests and Storybook
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mcp_registry_version == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # The same image as test-setup/Dockerfile, so the chromium-linux snapshot
@@ -117,17 +127,17 @@ jobs:
           retention-days: 7
 
   release:
-    name: Release to npm
+    name: Release to npm and the MCP Registry
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [checks, component-tests]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment: npm
     permissions:
       contents: write # tags and GitHub Releases
       issues: write # comments on issues a release fixes
       pull-requests: write # comments on pull requests a release includes
-      id-token: write # npm trusted publishing (OIDC) and provenance
+      id-token: write # npm trusted publishing (OIDC), provenance, and MCP Registry GitHub OIDC
     steps:
       - uses: actions/checkout@v7
         with:
@@ -138,11 +148,98 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # semantic-release tags HEAD before it publishes, and a re-run of this
+      # job finds that tag already there. Record the tags first so only a tag
+      # this run creates is sent to the MCP Registry (each version once).
+      - name: Tags already on this commit
+        run: git tag --points-at HEAD | sort > "$RUNNER_TEMP/tags-before"
       # semantic-release builds both packages itself (see .releaserc.js), after
-      # writing the release version into their package.json files.
-      - run: npx semantic-release
+      # writing the release version into their package.json files. It commits
+      # nothing, so package.json in git stays 0.0.0-development.
+      - name: Release to npm
+        run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Version released on this run
+        id: released
+        run: |
+          set -euo pipefail
+          git tag --points-at HEAD | sort > "$RUNNER_TEMP/tags-after"
+          # comm, not an awk NR==FNR join: an empty "before" file is the normal
+          # case (HEAD was not tagged yet), and awk then treats "after" as the
+          # first file and reports no new tag.
+          version=""
+          while IFS= read -r tag; do
+            if [[ "$tag" == v* ]]; then
+              version="${tag#v}"
+              break
+            fi
+          done < <(comm -13 "$RUNNER_TEMP/tags-before" "$RUNNER_TEMP/tags-after")
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if [ -n "$version" ]; then
+            echo "This run tagged ${version}."
+          else
+            echo "No new version tag. The MCP Registry step will not run."
+          fi
+      # Pin mcp-publisher to a release and verify its Sigstore bundle, as the
+      # registry's GitHub Actions guide shows. The guide's example still says
+      # v1.8.1; v1.8.23 is the current release (2026-12-06). An old binary
+      # fails login with "invalid audience".
+      # continue-on-error: the registry is in preview, and these steps run
+      # after npm publish. A registry or download failure must not fail a
+      # release that already published the packages. Remove continue-on-error
+      # once a publish has succeeded.
+      - name: Install cosign
+        id: cosign
+        if: steps.released.outputs.version != ''
+        continue-on-error: true
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Publish to the MCP Registry
+        if: steps.released.outputs.version != '' && steps.cosign.outcome == 'success'
+        continue-on-error: true
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.23
+          VERSION: ${{ steps.released.outputs.version }}
+        # Retries when the registry cannot see the new npm version yet.
+        # v2.1.1 failed that way a few seconds after npm publish.
+        run: REQUIRE_WORKING_TREE_VERSION=1 .github/scripts/publish-mcp-registry.sh "$VERSION"
+
+  # v2.1.1 is on npm and tagged, and the registry rejected it because npm had
+  # not listed it yet. Re-running the release job will not try again: the tag
+  # is already on that commit. Dispatch this workflow with mcp_registry_version
+  # set to publish that existing version. This job fails if publish fails.
+  # Check out the dispatched branch, not the release tag: the tag does not
+  # contain this script. server.json is taken from the tag and stamped.
+  registry-republish:
+    name: Publish an existing version to the MCP Registry
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mcp_registry_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.23
+          VERSION: ${{ inputs.mcp_registry_version }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing version '${VERSION}'." >&2
+            exit 1
+          fi
+          git fetch --depth 1 origin "refs/tags/v${VERSION}:refs/tags/v${VERSION}"
+          git show "v${VERSION}:packages/ui-mcp/server.json" > packages/ui-mcp/server.json
+          .github/scripts/publish-mcp-registry.sh "$VERSION"
 
   docs:
     name: Build documentation site

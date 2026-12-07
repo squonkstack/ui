@@ -1,6 +1,7 @@
 {
   "name": "@squonkstack/ui-mcp",
   "version": "0.0.0-development",
+  "mcpName": "io.github.squonkstack/ui-mcp",
   "description": "MCP server and setup command that connect coding agents to @squonkstack/ui: component lookup, design guidance and the library's stories with live controls.",
   "homepage": "https://ui.squonkstack.io/?path=/docs/get-started-working-with-your-agent--docs",
   "keywords": [
