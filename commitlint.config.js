@@ -30,6 +30,7 @@ export default {
         "deps-dev",
         "ci",
         "mcp",
+        "ui-mcp",
         "skill",
       ],
     ],

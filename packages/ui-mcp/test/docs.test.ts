@@ -20,6 +20,27 @@ describe("tool docs", async () => {
     "Working with your agent": read("../../../src/working-with-your-agent.mdx"),
   };
 
+  it("declares read, destructive, idempotent and open-world hints", () => {
+    const lookup = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+    const preview = { ...lookup, readOnlyHint: false };
+    const hints = (tool: (typeof tools)[number]) => ({
+      readOnlyHint: tool.annotations?.readOnlyHint,
+      destructiveHint: tool.annotations?.destructiveHint,
+      idempotentHint: tool.annotations?.idempotentHint,
+      openWorldHint: tool.annotations?.openWorldHint,
+    });
+    expect(tools.map((tool) => tool.name).sort()).toEqual([
+      "find_components",
+      "find_guidance",
+      "get_component",
+      "get_guide",
+      "get_theme",
+      "list_stories",
+      "preview_story",
+    ]);
+    for (const tool of tools) expect(hints(tool), tool.name).toEqual(tool.name === "preview_story" ? preview : lookup);
+  });
+
   for (const [page, text] of Object.entries(pages)) {
     it(`${page} names every tool and its arguments`, () => {
       for (const tool of tools) {
