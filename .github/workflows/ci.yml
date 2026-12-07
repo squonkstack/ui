@@ -14,6 +14,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mcp_registry_version:
+        description: "Already-released version to send to the MCP Registry, such as 2.1.1. Leave empty to run the normal workflow only."
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -26,6 +31,8 @@ concurrency:
 jobs:
   checks:
     name: Lint, typecheck, unit tests and build
+    # A dispatch that only republishes an existing version does not need the suite.
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mcp_registry_version == ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -85,6 +92,7 @@ jobs:
 
   component-tests:
     name: Component tests and Storybook
+    if: github.event_name != 'workflow_dispatch' || github.event.inputs.mcp_registry_version == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # The same image as test-setup/Dockerfile, so the chromium-linux snapshot
@@ -121,7 +129,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [checks, component-tests]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment: npm
     permissions:
       contents: write # tags and GitHub Releases
@@ -190,34 +198,46 @@ jobs:
         env:
           MCP_PUBLISHER_VERSION: v1.8.23
           VERSION: ${{ steps.released.outputs.version }}
+        # Retries when the registry cannot see the new npm version yet.
+        # v2.1.1 failed that way a few seconds after npm publish.
+        run: REQUIRE_WORKING_TREE_VERSION=1 .github/scripts/publish-mcp-registry.sh "$VERSION"
+
+  # v2.1.1 is on npm and tagged, and the registry rejected it because npm had
+  # not listed it yet. Re-running the release job will not try again: the tag
+  # is already on that commit. Dispatch this workflow with mcp_registry_version
+  # set to publish that existing version. This job fails if publish fails.
+  # Check out the dispatched branch, not the release tag: the tag does not
+  # contain this script. server.json is taken from the tag and stamped.
+  registry-republish:
+    name: Publish an existing version to the MCP Registry
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mcp_registry_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.23
+          VERSION: ${{ inputs.mcp_registry_version }}
         run: |
           set -euo pipefail
-          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
-          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
-          archive="mcp-publisher_${os}_${arch}.tar.gz"
-          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
-
-          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
-          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
-          cosign verify-blob \
-            --bundle "$archive.sigstore.json" \
-            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
-            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-            "$archive"
-          tar xzf "$archive" mcp-publisher
-          rm -f "$archive" "$archive.sigstore.json"
-          chmod +x mcp-publisher
-
-          cd packages/ui-mcp
-          pkg_version="$(node -p "require('./package.json').version")"
-          if [ "$pkg_version" != "$VERSION" ]; then
-            echo "Tagged ${VERSION} but packages/ui-mcp/package.json is ${pkg_version}." >&2
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Refusing version '${VERSION}'." >&2
             exit 1
           fi
-          jq --arg v "$VERSION" '.version = $v | .packages[0].version = $v' server.json > server.tmp && mv server.tmp server.json
-          ../../mcp-publisher validate
-          ../../mcp-publisher login github-oidc
-          ../../mcp-publisher publish
+          git fetch --depth 1 origin "refs/tags/v${VERSION}:refs/tags/v${VERSION}"
+          git show "v${VERSION}:packages/ui-mcp/server.json" > packages/ui-mcp/server.json
+          .github/scripts/publish-mcp-registry.sh "$VERSION"
 
   docs:
     name: Build documentation site
