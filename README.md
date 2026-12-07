@@ -15,6 +15,7 @@
   <a href="https://github.com/squonkstack/ui/actions/workflows/ci.yml"><img src="https://github.com/squonkstack/ui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@squonkstack/ui" alt="MIT licence"></a>
   <a href="https://ui.squonkstack.io/"><img src="https://img.shields.io/badge/docs-ui.squonkstack.io-0b5fff" alt="Documentation"></a>
+  <a href="https://glama.ai/mcp/servers/squonkstack/ui"><img src="https://glama.ai/mcp/servers/squonkstack/ui/badges/score.svg" alt="Squonk UI MCP server on Glama"></a>
 </p>
 
 <p align="center">
@@ -80,11 +81,11 @@ It installs `@squonkstack/ui` (and, unless you pass `--no-mcp`, [`@squonkstack/u
 
 Three different floors, because three different things run on Node:
 
-| | Node |
-| --- | --- |
-| Importing components in an app | No Node floor. They run in the browser and in your framework's server render. Use whatever Node version that framework requires. |
-| `npx @squonkstack/ui` and `@squonkstack/ui-mcp` | **20.12 or later.** `@clack/prompts` declares `>=20.12.0`, and the MCP SDK declares `>=20`. `@squonkstack/ui-mcp` publishes that floor in `engines`. |
-| Working in this repository, and publishing | The version in [`.nvmrc`](.nvmrc). semantic-release, a devDependency, requires `^22.14.0 \|\| >=24.10.0`. That range is not copied onto the library package. |
+|                                                 | Node                                                                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Importing components in an app                  | No Node floor. They run in the browser and in your framework's server render. Use whatever Node version that framework requires.                             |
+| `npx @squonkstack/ui` and `@squonkstack/ui-mcp` | **20.12 or later.** `@clack/prompts` declares `>=20.12.0`, and the MCP SDK declares `>=20`. `@squonkstack/ui-mcp` publishes that floor in `engines`.         |
+| Working in this repository, and publishing      | The version in [`.nvmrc`](.nvmrc). semantic-release, a devDependency, requires `^22.14.0 \|\| >=24.10.0`. That range is not copied onto the library package. |
 
 `@squonkstack/ui` does not set `engines`. The old `^22.14.0 \|\| >=24.10.0` range was the release tool's requirement, and it made npm warn on install for apps that never run that tool.
 
@@ -181,6 +182,18 @@ still the copy that matches your version.
 To wire it up by hand, point your agent at the installed skill rather than
 copying it, for example: "When the project depends on `@squonkstack/ui`, read
 the skill at `require.resolve('@squonkstack/ui/skill')` and follow it."
+
+### MCP server on Glama
+
+`@squonkstack/ui-mcp` is listed on [Glama](https://glama.ai/mcp/servers/squonkstack/ui),
+where you can browse the server's tools and check its quality score before you
+install it.
+
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/squonkstack/ui">
+    <img width="380" height="200" src="https://glama.ai/mcp/servers/squonkstack/ui/badges/card.svg" alt="Squonk UI MCP server on Glama">
+  </a>
+</p>
 
 ## Versioning
 
