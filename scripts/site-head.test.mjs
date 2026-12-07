@@ -105,3 +105,21 @@ test("withSiteTitle puts the og:title in the built page's title", () => {
     /og:title/
   );
 });
+
+test("the visit counter only reports for the public site", () => {
+  const tracker = /<script\b[^>]*\bdata-website-id="[^"]*"[^>]*>/.exec(
+    head
+  )?.[0];
+  assert.ok(tracker, "no tracker script");
+  assert.match(tracker, /\bdefer\b/);
+  assert.match(tracker, /\bsrc="https:\/\/[^"]+\/script\.js"/);
+  assert.match(
+    tracker,
+    /\bdata-website-id="[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}"/
+  );
+  // Without this, local Storybook and other deployments would be counted too.
+  assert.equal(
+    /\bdata-domains="([^"]*)"/.exec(tracker)?.[1],
+    new URL(SITE).hostname
+  );
+});
