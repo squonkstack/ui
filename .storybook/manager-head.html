@@ -171,3 +171,16 @@
     }
   })();
 </script>
+<!--
+  Visit counts for the public site, via our self-hosted Umami: no cookies, and
+  nothing is stored in the browser. It sits in the manager only, so a page is
+  counted once (the preview iframe has no tracker), and Storybook's ?path=
+  navigation is picked up as a page view. data-domains keeps local Storybook
+  and any other deployment out of the numbers.
+-->
+<script
+  defer
+  src="https://unami.deverall.nz/script.js"
+  data-website-id="f050dd3d-2491-4bb1-82d7-10d5b2f4d011"
+  data-domains="ui.squonkstack.io"
+></script>
