@@ -127,7 +127,9 @@ published. It retries when npm has not listed the new version yet. A release
 that missed the registry for that reason is not retried by re-running the
 release job, because the tag is already on the commit. Run the CI workflow
 manually with the input `mcp_registry_version` set to that version (for
-example `2.1.1`). `mcpName` in `packages/ui-mcp/package.json` is what the registry
+example `2.1.1`). Pushing a change to
+`.github/workflows/publish-mcp-registry.yml` on `main` does the same for
+`2.1.1` when the registry does not already have that version. `mcpName` in `packages/ui-mcp/package.json` is what the registry
 reads from the published tarball, so the commit that adds or changes it has to
 be a `fix` or `feat` (a `ci` or `chore` commit does not publish a version). So:
 
