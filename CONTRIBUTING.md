@@ -65,6 +65,7 @@ npm run test:unit
 npm run test:scripts
 npm run catalog:check
 npm run tokens:check
+node scripts/sync-agent-plugin.mjs --check
 ```
 
 Run `npm run test` for the Playwright component tests when you change a
@@ -105,7 +106,7 @@ with `!` and describe the migration in the commit body.
 
 Open a pull request against `main`; a ruleset blocks direct pushes. A pull
 request merges when its required checks pass and a maintainer has approved it. CI runs lint, typecheck,
-commitlint, the exports, catalog and token checks, the unit, script, ui-mcp and
+commitlint, the exports, catalog, token and agent-plugin sync checks, the unit, script, ui-mcp and
 devtools tests, the build and packed-package check, the Playwright component
 tests and the Storybook build. Merges are merge commits, so every commit on the
 branch keeps its type and counts toward the release.

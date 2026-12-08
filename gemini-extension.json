@@ -1,0 +1,11 @@
+{
+  "name": "squonk-ui",
+  "version": "1.0.0",
+  "description": "Build UI with the @squonkstack/ui React component library: look up real components, follow the design guides, theme by scope, and use the squonk-ui MCP server for live stories.",
+  "mcpServers": {
+    "squonk-ui": {
+      "command": "npx",
+      "args": ["-y", "@squonkstack/ui-mcp"]
+    }
+  }
+}

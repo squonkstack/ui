@@ -51,6 +51,8 @@ jobs:
           node scripts/generate-package-exports.mjs --check
           npm run catalog:check
           npm run tokens:check
+      - name: Agent plugin catalogs stay in sync
+        run: node scripts/sync-agent-plugin.mjs --check
       - run: npm run audit:dependencies
       - name: Unit, script and generator tests
         run: |

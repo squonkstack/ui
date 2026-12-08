@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "squonk-ui",
+  "version": "1.0.0",
+  "description": "Teaches your coding agent to build UI with the @squonkstack/ui React component library: find real components in the catalog, follow the design guides, theme by scope, and pass the library's lint rules.",
+  "author": { "name": "Squonk", "url": "https://github.com/squonkstack" },
+  "homepage": "https://ui.squonkstack.io/",
+  "repository": "https://github.com/squonkstack/ui",
+  "license": "MIT",
+  "keywords": ["react", "react-aria", "design-system", "component-library", "theming", "accessibility", "storybook", "agent-skills"],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Squonk UI",
+        "shortDescription": "React UI for coding agents",
+        "longDescription": "Squonk UI is a React 19 component library built on React Aria. This plugin gives your coding agent the library's own instructions: it looks components up in the catalog for the version you have installed instead of guessing props, follows the design guides for forms, overlays, tables and navigation, themes by scope (brand colour, greys, switches, surfaces with depth, light and dark), and runs the library's ESLint rules, which warn on hard-coded colours, rebuilt controls and internal imports. It works inside a project that depends on @squonkstack/ui and runs commands on your computer, such as npx @squonkstack/ui for setup. Open source, MIT.",
+        "developerName": "Squonk",
+        "category": "Developer Tools",
+        "capabilities": ["Look up components", "Design guidance", "Theme setup"],
+        "websiteURL": "https://ui.squonkstack.io/",
+        "supportURL": "https://github.com/squonkstack/ui/issues",
+        "privacyPolicyURL": "https://github.com/squonkstack/ui/blob/main/SECURITY.md",
+        "termsOfServiceURL": "https://github.com/squonkstack/ui/blob/main/LICENSE",
+        "defaultPrompt": [
+          "Use Squonk UI to build a settings form with validation.",
+          "Theme this app with Squonk UI using our brand colour in light and dark."
+        ],
+        "brandColor": "#EF4136",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "publication": { "release_notes": "Initial release: the use-squonk-ui skill." }
+    }
+  }
+}
