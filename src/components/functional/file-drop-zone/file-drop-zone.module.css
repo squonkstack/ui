@@ -1,0 +1,156 @@
+@layer dt.components {
+  .root {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-field-gap);
+    width: 100%;
+    font-family: var(--squonk-roles-type-font);
+    color: var(--squonk-roles-color-text);
+  }
+
+  .fit { width: fit-content; }
+
+  .label {
+    font-size: var(--squonk-roles-type-label);
+    font-weight: var(--squonk-roles-type-strong);
+    color: var(--squonk-roles-color-label);
+  }
+
+  /* A recessed well with a dashed edge: the convention for "drop here". */
+  .zone {
+    --zone-accent: var(--squonk-roles-color-field-border-focus);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--squonk-roles-space-item-gap);
+    box-sizing: border-box;
+    padding: var(--squonk-roles-space-surface-inset);
+    font-size: var(--squonk-roles-control-font-size-default);
+    color: var(--squonk-roles-color-on-well-supporting);
+    background-color: var(--squonk-roles-color-well);
+    background-image: var(--squonk-roles-relief-well-fill);
+    background-blend-mode: var(--squonk-roles-relief-blend);
+    border: var(--squonk-roles-border-width) dashed var(--squonk-roles-color-edge-strong);
+    border-radius: var(--squonk-roles-radius-surface);
+    text-align: center;
+    outline: none;
+  }
+
+  .zone[data-register="compact"] { font-size: var(--squonk-roles-control-font-size-compact); }
+  .zone[data-register="large"] { font-size: var(--squonk-roles-control-font-size-large); }
+  .zone[data-register="hero"] { font-size: var(--squonk-roles-control-font-size-hero); }
+
+  .prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-icon-gap);
+  }
+
+  .zone[data-hovered]:not([data-disabled]) { border-color: var(--squonk-roles-color-field-border-hover); }
+
+  /* Something is being dragged over: the accent edge and the selected fill. */
+  .zone[data-drop-target] {
+    border-style: solid;
+    border-color: var(--zone-accent);
+    background-color: var(--squonk-roles-color-selected);
+    color: var(--squonk-roles-color-on-selected);
+  }
+
+  /* React Aria's keyboard drop button inside the zone has focus. */
+  .zone[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+
+  .zone[data-invalid] {
+    --zone-accent: var(--squonk-roles-color-invalid);
+    border-color: var(--squonk-roles-color-invalid);
+  }
+
+  .zone[data-disabled] {
+    opacity: var(--squonk-roles-state-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .files {
+    display: flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .file {
+    display: flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-item-gap);
+    min-width: 0;
+    padding: var(--squonk-roles-space-list-item-inset-block) var(--squonk-roles-space-list-item-inset-inline);
+    font-size: var(--squonk-roles-type-list-item);
+    color: var(--squonk-roles-color-on-surface);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-roles-radius-list-item);
+  }
+
+  .fileName {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fileSize {
+    flex: none;
+    color: var(--squonk-roles-color-on-surface-supporting);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .remove {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--squonk-presentation-control-height-compact);
+    height: var(--squonk-presentation-control-height-compact);
+    padding: 0;
+    border: none;
+    border-radius: var(--squonk-roles-radius-item);
+    background: transparent;
+    color: var(--squonk-roles-color-field-icon);
+    cursor: pointer;
+  }
+
+  .remove[data-hovered]:not([data-disabled]) {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover);
+  }
+
+  .remove[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .remove[data-disabled] { cursor: not-allowed; opacity: var(--squonk-roles-state-disabled-opacity); }
+
+  /* Kept in the page (an announced region must exist before its text), but
+     an empty one takes no room. */
+  .rejected:empty { margin-block-start: calc(-1 * var(--squonk-roles-space-field-gap)); }
+
+  .rejectedList {
+    margin: 0;
+    padding-inline-start: var(--squonk-roles-space-invalid-indent);
+    font-size: var(--squonk-roles-type-hint);
+    color: var(--squonk-roles-color-invalid-text);
+  }
+
+  .message {
+    font-size: var(--squonk-roles-type-hint);
+    color: var(--squonk-roles-color-hint);
+  }
+
+  .error { color: var(--squonk-roles-color-invalid); }
+}

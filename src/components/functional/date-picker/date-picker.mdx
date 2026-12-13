@@ -1,0 +1,173 @@
+import { Controls, Meta, Source } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { InlineCodeExample } from "../../../utils/blocks.tsx";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as DatePickerStories from "./date-picker.stories.tsx";
+import meta from "./date-picker.stories.tsx";
+import { Calendar, DatePicker, DateRangePicker, RangeCalendar } from "./date-picker.tsx";
+import { isWeekend } from "./date-picker.harness.tsx";
+import { Presentation } from "../../style/presentation/presentation.tsx";
+import { VStack } from "../../layout-primitive/vstack/vstack.tsx";
+import { HStack } from "../../layout-primitive/hstack/hstack.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# DatePicker, DateRangePicker and Calendar
+
+<ResizableCanvas of={DatePickerStories.WithValue} />
+
+`DatePicker` is the input for a calendar date: a walk, a sighting, a renewal.
+The day, month and year are typed as separate parts in the locale's order
+(`13/12/2026` in en-NZ, `12/13/2026` in en-US), or picked from a calendar that
+opens from the button. `DateRangePicker` does the same for a first and last
+day. `Calendar` and `RangeCalendar` show the month in the page, for a booking
+page or a filter panel. All four are built on React Aria, so the parts are
+spin buttons, the calendar is a grid, and every date is announced in full.
+
+They replace `TextField type="date"`, whose look and calendar depend on the
+browser and can't be themed. For a time of day, keep a `TextField type="time"`
+for now; for "how long ago", show [RelativeTime](?path=/docs/functional-relative-time--docs).
+
+<Controls />
+
+## The value
+
+The value is an ISO date string, `"YYYY-MM-DD"`, or `null` when empty: the same
+as a native date input gives, so it stores, compares and serialises as is,
+with no time zone to shift it a day. `onChange` fires when a whole date is
+typed or picked, and with `null` when it is cleared.
+
+<InlineCodeExample>
+  <DatePicker label="Walk date" locale="en-NZ" defaultValue="2026-12-13" helperText="Walks leave at dusk from the creek car park." />
+</InlineCodeExample>
+
+<Source
+  language="tsx"
+  code={`const [walkDate, setWalkDate] = React.useState<string | null>(null);
+
+<DatePicker label="Walk date" value={walkDate} onChange={setWalkDate} />
+
+// Strings in this form sort and compare as dates:
+const isPast = walkDate !== null && walkDate < todayIso;`}
+/>
+
+With a `name`, the field submits `"2026-12-13"` (or `""`). A range submits two
+fields: give `startName` and `endName`.
+
+To turn the value into a `Date` for display elsewhere, read it at noon UTC
+(`new Date(\`${iso}T12:00:00Z\`)`), so no time zone moves it to the day before.
+
+## Limits and unavailable days
+
+`minValue` and `maxValue` take ISO dates; days outside them are greyed out in
+the calendar and a typed date outside them marks the field invalid.
+`isDateUnavailable` gets each day as `"YYYY-MM-DD"` and returns `true` for one
+that can't be picked: a weekend, a booked day. Unavailable days are struck
+through. Say why in `helperText`, because a greyed-out day doesn't explain itself.
+
+<InlineCodeExample>
+  <DatePicker label="Walk date" locale="en-NZ" minValue="2026-12-10" maxValue="2027-03-10" isDateUnavailable={(iso) => !isWeekend(iso)} helperText="Walks run on Saturdays and Sundays." />
+</InlineCodeExample>
+
+## Locales
+
+`locale` sets the order of the parts, the month names and the first day of the
+week; it defaults to React Aria's locale (an `I18nProvider` above, else the
+browser's). Set it when the app serves one country. `firstDayOfWeek` overrides
+the locale's first day.
+
+<InlineCodeExample>
+  <HStack gap="lg">
+    <DatePicker label="en-NZ" locale="en-NZ" defaultValue="2026-12-13" />
+    <DatePicker label="en-US" locale="en-US" defaultValue="2026-12-13" />
+    <DatePicker label="de-DE" locale="de-DE" defaultValue="2026-12-13" />
+  </HStack>
+</InlineCodeExample>
+
+## A range
+
+`DateRangePicker` takes and gives `{ start, end }`, both days included. On the
+calendar, the first press picks the start and the second the end. A range
+stops at the first unavailable day unless `allowsNonContiguousRanges` is set.
+
+<InlineCodeExample>
+  <DateRangePicker label="Stay at the field station" locale="en-NZ" defaultValue={{ start: "2026-12-18", end: "2026-12-22" }} helperText="Up to a week." />
+</InlineCodeExample>
+
+## A calendar in the page
+
+`Calendar` and `RangeCalendar` take the same values and limits without the
+field. Name them with `aria-label`: the heading names the month, not what is picked.
+
+<InlineCodeExample>
+  <HStack gap="lg">
+    <Calendar aria-label="Walk date" locale="en-NZ" defaultValue="2026-12-13" />
+    <RangeCalendar aria-label="Stay" locale="en-NZ" defaultValue={{ start: "2026-12-18", end: "2026-12-22" }} />
+  </HStack>
+</InlineCodeExample>
+
+## Sizing via Presentation
+
+The field's height and font, and the calendar's day size, follow the
+surrounding register. The field fits its date unless `fullWidth` is set.
+
+<InlineCodeExample>
+  <VStack gap="sm">
+    <Presentation register="compact"><DatePicker label="Compact" locale="en-NZ" defaultValue="2026-12-13" /></Presentation>
+    <Presentation register="default"><DatePicker label="Default" locale="en-NZ" defaultValue="2026-12-13" /></Presentation>
+    <Presentation register="large"><DatePicker label="Large" locale="en-NZ" defaultValue="2026-12-13" /></Presentation>
+  </VStack>
+</InlineCodeExample>
+
+## In a form
+
+Inside `form.AppField`, use `field.DatePicker` (value `string | null`) or
+`field.DateRangePicker` (value `{ start, end } | null`). Validate with
+`z.iso.date()`; compare ISO strings directly for "after" rules. See
+[Forms: the basics](?path=/docs/patterns-forms-the-basics--docs).
+
+<Source
+  language="tsx"
+  code={`const schema = z.object({
+  sightedOn: z.iso.date({ error: "Enter the date of the sighting" })
+    .refine((iso) => iso <= todayIso(), "Enter a date that isn't in the future"),
+});
+
+const form = useAppForm({
+  defaultValues: { sightedOn: null as string | null },
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => report(value),
+});
+
+<form.AppField name="sightedOn">
+  {(field) => <field.DatePicker label="Date of the sighting" maxValue={todayIso()} />}
+</form.AppField>`}
+/>
+
+## Accessibility
+
+- The label names the whole date; each part is a spin button announced as
+  "day, Walk date", "month, Walk date" and so on, with its value. Up and Down
+  change a part; typing fills it and moves on; Backspace clears it.
+- `helperText`, then `error`, describe the field; an error is announced politely
+  and marks each part invalid.
+- The calendar button is named "Calendar". Alt+Down opens the calendar from
+  the field, focus moves to the selected (or today's) day, arrow keys move by
+  day and week, Page Up and Page Down by month, Enter picks and Escape closes,
+  returning focus to the field.
+- Every day is announced in full ("Friday, 18 December 2026"); today has a ring,
+  the picked day is filled, and unavailable days are struck through, so none of
+  these rely on colour.
+
+## Common pitfalls
+
+- **Don't turn the value into a `Date` at midnight.** `new Date("2026-12-13")` is
+  midnight UTC, which is 12 December west of Greenwich. Keep the string, or read it at noon.
+- **Don't use a date picker for a birthday decades back** without typing in mind:
+  the parts are quicker than paging the calendar. They're always available.
+- **Don't hide why a day is unavailable.** Say the rule in `helperText`.
+- **Don't use `TextField type="date"` beside it.** Mixed date inputs look and behave differently.
+- **Don't leave `locale` to chance in a single-country app.** An en-US browser
+  shows a New Zealand audience month-first dates.

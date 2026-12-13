@@ -1,0 +1,173 @@
+import { Controls, Meta, Source } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { InlineCodeExample } from "../../../utils/blocks.tsx";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as SliderStories from "./slider.stories.tsx";
+import meta from "./slider.stories.tsx";
+import { Slider } from "./slider.tsx";
+import { Presentation } from "../../style/presentation/presentation.tsx";
+import { VStack } from "../../layout-primitive/vstack/vstack.tsx";
+import { HStack } from "../../layout-primitive/hstack/hstack.tsx";
+import { Block } from "../../layout-primitive/block/block.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# Slider
+
+<ResizableCanvas of={SliderStories.WithHelperText} />
+
+`Slider` picks a value, or a range, on a known scale by dragging a thumb
+along a track: a volume, a confidence, a search radius, a price range. It is
+built on React Aria's `Slider`, so every thumb is a native range input that
+keyboards and screen readers already know, and the value beside the label
+is formatted with `Intl.NumberFormat`.
+
+Use a slider when an approximate value is fine and seeing it on the scale
+helps ("about 70% sure", "within 10 km"). When people know the exact number,
+a [NumberField](?path=/docs/components-inputs-number-field--docs) is faster
+and more precise; when there are a handful of named levels ("Low, Medium,
+High"), use a [RadioGroup](?path=/docs/functional-radio--docs).
+
+<Controls />
+
+## The value
+
+The value is a `number`. `onChange` fires on every step of a drag or key
+press, so use it to show the value live; `onChangeEnd` fires once when the
+thumb is let go, which is the place to save or fetch.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <Slider label="Call volume" locale="en-NZ" defaultValue={40} />
+  </Block>
+</InlineCodeExample>
+
+<Source
+  language="tsx"
+  code={`const [radius, setRadius] = React.useState(10);
+
+<Slider
+  label="Search radius"
+  minValue={1}
+  maxValue={50}
+  formatOptions={{ style: "unit", unit: "kilometer" }}
+  value={radius}
+  onChange={setRadius}
+  onChangeEnd={(km) => searchNearby(km)}
+/>`}
+/>
+
+## A range
+
+Give `value` or `defaultValue` as a `[start, end]` pair and the slider has
+two thumbs; the value stays a pair, start first, and the thumbs can't cross.
+Name the thumbs with `thumbLabels` (default "Minimum" and "Maximum") so each is
+announced as, say, "Price range, Lowest price".
+
+<InlineCodeExample>
+  <Block width="320px">
+    <Slider
+      label="Price range"
+      locale="en-NZ"
+      defaultValue={[20, 80]}
+      formatOptions={{ style: "currency", currency: "NZD", maximumFractionDigits: 0 }}
+      thumbLabels={["Lowest price", "Highest price"]}
+    />
+  </Block>
+</InlineCodeExample>
+
+With a `name`, a single slider submits its value and a range submits two
+values under the same name, start then end: read them with `formData.getAll(name)`.
+
+## Scale and format
+
+`minValue` and `maxValue` default to `0` and `100`, `step` to `1`.
+`formatOptions` changes how the value beside the label is shown and read
+aloud. A percent format treats the value as a fraction, so give it
+`maxValue={1}` and a `step` such as `0.05`. `showValue={false}` hides the value
+when it's shown elsewhere, such as in a chart the slider filters.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <VStack gap="lg">
+      <Slider label="Confidence" locale="en-NZ" formatOptions={{ style: "percent" }} maxValue={1} step={0.05} defaultValue={0.7} />
+      <Slider label="Search radius" locale="en-NZ" formatOptions={{ style: "unit", unit: "kilometer" }} minValue={1} maxValue={50} defaultValue={10} />
+    </VStack>
+  </Block>
+</InlineCodeExample>
+
+## Vertical
+
+`orientation="vertical"` stands the track up; the slider takes its height
+from its parent, so give the parent one. Up and Down arrows move it.
+
+<InlineCodeExample>
+  <HStack gap="xl">
+    <div style={{ height: 160 }}><Slider label="Bass" orientation="vertical" defaultValue={30} /></div>
+    <div style={{ height: 160 }}><Slider label="Treble" orientation="vertical" defaultValue={70} /></div>
+  </HStack>
+</InlineCodeExample>
+
+## Sizing via Presentation
+
+The track and thumb follow the surrounding register. The thumb's grab target
+is at least 24px in every register.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <VStack gap="lg">
+      <Presentation register="compact"><Slider label="Compact" defaultValue={40} /></Presentation>
+      <Presentation register="default"><Slider label="Default" defaultValue={40} /></Presentation>
+      <Presentation register="large"><Slider label="Large" defaultValue={40} /></Presentation>
+    </VStack>
+  </Block>
+</InlineCodeExample>
+
+## In a form
+
+Inside `form.AppField`, use `field.Slider`. Its value is a `number`, or a
+`[number, number]` pair for a range: give `defaultValues` the shape you want.
+See [Forms: the basics](?path=/docs/patterns-forms-the-basics--docs).
+
+<Source
+  language="tsx"
+  code={`const schema = z.object({
+  confidence: z.number().min(0.5, "Only report sightings you're at least 50% sure of"),
+  price: z.tuple([z.number(), z.number()]),
+});
+
+const form = useAppForm({
+  defaultValues: { confidence: 0.7, price: [20, 80] as [number, number] },
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => save(value),
+});
+
+<form.AppField name="confidence">
+  {(field) => <field.Slider label="Confidence" formatOptions={{ style: "percent" }} maxValue={1} step={0.05} />}
+</form.AppField>`}
+/>
+
+## Accessibility
+
+- Each thumb is a native `<input type="range">` named by the `label` (and, in a
+  range, its thumb label), with its formatted value as `aria-valuetext`, so "70%"
+  is read rather than "0.7".
+- Arrow keys move a thumb by `step`; Page Up and Page Down by a tenth of the
+  scale; Home and End to the ends.
+- Pressing anywhere on the track moves the nearest thumb there; the track and
+  every thumb are at least 24px tall to press.
+- `helperText` and `error` describe each thumb; an error is announced politely
+  when it appears, and the thumbs take `aria-invalid`.
+- The thumb is drawn in the colour that reads on the accent, ringed in the
+  accent, so it stands out from the filled and the empty track in light and dark.
+
+## Common pitfalls
+
+- **Don't use a slider for an exact number.** Dragging to 37 is fiddly; use a NumberField.
+- **Don't use a slider for a few named options.** "Low, Medium, High" are a RadioGroup.
+- **Don't save on `onChange`.** It fires on every step of a drag; save on `onChangeEnd`.
+- **Remember a percent slider's value is a fraction.** 70% is `0.7`; set `maxValue={1}`.
+- **Don't hide the value without showing it elsewhere.** People need to see what they picked.
+- **Don't give a vertical slider no height.** It fills its parent, so a parent with no height makes a stub.

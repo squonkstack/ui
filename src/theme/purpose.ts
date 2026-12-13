@@ -568,6 +568,20 @@ export const componentPurposes = {
     clearSize: t("spacing.lg", "Width and height of a list Select's clear button."),
     actionsInset: t("spacing.xs", "Distance of a searchable Select's clear and open buttons from the input's end."),
   },
+  numberField: {
+    stepperInset: t("spacing.xs", "Distance of a NumberField's increment and decrement buttons from the field's end."),
+  },
+  slider: {
+    trackHeight: r("4px", "6px", "8px", "10px", "Thickness of a Slider's track, per register."),
+    thumbSize: r("16px", "20px", "24px", "28px", "Diameter of a Slider's thumb, per register. Its grab target is never smaller than 24px."),
+    thumb: t("roles.color.onAccent", "A Slider's thumb: the colour that reads on the accent fill, so it stands out from the filled and the empty track in light and dark."),
+  },
+  datePicker: {
+    buttonInset: t("spacing.xs", "Distance of a DatePicker's calendar button from the field's end."),
+  },
+  calendar: {
+    cellSize: r("28px", "36px", "44px", "52px", "Width and height of a day in a Calendar, per register. 36px keeps a 24px target with room between days."),
+  },
   popover: {
     viewportMargin: t("spacing.sm", "The least space between a popover and the edge of the screen."),
     textSize: t("roles.type.small", "Text size inside a popover: lighter than the page it sits on."),

@@ -1,0 +1,162 @@
+import { Controls, Meta, Source } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { InlineCodeExample } from "../../../utils/blocks.tsx";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as NumberFieldStories from "./number-field.stories.tsx";
+import meta from "./number-field.stories.tsx";
+import { NumberField } from "./number-field.tsx";
+import { Presentation } from "../../style/presentation/presentation.tsx";
+import { VStack } from "../../layout-primitive/vstack/vstack.tsx";
+import { Block } from "../../layout-primitive/block/block.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# NumberField
+
+<ResizableCanvas of={NumberFieldStories.WithValue} />
+
+`NumberField` is the input for a number people know exactly: a count, a
+quantity, a percentage, a distance. It is built on React Aria's `NumberField`
+(the WAI-ARIA spinbutton pattern), so it formats and reads numbers with
+`Intl.NumberFormat`: separators, percentages and units follow the `locale`
+and `formatOptions`. Arrow keys and the buttons inside the field step it.
+
+It looks and behaves like [TextField](?path=/docs/functional-text-field--docs)
+and [CurrencyField](?path=/docs/components-inputs-currency-field--docs)
+(label, `helperText`, `error`, `Presentation` register, `fullWidth`), so it sits
+in a form beside them.
+
+- For money, use **CurrencyField**: it rounds to the currency's places and reads pasted amounts with symbols.
+- For an approximate value on a known scale ("about how loud?"), use a **Slider**.
+- For identifiers made of digits (a phone number, an account, a postcode), use
+  **TextField** with `inputMode="numeric"`: they aren't quantities and must keep
+  leading zeros.
+
+<Controls />
+
+## The value
+
+The value is a `number`, or `null` when the field is empty. `onChange` fires
+when the number is committed (on blur, Enter, a stepper press or an arrow-key
+step), not on every keystroke.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <NumberField label="Squonks seen" locale="en-NZ" defaultValue={3} minValue={0} helperText="Count each squonk once, even if it came back." />
+  </Block>
+</InlineCodeExample>
+
+<Source
+  language="tsx"
+  code={`const [seen, setSeen] = React.useState<number | null>(null);
+
+<NumberField label="Squonks seen" minValue={0} value={seen} onChange={setSeen} />`}
+/>
+
+With a `name`, the field submits the plain number (`"1234.5"`, or `""` when
+empty), whatever the locale shows. A percentage submits its fraction: 15% is `"0.15"`.
+
+## Formats
+
+`formatOptions` takes `Intl.NumberFormat` options. The value is always the
+plain number: a percent field showing `35%` has the value `0.35`, so give it
+`step={0.01}` (one percent) or `step={0.05}`.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <VStack gap="sm">
+      <NumberField label="Canopy cover" locale="en-NZ" formatOptions={{ style: "percent" }} step={0.05} minValue={0} maxValue={1} defaultValue={0.35} />
+      <NumberField label="Distance walked" locale="en-NZ" formatOptions={{ style: "unit", unit: "kilometer", maximumFractionDigits: 1 }} step={0.5} minValue={0} defaultValue={4.5} />
+      <NumberField label="Temperature" locale="en-NZ" formatOptions={{ style: "unit", unit: "celsius", signDisplay: "exceptZero" }} defaultValue={-2} />
+    </VStack>
+  </Block>
+</InlineCodeExample>
+
+`locale` sets the decimal point and grouping (`12.345,67` in de-DE). It
+defaults to React Aria's locale (an `I18nProvider` above, else the browser's).
+
+## Steps, limits and the stepper
+
+`step` is what the buttons and arrow keys add; typed numbers snap to it on
+commit. `minValue` and `maxValue` clamp a typed number on commit and disable
+the button that would pass them. A field below zero is allowed unless you set
+`minValue={0}`: set it for counts.
+
+`hideStepper` drops the buttons, for numbers people type rather than nudge,
+such as a year. Pair a year with `formatOptions={{ useGrouping: false }}` so
+2019 doesn't show as `2,019`.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <VStack gap="sm">
+      <NumberField label="Tickets" locale="en-NZ" minValue={1} maxValue={6} defaultValue={6} helperText="Up to six per member." />
+      <NumberField label="Year you joined" locale="en-NZ" hideStepper formatOptions={{ useGrouping: false }} minValue={1900} maxValue={2026} placeholder="2019" />
+    </VStack>
+  </Block>
+</InlineCodeExample>
+
+## Sizing via Presentation
+
+Height, padding, font and the stepper buttons follow the surrounding register.
+
+<InlineCodeExample>
+  <Block width="320px">
+    <VStack gap="sm">
+      <Presentation register="compact"><NumberField label="Compact" locale="en-NZ" defaultValue={2} /></Presentation>
+      <Presentation register="default"><NumberField label="Default" locale="en-NZ" defaultValue={2} /></Presentation>
+      <Presentation register="large"><NumberField label="Large" locale="en-NZ" defaultValue={2} /></Presentation>
+    </VStack>
+  </Block>
+</InlineCodeExample>
+
+## In a form
+
+Inside `form.AppField`, use `field.NumberField`. Its value is `number | null`,
+so validate it with `z.number()`: the `error` given to `z.number({ error })`
+covers the empty field. See [Forms: the basics](?path=/docs/patterns-forms-the-basics--docs).
+
+<Source
+  language="tsx"
+  code={`const schema = z.object({
+  partySize: z.number({ error: "Enter how many people are going" }).int().min(1, "At least one person must go"),
+});
+
+const form = useAppForm({
+  defaultValues: { partySize: null as number | null },
+  validators: { onChange: schema },
+  onSubmit: ({ value }) => book(value),
+});
+
+<form.AppField name="partySize">
+  {(field) => <field.NumberField label="Party size" minValue={1} />}
+</form.AppField>`}
+/>
+
+## Accessibility
+
+- The label is a real `<label>` for the input, so clicking it focuses the field.
+  Give every field a `label`, or an `aria-label` when the label is elsewhere.
+- The input is a text box described as a number field, with its range
+  announced. `helperText`, then `error`, then any `aria-describedby` you pass are
+  read as its description; an error is announced politely when it appears.
+- Up and Down arrows step by `step`; Page Up and Page Down step further; Home
+  and End go to `minValue` and `maxValue`. The mouse wheel never changes the number.
+- The increment and decrement buttons are named "Increase" and "Decrease" (in
+  the locale's language) and are kept out of the tab order, since the arrow keys
+  do the same from the input. They're 24px or more in every register.
+- On phones the keyboard is the numeric pad, with a decimal point or minus key
+  when the format and `minValue` allow them.
+
+## Common pitfalls
+
+- **Don't use it for identifiers.** A postcode, card or phone number isn't a
+  quantity: it loses leading zeros and gains grouping. Use `TextField` with `inputMode="numeric"`.
+- **Don't use it for money.** `CurrencyField` rounds to the currency's places and reads pasted symbols.
+- **Remember a percentage's value is its fraction.** `35%` is `0.35`; validate with `.max(1)`, not `.max(100)`.
+- **Don't expect `onChange` on every keystroke.** It fires when the number is committed.
+- **Don't clamp a rule silently.** `maxValue` quietly lowers a number; for a
+  limit people must know about ("up to six per member"), say it in `helperText`
+  or validate and show an error.
+- **Don't put the unit in the label when `formatOptions` shows it.** "Distance (km)" beside `4.5 km` says it twice.

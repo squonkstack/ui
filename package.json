@@ -156,6 +156,11 @@
       "import": "./dist/components/functional/currency-field/currency-field.mjs",
       "require": "./dist/components/functional/currency-field/currency-field.cjs"
     },
+    "./date-picker": {
+      "types": "./dist/components/functional/date-picker/date-picker.d.ts",
+      "import": "./dist/components/functional/date-picker/date-picker.mjs",
+      "require": "./dist/components/functional/date-picker/date-picker.cjs"
+    },
     "./divider": {
       "types": "./dist/components/layout-primitive/divider/divider.d.ts",
       "import": "./dist/components/layout-primitive/divider/divider.mjs",
@@ -185,6 +190,11 @@
       "types": "./dist/components/functional/fieldset/fieldset.d.ts",
       "import": "./dist/components/functional/fieldset/fieldset.mjs",
       "require": "./dist/components/functional/fieldset/fieldset.cjs"
+    },
+    "./file-drop-zone": {
+      "types": "./dist/components/functional/file-drop-zone/file-drop-zone.d.ts",
+      "import": "./dist/components/functional/file-drop-zone/file-drop-zone.mjs",
+      "require": "./dist/components/functional/file-drop-zone/file-drop-zone.cjs"
     },
     "./footer": {
       "types": "./dist/components/layout/footer/footer.d.ts",
@@ -291,6 +301,11 @@
       "import": "./dist/components/functional/network-graph/network-graph.mjs",
       "require": "./dist/components/functional/network-graph/network-graph.cjs"
     },
+    "./number-field": {
+      "types": "./dist/components/functional/number-field/number-field.d.ts",
+      "import": "./dist/components/functional/number-field/number-field.mjs",
+      "require": "./dist/components/functional/number-field/number-field.cjs"
+    },
     "./page": {
       "types": "./dist/components/layout/page/page.d.ts",
       "import": "./dist/components/layout/page/page.mjs",
@@ -375,6 +390,11 @@
       "types": "./dist/components/functional/skeleton/skeleton.d.ts",
       "import": "./dist/components/functional/skeleton/skeleton.mjs",
       "require": "./dist/components/functional/skeleton/skeleton.cjs"
+    },
+    "./slider": {
+      "types": "./dist/components/functional/slider/slider.d.ts",
+      "import": "./dist/components/functional/slider/slider.mjs",
+      "require": "./dist/components/functional/slider/slider.cjs"
     },
     "./spacer": {
       "types": "./dist/components/layout-primitive/spacer/spacer.d.ts",
@@ -519,6 +539,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@internationalized/date": "^3.12.4",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-table": "^9.3.1",
     "chroma-js": "^3.2.0",

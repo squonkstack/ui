@@ -1,0 +1,318 @@
+@layer dt.components {
+  .root {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-field-gap);
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--squonk-roles-type-font);
+    color: var(--squonk-roles-color-text);
+  }
+
+  .full { width: 100%; }
+
+  .label {
+    font-size: var(--squonk-roles-type-label);
+    font-weight: var(--squonk-roles-type-strong);
+    color: var(--squonk-roles-color-label);
+  }
+
+  /* The field box, as TextField and CurrencyField draw it: the group carries
+     the border and focus ring so the segments and the button sit inside. */
+  .group {
+    --field-accent: var(--squonk-roles-color-field-border-focus);
+    display: flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-icon-gap);
+    width: 100%;
+    box-sizing: border-box;
+    height: var(--squonk-presentation-control-height-default);
+    padding: 0 var(--squonk-components-date-picker-button-inset) 0 var(--squonk-roles-control-padding-inline-default);
+    font-size: var(--squonk-roles-control-font-size-default);
+    font-family: var(--squonk-roles-type-font);
+    line-height: var(--squonk-roles-type-tight-line-height);
+    color: var(--squonk-roles-color-field-text);
+    background-color: var(--squonk-roles-color-field-background);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-field-border);
+    border-width: var(--squonk-roles-control-field-border);
+    background-image: var(--squonk-roles-relief-well-fill);
+    background-blend-mode: var(--squonk-roles-relief-blend);
+    box-shadow: var(--squonk-roles-relief-well-edge), var(--squonk-roles-elevation-field);
+    border-radius: var(--squonk-roles-radius-control);
+    outline: none;
+  }
+
+  .group[data-register="compact"] {
+    height: var(--squonk-presentation-control-height-compact);
+    padding-left: var(--squonk-roles-control-padding-inline-compact);
+    font-size: var(--squonk-roles-control-font-size-compact);
+  }
+  .group[data-register="large"] {
+    height: var(--squonk-presentation-control-height-large);
+    padding-left: var(--squonk-roles-control-padding-inline-large);
+    font-size: var(--squonk-roles-control-font-size-large);
+  }
+  .group[data-register="hero"] {
+    height: var(--squonk-presentation-control-height-hero);
+    padding-left: var(--squonk-roles-control-padding-inline-hero);
+    font-size: var(--squonk-roles-control-font-size-hero);
+  }
+
+  .group:hover:not([data-disabled]) { border-color: var(--squonk-roles-color-field-border-hover); }
+
+  .group[data-focus-within],
+  .root[data-open] .group {
+    border-color: var(--field-accent);
+    box-shadow:
+      0 0 0 var(--squonk-roles-interaction-field-focus-halo) color-mix(in srgb, var(--field-accent) var(--squonk-roles-interaction-field-focus-strength), transparent),
+      inset 0 var(--squonk-roles-interaction-field-focus-underline) 0 var(--field-accent),
+      var(--squonk-roles-relief-well-edge),
+      var(--squonk-roles-elevation-field);
+  }
+
+  .group[data-invalid],
+  .group[data-invalid]:hover:not([data-disabled]) {
+    --field-accent: var(--squonk-roles-color-invalid);
+    border-color: var(--squonk-roles-color-invalid);
+  }
+
+  .group[data-disabled] {
+    opacity: var(--squonk-roles-state-disabled-opacity);
+    cursor: not-allowed;
+    background-color: var(--squonk-roles-color-field-background-disabled);
+    background-image: none;
+  }
+
+  .input {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .group:has(.dash) .input { flex: none; }
+
+  .dash {
+    flex: none;
+    padding: 0 var(--squonk-roles-space-adjoining);
+    color: var(--squonk-roles-color-hint);
+  }
+
+  .segment {
+    padding: 0 1px;
+    border-radius: var(--squonk-roles-radius-mark);
+    outline: none;
+    caret-color: transparent;
+  }
+
+  .segment[data-type="literal"] { padding: 0; color: var(--squonk-roles-color-hint); }
+
+  .segment[data-placeholder] { color: var(--squonk-roles-color-placeholder); }
+
+  .segment[data-focused] {
+    background-color: var(--squonk-roles-color-selected);
+    color: var(--squonk-roles-color-on-selected);
+  }
+
+  .segment[data-invalid]:not([data-focused]) { color: var(--squonk-roles-color-invalid-text); }
+
+  .action {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--squonk-presentation-control-height-compact);
+    height: var(--squonk-presentation-control-height-compact);
+    margin-inline-start: auto;
+    padding: 0;
+    border: none;
+    /* Concentric with the field's end: round inside a round field. */
+    border-radius: max(var(--squonk-roles-radius-item), calc(var(--squonk-roles-radius-control) - var(--squonk-components-date-picker-button-inset)));
+    background: transparent;
+    color: var(--squonk-roles-color-field-icon);
+    cursor: pointer;
+  }
+
+  .action[data-hovered]:not([data-disabled]) {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover);
+  }
+
+  .action[data-pressed] { background-color: var(--squonk-roles-color-selected); }
+
+  .action[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .action[data-disabled] { cursor: not-allowed; }
+
+  .message {
+    font-size: var(--squonk-roles-type-hint);
+    color: var(--squonk-roles-color-hint);
+  }
+
+  .message[slot="errorMessage"] { color: var(--squonk-roles-color-invalid); }
+
+  /* The calendar's popover: a floating panel like a Select's list. */
+  .popover {
+    box-sizing: border-box;
+    padding: var(--squonk-roles-space-surface-inset);
+    background-color: var(--squonk-roles-color-surface);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
+    border-radius: var(--squonk-roles-radius-list);
+    box-shadow: var(--squonk-roles-elevation-floating);
+    z-index: calc(var(--squonk-roles-layer-popover) + var(--layer-index, 0));
+    font-family: var(--squonk-roles-type-font);
+    outline: none;
+    transform-origin: var(--trigger-anchor-point);
+  }
+
+  .dialog { outline: none; }
+
+  .calendar {
+    --calendar-cell: var(--squonk-components-calendar-cell-size-default);
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-grouped);
+    font-family: var(--squonk-roles-type-font);
+    color: var(--squonk-roles-color-on-surface);
+  }
+
+  .calendar[data-register="compact"] { --calendar-cell: var(--squonk-components-calendar-cell-size-compact); }
+  .calendar[data-register="large"] { --calendar-cell: var(--squonk-components-calendar-cell-size-large); }
+  .calendar[data-register="hero"] { --calendar-cell: var(--squonk-components-calendar-cell-size-hero); }
+
+  /* In the page, a calendar is a panel of its own. */
+  .standalone {
+    padding: var(--squonk-roles-space-surface-inset);
+    background-color: var(--squonk-roles-color-surface);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-roles-radius-surface);
+  }
+
+  .calendarHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-item-gap);
+  }
+
+  .heading {
+    flex: 1;
+    margin: 0;
+    font-size: var(--squonk-roles-type-body);
+    font-weight: var(--squonk-roles-type-strong);
+    text-align: center;
+  }
+
+  .navButton {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--squonk-presentation-control-height-compact);
+    height: var(--squonk-presentation-control-height-compact);
+    padding: 0;
+    border: none;
+    border-radius: var(--squonk-roles-radius-item);
+    background: transparent;
+    color: var(--squonk-roles-color-on-surface);
+    cursor: pointer;
+  }
+
+  .navButton[data-hovered]:not([data-disabled]) {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover);
+  }
+
+  .navButton[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .navButton[data-disabled] { opacity: var(--squonk-roles-state-disabled-opacity); cursor: not-allowed; }
+
+  .grid {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .grid th {
+    padding-bottom: var(--squonk-roles-space-adjoining);
+    font-size: var(--squonk-roles-type-meta);
+    font-weight: var(--squonk-roles-type-regular);
+    color: var(--squonk-roles-color-on-surface-supporting);
+  }
+
+  .grid td { padding: 0; }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--calendar-cell);
+    height: var(--calendar-cell);
+    font-size: var(--squonk-roles-type-list-item);
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--squonk-roles-radius-list-item);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .cell[data-outside-month] { display: none; }
+
+  .cell[data-hovered] {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover);
+  }
+
+  /* Today: a ring, so it reads without colour and doesn't look picked. */
+  .cell[data-today] {
+    box-shadow: inset 0 0 0 var(--squonk-roles-border-width) var(--squonk-roles-color-accent);
+    font-weight: var(--squonk-roles-type-strong);
+  }
+
+  /* A range's middle days share a band; its ends and a single pick are filled. */
+  .cell[data-selected] {
+    background-color: var(--squonk-roles-color-selected);
+    color: var(--squonk-roles-color-on-selected);
+    border-radius: 0;
+  }
+
+  .cell[data-selection-start] { border-start-start-radius: var(--squonk-roles-radius-list-item); border-end-start-radius: var(--squonk-roles-radius-list-item); }
+  .cell[data-selection-end] { border-start-end-radius: var(--squonk-roles-radius-list-item); border-end-end-radius: var(--squonk-roles-radius-list-item); }
+
+  .cell[data-selection-start],
+  .cell[data-selection-end],
+  .calendar:not(:has([data-selection-start])) .cell[data-selected] {
+    background-color: var(--squonk-roles-color-accent);
+    background-image: var(--squonk-roles-fill-accent);
+    color: var(--squonk-roles-color-on-accent);
+    font-weight: var(--squonk-roles-type-selected);
+  }
+
+  .calendar:not(:has([data-selection-start])) .cell[data-selected] { border-radius: var(--squonk-roles-radius-list-item); }
+
+  .cell[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(-1 * var(--squonk-roles-border-focus-width));
+  }
+
+  .cell[data-disabled],
+  .cell[data-unavailable] {
+    color: var(--squonk-roles-color-text-quiet);
+    cursor: not-allowed;
+  }
+
+  .cell[data-unavailable] { text-decoration: line-through; }
+
+  .cell[data-invalid][data-selected] {
+    background-color: var(--squonk-roles-color-invalid);
+    color: var(--squonk-roles-color-on-invalid);
+  }
+
+  .calendarError { max-width: calc(7 * var(--calendar-cell)); }
+}
