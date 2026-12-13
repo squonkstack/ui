@@ -11,7 +11,7 @@ test('catalog matches live component entries, exports, recipes and documentation
   const catalog = await buildCatalog();
   const actual = (await discoverEntries()).filter(e => e.srcPath.startsWith('src/components/'));
   assert.deepEqual(catalog.components.map(c => c.source).sort(), actual.map(e => e.srcPath).sort());
-  assert.equal(catalog.components.length, 80);
+  assert.equal(catalog.components.length, 84);
   assert.deepEqual(catalog.components.find(c => c.id === 'printable').exports, ['NotPrintable', 'PrintOnly', 'Printable']);
   assert.equal(catalog.recipes.length, 9);
   assert.deepEqual(catalog.components.find(c => c.id === 'modal').exports, ['ConfirmModal', 'Modal']);
@@ -25,7 +25,7 @@ test('catalog matches live component entries, exports, recipes and documentation
   for (const component of catalog.components) assert.ok(Object.keys(component.guidance).length >= 2, component.id);
   for (const recipe of catalog.recipes) assert.equal(recipe.documentation, undefined, `${recipe.id} has no docs page`);
   const markdown = renderComponentList(catalog);
-  assert.match(markdown, /\*\*80 component modules\*\*/);
+  assert.match(markdown, /\*\*84 component modules\*\*/);
   assert.match(markdown, /\*\*9 composition recipes\*\*/);
   assert.match(markdown, /not that it passed/);
   for (const component of catalog.components) assert.ok(markdown.includes(`[${component.title}](${component.source})`));

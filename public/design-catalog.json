@@ -1646,7 +1646,7 @@
       "storySource": "src/components/functional/currency-field/currency-field.stories.tsx",
       "hashes": {
         "source": "7f290e69c0918720202e43ac9b5b20cda57de977a4219a12ea17651cc74deffc",
-        "documentation": "bb464cc19a0e67c91887a3b7333b9716f48dfad9d65ecf186f46afe5ef3321ff",
+        "documentation": "7959ceafb3d90e30bd68baf762cafcd0560407a6c071ec88983656a3bd49a5b4",
         "stories": "d07d2656eaa03bbd923ae7b5de1c6ec12c7f37c48d997885bf0b1f3a800709d2"
       },
       "docsUrl": "?path=/docs/components-inputs-currency-field--docs",
@@ -1755,6 +1755,138 @@
       ],
       "types": [
         "CurrencyFieldProps"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "kind": "component",
+      "title": "DatePicker, DateRangePicker and Calendar",
+      "source": "src/components/functional/date-picker/date-picker.tsx",
+      "documentation": "src/components/functional/date-picker/date-picker.mdx",
+      "storySource": "src/components/functional/date-picker/date-picker.stories.tsx",
+      "hashes": {
+        "source": "1502a00fa797a17ad12a2a5f8b29ef489162792449b7e558174cdc522435a1a0",
+        "documentation": "9dd73c4651f665873146912833cab5ae93ee1d001c90e0c26a5e26bf3409f88d",
+        "stories": "b28f780afbd2adc165428f857414d0b2c8c12ad58392cc600a8f6ff80b7d5a90"
+      },
+      "docsUrl": "?path=/docs/components-inputs-date-picker--docs",
+      "purpose": "`DatePicker` is the input for a calendar date: a walk, a sighting, a renewal. The day, month and year are typed as separate parts in the locale's order (`13/12/2026` in en-NZ, `12/13/2026` in en-US), or picked from a calendar that opens from the button. `DateRangePicker` does the same for a first and last day. `Calendar` and `RangeCalendar` show the month in the page, for a booking page or a filter panel. All four are built on React Aria, so the parts are spin buttons, the calendar is a grid, and every date is announced in full.",
+      "tests": [
+        {
+          "path": "src/components/functional/date-picker/date-picker.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "96edfba51b0053568c41d9facd0ea7a713597c44cf29af09fa0241b845925ab9"
+        },
+        {
+          "path": "src/components/functional/date-picker/date-values.test.ts",
+          "kind": "Vitest unit",
+          "sha256": "7a6dd63af5f37ca894e80ee47a7aa5400485f325612eed194bbe4ce5d532d9b5"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "forms-validation",
+          "url": "?path=/docs/patterns-forms-overview--docs"
+        }
+      ],
+      "documentationSections": [
+        "The value",
+        "Limits and unavailable days",
+        "Locales",
+        "A range",
+        "A calendar in the page",
+        "Sizing via Presentation",
+        "In a form",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- The label names the whole date; each part is a spin button announced as\n  \"day, Walk date\", \"month, Walk date\" and so on, with its value. Up and Down\n  change a part; typing fills it and moves on; Backspace clears it.\n- `helperText`, then `error`, describe the field; an error is announced politely\n  and marks each part invalid.\n- The calendar button is named \"Calendar\". Alt+Down opens the calendar from\n  the field, focus moves to the selected (or today's) day, arrow keys move by\n  day and week, Page Up and Page Down by month, Enter picks and Escape closes,\n  returning focus to the field.\n- Every day is announced in full (\"Friday, 18 December 2026\"); today has a ring,\n  the picked day is filled, and unavailable days are struck through, so none of\n  these rely on colour.",
+        "Common pitfalls": "- **Don't turn the value into a `Date` at midnight.** `new Date(\"2026-12-13\")` is\n  midnight UTC, which is 12 December west of Greenwich. Keep the string, or read it at noon.\n- **Don't use a date picker for a birthday decades back** without typing in mind:\n  the parts are quicker than paging the calendar. They're always available.\n- **Don't hide why a day is unavailable.** Say the rule in `helperText`.\n- **Don't use `TextField type=\"date\"` beside it.** Mixed date inputs look and behave differently.\n- **Don't leave `locale` to chance in a single-country app.** An en-US browser\n  shows a New Zealand audience month-first dates."
+      },
+      "stories": [
+        {
+          "export": "Compact",
+          "id": "components-inputs-date-picker--compact",
+          "url": "?path=/story/components-inputs-date-picker--compact"
+        },
+        {
+          "export": "Dark",
+          "id": "components-inputs-date-picker--dark",
+          "url": "?path=/story/components-inputs-date-picker--dark"
+        },
+        {
+          "export": "Default",
+          "id": "components-inputs-date-picker--default",
+          "url": "?path=/story/components-inputs-date-picker--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-inputs-date-picker--disabled",
+          "url": "?path=/story/components-inputs-date-picker--disabled"
+        },
+        {
+          "export": "InlineCalendar",
+          "id": "components-inputs-date-picker--inline-calendar",
+          "url": "?path=/story/components-inputs-date-picker--inline-calendar"
+        },
+        {
+          "export": "InlineRangeCalendar",
+          "id": "components-inputs-date-picker--inline-range-calendar",
+          "url": "?path=/story/components-inputs-date-picker--inline-range-calendar"
+        },
+        {
+          "export": "Large",
+          "id": "components-inputs-date-picker--large",
+          "url": "?path=/story/components-inputs-date-picker--large"
+        },
+        {
+          "export": "Locales",
+          "id": "components-inputs-date-picker--locales",
+          "url": "?path=/story/components-inputs-date-picker--locales"
+        },
+        {
+          "export": "Range",
+          "id": "components-inputs-date-picker--range",
+          "url": "?path=/story/components-inputs-date-picker--range"
+        },
+        {
+          "export": "ReadOnly",
+          "id": "components-inputs-date-picker--read-only",
+          "url": "?path=/story/components-inputs-date-picker--read-only"
+        },
+        {
+          "export": "Unavailable",
+          "id": "components-inputs-date-picker--unavailable",
+          "url": "?path=/story/components-inputs-date-picker--unavailable"
+        },
+        {
+          "export": "WithError",
+          "id": "components-inputs-date-picker--with-error",
+          "url": "?path=/story/components-inputs-date-picker--with-error"
+        },
+        {
+          "export": "WithValue",
+          "id": "components-inputs-date-picker--with-value",
+          "url": "?path=/story/components-inputs-date-picker--with-value"
+        }
+      ],
+      "importPath": "@squonkstack/ui/date-picker",
+      "category": "functional",
+      "exports": [
+        "Calendar",
+        "DatePicker",
+        "DateRangePicker",
+        "RangeCalendar"
+      ],
+      "types": [
+        "CalendarProps",
+        "DatePickerProps",
+        "DateRangePickerProps",
+        "FirstDayOfWeek",
+        "IsoDate",
+        "IsoDateRange",
+        "RangeCalendarProps"
       ]
     },
     {
@@ -2241,6 +2373,104 @@
       ]
     },
     {
+      "id": "file-drop-zone",
+      "kind": "component",
+      "title": "FileDropZone",
+      "source": "src/components/functional/file-drop-zone/file-drop-zone.tsx",
+      "documentation": "src/components/functional/file-drop-zone/file-drop-zone.mdx",
+      "storySource": "src/components/functional/file-drop-zone/file-drop-zone.stories.tsx",
+      "hashes": {
+        "source": "76cc445f03331b4cd61fe8441e18f6534a899838471d4a14295614c4cda610ff",
+        "documentation": "78ecf94d17754064e76d1f59e033e58f28e045baa947a579a1faf1590aad818f",
+        "stories": "54d4945abbcdd0c36501f7efaf56cc31131705f4ef713f79582a5f91588d0317"
+      },
+      "docsUrl": "?path=/docs/components-inputs-file-drop-zone--docs",
+      "purpose": "`FileDropZone` takes files from people: a photo of a sighting, a recording, a signed form. Files can be dragged onto the area or chosen with the button in it, which opens the system file picker (and, with `camera`, the camera on phones). The files held are listed under it, each with its size and a remove button. It is built on React Aria's `DropZone` and `FileTrigger`, so a drop target is announced and keyboard users can paste files into it.",
+      "tests": [
+        {
+          "path": "src/components/functional/file-drop-zone/file-drop-zone-rules.test.ts",
+          "kind": "Vitest unit",
+          "sha256": "2d571c989cfc62ff6b3fa443e689df96eb165f140be46d3b08e6fd007436e618"
+        },
+        {
+          "path": "src/components/functional/file-drop-zone/file-drop-zone.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "a82efd3ac0b036d786ac2d49333da00bec25c04f07116cb1c22c24077d79d49c"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "forms-validation",
+          "url": "?path=/docs/patterns-forms-overview--docs"
+        }
+      ],
+      "documentationSections": [
+        "The value",
+        "What can be added",
+        "In a form",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- The button is a real button named by the label and its text (\"Evidence,\n  Choose a file\") and described by `helperText` or `error`. It is the way in for\n  keyboard, switch and screen-reader users; dragging is never required.\n- React Aria adds a hidden \"Paste or drop a file into Evidence\" button before\n  it, so keyboard users can paste a copied file into the zone.\n- Each file in the list has a remove button named for it (\"Remove\n  squonk-at-dusk.jpg\").\n- Turned-away files and errors are announced politely when they appear.\n- While a file is dragged over it, the area shows a solid accent edge and the\n  selected fill, not colour alone.",
+        "Common pitfalls": "- **Don't treat `accept` as a security check.** The browser reports a type from\n  the file name; check type and size again on the server.\n- **Don't hide what's allowed.** Put the types and size limit in `helperText`.\n- **Don't upload on every `onChange` without saying so.** If files upload as soon as\n  they're added, show progress and a way to cancel; otherwise upload on submit.\n- **Don't forget `encType=\"multipart/form-data\"`** on a plain form that submits the files by `name`.\n- **Don't pass a new array on every render as `defaultValue`.** It's read once; use `value` to control the files."
+      },
+      "stories": [
+        {
+          "export": "Camera",
+          "id": "components-inputs-file-drop-zone--camera",
+          "url": "?path=/story/components-inputs-file-drop-zone--camera"
+        },
+        {
+          "export": "Compact",
+          "id": "components-inputs-file-drop-zone--compact",
+          "url": "?path=/story/components-inputs-file-drop-zone--compact"
+        },
+        {
+          "export": "Dark",
+          "id": "components-inputs-file-drop-zone--dark",
+          "url": "?path=/story/components-inputs-file-drop-zone--dark"
+        },
+        {
+          "export": "Default",
+          "id": "components-inputs-file-drop-zone--default",
+          "url": "?path=/story/components-inputs-file-drop-zone--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-inputs-file-drop-zone--disabled",
+          "url": "?path=/story/components-inputs-file-drop-zone--disabled"
+        },
+        {
+          "export": "Multiple",
+          "id": "components-inputs-file-drop-zone--multiple",
+          "url": "?path=/story/components-inputs-file-drop-zone--multiple"
+        },
+        {
+          "export": "WithError",
+          "id": "components-inputs-file-drop-zone--with-error",
+          "url": "?path=/story/components-inputs-file-drop-zone--with-error"
+        },
+        {
+          "export": "WithFile",
+          "id": "components-inputs-file-drop-zone--with-file",
+          "url": "?path=/story/components-inputs-file-drop-zone--with-file"
+        }
+      ],
+      "importPath": "@squonkstack/ui/file-drop-zone",
+      "category": "functional",
+      "exports": [
+        "FileDropZone",
+        "fileMatchesAccept",
+        "formatFileSize"
+      ],
+      "types": [
+        "FileDropZoneProps",
+        "FileRejection",
+        "FileRejectionReason"
+      ]
+    },
+    {
       "id": "footer",
       "kind": "component",
       "title": "Footer",
@@ -2307,7 +2537,7 @@
       "documentation": "src/components/functional/form/form.mdx",
       "storySource": "src/components/functional/form/form.stories.tsx",
       "hashes": {
-        "source": "30db4bda46d2e18ac5f7a8913b525d2e9039c3bbcf8db752fab196c2b4cf1439",
+        "source": "d4803e77323972e0655de764300cf92299c2a6690c70e423507ade0b3c1d3542",
         "documentation": "76dac038a0f0367bac8a95e5941c7cd88a9e861b166d733509bf4ab2d9f65dd6",
         "stories": "e2729f7f2ce5b58f6e6e9dc2e7db0efec43db5ef46c23d45a1153423d488a3e1"
       },
@@ -2317,7 +2547,7 @@
         {
           "path": "src/components/functional/form/form.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9ab856f3a87bf08504c263b9bdcce7ca0b3fc9a0b8fcbb7342f275c8baffbf0b"
+          "sha256": "b8568e460ae1f124eb3c77e03dd51f7eec0d43c47f02bbecaf29bbf8d6baf32b"
         }
       ],
       "patterns": [
@@ -4405,6 +4635,117 @@
       ]
     },
     {
+      "id": "number-field",
+      "kind": "component",
+      "title": "NumberField",
+      "source": "src/components/functional/number-field/number-field.tsx",
+      "documentation": "src/components/functional/number-field/number-field.mdx",
+      "storySource": "src/components/functional/number-field/number-field.stories.tsx",
+      "hashes": {
+        "source": "e17e3c967ef08349d7505dfaf8b1dcc84716e9dc34c9947a5d2b941c98b4a967",
+        "documentation": "b7cb00aaa0611b24db2ee5db03b99f40f9257cec21211c52c1f7b5937b1c5474",
+        "stories": "24b04054ed81607374a002d95d66e72f9cd47d948c0e33e45a6e7e48baafac11"
+      },
+      "docsUrl": "?path=/docs/components-inputs-number-field--docs",
+      "purpose": "`NumberField` is the input for a number people know exactly: a count, a quantity, a percentage, a distance. It is built on React Aria's `NumberField` (the WAI-ARIA spinbutton pattern), so it formats and reads numbers with `Intl.NumberFormat`: separators, percentages and units follow the `locale` and `formatOptions`. Arrow keys and the buttons inside the field step it.",
+      "tests": [
+        {
+          "path": "src/components/functional/number-field/number-field.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "6c775477dca563bb074ac78427dbbc12347504de0385468d753a7e702efbbe39"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "forms-validation",
+          "url": "?path=/docs/patterns-forms-overview--docs"
+        }
+      ],
+      "documentationSections": [
+        "The value",
+        "Formats",
+        "Steps, limits and the stepper",
+        "Sizing via Presentation",
+        "In a form",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- The label is a real `<label>` for the input, so clicking it focuses the field.\n  Give every field a `label`, or an `aria-label` when the label is elsewhere.\n- The input is a text box described as a number field, with its range\n  announced. `helperText`, then `error`, then any `aria-describedby` you pass are\n  read as its description; an error is announced politely when it appears.\n- Up and Down arrows step by `step`; Page Up and Page Down step further; Home\n  and End go to `minValue` and `maxValue`. The mouse wheel never changes the number.\n- The increment and decrement buttons are named \"Increase\" and \"Decrease\" (in\n  the locale's language) and are kept out of the tab order, since the arrow keys\n  do the same from the input. They're 24px or more in every register.\n- On phones the keyboard is the numeric pad, with a decimal point or minus key\n  when the format and `minValue` allow them.",
+        "Common pitfalls": "- **Don't use it for identifiers.** A postcode, card or phone number isn't a\n  quantity: it loses leading zeros and gains grouping. Use `TextField` with `inputMode=\"numeric\"`.\n- **Don't use it for money.** `CurrencyField` rounds to the currency's places and reads pasted symbols.\n- **Remember a percentage's value is its fraction.** `35%` is `0.35`; validate with `.max(1)`, not `.max(100)`.\n- **Don't expect `onChange` on every keystroke.** It fires when the number is committed.\n- **Don't clamp a rule silently.** `maxValue` quietly lowers a number; for a\n  limit people must know about (\"up to six per member\"), say it in `helperText`\n  or validate and show an error.\n- **Don't put the unit in the label when `formatOptions` shows it.** \"Distance (km)\" beside `4.5 km` says it twice."
+      },
+      "stories": [
+        {
+          "export": "Compact",
+          "id": "components-inputs-number-field--compact",
+          "url": "?path=/story/components-inputs-number-field--compact"
+        },
+        {
+          "export": "Dark",
+          "id": "components-inputs-number-field--dark",
+          "url": "?path=/story/components-inputs-number-field--dark"
+        },
+        {
+          "export": "Default",
+          "id": "components-inputs-number-field--default",
+          "url": "?path=/story/components-inputs-number-field--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-inputs-number-field--disabled",
+          "url": "?path=/story/components-inputs-number-field--disabled"
+        },
+        {
+          "export": "Formats",
+          "id": "components-inputs-number-field--formats",
+          "url": "?path=/story/components-inputs-number-field--formats"
+        },
+        {
+          "export": "Large",
+          "id": "components-inputs-number-field--large",
+          "url": "?path=/story/components-inputs-number-field--large"
+        },
+        {
+          "export": "Locales",
+          "id": "components-inputs-number-field--locales",
+          "url": "?path=/story/components-inputs-number-field--locales"
+        },
+        {
+          "export": "MinAndMax",
+          "id": "components-inputs-number-field--min-and-max",
+          "url": "?path=/story/components-inputs-number-field--min-and-max"
+        },
+        {
+          "export": "ReadOnly",
+          "id": "components-inputs-number-field--read-only",
+          "url": "?path=/story/components-inputs-number-field--read-only"
+        },
+        {
+          "export": "WithError",
+          "id": "components-inputs-number-field--with-error",
+          "url": "?path=/story/components-inputs-number-field--with-error"
+        },
+        {
+          "export": "WithValue",
+          "id": "components-inputs-number-field--with-value",
+          "url": "?path=/story/components-inputs-number-field--with-value"
+        },
+        {
+          "export": "WithoutStepper",
+          "id": "components-inputs-number-field--without-stepper",
+          "url": "?path=/story/components-inputs-number-field--without-stepper"
+        }
+      ],
+      "importPath": "@squonkstack/ui/number-field",
+      "category": "functional",
+      "exports": [
+        "NumberField"
+      ],
+      "types": [
+        "NumberFieldProps"
+      ]
+    },
+    {
       "id": "page",
       "kind": "component",
       "title": "Page",
@@ -5855,6 +6196,113 @@
       "types": [
         "SkeletonProps",
         "SkeletonShape"
+      ]
+    },
+    {
+      "id": "slider",
+      "kind": "component",
+      "title": "Slider",
+      "source": "src/components/functional/slider/slider.tsx",
+      "documentation": "src/components/functional/slider/slider.mdx",
+      "storySource": "src/components/functional/slider/slider.stories.tsx",
+      "hashes": {
+        "source": "f963a9547ed693936a51aa03f2a5215942c3b91b2ca91398390825871ac0ef7e",
+        "documentation": "0ba61f6fa374d91c52957dbebc2a63d9365266b8879e2264739489174f9607ed",
+        "stories": "f6cff9913a1519beaa0820253e202c3746b4ce311c0f117bb67606d1cb2b1053"
+      },
+      "docsUrl": "?path=/docs/components-inputs-slider--docs",
+      "purpose": "`Slider` picks a value, or a range, on a known scale by dragging a thumb along a track: a volume, a confidence, a search radius, a price range. It is built on React Aria's `Slider`, so every thumb is a native range input that keyboards and screen readers already know, and the value beside the label is formatted with `Intl.NumberFormat`.",
+      "tests": [
+        {
+          "path": "src/components/functional/slider/slider.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "df471dec9838dcb6b240d9aa1a90d7661a115e89455d1b8f3cef5794005a2498"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "forms-validation",
+          "url": "?path=/docs/patterns-forms-overview--docs"
+        },
+        {
+          "id": "choices-preferences",
+          "url": "?path=/docs/patterns-choosing-a-selection-control--docs"
+        }
+      ],
+      "documentationSections": [
+        "The value",
+        "A range",
+        "Scale and format",
+        "Vertical",
+        "Sizing via Presentation",
+        "In a form",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- Each thumb is a native `<input type=\"range\">` named by the `label` (and, in a\n  range, its thumb label), with its formatted value as `aria-valuetext`, so \"70%\"\n  is read rather than \"0.7\".\n- Arrow keys move a thumb by `step`; Page Up and Page Down by a tenth of the\n  scale; Home and End to the ends.\n- Pressing anywhere on the track moves the nearest thumb there; the track and\n  every thumb are at least 24px tall to press.\n- `helperText` and `error` describe each thumb; an error is announced politely\n  when it appears, and the thumbs take `aria-invalid`.\n- The thumb is drawn in the colour that reads on the accent, ringed in the\n  accent, so it stands out from the filled and the empty track in light and dark.",
+        "Common pitfalls": "- **Don't use a slider for an exact number.** Dragging to 37 is fiddly; use a NumberField.\n- **Don't use a slider for a few named options.** \"Low, Medium, High\" are a RadioGroup.\n- **Don't save on `onChange`.** It fires on every step of a drag; save on `onChangeEnd`.\n- **Remember a percent slider's value is a fraction.** 70% is `0.7`; set `maxValue={1}`.\n- **Don't hide the value without showing it elsewhere.** People need to see what they picked.\n- **Don't give a vertical slider no height.** It fills its parent, so a parent with no height makes a stub."
+      },
+      "stories": [
+        {
+          "export": "Compact",
+          "id": "components-inputs-slider--compact",
+          "url": "?path=/story/components-inputs-slider--compact"
+        },
+        {
+          "export": "Dark",
+          "id": "components-inputs-slider--dark",
+          "url": "?path=/story/components-inputs-slider--dark"
+        },
+        {
+          "export": "Default",
+          "id": "components-inputs-slider--default",
+          "url": "?path=/story/components-inputs-slider--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-inputs-slider--disabled",
+          "url": "?path=/story/components-inputs-slider--disabled"
+        },
+        {
+          "export": "Formats",
+          "id": "components-inputs-slider--formats",
+          "url": "?path=/story/components-inputs-slider--formats"
+        },
+        {
+          "export": "Large",
+          "id": "components-inputs-slider--large",
+          "url": "?path=/story/components-inputs-slider--large"
+        },
+        {
+          "export": "Range",
+          "id": "components-inputs-slider--range",
+          "url": "?path=/story/components-inputs-slider--range"
+        },
+        {
+          "export": "Vertical",
+          "id": "components-inputs-slider--vertical",
+          "url": "?path=/story/components-inputs-slider--vertical"
+        },
+        {
+          "export": "WithError",
+          "id": "components-inputs-slider--with-error",
+          "url": "?path=/story/components-inputs-slider--with-error"
+        },
+        {
+          "export": "WithHelperText",
+          "id": "components-inputs-slider--with-helper-text",
+          "url": "?path=/story/components-inputs-slider--with-helper-text"
+        }
+      ],
+      "importPath": "@squonkstack/ui/slider",
+      "category": "functional",
+      "exports": [
+        "Slider"
+      ],
+      "types": [
+        "SliderProps",
+        "SliderValue"
       ]
     },
     {

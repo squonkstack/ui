@@ -91,3 +91,46 @@ export function RegistrationForm({ onSubmitted }: { onSubmitted?: (value: Regist
     </form.AppForm>
   );
 }
+
+export const sightingSchema = z.object({
+  sightedOn: z.iso.date({ error: "Enter the date of the sighting" }),
+  squonks: z.number({ error: "Enter how many squonks you saw" }).int().min(1, "Enter at least 1"),
+  confidence: z.number().min(0.5, "Only report sightings you're at least 50% sure of"),
+  stay: z.object({ start: z.iso.date(), end: z.iso.date() }, { error: "Choose the nights you stayed" }),
+  evidence: z.array(z.instanceof(File)).min(1, "Add a photo or recording"),
+});
+
+/** A sighting report that binds the number, slider, date and file fields. */
+export function SightingForm() {
+  const [done, setDone] = React.useState<string>();
+  const form = useAppForm({
+    defaultValues: {
+      sightedOn: null as string | null,
+      squonks: null as number | null,
+      confidence: 0.3,
+      stay: null as { start: string; end: string } | null,
+      evidence: [] as File[],
+    },
+    validators: { onChange: sightingSchema },
+    onSubmit: ({ value }) => {
+      setDone(`${value.sightedOn}; ${value.squonks}; ${value.confidence}; ${value.stay?.start}/${value.stay?.end}; ${value.evidence.map((f) => f.name).join(",")}`);
+    },
+  });
+
+  return (
+    <form.AppForm>
+      <form.Form aria-label="Report a sighting" style={{ maxWidth: 480 }}>
+        <form.ErrorSummary />
+        <form.AppField name="sightedOn">{(field) => <field.DatePicker label="Date of the sighting" locale="en-NZ" />}</form.AppField>
+        <form.AppField name="squonks">{(field) => <field.NumberField label="Squonks seen" locale="en-NZ" minValue={0} />}</form.AppField>
+        <form.AppField name="confidence">{(field) => <field.Slider label="Confidence" locale="en-NZ" formatOptions={{ style: "percent" }} maxValue={1} step={0.1} />}</form.AppField>
+        <form.AppField name="stay">{(field) => <field.DateRangePicker label="Nights at the hide" locale="en-NZ" />}</form.AppField>
+        <form.AppField name="evidence">{(field) => <field.FileDropZone label="Evidence" accept={["image/*", "audio/*"]} />}</form.AppField>
+        <div>
+          <form.SubmitButton>Report</form.SubmitButton>
+        </div>
+        {done ? <p role="status">{done}</p> : null}
+      </form.Form>
+    </form.AppForm>
+  );
+}

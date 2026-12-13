@@ -137,9 +137,25 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   keystroke. Use `formatCurrency` from `@squonkstack/ui/currency` for amounts in
   strings. Never format money with `toFixed` or add amounts as floats: add
   integer cents (`toMinorUnits`) and show them with `<Currency minorUnits>`.
+- Numbers, ranges, dates and files: `NumberField` (`@squonkstack/ui/number-field`)
+  for an exact number (a count, a percentage, a distance: `formatOptions`
+  takes `Intl.NumberFormat` options; value `number | null`, committed on blur),
+  `Slider` (`@squonkstack/ui/slider`) for an approximate value on a known
+  scale, or a range when `value` is `[start, end]`; `DatePicker`,
+  `DateRangePicker`, `Calendar` and `RangeCalendar` (`@squonkstack/ui/date-picker`)
+  for dates, whose values are ISO strings (`"2026-12-13"`, `{ start, end }`)
+  with `minValue`, `maxValue` and `isDateUnavailable` in the same form; and
+  `FileDropZone` (`@squonkstack/ui/file-drop-zone`) to take files by drop or
+  picker, with `accept`, `maxSize`, `multiple` and a `File[]` value (it holds
+  files, never uploads them). Use these rather than `TextField type="number"`,
+  `type="date"` or `type="file"`. Identifiers made of digits (postcodes,
+  account numbers) stay `TextField` with `inputMode="numeric"`; don't turn a
+  date string into a `Date` at midnight.
 - Build forms with `@squonkstack/ui/form`: `useAppForm` (TanStack Form) with a
   Standard Schema validator such as Zod, `form.AppField` with the bound
-  `field.TextField`, `field.CurrencyField`, `field.Select` and so on, `form.ErrorSummary` and
+  `field.TextField`, `field.CurrencyField`, `field.NumberField`, `field.Select`,
+  `field.Slider`, `field.DatePicker`, `field.DateRangePicker`,
+  `field.FileDropZone` and so on, `form.ErrorSummary` and
   `form.SubmitButton`. Don't wire `value`/`onChange`/`error` by hand or add
   another form library.
 - Charts and figures (read the Data visualization pattern guide first,
@@ -243,7 +259,7 @@ The library has four kinds of component, and they divide the work:
 | Layout primitives | `HStack`, `VStack`, `Grid`, `Block`, `Container`, `Spacer`, `Divider` | Layout props: `gap`, `justify`, `align`, `padding`, `columns`, `width` |
 | Layouts | `Card`, `Split`, `Cluster`, `Section`, `SectionHeading`, `Page`, `Header`, `Sidebar`, `Footer`, `EmptyState`, `ResizablePanels` | Intent props such as `variant` and `tone` |
 | Functional primitives | `Text`, `Heading`, `Code`, `Kbd`, `Currency` | Meaning: `tone`, `weight`, `level` |
-| Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `Toast`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
+| Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `NumberField`, `Slider`, `DatePicker`, `FileDropZone`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `Toast`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
 
 Rules that keep screens consistent:
 

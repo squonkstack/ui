@@ -1,6 +1,6 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
-import { RegistrationForm } from "./form.harness";
+import { RegistrationForm, SightingForm } from "./form.harness";
 
 test("Renders the error summary and field errors after a failed submit", async ({ mount, page }) => {
   await page.setViewportSize({ width: 560, height: 1100 });
@@ -65,4 +65,24 @@ test("Fixing everything submits; a server error lands on its field", async ({ mo
   await page.getByRole("button", { name: "Join" }).click();
   await expect(page.getByRole("status")).toHaveText("Welcome to the Society, Aroha Ngata. Accounts: dues.");
   await expect(page.getByRole("heading", { name: "There is a problem" })).toHaveCount(0);
+});
+
+test("The number, slider, date and file fields bind their values and errors", async ({ mount, page }) => {
+  const component = await mount(<SightingForm />);
+  await component.getByRole("button", { name: "Report" }).click();
+  for (const message of ["Enter the date of the sighting", "Enter how many squonks you saw", "Only report sightings you're at least 50% sure of", "Choose the nights you stayed", "Add a photo or recording"]) {
+    await expect(component.getByRole("link", { name: message })).toBeVisible();
+  }
+
+  await component.getByRole("spinbutton", { name: /^day, Date of the sighting/i }).focus();
+  await page.keyboard.type("13122026");
+  await component.getByRole("textbox", { name: "Squonks seen" }).fill("2");
+  const confidence = component.getByRole("slider", { name: "Confidence" });
+  await confidence.focus();
+  for (let i = 0; i < 4; i++) await confidence.press("ArrowRight");
+  await component.getByRole("spinbutton", { name: /^day, start date, Nights at the hide/i }).focus();
+  await page.keyboard.type("1812202622122026");
+  await component.locator('input[type="file"]:not([name])').setInputFiles([{ name: "squonk.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(100) }]);
+  await component.getByRole("button", { name: "Report" }).click();
+  await expect(component.getByText("2026-12-13; 2; 0.7; 2026-12-18/2026-12-22; squonk.jpg")).toBeVisible();
 });
