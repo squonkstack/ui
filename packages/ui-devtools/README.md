@@ -75,10 +75,10 @@ npm run package -w @squonkstack/ui-devtools
 ```
 
 builds the extension and zips it into `packages/ui-devtools/package/`. CI runs
-this in the `build_devtools_extension` job and keeps the zip as a job artifact.
-The documentation image (`storybook-hosting/Dockerfile`) runs it too and serves
-the result at `/downloads/`; after a release that copy carries the library's
-version number instead of the one in `public/manifest.json`.
+this in the `checks` job, to check that it still builds, and again in the `docs`
+job, which copies the result into the documentation site's `/downloads/`. That
+copy carries the version of the newest release (`EXTENSION_VERSION`) instead of
+the one in `public/manifest.json`.
 
 ## Checks
 
