@@ -36,6 +36,11 @@ Schemas use [Zod](https://zod.dev/), which your app installs (`npm install zod`)
 | `field.TextField` | [TextField](?path=/docs/functional-text-field--docs) | `string` |
 | `field.Textarea` | [Textarea](?path=/docs/functional-textarea--docs) | `string` |
 | `field.CurrencyField` | [CurrencyField](?path=/docs/components-inputs-currency-field--docs) | `number \| null` (major units, `null` when empty) |
+| `field.NumberField` | [NumberField](?path=/docs/components-inputs-number-field--docs) | `number \| null` (`null` when empty) |
+| `field.Slider` | [Slider](?path=/docs/components-inputs-slider--docs) | `number`, or `[number, number]` for a range |
+| `field.DatePicker` | [DatePicker](?path=/docs/components-inputs-date-picker--docs) | `string \| null` (`"YYYY-MM-DD"`) |
+| `field.DateRangePicker` | [DateRangePicker](?path=/docs/components-inputs-date-picker--docs) | `{ start, end } \| null` (`"YYYY-MM-DD"` strings) |
+| `field.FileDropZone` | [FileDropZone](?path=/docs/components-inputs-file-drop-zone--docs) | `File[]` |
 | `field.Select` | [Select](?path=/docs/functional-select--docs), including `searchable` | `string` (`""` for none) |
 | `field.Checkbox` | [Checkbox](?path=/docs/functional-checkbox--docs) | `boolean` |
 | `field.Switch` | [Switch](?path=/docs/functional-switch--docs) | `boolean` |

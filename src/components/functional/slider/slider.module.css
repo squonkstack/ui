@@ -1,0 +1,153 @@
+@layer dt.components {
+  .root {
+    --slider-track: var(--squonk-components-slider-track-height-default);
+    --slider-thumb: var(--squonk-components-slider-thumb-size-default);
+    --slider-color: var(--squonk-roles-color-accent);
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-field-gap);
+    width: 100%;
+    font-family: var(--squonk-roles-type-font);
+    color: var(--squonk-roles-color-text);
+  }
+
+  .root[data-register="compact"] { --slider-track: var(--squonk-components-slider-track-height-compact); --slider-thumb: var(--squonk-components-slider-thumb-size-compact); }
+  .root[data-register="large"] { --slider-track: var(--squonk-components-slider-track-height-large); --slider-thumb: var(--squonk-components-slider-thumb-size-large); }
+  .root[data-register="hero"] { --slider-track: var(--squonk-components-slider-track-height-hero); --slider-thumb: var(--squonk-components-slider-thumb-size-hero); }
+
+  /* Without fullWidth, the track keeps a comfortable length rather than
+     shrinking to nothing. */
+  .fit { width: 16rem; }
+
+  .root[data-orientation="vertical"] {
+    width: auto;
+    height: 100%;
+    min-height: 10rem;
+    align-items: center;
+  }
+
+  .labelRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--squonk-roles-space-grouped);
+    align-self: stretch;
+  }
+
+  .label {
+    font-size: var(--squonk-roles-type-label);
+    font-weight: var(--squonk-roles-type-strong);
+    color: var(--squonk-roles-color-label);
+  }
+
+  .output {
+    font-size: var(--squonk-roles-type-label);
+    color: var(--squonk-roles-color-text-supporting);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* The track element is as tall as the thumb (at least the 24px target), so
+     a press anywhere near the rail moves the closest thumb. The rail and fill
+     are drawn inside it. */
+  .track {
+    position: relative;
+    width: 100%;
+    height: max(var(--slider-thumb), 24px);
+    cursor: pointer;
+  }
+
+  .root[data-orientation="vertical"] .track {
+    flex: 1;
+    width: max(var(--slider-thumb), 24px);
+    height: auto;
+  }
+
+  .track::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: var(--slider-track);
+    transform: translateY(-50%);
+    border-radius: var(--squonk-roles-radius-pill);
+    background-color: var(--squonk-roles-color-well);
+    background-image: var(--squonk-roles-relief-well-fill);
+    background-blend-mode: var(--squonk-roles-relief-blend);
+    box-shadow: var(--squonk-roles-relief-well-edge);
+  }
+
+  .root[data-orientation="vertical"] .track::before {
+    inset-inline: auto;
+    inset-block: 0;
+    left: 50%;
+    top: 0;
+    width: var(--slider-track);
+    height: auto;
+    transform: translateX(-50%);
+  }
+
+  .fill {
+    position: absolute;
+    top: 50%;
+    left: var(--slider-start);
+    width: calc(var(--slider-end) - var(--slider-start));
+    height: var(--slider-track);
+    transform: translateY(-50%);
+    border-radius: var(--squonk-roles-radius-pill);
+    background-color: var(--slider-color);
+  }
+
+  .root[data-orientation="vertical"] .fill {
+    top: auto;
+    left: 50%;
+    bottom: var(--slider-start);
+    width: var(--slider-track);
+    height: calc(var(--slider-end) - var(--slider-start));
+    transform: translateX(-50%);
+  }
+
+  .thumb {
+    top: 50%;
+    width: var(--slider-thumb);
+    height: var(--slider-thumb);
+    border-radius: 50%;
+    background-color: var(--squonk-components-slider-thumb);
+    background-image: var(--squonk-roles-relief-control-fill);
+    background-blend-mode: var(--squonk-roles-relief-blend);
+    border: var(--squonk-roles-border-width) solid var(--slider-color);
+    box-sizing: border-box;
+    box-shadow: var(--squonk-roles-relief-control-edge), var(--squonk-roles-elevation-raised);
+    cursor: grab;
+  }
+
+  /* A thumb smaller than 24px still has a 24px grab target (WCAG 2.5.8). */
+  .thumb::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((var(--slider-thumb) - 24px) / 2));
+    border-radius: 50%;
+  }
+
+  .root[data-orientation="vertical"] .thumb { left: 50%; }
+
+  .thumb[data-dragging] { cursor: grabbing; }
+
+  .thumb[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+
+  .root[data-invalid] { --slider-color: var(--squonk-roles-color-invalid); }
+
+  .root[data-disabled] { opacity: var(--squonk-roles-state-disabled-opacity); }
+  .root[data-disabled] .track,
+  .root[data-disabled] .thumb { cursor: not-allowed; }
+
+  .message {
+    font-size: var(--squonk-roles-type-hint);
+    color: var(--squonk-roles-color-hint);
+  }
+
+  .error { color: var(--squonk-roles-color-invalid); }
+}

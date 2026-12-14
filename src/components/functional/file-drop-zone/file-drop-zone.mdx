@@ -1,0 +1,131 @@
+import { Controls, Meta, Source } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { InlineCodeExample } from "../../../utils/blocks.tsx";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as FileDropZoneStories from "./file-drop-zone.stories.tsx";
+import meta from "./file-drop-zone.stories.tsx";
+import { FileDropZone } from "./file-drop-zone.tsx";
+import { FileDropZoneWithSamples } from "./file-drop-zone.harness.tsx";
+import { Block } from "../../layout-primitive/block/block.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# FileDropZone
+
+<ResizableCanvas of={FileDropZoneStories.Multiple} />
+
+`FileDropZone` takes files from people: a photo of a sighting, a recording, a
+signed form. Files can be dragged onto the area or chosen with the button in
+it, which opens the system file picker (and, with `camera`, the camera on
+phones). The files held are listed under it, each with its size and a remove
+button. It is built on React Aria's `DropZone` and `FileTrigger`, so a drop
+target is announced and keyboard users can paste files into it.
+
+It holds `File` objects; it doesn't upload them. Send them yourself on submit
+(as `FormData`, or one by one to storage) and show progress with a
+[ProgressBar](?path=/docs/functional-progress-bar--docs) if uploads are slow.
+
+<Controls />
+
+## The value
+
+The value is an array of `File`. Without `multiple`, it holds one file and a
+new one replaces it; with `multiple`, files add up to `maxFiles`. `onChange`
+gets the files held after each add or remove.
+
+<InlineCodeExample>
+  <Block width="400px">
+    <FileDropZone label="Evidence" helperText="A photo or sound recording, up to 10 MB." accept={["image/*", "audio/*"]} maxSize={10_000_000} />
+  </Block>
+</InlineCodeExample>
+
+<Source
+  language="tsx"
+  code={`const [files, setFiles] = React.useState<File[]>([]);
+
+<FileDropZone
+  label="Attachments"
+  helperText="Up to 5 files: photos, recordings or PDFs, 10 MB each."
+  accept={["image/*", "audio/*", ".pdf"]}
+  maxSize={10_000_000}
+  multiple
+  maxFiles={5}
+  value={files}
+  onChange={setFiles}
+/>
+
+async function send() {
+  const body = new FormData();
+  files.forEach((file) => body.append("attachments", file));
+  await fetch("/api/sightings/42/attachments", { method: "POST", body });
+}`}
+/>
+
+With a `name`, the zone also fills a native file input, so a plain
+`<form encType="multipart/form-data">` submits the files.
+
+## What can be added
+
+`accept` takes MIME types (`"application/pdf"`), wildcards (`"image/*"`) and
+extensions (`".csv"`); it filters the file picker and checks dropped files.
+`maxSize` is in bytes. Files that don't fit are not added: they're listed under
+the area with the reason ("notes.txt isn't a type that can be added",
+"huge.png is larger than 10 MB") until the next add, and `onReject` gets them too.
+Say what's allowed in `helperText`, so people know before they try.
+
+<InlineCodeExample>
+  <Block width="400px">
+    <FileDropZoneWithSamples label="Attachments" multiple samples={["photo", "recording", "notes"]} accept={["image/*", "audio/*", ".pdf"]} />
+  </Block>
+</InlineCodeExample>
+
+Checking the type here is for people, not for security: a file's type comes
+from its name. Check files again on the server.
+
+## In a form
+
+Inside `form.AppField`, use `field.FileDropZone`. Its value is `File[]`, so
+give `defaultValues` an empty array and validate with `z.array(z.instanceof(File))`.
+See [Forms: the basics](?path=/docs/patterns-forms-the-basics--docs).
+
+<Source
+  language="tsx"
+  code={`const schema = z.object({
+  evidence: z.array(z.instanceof(File)).min(1, "Add a photo or recording of the sighting"),
+});
+
+const form = useAppForm({
+  defaultValues: { evidence: [] as File[] },
+  validators: { onChange: schema },
+  onSubmit: async ({ value }) => upload(value.evidence),
+});
+
+<form.AppField name="evidence">
+  {(field) => <field.FileDropZone label="Evidence" accept={["image/*", "audio/*"]} maxSize={10_000_000} />}
+</form.AppField>`}
+/>
+
+## Accessibility
+
+- The button is a real button named by the label and its text ("Evidence,
+  Choose a file") and described by `helperText` or `error`. It is the way in for
+  keyboard, switch and screen-reader users; dragging is never required.
+- React Aria adds a hidden "Paste or drop a file into Evidence" button before
+  it, so keyboard users can paste a copied file into the zone.
+- Each file in the list has a remove button named for it ("Remove
+  squonk-at-dusk.jpg").
+- Turned-away files and errors are announced politely when they appear.
+- While a file is dragged over it, the area shows a solid accent edge and the
+  selected fill, not colour alone.
+
+## Common pitfalls
+
+- **Don't treat `accept` as a security check.** The browser reports a type from
+  the file name; check type and size again on the server.
+- **Don't hide what's allowed.** Put the types and size limit in `helperText`.
+- **Don't upload on every `onChange` without saying so.** If files upload as soon as
+  they're added, show progress and a way to cancel; otherwise upload on submit.
+- **Don't forget `encType="multipart/form-data"`** on a plain form that submits the files by `name`.
+- **Don't pass a new array on every render as `defaultValue`.** It's read once; use `value` to control the files.

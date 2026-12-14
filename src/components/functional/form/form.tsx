@@ -9,8 +9,12 @@ import { Button, type ButtonProps } from "../button/button";
 import { Checkbox, type CheckboxProps } from "../checkbox/checkbox";
 import { CheckboxGroup, type CheckboxGroupProps } from "../checkbox-group/checkbox-group";
 import { CurrencyField, type CurrencyFieldProps } from "../currency-field/currency-field";
+import { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps, type IsoDateRange } from "../date-picker/date-picker";
+import { FileDropZone, type FileDropZoneProps } from "../file-drop-zone/file-drop-zone";
+import { NumberField, type NumberFieldProps } from "../number-field/number-field";
 import { RadioGroup, type RadioGroupProps } from "../radio/radio";
 import { Select, type ListSelectProps, type SearchableSelectPublicProps } from "../select/select";
+import { Slider, type SliderProps, type SliderValue } from "../slider/slider";
 import { Switch, type SwitchProps } from "../switch/switch";
 import { TextField, type TextFieldProps } from "../text-field/text-field";
 import { Textarea, type TextareaProps } from "../textarea/textarea";
@@ -97,6 +101,51 @@ function BoundCurrencyField(props: Bound<CurrencyFieldProps, "onBlur">) {
   return (
     <FieldSlot>
       <CurrencyField {...props} name={field.name} value={field.state.value ?? null} onChange={(v) => field.handleChange(v)} onBlur={field.handleBlur} error={useFieldError()} />
+    </FieldSlot>
+  );
+}
+
+function BoundNumberField(props: Bound<NumberFieldProps, "onBlur">) {
+  const field = useFieldContext<number | null>();
+  return (
+    <FieldSlot>
+      <NumberField {...props} name={field.name} value={field.state.value ?? null} onChange={(v) => field.handleChange(v)} onBlur={field.handleBlur} error={useFieldError()} />
+    </FieldSlot>
+  );
+}
+
+function BoundSlider(props: Bound<SliderProps<SliderValue>, "onBlur">) {
+  const field = useFieldContext<SliderValue>();
+  return (
+    <FieldSlot>
+      <Slider<SliderValue> {...props} name={field.name} value={field.state.value} onChange={(v) => field.handleChange(v)} onBlur={field.handleBlur} error={useFieldError()} />
+    </FieldSlot>
+  );
+}
+
+function BoundFileDropZone(props: Bound<FileDropZoneProps, "onBlur">) {
+  const field = useFieldContext<File[]>();
+  return (
+    <FieldSlot>
+      <FileDropZone {...props} name={field.name} value={field.state.value ?? []} onChange={(files) => field.handleChange(files)} onBlur={field.handleBlur} error={useFieldError()} />
+    </FieldSlot>
+  );
+}
+
+function BoundDatePicker(props: Bound<DatePickerProps, "onBlur">) {
+  const field = useFieldContext<string | null>();
+  return (
+    <FieldSlot>
+      <DatePicker {...props} name={field.name} value={field.state.value ?? null} onChange={(v) => field.handleChange(v)} onBlur={field.handleBlur} error={useFieldError()} />
+    </FieldSlot>
+  );
+}
+
+function BoundDateRangePicker(props: Bound<DateRangePickerProps, "onBlur" | "startName" | "endName">) {
+  const field = useFieldContext<IsoDateRange | null>();
+  return (
+    <FieldSlot>
+      <DateRangePicker {...props} startName={`${field.name}.start`} endName={`${field.name}.end`} value={field.state.value ?? null} onChange={(v) => field.handleChange(v)} onBlur={field.handleBlur} error={useFieldError()} />
     </FieldSlot>
   );
 }
@@ -304,6 +353,11 @@ const formHook = createFormHook({
     TextField: BoundTextField,
     Textarea: BoundTextarea,
     CurrencyField: BoundCurrencyField,
+    NumberField: BoundNumberField,
+    Slider: BoundSlider,
+    DatePicker: BoundDatePicker,
+    DateRangePicker: BoundDateRangePicker,
+    FileDropZone: BoundFileDropZone,
     Select: BoundSelect,
     Checkbox: BoundCheckbox,
     Switch: BoundSwitch,
