@@ -11,6 +11,7 @@ import {
   mountThemeDock,
   unmountThemeDock,
 } from "./addons/theme-controller/theme-dock";
+import { mountMobileMenuButton } from "./mobile-menu-button";
 import { watchPagesSession } from "./pages-session";
 import { darkManagerTheme, lightManagerTheme } from "./theme";
 
@@ -447,6 +448,13 @@ managerChromeObserver.observe(document.body, {
 
 mountThemeDock();
 
+// On phones, a hamburger button in the top-right corner opens the navigation.
+let unmountMobileMenuButton: (() => void) | undefined;
+addons.register("squonk/mobile-menu-button", (api) => {
+  unmountMobileMenuButton?.();
+  unmountMobileMenuButton = mountMobileMenuButton(api);
+});
+
 // On the private Pages site, go back through the sign-in as soon as it expires.
 const stopWatchingSession = watchPagesSession();
 
@@ -472,6 +480,7 @@ if (import.meta.hot)
     titleObserver.disconnect();
     disposeSidebarToggles();
     unmountThemeDock();
+    unmountMobileMenuButton?.();
     stopWatchingSession();
     for (const node of [
       style,
