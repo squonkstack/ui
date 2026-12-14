@@ -2,7 +2,9 @@
 
 This repository is `@squonkstack/ui`, Squonk's React 19 component library, plus
 `packages/ui-mcp` (`@squonkstack/ui-mcp`), the MCP server and setup command that
-connect coding agents in consuming apps to it. These instructions are for
+connect coding agents in consuming apps to it, and `packages/ui-devtools`
+(`@squonkstack/ui-devtools`), a private Chrome extension that edits a Squonk
+site's theme live from a side panel. These instructions are for
 agents changing the library. Agents building apps with it read
 `skills/use-squonk-ui/SKILL.md`, which ships in the package.
 
@@ -35,6 +37,13 @@ agents changing the library. Agents building apps with it read
 - The repository is GitHub `squonkstack/ui`. Never push to `main`: open
   a pull request and merge it (a merge commit) only after its checks pass. Every
   commit on the branch lands as is, so each needs the right type.
+- `@squonkstack/ui-devtools` is private and is not published to npm. CI zips it
+  and serves it from the docs site at `/downloads/`. It reuses
+  `.storybook/addons/theme-controller/panel.tsx` through the shims in
+  `packages/ui-devtools/src/panel/shims/` and talks to apps through
+  `src/theme/theme-devtools.ts` and `src/theme/theme-devtools-protocol.ts`, so
+  a change to any of those needs the devtools checks too. Its README describes
+  how it works.
 - `npm test` runs the Playwright component tests in Docker. Only one project
   stack may run in local Docker Desktop at a time; check before starting it.
 
@@ -44,6 +53,10 @@ Use the Node version in `.nvmrc`. Run what the change touches:
 `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:scripts`,
 `npm run catalog:check`, `npm run build`, and for the MCP package
 `npm run typecheck -w @squonkstack/ui-mcp`, `npm test -w @squonkstack/ui-mcp` and
-`npm run test:e2e -w @squonkstack/ui-mcp`. Report what you checked and how, kept
+`npm run test:e2e -w @squonkstack/ui-mcp`, and for the devtools extension
+`npm run typecheck -w @squonkstack/ui-devtools`,
+`npm test -w @squonkstack/ui-devtools`, `npm run package -w @squonkstack/ui-devtools`
+and `npm run test:e2e -w @squonkstack/ui-devtools` (CI runs all but the last,
+which needs Playwright's Chromium). Report what you checked and how, kept
 separate: source read, static checks, behaviour exercised in a browser,
 screenshots reviewed.
