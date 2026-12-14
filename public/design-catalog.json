@@ -1766,7 +1766,7 @@
       "storySource": "src/components/functional/date-picker/date-picker.stories.tsx",
       "hashes": {
         "source": "1502a00fa797a17ad12a2a5f8b29ef489162792449b7e558174cdc522435a1a0",
-        "documentation": "9dd73c4651f665873146912833cab5ae93ee1d001c90e0c26a5e26bf3409f88d",
+        "documentation": "d23db1a8373023414136a1d433fca951362ffb994d61fe757cfe3a78fde3e3ee",
         "stories": "b28f780afbd2adc165428f857414d0b2c8c12ad58392cc600a8f6ff80b7d5a90"
       },
       "docsUrl": "?path=/docs/components-inputs-date-picker--docs",
