@@ -142,6 +142,42 @@ async function checkLandingNavigation(browser) {
   return { id: 'landing-navigation', pass: true };
 }
 
+// Every docs page renders without an uncaught error. MDX compiles `{name}` in
+// prose as a JSX expression, so a stray brace (such as `${iso}` outside a code
+// span) builds fine and only throws when the page renders.
+async function checkEveryDocsPageRenders(browser, index) {
+  const ids = Object.values(index).filter(entry => entry.type === 'docs').map(entry => entry.id);
+  const failures = [];
+  const queue = [...ids];
+  const worker = async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    page.setDefaultTimeout(30000);
+    let errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    for (let id = queue.shift(); id; id = queue.shift()) {
+      errors = [];
+      await page.goto(`${origin}/iframe.html?id=${id}&viewMode=docs`);
+      const state = await page.waitForFunction(() => {
+        const classes = globalThis.document.body.className;
+        if (/sb-show-errordisplay/.test(classes)) return 'error';
+        const docs = globalThis.document.querySelector('#storybook-docs');
+        return /sb-show-main/.test(classes) && docs?.textContent.trim() ? 'rendered' : false;
+      }).then(handle => handle.jsonValue()).catch(() => 'timeout');
+      // Stories inside a docs page mount after the page itself.
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(200);
+      if (state !== 'rendered' || errors.length) {
+        const shown = await page.locator('#error-message').innerText().catch(() => '');
+        failures.push({ id, state, errors: [...errors, shown].filter(Boolean) });
+      }
+    }
+    await page.close();
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  assert.deepEqual(failures, [], 'every docs page renders without errors');
+  return { id: 'every-docs-page-renders', pages: ids.length, pass: true };
+}
+
 try {
   browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_BROWSER_CHANNEL ? { channel: process.env.PLAYWRIGHT_BROWSER_CHANNEL } : {}) });
   // Every docs page the catalog points agents at must exist in this build.
@@ -150,6 +186,7 @@ try {
   const linked = new Set([...catalog.components, ...catalog.recipes].flatMap(entry => [entry.docsUrl, ...entry.patterns.map(p => p.url)]).filter(Boolean));
   const missing = [...linked].map(url => url.replace(/^\?path=\/(docs|story)\//, '')).filter(id => !index[id]);
   assert.deepEqual(missing, [], 'catalog links resolve to Storybook pages');
+  evidence.push(await checkEveryDocsPageRenders(browser, index));
 
   for (const id of ['get-started-introduction--docs', 'foundations-overview--docs', 'examples-society-secretary--work-queue', 'examples-dues-instalment-plan--new-arrangement']) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
