@@ -9,7 +9,7 @@ const trail = [
   { label: "Sighting of 14 March 2026" },
 ];
 
-test("Renders the Breadcrumb", async ({ mount }) => {
+test("Renders the Breadcrumb", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ display: "grid", gap: 16, padding: 4, width: 520 }}>
       <Breadcrumb items={trail} />

@@ -57,7 +57,8 @@ test("A stacked AreaChart lists the tooltip top-down, matching the stack", async
   await expect(rows.nth(2)).toContainText("Online");
 });
 
-test("AreaChart's table view lists every value", async ({ mount }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("AreaChart's table view lists every value", { tag: "@desktop" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 640 }}>
       <AreaChart title="Sightings logged" data={data} xKey="week" xLabel="Week" series={series} />

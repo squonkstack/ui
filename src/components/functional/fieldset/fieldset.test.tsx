@@ -4,7 +4,7 @@ import { Fieldset } from "./fieldset";
 import { TextField } from "../text-field/text-field";
 import { Checkbox } from "../checkbox/checkbox";
 
-test("Renders a Fieldset with helper text and an error", async ({ mount }) => {
+test("Renders a Fieldset with helper text and an error", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 360, display: "grid", gap: 24, padding: 4 }}>
       <Fieldset legend="Postal address" helperText="Where we send newsletters.">

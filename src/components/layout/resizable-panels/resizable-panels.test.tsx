@@ -170,7 +170,7 @@ for (const mode of ["light", "dark"] as const) {
   });
 }
 
-test("Keyboard focus ring on a handle", async ({ mount, page }) => {
+test("Keyboard focus ring on a handle", { tag: "@visual" }, async ({ mount, page }) => {
   await mount(<SidebarHarness />);
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("frame")).toHaveScreenshot("resizable-panels-focus.png");

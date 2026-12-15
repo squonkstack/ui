@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Checkbox } from "./checkbox";
 
-test("Default render of the Checkbox component", async ({ mount }) => {
+test("Default render of the Checkbox component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Checkbox label="Send me product updates" checked={true} onChange={() => {}} />
   );

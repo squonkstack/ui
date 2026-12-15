@@ -73,7 +73,7 @@ test("printed links show their address, unless printLinkUrls is off", async ({ m
   expect(await after("pay-link")).toBe("hidden");
 });
 
-test("the statement on paper", async ({ mount, page }) => {
+test("the statement on paper", { tag: "@visual" }, async ({ mount, page }) => {
   const c = await mount(<PrintableStatement />);
   await page.emulateMedia({ media: "print" });
   await expect(c).toHaveScreenshot("printable-statement-print.png");

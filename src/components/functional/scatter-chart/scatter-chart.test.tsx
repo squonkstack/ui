@@ -54,7 +54,8 @@ test("ScatterChart names its axes and each point in the tooltip", async ({ mount
   await page.mouse.move(0, 0);
 });
 
-test("ScatterChart's table view lists each point with its group", async ({ mount }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("ScatterChart's table view lists each point with its group", { tag: "@desktop" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 640 }}>
       <ScatterChart title="Overdue dues" series={series} xKey="daysLate" yKey="penalty" xLabel="Days late" yLabel="Dues owing" nameKey="name" />

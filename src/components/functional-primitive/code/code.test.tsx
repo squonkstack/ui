@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Code } from "./code";
 
-test("Default render of the Code component", async ({ mount }) => {
+test("Default render of the Code component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Code>npm install @squonkstack/ui</Code>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

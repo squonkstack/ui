@@ -22,7 +22,7 @@ const rows: DemoUser[] = [
 ];
 
 // when updating the snapshot, add .only so that you don"t update the snapshot for all tests, then run npm run test:update
-test("Renders the Table", async ({ mount }) => {
+test("Renders the Table", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Table
       columns={columns}
@@ -34,7 +34,7 @@ test("Renders the Table", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders striped rows", async ({ mount }) => {
+test("Renders striped rows", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Table columns={columns} rows={rows} striped />
   );

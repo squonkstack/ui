@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { SectionHeading } from "./section-heading";
 
-test("Default render of the SectionHeading component", async ({ mount }) => {
+test("Default render of the SectionHeading component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <SectionHeading
       eyebrow="Platform"
@@ -13,7 +13,7 @@ test("Default render of the SectionHeading component", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders start-aligned without an eyebrow", async ({ mount }) => {
+test("Renders start-aligned without an eyebrow", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <SectionHeading
       align="start"
@@ -24,7 +24,7 @@ test("Renders start-aligned without an eyebrow", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders headline only", async ({ mount }) => {
+test("Renders headline only", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<SectionHeading headline="Pricing" />);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { ScrollBox } from "./scroll-box";
 
-test("Default render of the ScrollBox component", async ({ mount }) => {
+test("Default render of the ScrollBox component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <ScrollBox maxHeight="120px">
       <div style={{ height: 400 }}>Brand spanking new component</div>

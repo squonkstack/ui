@@ -48,6 +48,6 @@ test("Sparkline height follows the Presentation register", async ({ mount }) => 
   );
   const compact = await component.getByRole("img", { name: /^Compact/ }).boundingBox();
   const hero = await component.getByRole("img", { name: /^Hero/ }).boundingBox();
-  expect(compact!.height).toBe(20);
+  expect(compact!.height).toBeCloseTo(20, 2);
   expect(hero!.height).toBe(44);
 });

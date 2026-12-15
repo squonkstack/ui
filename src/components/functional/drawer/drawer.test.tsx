@@ -16,7 +16,8 @@ test("Renders an open Drawer at the end with a pinned footer", async ({ mount, p
   await expect(await page.screenshot()).toMatchSnapshot();
 });
 
-test("Sits against the chosen edge", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("Sits against the chosen edge", { tag: "@desktop" }, async ({ mount, page }) => {
   await page.setViewportSize({ width: 800, height: 600 });
   const component = await mount(<Drawer open title="Menu" placement="start" size="sm">Links</Drawer>);
   await settleAnimations(page);

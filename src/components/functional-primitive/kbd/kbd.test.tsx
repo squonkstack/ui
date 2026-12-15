@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { Kbd } from "./kbd";
 import { ThemeModifier } from "../../style/theme-modifier/theme-modifier";
 
-test("Default render of the Kbd component", async ({ mount }) => {
+test("Default render of the Kbd component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Kbd>⌘ K</Kbd>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

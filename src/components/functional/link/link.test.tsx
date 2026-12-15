@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Link } from "./link";
 
-test("Default render of the Link component", async ({ mount }) => {
+test("Default render of the Link component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Link href="#">Documentation</Link>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

@@ -6,7 +6,7 @@ import { ProgressBar } from "./progress-bar";
 const added = { violet: { light: "#7c3aed", dark: "#a78bfa" } };
 const inlineTone = (node: HTMLElement | SVGElement) => node.style.getPropertyValue("--tone-solid");
 
-test("Default render of the ProgressBar component", async ({ mount }) => {
+test("Default render of the ProgressBar component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <ProgressBar value={40} label="Uploading…" showValue />
   );

@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Switch } from "./switch";
 
-test("Default render of the Switch component", async ({ mount }) => {
+test("Default render of the Switch component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Switch label="Email notifications" checked={true} onChange={() => {}} />
   );

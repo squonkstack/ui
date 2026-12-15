@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { Heading } from "./heading";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
 
-test("Default render of the Heading component", async ({ mount }) => {
+test("Default render of the Heading component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Heading>Section heading</Heading>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

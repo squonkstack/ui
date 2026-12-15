@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { RadioGroup } from "./radio";
 
-test("Default render of the RadioGroup component", async ({ mount }) => {
+test("Default render of the RadioGroup component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <RadioGroup
       name="plan"

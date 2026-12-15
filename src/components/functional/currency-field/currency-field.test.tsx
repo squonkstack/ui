@@ -52,7 +52,8 @@ test("A controlled float never shows float noise", async ({ mount }) => {
 });
 
 for (const pasted of ["1,234.56", "$1,234.56", "NZ$1,234.56", "NZD 1234.56"]) {
-  test(`Pasting "${pasted}" reads the amount`, async ({ mount, page }) => {
+  // Firefox drops the data of a script-made ClipboardEvent, so this cannot run there.
+  test(`Pasting "${pasted}" reads the amount`, { tag: "@synthetic-clipboard" }, async ({ mount, page }) => {
     const component = await mount(<CurrencyFieldHarness locale="en-NZ" />);
     const input = component.getByRole("textbox", { name: "Amount" });
     await input.focus();

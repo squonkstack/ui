@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Textarea } from "./textarea";
 
-test("Renders the Textarea with helper text and a count", async ({ mount }) => {
+test("Renders the Textarea with helper text and a count", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 360, display: "grid", gap: 16, padding: 4 }}>
       <Textarea label="Reason" helperText="Explain what changed." maxLength={200} showCount defaultValue="Late invoice for March." />

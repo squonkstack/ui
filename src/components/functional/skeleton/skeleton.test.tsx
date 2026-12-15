@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Skeleton } from "./skeleton";
 
-test("Default render of the Skeleton component", async ({ mount }) => {
+test("Default render of the Skeleton component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Skeleton width={320} height={16} noAnimation />);
   await expect(
     await component.screenshot({ animations: "disabled" })

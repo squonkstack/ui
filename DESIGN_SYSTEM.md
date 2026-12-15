@@ -450,6 +450,8 @@ Four surfaces; each catches a different class of bug:
 | **Accessibility audit** | axe-core over the built Storybook (`npm run test:a11y`) | Every story in light and dark against WCAG 2.2 A and AA rules. Accepted findings live in `scripts/accessibility-exceptions.json`, each with a reason. An audit adds to the functional assertions above; a clean run is not a conformance claim |
 | **Browser E2E** | Not currently wired up | Full application flows and assistive-technology scenarios; CT already exercises browser keyboard behavior |
 
+Visual baselines come from the Chromium project only. Firefox, WebKit and a phone project run every other component test: a test is behaviour unless tagged. Tag a test `@visual` when it only compares a screenshot, `@desktop` when it lays out a canvas wider than a phone, and `@synthetic-clipboard` when it builds a paste event in script (Firefox drops its data).
+
 CI (`.github/workflows/ci.yml`) runs the Playwright component tests in the same container image as `npm run test`. A failing test blocks the release workflow.
 
 ## What does NOT belong in this library

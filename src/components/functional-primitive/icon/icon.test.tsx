@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { AddIcon, CloseIcon, GitHubIcon, SearchIcon, WarningIcon } from "./icon";
 import { Presentation } from "../../style/presentation/presentation";
 
-test("Default render of the Icon component", async ({ mount }) => {
+test("Default render of the Icon component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ display: "flex", gap: 12, fontSize: 24 }}>
       <SearchIcon /><CloseIcon /><WarningIcon /><AddIcon /><GitHubIcon />

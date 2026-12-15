@@ -5,7 +5,7 @@ import { Button } from "../button/button";
 import { Presentation } from "../../style/presentation/presentation";
 import { DeleteIcon, DownloadIcon, SettingsIcon } from "../../functional-primitive/icon/icon";
 
-test("Renders the IconButton variants", async ({ mount }) => {
+test("Renders the IconButton variants", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ display: "flex", gap: 8, padding: 4 }}>
       <IconButton icon={<SettingsIcon />} label="Ghost" />
@@ -34,9 +34,10 @@ test("Is square and as tall as a Button in every register", async ({ mount }) =>
   for (const [register, height] of [["compact", 28], ["default", 40], ["large", 48], ["hero", 56]] as const) {
     const box = await component.getByRole("button", { name: `Download ${register}` }).boundingBox();
     const buttonBox = await component.locator(`[data-register-row=${register}]`).getByRole("button", { name: "Export" }).boundingBox();
-    expect(box?.height).toBe(height);
-    expect(box?.width).toBe(height);
-    expect(buttonBox?.height).toBe(height);
+    // Firefox reports sub-pixel sizes such as 40.00000763.
+    expect(box?.height).toBeCloseTo(height, 2);
+    expect(box?.width).toBeCloseTo(height, 2);
+    expect(buttonBox?.height).toBeCloseTo(height, 2);
   }
 });
 
