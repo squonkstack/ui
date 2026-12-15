@@ -1532,7 +1532,7 @@
       "hashes": {
         "source": "25bfbb59236527bc0238ebc4627d60d2892b9de5ef2184d783385f3f41327e58",
         "documentation": "172a253b09637dde5aa76e517630fec0b38b770815f6dd78ad84113597e790c7",
-        "stories": "bcf0d4f92607f4707dae6e6f91d76ff802eeab7c3b53ab17cf6248cfea406afc"
+        "stories": "155c71e24f77d199b88fe69f8a92f60313a8a4eaf2294a4703bf4aad410c0c1d"
       },
       "docsUrl": "?path=/docs/components-data-display-currency--docs",
       "purpose": "`Currency` shows an amount of money, formatted for its currency and locale with the currency's own decimal places: `$1,234.50`, `£1,234.50`, `1.234,50 €`, `￥1,235`. It renders a `<data>` element whose `value` is the plain decimal (`\"1234.50\"`), so the machine-readable amount travels with the text. It is inline: it takes the surrounding font size, weight and colour, and uses tabular figures so amounts in a column line up. It formats exactly like [CurrencyField](?path=/docs/components-inputs-currency-field--docs), because both use the same helper.",
@@ -1647,7 +1647,7 @@
       "hashes": {
         "source": "7f290e69c0918720202e43ac9b5b20cda57de977a4219a12ea17651cc74deffc",
         "documentation": "7959ceafb3d90e30bd68baf762cafcd0560407a6c071ec88983656a3bd49a5b4",
-        "stories": "d07d2656eaa03bbd923ae7b5de1c6ec12c7f37c48d997885bf0b1f3a800709d2"
+        "stories": "cba88b221a67b44e392312ab11a84e62e331b43efc30ed767bf9574c75d85ae0"
       },
       "docsUrl": "?path=/docs/components-inputs-currency-field--docs",
       "purpose": "`CurrencyField` is the input for an amount of money: a payment, a price, a figure on a dues statement. It is built on React Aria's `NumberField`, so it formats and reads amounts with `Intl.NumberFormat`: the symbol, the separators and the decimal places follow the `currency` and the `locale`, and the amount is rounded to the currency's places when it's committed. Type `12.5`, leave the field, and it shows `$12.50`; its value is the number `12.5`.",
@@ -1767,7 +1767,7 @@
       "hashes": {
         "source": "1502a00fa797a17ad12a2a5f8b29ef489162792449b7e558174cdc522435a1a0",
         "documentation": "d23db1a8373023414136a1d433fca951362ffb994d61fe757cfe3a78fde3e3ee",
-        "stories": "b28f780afbd2adc165428f857414d0b2c8c12ad58392cc600a8f6ff80b7d5a90"
+        "stories": "a9d008697aa060a5c3483e089ec5834a8e9f116494a3948b556e0ae691f9edd4"
       },
       "docsUrl": "?path=/docs/components-inputs-date-picker--docs",
       "purpose": "`DatePicker` is the input for a calendar date: a walk, a sighting, a renewal. The day, month and year are typed as separate parts in the locale's order (`13/12/2026` in en-NZ, `12/13/2026` in en-US), or picked from a calendar that opens from the button. `DateRangePicker` does the same for a first and last day. `Calendar` and `RangeCalendar` show the month in the page, for a booking page or a filter panel. All four are built on React Aria, so the parts are spin buttons, the calendar is a grid, and every date is announced in full.",
@@ -2382,7 +2382,7 @@
       "hashes": {
         "source": "76cc445f03331b4cd61fe8441e18f6534a899838471d4a14295614c4cda610ff",
         "documentation": "78ecf94d17754064e76d1f59e033e58f28e045baa947a579a1faf1590aad818f",
-        "stories": "54d4945abbcdd0c36501f7efaf56cc31131705f4ef713f79582a5f91588d0317"
+        "stories": "3140389d6dfe06fe6c250dcb024f2c20584daf897c3a825d7e926d2b15e14f96"
       },
       "docsUrl": "?path=/docs/components-inputs-file-drop-zone--docs",
       "purpose": "`FileDropZone` takes files from people: a photo of a sighting, a recording, a signed form. Files can be dragged onto the area or chosen with the button in it, which opens the system file picker (and, with `camera`, the camera on phones). The files held are listed under it, each with its size and a remove button. It is built on React Aria's `DropZone` and `FileTrigger`, so a drop target is announced and keyboard users can paste files into it.",
@@ -4644,7 +4644,7 @@
       "hashes": {
         "source": "e17e3c967ef08349d7505dfaf8b1dcc84716e9dc34c9947a5d2b941c98b4a967",
         "documentation": "b7cb00aaa0611b24db2ee5db03b99f40f9257cec21211c52c1f7b5937b1c5474",
-        "stories": "24b04054ed81607374a002d95d66e72f9cd47d948c0e33e45a6e7e48baafac11"
+        "stories": "afccb29efaf80ed7ce3ed6ee915027496498be3f576bd311707e7450d4b6132c"
       },
       "docsUrl": "?path=/docs/components-inputs-number-field--docs",
       "purpose": "`NumberField` is the input for a number people know exactly: a count, a quantity, a percentage, a distance. It is built on React Aria's `NumberField` (the WAI-ARIA spinbutton pattern), so it formats and reads numbers with `Intl.NumberFormat`: separators, percentages and units follow the `locale` and `formatOptions`. Arrow keys and the buttons inside the field step it.",
@@ -5662,8 +5662,8 @@
       "documentation": "src/components/layout-primitive/scroll-box/scroll-box.mdx",
       "storySource": "src/components/layout-primitive/scroll-box/scroll-box.stories.tsx",
       "hashes": {
-        "source": "093eb84e420e3952b927a7b239893bc6101e85b0cd143af0158908252742070e",
-        "documentation": "dfcba858da2981c921529e67022cbcc86aca43e131fa4a1e117a23d840a5f8aa",
+        "source": "53498ecf666a544e65e641db6e9c6f78eb79081f510b4b707035f2d034c82093",
+        "documentation": "920a8336881588d18bb4a6d05ac08731c4726e8ff1d3d52e24cdb0a843b49119",
         "stories": "0ff7cba8b239fa2587598af9adf9e7dd027441a44f7f34cb97a8ade2aa2caa3d"
       },
       "docsUrl": "?path=/docs/layout-primitives-scrollbox--docs",
@@ -5672,7 +5672,7 @@
         {
           "path": "src/components/layout-primitive/scroll-box/scroll-box.test.tsx",
           "kind": "Playwright component",
-          "sha256": "f6ce8fb532c6a759e459c3a5a550851e99db3a993bb4299c4c8c8af9651c22b5"
+          "sha256": "43b9828ff05fe146e7603d82eaedd0501df72dae5b28ebb320f9edabc38b1445"
         }
       ],
       "patterns": [
@@ -5698,7 +5698,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- Renders a plain `<div>` — semantics live in the child.\n- Scrollable regions need to be focusable so keyboard users can scroll them. Add `tabIndex={0}` (and an `aria-label` describing the region) when the contained content isn't itself focusable.\n- A scroll region nested inside another scroll region is confusing for screen-reader users; keep page-level scroll on `Page` and use ScrollBox sparingly for genuinely separate scroll surfaces.",
+        "Accessibility": "- Renders a plain `<div>` — semantics live in the child.\n- The box is a tab stop by default (`tabIndex={0}`) and shows a focus ring, so keyboard users can scroll content that holds nothing focusable. Give it `role=\"region\"` and an `aria-label` when the region deserves a name. Pass `tabIndex={-1}` when the content has its own focusable items and the extra stop only gets in the way.\n- A scroll region nested inside another scroll region is confusing for screen-reader users; keep page-level scroll on `Page` and use ScrollBox sparingly for genuinely separate scroll surfaces.",
         "Common pitfalls": "- **Vertical scrolling needs a constrained height.** Either pass `maxHeight` here or ensure the parent has a fixed height. Without it, the box grows to fit its content and never scrolls.\n- **Don't nest ScrollBox inside another scrolling container** unless you really want two independent scroll regions — most of the time it's a sign the inner one should be removed.\n- **For \"fade out at the edges\" effects**, layer a CSS mask on the parent rather than baking it into ScrollBox. Keeps the scroller composable.\n- **Don't put `axis=\"horizontal\"` on a region that should wrap.** If long text inside a ScrollBox forces a horizontal scrollbar, the user probably wanted line wrapping — drop the ScrollBox or constrain width on the child."
       },
       "stories": [
@@ -6208,7 +6208,7 @@
       "hashes": {
         "source": "f963a9547ed693936a51aa03f2a5215942c3b91b2ca91398390825871ac0ef7e",
         "documentation": "0ba61f6fa374d91c52957dbebc2a63d9365266b8879e2264739489174f9607ed",
-        "stories": "f6cff9913a1519beaa0820253e202c3746b4ce311c0f117bb67606d1cb2b1053"
+        "stories": "5def9cc87f96d64838bf78bbb13dbbd99a64da3e0cba35d4a635e87904e61572"
       },
       "docsUrl": "?path=/docs/components-inputs-slider--docs",
       "purpose": "`Slider` picks a value, or a range, on a known scale by dragging a thumb along a track: a volume, a confidence, a search radius, a price range. It is built on React Aria's `Slider`, so every thumb is a native range input that keyboards and screen readers already know, and the value beside the label is formatted with `Intl.NumberFormat`.",

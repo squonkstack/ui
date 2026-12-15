@@ -1,0 +1,52 @@
+[
+  {
+    "rule": "color-contrast",
+    "story": "functional-checkboxgroup--*",
+    "reason": "The flagged hint belongs to a disabled option. WCAG 1.4.3 exempts inactive controls, and axe does not link the hint to its disabled checkbox."
+  },
+  {
+    "rule": "color-contrast",
+    "story": "components-inputs-slider--disabled",
+    "reason": "The label and value of a disabled slider. WCAG 1.4.3 exempts inactive controls."
+  },
+  {
+    "rule": "color-contrast",
+    "story": "functional-tag--disabled",
+    "reason": "The label of a disabled tag. WCAG 1.4.3 exempts inactive controls."
+  },
+  {
+    "rule": "target-size",
+    "story": "components-inputs-date-picker--read-only",
+    "reason": "Date segments are sized as text. A read-only field takes no input, and an editable one offers the calendar button as an equivalent full-size control (WCAG 2.5.8)."
+  },
+  {
+    "rule": "target-size",
+    "story": "components-inputs-date-picker--with-error",
+    "reason": "Date segments are sized as text. The calendar button is an equivalent full-size control (WCAG 2.5.8)."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "story": "examples-*",
+    "reason": "The account menu's trigger is an avatar showing initials, and its label gives the full name and chapter. The initials abbreviate the name; they are not a separate visible label."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "story": "functional-network-graph--custom-node-renderer",
+    "reason": "A custom node renderer draws an abbreviated form of the node's label. The accessible name carries the full label, kind and connections."
+  },
+  {
+    "rule": "label-content-name-mismatch",
+    "story": "functional-network-graph--icons-images-and-sizes",
+    "reason": "Portrait nodes draw initials inside the image. The accessible name carries the person's full name and role."
+  },
+  {
+    "rule": "link-in-text-block",
+    "story": "examples-account-settings--overview",
+    "reason": "OPEN: in the default theme a link inside a sentence differs from the surrounding text by colour alone at under 3:1, in light and dark (WCAG 1.4.1). Needs a theme decision: underline links inside text, or change the link colour."
+  },
+  {
+    "rule": "link-in-text-block",
+    "story": "examples-member-dashboard--overview",
+    "reason": "OPEN: same finding as the account settings page. Needs the same theme decision."
+  }
+]

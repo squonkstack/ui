@@ -113,6 +113,10 @@ jobs:
       - run: node scripts/test-design-docs-browser.mjs
         env:
           DESIGN_BROWSER_OUTPUT_DIR: test-results/design-docs
+      - name: Accessibility audit of every story, light and dark
+        run: npm run test:a11y
+        env:
+          ACCESSIBILITY_OUTPUT_DIR: test-results/accessibility
       - name: MCP story preview in a real host page
         run: |
           npm run build
