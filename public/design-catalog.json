@@ -21,7 +21,7 @@
         {
           "path": "src/components/functional/accordion/accordion.test.tsx",
           "kind": "Playwright component",
-          "sha256": "154e48383518c476f4b83ed594ff4c7a09e62b7edc9a9d53aeb4a304dfc24a25"
+          "sha256": "9f09a914ad250f623c8f7b562e756b0f92f0e2d2544888a56736233e90f392a7"
         }
       ],
       "patterns": [
@@ -5910,7 +5910,7 @@
         {
           "path": "src/components/functional/select/select.test.tsx",
           "kind": "Playwright component",
-          "sha256": "a78e19eeaa96186ca4cbad42a2a5c54d6354c5537185f4e3f4329a714c5d3036"
+          "sha256": "0e5944a18159cf3a84bfaf54011a2175fad970016e98029e095fc722e0113ef8"
         }
       ],
       "patterns": [
