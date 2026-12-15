@@ -30,6 +30,7 @@ describe("tool docs", async () => {
       openWorldHint: tool.annotations?.openWorldHint,
     });
     expect(tools.map((tool) => tool.name).sort()).toEqual([
+      "check_for_updates",
       "find_components",
       "find_guidance",
       "get_component",
@@ -37,8 +38,15 @@ describe("tool docs", async () => {
       "get_theme",
       "list_stories",
       "preview_story",
+      "upgrade_library",
     ]);
-    for (const tool of tools) expect(hints(tool), tool.name).toEqual(tool.name === "preview_story" ? preview : lookup);
+    // The update tools reach the npm registry and GitHub; upgrade_library can install.
+    const expected: Record<string, typeof lookup> = {
+      preview_story: preview,
+      check_for_updates: { ...lookup, openWorldHint: true },
+      upgrade_library: { ...preview, openWorldHint: true },
+    };
+    for (const tool of tools) expect(hints(tool), tool.name).toEqual(expected[tool.name] ?? lookup);
   });
 
   for (const [page, text] of Object.entries(pages)) {

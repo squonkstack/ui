@@ -79,6 +79,8 @@ Opening the folder in the desktop app as a WSL project, so the session itself ru
 | `list_stories` | `query?`, `component?`, `limit?` | Lists the stories shipped with the installed `@squonkstack/ui`: every component's variants and the example screens. With no arguments it lists them all, briefly: each story's id, "Component / Story" name, component and a short description, with `kind: "demo"` on the example screens. `query` ranks matches, best first. |
 | `get_theme` | `id?` | An example theme's document to copy, or with no id a starter: the default primitives, what each switch, choice and slider does, and the shared purposes worth re-pointing. |
 | `preview_story` | `storyId`, `theme?`, `width?`, `args?`, `exampleTheme?`, `customTheme?`, `screenshot?` | Shows one story with a Controls panel for its props, so the user can try it. See below. |
+| `check_for_updates` | none | Compares the installed `@squonkstack/ui` with the latest on npm: both versions, how far behind (major, minor or patch, and how many releases), and each release's features, fixes, breaking changes and upgrade notes in between. See [Staying up to date](#staying-up-to-date). |
+| `upgrade_library` | `version?`, `apply?` | The upgrade plan to the latest (or `version`): install commands for the app's package manager, breaking changes, upgrade notes and the checks to do afterwards. With `apply: true` it runs the commands. |
 
 It also serves the catalog as resources, for hosts that browse or attach them:
 
@@ -88,6 +90,19 @@ It also serves the catalog as resources, for hosts that browse or attach them:
 | `squonk-ui://components/{id}` | One component or recipe's entry, as `get_component` returns it. Listed for every entry. |
 | `squonk-ui://guides` | An index of the design guides. |
 | `squonk-ui://guides/{id}` | One guide as markdown, as `get_guide` returns it. Listed for every guide. |
+
+## Staying up to date
+
+Every release brings components, fixes and guidance, so the server helps apps keep up:
+
+- **A nudge.** On its first tool call of a session the server asks the npm registry for the latest `@squonkstack/ui`. If the app is behind, the first lookup result after that ends with one line saying so, and the server's instructions tell the agent to pass it on and offer the upgrade.
+- **`check_for_updates`** says how far behind the app is and what changed, read from the [GitHub Releases](https://github.com/squonkstack/ui/releases): new features, fixes, breaking changes and upgrade notes, release by release.
+- **`upgrade_library`** returns the plan: `npm install @squonkstack/ui@<version>` (or the pnpm, yarn or bun equivalent, from the app's `packageManager` field or lockfile), plus `@squonkstack/ui-mcp` at the same version when the app has it, the breaking changes and upgrade notes to act on, and the checks to do afterwards. Nothing changes until it's called with `apply: true`, which runs the commands in the app's root. The server then reads the new catalog, guides and stories straight away; restart the session to run the new server too.
+- **From a terminal**, `npx @squonkstack/ui-mcp upgrade` shows the same changes and upgrades after asking. `--dry-run` only shows them, `--yes` doesn't ask and `--version <x.y.z>` picks the version.
+
+Breaking changes come from `BREAKING CHANGE:` commit footers. Visible changes that aren't breaking, such as a new default look, come from `UPGRADE NOTE:` footers, which semantic-release lists under "Upgrade notes" (see `CONTRIBUTING.md`).
+
+The check sends nothing about the app: it reads `registry.npmjs.org/@squonkstack/ui` and `api.github.com/repos/squonkstack/ui/releases`, once a session. Set `SQUONK_UI_NO_UPDATE_CHECK=1` to turn it off, for example offline or in CI.
 
 ## Checking UI the agent wrote
 
@@ -121,6 +136,7 @@ The first story builds one self-contained HTML page with esbuild from the app's 
 | --- | --- |
 | `--root <dir>` or `SQUONK_UI_ROOT` | The working directory. Set it for hosts that don't start servers in the project, such as Claude Desktop's `claude_desktop_config.json`. |
 | `SQUONK_UI_PREVIEW_PORT` | A free port, picked each session. |
+| `SQUONK_UI_NO_UPDATE_CHECK=1` | Off: the server checks npm for a newer `@squonkstack/ui` once a session. |
 
 ## Develop
 

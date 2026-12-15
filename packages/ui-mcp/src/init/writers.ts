@@ -53,6 +53,9 @@ export function agentsBlock(mcp = true): string {
   const find = mcp
     ? `- Use the \`${SERVER_NAME}\` MCP server: \`find_guidance\` and \`get_guide\` for the design rules, \`find_components\` and \`get_component\` before writing UI, and \`list_stories\` and \`preview_story\` to show the user a library component or example with live controls.`
     : "- Before writing UI, look components up in the catalog that ships with it, `@squonkstack/ui/catalog.json`, and read the design guides in `@squonkstack/ui/guides.json`; the skill shows how.";
+  const upgrade = mcp
+    ? `- Keep \`@squonkstack/ui\` on the latest version. When a \`${SERVER_NAME}\` tool says a newer one is out, tell the user and offer to upgrade with \`upgrade_library\`; \`check_for_updates\` says what changed.`
+    : "- Keep `@squonkstack/ui` on the latest version: `npx @squonkstack/ui-mcp upgrade` shows what changed and upgrades it.";
   return `${START}
 ## UI: @squonkstack/ui
 
@@ -63,6 +66,7 @@ ${find}
 - After UI changes, look at the result in the running app with your browser tools (or ask the user to open the dev server), in light and dark and at a phone width.
 - Compose library components. Don't restyle them, rebuild what exists, or import from \`@squonkstack/ui/dist\`.
 - Run the linter after UI changes; \`@squonkstack/ui/eslint\` flags native controls and colour literals.
+${upgrade}
 ${END}`;
 }
 

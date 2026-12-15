@@ -10,6 +10,7 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { findRoot } from "../project.ts";
+import { detectPackageManager } from "../upgrade.ts";
 import { claudeCodeWindowsConfig, claudeDesktopConfig } from "./desktop.ts";
 import {
   AGENTS,
@@ -29,7 +30,6 @@ import {
   upsertAgentsBlock,
   windowsProjectKey,
   type Agent,
-  type PackageManager,
 } from "./writers.ts";
 
 const HELP = `Usage: npx @squonkstack/ui-mcp init [options]
@@ -44,13 +44,6 @@ const HELP = `Usage: npx @squonkstack/ui-mcp init [options]
   -h, --help           Show this help`;
 
 const read = (file: string) => (existsSync(file) ? readFileSync(file, "utf8") : undefined);
-
-function detectPackageManager(root: string): PackageManager {
-  if (existsSync(path.join(root, "pnpm-lock.yaml"))) return "pnpm";
-  if (existsSync(path.join(root, "yarn.lock"))) return "yarn";
-  if (existsSync(path.join(root, "bun.lock")) || existsSync(path.join(root, "bun.lockb"))) return "bun";
-  return "npm";
-}
 
 /**
  * The agents this app's own folder shows signs of, or Claude Code when it

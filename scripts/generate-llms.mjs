@@ -110,7 +110,7 @@ function overview(site) {
     "",
     "`npx @squonkstack/ui` installs the library and, unless you pass `--no-mcp`, runs `npx @squonkstack/ui-mcp init` at the same version. That registers the `squonk-ui` MCP server for Claude Code, Codex, VS Code and Cursor, and adds an `@squonkstack/ui` section to `AGENTS.md`. `--yes` accepts the defaults. Claude Desktop's settings are user-wide, so they change only when you pick that agent or pass `--agents claude-desktop`.",
     "",
-    "MCP tools: `find_components`, `get_component`, `find_guidance`, `get_guide`, `list_stories`, `get_theme`, `preview_story` (the library's stories with live controls, rendered from the app's installed components). Resources use the `squonk-ui://` scheme (`catalog`, `components/{id}`, `guides`, `guides/{id}`).",
+    "MCP tools: `find_components`, `get_component`, `find_guidance`, `get_guide`, `list_stories`, `get_theme`, `preview_story` (the library's stories with live controls, rendered from the app's installed components), `check_for_updates` and `upgrade_library` (what changed since the installed version, and the upgrade to the latest). Resources use the `squonk-ui://` scheme (`catalog`, `components/{id}`, `guides`, `guides/{id}`).",
     "",
     `Full text of the guides and component guidance: ${site}llms-full.txt`,
     "",

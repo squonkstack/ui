@@ -81,6 +81,8 @@ no agents are connected. Run `npx @squonkstack/ui` again later to add the server
 | `get_guide` | `id`: a guide id (`patterns-labels-badge-or-tag`) or title (`Labels: Badge or Tag`) | One guide in full: the rules, do and don't examples with their code, and links to the components involved |
 | `list_stories` | `query` (optional): words for what to show, such as `"searchable select"` or `"dashboard"`<br />`component` (optional): only this component's stories, by id, title or export name<br />`limit` (optional): at most this many matches; all by default | Every story shipped with your installed `@squonkstack/ui`, briefly: each component's variants and the example screens, with the id `preview_story` takes. A `query` ranks them, best match first |
 | `get_theme` | `id` (optional): an example theme to copy, such as `"tidepool"`; absent returns a starter | A theme document to design from: the example theme's, or the library's defaults with what each switch, choice, slider and shared purpose does |
+| `check_for_updates` | none | Whether a newer `@squonkstack/ui` is out: your version and the latest, how far behind, and each release's features, fixes, breaking changes and upgrade notes in between |
+| `upgrade_library` | `version` (optional): the version to upgrade to; the latest by default<br />`apply` (optional): `true` to run the install commands; without it nothing changes | The upgrade plan: install commands for your package manager (the library and the MCP server together, at one version), breaking changes and upgrade notes to act on, and the checks to do afterwards |
 | `preview_story` | `storyId`: a story id from `list_stories`, such as `functional-button--primary`<br />`theme` (optional): `"light"` or `"dark"`; defaults to the host's<br />`width` (optional): frame width in pixels, 240–2560, such as `375` for a phone<br />`args` (optional): prop values to start from, such as `{ "variant": "danger" }`<br />`exampleTheme` (optional): one of the example themes, such as `"tidepool"`<br />`customTheme` (optional): a theme document you're designing, optionally `basedOn` an example theme<br />`screenshot` (optional): `true` to also return a PNG and whether it rendered without errors | Shows you the story with a Controls panel for its props, so you can try it |
 
 The catalog and guides are also readable as resources, for apps that let you
@@ -181,6 +183,16 @@ Ask for a story when you're choosing between components or variants: you can
 try each one before your agent writes any code.
 
 ## Keep it current
+
+Each release adds components, fixes and guidance. Once a session the server asks
+npm whether a newer `@squonkstack/ui` is out; if so, your agent hears about it in
+its next answer and offers to upgrade. Ask it *"Are we on the latest Squonk UI?"*
+or *"Upgrade Squonk UI"*: `check_for_updates` says what changed, release by
+release, and `upgrade_library` lists the breaking changes and visible changes to
+check, then installs the library and the server together, at one version, when
+you say yes. From a terminal, `npx @squonkstack/ui-mcp upgrade` does the same
+(`--dry-run` only shows it). Set `SQUONK_UI_NO_UPDATE_CHECK=1` to turn the check
+off.
 
 The skill, the catalog and the stories always describe the installed version,
 so updating is just updating the packages, together:

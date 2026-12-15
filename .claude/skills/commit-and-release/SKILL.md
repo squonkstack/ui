@@ -24,6 +24,7 @@ Conventional Commits drive everything:
 | `perf:` | patch version bump |
 | `chore:` `docs:` `style:` `refactor:` `test:` `build:` `ci:` | **no release** |
 | any with `!` after type/scope, OR `BREAKING CHANGE:` footer | major version bump |
+| `UPGRADE NOTE:` footer | no effect on the version; adds an "Upgrade notes" entry to the release notes |
 
 Format: `<type>(<scope>): <description>` — scope is optional but encouraged.
 
@@ -127,6 +128,8 @@ Build the message:
 3. **Write the subject** in imperative present tense, under 72 chars, no trailing period.
 
 4. **Body** (optional but encouraged for `feat`/`fix`): explain the *why*. For breaking changes, the body **must** include a `BREAKING CHANGE:` paragraph with the migration recipe.
+
+5. **Upgrade note** for a behaviour-changing commit that isn't breaking, such as a changed default look (radii, spacing, colours) or a component that now behaves differently by default: add an `UPGRADE NOTE:` footer saying what an app will notice and how to keep the old behaviour, e.g. `UPGRADE NOTE: controls are 6px round instead of pills; pass primitives={{ pillControls: true }} to keep pills.` It lands under "Upgrade notes" in the GitHub Release, and the MCP server's `upgrade_library` tool shows it to agents upgrading an app. It doesn't make a major release. Wrap it at 100 characters like the rest of the body.
 
 ### REQUIRED: invoke non-breaking-refactor first if any public-API path was touched
 

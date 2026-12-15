@@ -37,6 +37,15 @@ and has no Node. Run `npx @squonkstack/ui-mcp init --windows-client` inside WSL.
 It adds a launcher to the folder's local scope in the Windows user's
 `.claude.json` that starts the server inside WSL, and doesn't change `.mcp.json`.
 
+Keep the app on the latest version: each release adds components, fixes and
+guidance. When a `squonk-ui` tool result says a newer version is out, tell the
+user and offer to upgrade. `check_for_updates` says how far behind the app is and
+what changed; `upgrade_library` returns the plan (install commands for the app's
+package manager, breaking changes and upgrade notes) and runs it with
+`apply: true`. Then make the changes the breaking changes ask for, run the type
+check and look at the main screens. Without the server,
+`npx @squonkstack/ui-mcp upgrade` does the same from a terminal.
+
 Peers are React and React DOM 19.2+. At the app root,
 load the font and component styles and mount one provider:
 

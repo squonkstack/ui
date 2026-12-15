@@ -27,9 +27,27 @@ export const releaseRules = DEPENDENCY_COMMITS.map((rule) => ({ ...rule, release
 const isDependencyCommit = (commit) =>
   DEPENDENCY_COMMITS.some((rule) => rule.type === commit.type && (!rule.scope || rule.scope === commit.scope));
 const presetWriter = createPreset().writer;
+
+// An "UPGRADE NOTE:" footer describes a visible change that isn't breaking (a
+// new default look, say) and how to keep the old behaviour. It goes under its
+// own "Upgrade notes" heading in the release notes, which the MCP server's
+// upgrade_library tool reads back for apps that upgrade. Only the notes
+// generator knows the keyword: to the commit analyzer it stays footer text,
+// so it never makes a major release the way a BREAKING CHANGE note does.
+export const UPGRADE_NOTE = "UPGRADE NOTE";
+export const parserOpts = { noteKeywords: ["BREAKING CHANGE", "BREAKING-CHANGE", UPGRADE_NOTE] };
+const isUpgradeNote = (note) => note.title.toUpperCase().replace("-", " ").startsWith(UPGRADE_NOTE);
+
 export const writerOpts = {
-  transform: (commit, context) =>
-    presetWriter.transform(isDependencyCommit(commit) ? { ...commit, notes: [] } : commit, context),
+  transform: (commit, context) => {
+    const input = isDependencyCommit(commit) ? { ...commit, notes: [] } : commit;
+    const output = presetWriter.transform(input, context);
+    // The preset titles every note "BREAKING CHANGES"; give upgrade notes their own.
+    if (output?.notes) {
+      output.notes = output.notes.map((note, i) => (input.notes[i] && isUpgradeNote(input.notes[i]) ? { ...note, title: "Upgrade notes" } : note));
+    }
+    return output;
+  },
 };
 
 export default {
@@ -37,7 +55,7 @@ export default {
   repositoryUrl: "https://github.com/squonkstack/ui.git",
   plugins: [
     ["@semantic-release/commit-analyzer", { preset, releaseRules }],
-    ["@semantic-release/release-notes-generator", { preset, writerOpts }],
+    ["@semantic-release/release-notes-generator", { preset, parserOpts, writerOpts }],
     "@semantic-release/npm",
     // @squonkstack/ui-mcp ships with the library at the same version.
     ["@semantic-release/npm", { pkgRoot: "packages/ui-mcp" }],
