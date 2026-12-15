@@ -28,10 +28,13 @@ describe("list radii", () => {
     expect(listItemRadius({ list: "1rem", item: "6px", inset: "4px", border: "1px" })).toBe("max(6px, calc(1rem - 4px - 1px))");
   });
 
-  it("the default theme's rows are half a row round, inside a panel that fits them", () => {
+  it("the default theme's panel keeps the surface radius and its rows follow it", () => {
     const v = vars();
-    expect(v["--squonk-roles-radius-list"]).toBe("21.75px");
-    expect(v["--squonk-roles-radius-list-item"]).toBe("16.75px");
+    expect(v["--squonk-roles-radius-list"]).toBe("12px");
+    expect(v["--squonk-roles-radius-list-item"]).toBe("7px");
+    const round = vars({ borderRadiusPx: 24 });
+    expect(round["--squonk-roles-radius-list"]).toBe("21.75px");
+    expect(round["--squonk-roles-radius-list-item"]).toBe("16.75px");
   });
 
   it("a square theme has square panels and rows", () => {
@@ -43,16 +46,16 @@ describe("list radii", () => {
   it("follows the purposes it is worked out from when a theme re-points them", () => {
     const tight = vars(undefined, "light", {}, {}, { "roles.radius.surface": "8px" });
     expect(tight["--squonk-roles-radius-list"]).toBe("8px");
-    expect(tight["--squonk-roles-radius-list-item"]).toBe("6px");
+    expect(tight["--squonk-roles-radius-list-item"]).toBe("3px");
     const roomy = vars(undefined, "light", {}, {}, { "roles.space.listInset": "spacing.sm" });
-    expect(roomy["--squonk-roles-radius-list"]).toBe("24px");
-    expect(roomy["--squonk-roles-radius-list-item"]).toBe("15px");
+    expect(roomy["--squonk-roles-radius-list"]).toBe("12px");
+    expect(roomy["--squonk-roles-radius-list-item"]).toBe("3px");
   });
 
   it("re-pointing a list radius directly wins, and the rows follow the panel", () => {
     const v = vars(undefined, "light", {}, {}, { "roles.radius.list": "10px" });
     expect(v["--squonk-roles-radius-list"]).toBe("10px");
-    expect(v["--squonk-roles-radius-list-item"]).toBe("6px");
+    expect(v["--squonk-roles-radius-list-item"]).toBe("5px");
     const rows = vars(undefined, "light", {}, {}, { "roles.radius.listItem": "borders.radius.none" });
     expect(rows["--squonk-roles-radius-list-item"]).toBe("0px");
   });

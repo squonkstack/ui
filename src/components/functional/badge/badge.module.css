@@ -10,7 +10,7 @@
     line-height: 1;
     letter-spacing: normal;
     text-transform: none;
-    border-radius: var(--squonk-roles-radius-pill);
+    border-radius: var(--squonk-components-badge-radius);
     width: fit-content;
     white-space: nowrap;
   }
