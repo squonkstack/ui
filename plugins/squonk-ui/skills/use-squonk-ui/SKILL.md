@@ -302,7 +302,8 @@ Rules that keep screens consistent:
   `styles.css`), or use `useSquonkTheme()` in TypeScript, rather than hard-coding
   them, so dark mode and theme changes keep working. The root
   `SquonkThemeProvider` writes its theme onto `:root`; values changed by a nested
-  `ThemeModifier` or `ThemeStyleBlock` reach only library components.
+  `ThemeModifier` or `ThemeStyleBlock` reach only library components. A nested
+  `SquonkThemeProvider` keeps the surrounding colour mode unless it sets `mode`.
 - For your own panel of rows (a custom menu or picker), give the panel
   `var(--squonk-roles-radius-list)` and each row
   `var(--squonk-roles-radius-list-item)`, with the list's inset, row padding
