@@ -524,6 +524,7 @@
     "audit:dependencies": "node scripts/check-dependency-audit.mjs",
     "catalog:generate": "node scripts/design-catalog.mjs",
     "catalog:check": "node scripts/design-catalog.mjs --check",
+    "skill:check": "node scripts/check-skill-catalog.mjs",
     "tokens:generate": "node scripts/generate-tokens-css.mjs",
     "tokens:check": "node scripts/generate-tokens-css.mjs --check"
   },

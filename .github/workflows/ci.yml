@@ -50,6 +50,7 @@ jobs:
         run: |
           node scripts/generate-package-exports.mjs --check
           npm run catalog:check
+          npm run skill:check
           npm run tokens:check
       - name: Agent plugin catalogs stay in sync
         run: node scripts/sync-agent-plugin.mjs --check
