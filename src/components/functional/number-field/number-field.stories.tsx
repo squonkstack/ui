@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Block } from "../../layout-primitive/block/block";
 import { SquonkThemeProvider } from "@src/theme/theme-provider";
 import { VStack } from "../../layout-primitive/vstack/vstack";
 import { Presentation } from "../../style/presentation/presentation";
@@ -113,5 +114,5 @@ export const ReadOnly: Story = {
 
 export const Dark: Story = {
   args: { label: "Squonks seen", defaultValue: 3, minValue: 0, helperText: "Count each squonk once, even if it came back." },
-  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Story /></SquonkThemeProvider>],
+  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Block background="surface" padding="lg"><Story /></Block></SquonkThemeProvider>],
 };

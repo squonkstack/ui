@@ -39,27 +39,25 @@ function NavLinks({ items, label, active, onNavigate }: { items: readonly string
 function Notifications() {
   const unread = [activity(2), activity(3), activity(0)];
   return (
-    <Popover
-      placement="bottom-end"
-      title="Notifications"
-      description={`${unread.length} new since you last signed in`}
-      trigger={
-        <span className={styles.badgeAnchor}>
-          <IconButton icon={<NotificationIcon />} label={`Notifications, ${unread.length} new`} tooltip={false} />
-          <span className={styles.count} aria-hidden="true">{unread.length}</span>
-        </span>
-      }
-      footer={<Link href="#newsletters">See all activity</Link>}
-    >
-      <ul className={styles.notifications}>
-        {unread.map((item) => (
-          <li key={item.id}>
-            <Text weight="bold">{item.title}</Text>
-            <Text tone="secondary">{item.detail} · {item.when}</Text>
-          </li>
-        ))}
-      </ul>
-    </Popover>
+    <span className={styles.badgeAnchor}>
+      <Popover
+        placement="bottom-end"
+        title="Notifications"
+        description={`${unread.length} new since you last signed in`}
+        trigger={<IconButton icon={<NotificationIcon />} label={`Notifications, ${unread.length} new`} tooltip={false} />}
+        footer={<Link href="#newsletters">See all activity</Link>}
+      >
+        <ul className={styles.notifications}>
+          {unread.map((item) => (
+            <li key={item.id}>
+              <Text weight="bold">{item.title}</Text>
+              <Text tone="secondary">{item.detail} · {item.when}</Text>
+            </li>
+          ))}
+        </ul>
+      </Popover>
+      <span className={styles.count} aria-hidden="true">{unread.length}</span>
+    </span>
   );
 }
 

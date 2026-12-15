@@ -305,7 +305,7 @@ function Sessions() {
   return (
     <Motion.Swap watch={loading}>
       {loading ? (
-        <VStack gap="md" aria-busy="true" aria-label="Loading signed-in devices">
+        <VStack gap="md" role="status" aria-busy="true" aria-label="Loading signed-in devices">
           {Array.from({ length: 3 }, (_, i) => (
             <MediaObject key={i} media={<Skeleton shape="circle" width={40} height={40} />} align="center">
               <Skeleton shape="text" lines={2} />
