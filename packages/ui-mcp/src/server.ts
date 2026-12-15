@@ -4,7 +4,10 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@model
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import type { CallToolResult } from "@modelcontextprotocol/server";
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+import { promisify } from "node:util";
 import { z } from "zod";
 import { findComponents, getComponent, loadCatalog, summarise, type Catalog, type CatalogEntry } from "./catalog.ts";
 import { findGuides, getGuide, guideForUrl, guideUri, loadGuides, type Guide } from "./guides.ts";
@@ -14,6 +17,7 @@ import { Screenshots } from "./screenshot.ts";
 import { ShellBuilder } from "./shell/build.ts";
 import { closeStories, findStories, loadStories, type StoriesManifest } from "./stories.ts";
 import { exampleThemeDocument, resolveCustomTheme, starterTheme, type CustomTheme } from "./themes.ts";
+import { checkForUpdates, compareVersions, RELEASES_PAGE, upgradeNudge, upgradePlan, type Fetch, type UpdateStatus } from "./upgrade.ts";
 
 const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const STORY_URI = "ui://squonk-ui/story";
@@ -46,8 +50,21 @@ const LOOKUP_HINTS = { readOnlyHint: true, destructiveHint: false, idempotentHin
  * this handler does not.
  */
 const PREVIEW_HINTS = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+/**
+ * check_for_updates reads the npm registry and the repository's GitHub
+ * Releases, and changes nothing.
+ */
+const UPDATE_CHECK_HINTS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
+/**
+ * upgrade_library only plans unless `apply` is set. Then it runs the app's
+ * package manager to install exact versions, which changes package.json and
+ * the lockfile (reversible with the same command at the old version), and
+ * reaches the registry. Installing the same version twice changes nothing.
+ */
+const UPGRADE_HINTS = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 
 const INSTRUCTIONS = `Tools for building UI with @squonkstack/ui, the app's React component library.
+Keep the app on the latest @squonkstack/ui: each release adds components and fixes. check_for_updates says whether a newer version is out and what changed; upgrade_library plans the upgrade (commands for the app's package manager, breaking changes and upgrade notes) and, with apply, runs it. When a tool result says a newer version is out, tell the user and offer to upgrade.
 Before writing UI: find_components to see what exists, then get_component for props, guidance and pitfalls. Compose library components; don't restyle them or rebuild what exists.
 Before designing a screen, a form or anything with status, labels or overlays: find_guidance for the design system's rules (Foundations, Patterns, Forms), then get_guide to read the one that applies. Follow it.
 Not sure which component fits a job (a status, a modal or a drawer, a list or a table, a page layout)? get_guide patterns-choosing-components first: it maps each job to components, with when to use and when not to.
@@ -62,7 +79,26 @@ const failure = (value: string): CallToolResult => ({ ...text(value), isError: t
 
 type Context = { project: Project; catalog: Catalog; guides: Guide[]; stories?: StoriesManifest; shells: ShellBuilder; previews: PreviewServer; screenshots: Screenshots };
 
-export function createServer(root: string) {
+export type ServerOptions = {
+  /** Replaces fetch for the update check, in tests. */
+  fetch?: Fetch;
+  /** Replaces running the package manager, in tests. */
+  run?: (command: string, args: string[], cwd: string) => Promise<{ ok: boolean; output: string }>;
+};
+
+const execFileAsync = promisify(execFile);
+async function runCommand(command: string, args: string[], cwd: string) {
+  try {
+    const { stdout, stderr } = await execFileAsync(command, args, { cwd, shell: process.platform === "win32", maxBuffer: 16 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+    return { ok: true, output: `${stdout}${stderr}` };
+  } catch (error) {
+    const { stdout = "", stderr = "", message } = error as { stdout?: string; stderr?: string; message: string };
+    return { ok: false, output: `${stdout}${stderr}` || message };
+  }
+}
+const tail = (output: string, lines = 15) => output.trim().split("\n").slice(-lines).join("\n");
+
+export function createServer(root: string, options: ServerOptions = {}) {
   let context: Context | undefined;
   // Loaded on first use, so the server starts (and explains itself) even before
   // @squonkstack/ui is installed.
@@ -84,11 +120,32 @@ export function createServer(root: string) {
     if (stories) shells.shell().catch(() => {});
     return context;
   };
+
+  // The update check runs once a session, in the background, from the first
+  // tool call. The first lookup result after it finds a newer release carries
+  // one line saying so; check_for_updates and upgrade_library give the detail.
+  let updates: Promise<UpdateStatus> | undefined;
+  let nudged = false;
+  const updateStatus = (ctx: Context, fresh = false) => {
+    if (!updates || fresh) updates = checkForUpdates(ctx.project, options.fetch);
+    return updates;
+  };
+  const withNudge = async (result: CallToolResult, ctx: Context): Promise<CallToolResult> => {
+    if (nudged || result.isError) return result;
+    // Give the first check a moment, so even a one-call session hears about it.
+    const status = await Promise.race([updateStatus(ctx).catch(() => undefined), delay(1500, undefined, { ref: false })]);
+    if (!status) return result;
+    nudged = true;
+    const nudge = upgradeNudge(status);
+    return nudge ? { ...result, content: [...result.content, { type: "text", text: `Update available: ${nudge}` }] } : result;
+  };
   const guarded =
-    <A,>(handler: (args: A, ctx: Context) => Promise<CallToolResult> | CallToolResult) =>
+    <A,>(handler: (args: A, ctx: Context) => Promise<CallToolResult> | CallToolResult, { nudge = true } = {}) =>
     async (args: A) => {
       try {
-        return await handler(args, load());
+        const ctx = load();
+        const result = await handler(args, ctx);
+        return nudge ? await withNudge(result, ctx) : result;
       } catch (error) {
         return failure(error instanceof Error ? error.message : String(error));
       }
@@ -286,6 +343,81 @@ Returns a local URL to the same page for hosts that can't show it inline. Set sc
       if (!theme) return failure(`No example theme "${id}". Use one of: ${(stories?.exampleThemes ?? []).map((t) => t.id).join(", ")}, or omit id for the starter.`);
       return json(theme);
     }),
+  );
+
+  server.registerTool(
+    "check_for_updates",
+    {
+      title: "Check for a newer @squonkstack/ui",
+      description:
+        "Compares the app's installed @squonkstack/ui with the latest on npm. Returns both versions, how far behind the app is (major, minor or patch, and how many releases), and what changed in between from the release notes: new features, fixes, breaking changes and upgrade notes, newest first. Call it at the start of a session or when the user asks about versions, and offer the upgrade when the app is behind: new releases bring components, fixes and guidance. Reads the npm registry and GitHub; changes nothing.",
+      inputSchema: {},
+      annotations: UPDATE_CHECK_HINTS,
+    },
+    guarded(async (_args: Record<string, never>, ctx) => {
+      const status = await updateStatus(ctx, true);
+      nudged = true;
+      const summary =
+        status.state === "behind"
+          ? `${status.library} ${status.latest} is out (${status.latestDate ?? "date unknown"}); this app has ${status.installed}, a ${status.bump} upgrade${status.releasesBehind ? ` covering ${status.releasesBehind} release${status.releasesBehind === 1 ? "" : "s"}` : ""}. Call upgrade_library to see the plan, then with apply: true to upgrade.`
+          : status.state === "current"
+            ? `${status.library} ${status.installed} is the latest version.`
+            : status.state === "development"
+              ? `${status.library} ${status.installed} is a development build; there's nothing to compare it with.`
+              : `Couldn't tell whether a newer ${status.library} is out. ${status.problem ?? ""}`.trim();
+      return json({ summary, ...status, releasesPage: RELEASES_PAGE });
+    }, { nudge: false }),
+  );
+
+  server.registerTool(
+    "upgrade_library",
+    {
+      title: "Upgrade @squonkstack/ui",
+      description: `Upgrades the app's @squonkstack/ui to the latest version (or \`version\`), and @squonkstack/ui-mcp with it when the app has it, so the pair stays at one version.
+Without apply it changes nothing and returns the plan: the install commands for the app's package manager (npm, pnpm, yarn or bun), the breaking changes and upgrade notes of every release in between, and the checks to do afterwards. Show the user the plan, then call again with apply: true to run the commands (or run them yourself).
+After applying, this server reads the new catalog, guides and stories at once; work through the breaking changes and checks it returns.`,
+      inputSchema: {
+        version: z.string().optional().describe("The version to upgrade to, e.g. '2.3.0'. Absent means the latest on npm."),
+        apply: z.boolean().optional().describe("Run the install commands. Absent or false only returns the plan."),
+      },
+      annotations: UPGRADE_HINTS,
+    },
+    guarded(async ({ version, apply }: { version?: string; apply?: boolean }, ctx) => {
+      const status = await updateStatus(ctx, true);
+      nudged = true;
+      if (status.state === "development") return text(`${status.library} ${status.installed} is a development build; upgrade it from its own repository.`);
+      const target = version?.replace(/^v/, "") ?? status.latest;
+      if (!target) return failure(`Couldn't find the latest ${status.library}. ${status.problem ?? ""} Pass version to upgrade to a known release.`.trim());
+      if (compareVersions(target, status.installed) <= 0) return text(`${status.library} ${status.installed} is installed, which is already ${target === status.installed ? "that version" : `newer than ${target}`}. Nothing to do.`);
+      if (status.latest && compareVersions(target, status.latest) > 0) return failure(`${target} isn't released; the latest is ${status.latest}.`);
+      const releases = status.releases.filter((r) => compareVersions(r.version, target) <= 0);
+      const plan = upgradePlan(ctx.project, { ...status, releases }, target);
+      const report = {
+        from: status.installed,
+        to: target,
+        bump: status.bump,
+        ...plan,
+        commands: plan.commands.map((c) => c.display),
+        releases: releases.map(({ version, date, url, features, fixes }) => ({ version, date, url, features, fixes })),
+        ...(status.problem ? { problem: status.problem } : {}),
+      };
+      if (!apply) return json({ summary: `Plan to upgrade ${status.library} from ${status.installed} to ${target}. Nothing has changed yet: call again with apply: true, or run the commands in the app's root.`, ...report });
+      const run = options.run ?? runCommand;
+      const ran: { command: string; ok: boolean; output: string }[] = [];
+      for (const command of plan.commands) {
+        const result = await run(command.command, command.args, ctx.project.root);
+        ran.push({ command: command.display, ok: result.ok, output: tail(result.output) });
+        if (!result.ok) {
+          return { ...json({ summary: `${command.display} failed, so the upgrade stopped. Fix the error and call upgrade_library with apply: true again.`, ran, ...report }), isError: true };
+        }
+      }
+      // The next tool call loads the newly installed catalog, guides and stories.
+      context?.previews.close();
+      await context?.screenshots.close();
+      context = undefined;
+      updates = undefined;
+      return json({ summary: `Upgraded ${status.library} from ${status.installed} to ${target}. Now do the steps in afterwards.`, ran, ...report });
+    }, { nudge: false }),
   );
 
   // The catalog as resources too, for hosts and agents that read or attach
