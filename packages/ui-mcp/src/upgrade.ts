@@ -15,7 +15,7 @@ import { installCommand, type PackageManager } from "./init/writers.ts";
 import { LIBRARY, type Project } from "./project.ts";
 
 export const MCP_PACKAGE = "@squonkstack/ui-mcp";
-const REGISTRY_URL = `https://registry.npmjs.org/${LIBRARY.replace("/", "%2F")}`;
+const REGISTRY_URL = `https://registry.npmjs.org/${encodeURIComponent(LIBRARY)}`;
 const RELEASES_URL = "https://api.github.com/repos/squonkstack/ui/releases";
 export const RELEASES_PAGE = "https://github.com/squonkstack/ui/releases";
 const TIMEOUT_MS = 8000;

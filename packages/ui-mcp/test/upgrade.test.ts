@@ -212,9 +212,9 @@ describe("release notes cache", () => {
       };
       await checkForUpdates(loadProject(root), spy);
       await checkForUpdates(loadProject(root), spy);
-      expect(fetch.urls.filter((u) => u.includes("api.github.com"))).toHaveLength(1);
+      expect(fetch.urls.filter((u) => new URL(u).host === "api.github.com")).toHaveLength(1);
       expect(headers["https://api.github.com/repos/squonkstack/ui/releases"]?.authorization).toBe("Bearer test-token");
-      expect(headers["https://registry.npmjs.org/@squonkstack%2Fui"]?.authorization).toBeUndefined();
+      expect(headers["https://registry.npmjs.org/%40squonkstack%2Fui"]?.authorization).toBeUndefined();
     } finally {
       delete process.env.GITHUB_TOKEN;
     }
