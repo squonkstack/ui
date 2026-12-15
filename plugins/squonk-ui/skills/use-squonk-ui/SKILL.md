@@ -206,9 +206,9 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   dragging a node pulls its neighbours, and double-click or P pins a node
   (`pinnedIds` / `onPinnedChange` to hold pins). Don't add another graph
   library.
-- Not provided: DatePicker, NumberInput, Slider, FileUpload and tree views.
-  Compose an alternative from existing components or tell the user it is
-  missing. Do not invent an import.
+- Not provided: tree views, a time-only field, a colour picker, a stepper and a
+  command palette. Compose an alternative from existing components or tell the
+  user it is missing. Do not invent an import.
 - Icons come from `@squonkstack/ui/icon` as semantic names (`AddIcon`, `CloseIcon`,
   `SearchIcon`...). The set (about 230) covers actions and editing (`UndoIcon`,
   `AttachIcon`, `ExportIcon`), text formatting (`BoldIcon`, `BulletListIcon`),
@@ -259,7 +259,7 @@ The library has four kinds of component, and they divide the work:
 | Layout primitives | `HStack`, `VStack`, `Grid`, `Block`, `Container`, `Spacer`, `Divider` | Layout props: `gap`, `justify`, `align`, `padding`, `columns`, `width` |
 | Layouts | `Card`, `Split`, `Cluster`, `Section`, `SectionHeading`, `Page`, `Header`, `Sidebar`, `Footer`, `EmptyState`, `ResizablePanels` | Intent props such as `variant` and `tone` |
 | Functional primitives | `Text`, `Heading`, `Code`, `Kbd`, `Currency` | Meaning: `tone`, `weight`, `level` |
-| Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `NumberField`, `Slider`, `DatePicker`, `FileDropZone`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `Toast`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
+| Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `NumberField`, `Slider`, `DatePicker`, `FileDropZone`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `ToastProvider`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
 
 Rules that keep screens consistent:
 

@@ -51,7 +51,7 @@ agents changing the library. Agents building apps with it read
 
 Use the Node version in `.nvmrc`. Run what the change touches:
 `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run test:scripts`,
-`npm run catalog:check`, `npm run build`, and for the MCP package
+`npm run catalog:check`, `npm run skill:check`, `npm run build`, and for the MCP package
 `npm run typecheck -w @squonkstack/ui-mcp`, `npm test -w @squonkstack/ui-mcp` and
 `npm run test:e2e -w @squonkstack/ui-mcp`, and for the devtools extension
 `npm run typecheck -w @squonkstack/ui-devtools`,
