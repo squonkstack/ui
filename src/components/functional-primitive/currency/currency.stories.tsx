@@ -1,3 +1,4 @@
+import { Block } from "../../layout-primitive/block/block";
 import type { Meta, StoryObj } from "@storybook/react";
 import { SquonkThemeProvider } from "@src/theme/theme-provider";
 import { VStack } from "../../layout-primitive/vstack/vstack";
@@ -84,11 +85,13 @@ export const Empty: Story = {
 export const Dark: Story = {
   render: (args) => (
     <SquonkThemeProvider mode="dark">
-      <VStack gap="xs">
-        <Text><Currency {...args} /></Text>
-        <Text><Currency {...args} value={-192.82} accounting negativeTone="error" /></Text>
-        <Text><Currency {...args} value={31.24} tone="success" /></Text>
-      </VStack>
+      <Block background="surface" padding="lg">
+        <VStack gap="xs">
+          <Text><Currency {...args} /></Text>
+          <Text><Currency {...args} value={-192.82} accounting negativeTone="error" /></Text>
+          <Text><Currency {...args} value={31.24} tone="success" /></Text>
+        </VStack>
+      </Block>
     </SquonkThemeProvider>
   ),
 };

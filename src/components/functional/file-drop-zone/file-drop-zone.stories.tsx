@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Block } from "../../layout-primitive/block/block";
 import { SquonkThemeProvider } from "@src/theme/theme-provider";
 import { Presentation } from "../../style/presentation/presentation";
 import { FileDropZone } from "./file-drop-zone";
@@ -81,5 +82,5 @@ export const Disabled: Story = {
 
 export const Dark: Story = {
   args: { multiple: true, defaultValue: [sampleFiles.photo(), sampleFiles.notes()], accept: ["image/*", ".pdf"] },
-  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Story /></SquonkThemeProvider>],
+  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Block background="surface" padding="lg"><Story /></Block></SquonkThemeProvider>],
 };

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Block } from "../../layout-primitive/block/block";
 import { SquonkThemeProvider } from "@src/theme/theme-provider";
 import { VStack } from "../../layout-primitive/vstack/vstack";
 import { HStack } from "../../layout-primitive/hstack/hstack";
@@ -115,5 +116,5 @@ export const Dark: Story = {
       <Slider {...args} label="Price range" defaultValue={[20, 80] as const} />
     </VStack>
   ),
-  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Story /></SquonkThemeProvider>],
+  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Block background="surface" padding="lg"><Story /></Block></SquonkThemeProvider>],
 };

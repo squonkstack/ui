@@ -63,7 +63,7 @@ For a fixed-viewport image / canvas / large chart, `axis="both"` allows independ
 ## Accessibility
 
 - Renders a plain `<div>` — semantics live in the child.
-- Scrollable regions need to be focusable so keyboard users can scroll them. Add `tabIndex={0}` (and an `aria-label` describing the region) when the contained content isn't itself focusable.
+- The box is a tab stop by default (`tabIndex={0}`) and shows a focus ring, so keyboard users can scroll content that holds nothing focusable. Give it `role="region"` and an `aria-label` when the region deserves a name. Pass `tabIndex={-1}` when the content has its own focusable items and the extra stop only gets in the way.
 - A scroll region nested inside another scroll region is confusing for screen-reader users; keep page-level scroll on `Page` and use ScrollBox sparingly for genuinely separate scroll surfaces.
 
 ## Common pitfalls

@@ -8,6 +8,12 @@
   .root[data-axis="horizontal"] { overflow-x: auto; overflow-y: hidden; }
   .root[data-axis="both"] { overflow: auto; }
 
+  /* Inside the edge, so a clipping parent cannot hide it. */
+  .root:focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(-1 * var(--squonk-roles-border-focus-width));
+  }
+
   .maxHeight { max-height: var(--scroll-box-max-height); }
   .maxWidth { max-width: var(--scroll-box-max-width); }
 

@@ -441,12 +441,13 @@ In code the patterns are called **recipes** — each one is a pre-baked record o
 
 ## Testing strategy
 
-Three surfaces; each catches a different class of bug:
+Four surfaces; each catches a different class of bug:
 
 | Surface | Tool | Coverage target |
 |---|---|---|
 | **Unit** | Vitest (`*.test.ts` outside `src/components/**`) | Theme getters, util functions, pure logic |
 | **Component behavior + visual** | Playwright CT (`*.test.tsx` in `src/components/**`) | Rendered states, keyboard/focus/labels, callbacks, disabled/loading behavior, reduced motion, and visual baselines |
+| **Accessibility audit** | axe-core over the built Storybook (`npm run test:a11y`) | Every story in light and dark against WCAG 2.2 A and AA rules. Accepted findings live in `scripts/accessibility-exceptions.json`, each with a reason. An audit adds to the functional assertions above; a clean run is not a conformance claim |
 | **Browser E2E** | Not currently wired up | Full application flows and assistive-technology scenarios; CT already exercises browser keyboard behavior |
 
 CI (`.github/workflows/ci.yml`) runs the Playwright component tests in the same container image as `npm run test`. A failing test blocks the release workflow.

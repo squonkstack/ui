@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { SquonkThemeProvider } from "./theme-provider";
+import { useSquonkTheme } from "./theme-context";
 
 const render = (props: Parameters<typeof SquonkThemeProvider>[0]) => renderToStaticMarkup(createElement(SquonkThemeProvider, props));
 const gradient = "linear-gradient(180deg, #ffffff, #eef2ff)";
@@ -44,5 +45,27 @@ describe("SquonkThemeProvider global styles", () => {
     const roleBindings = { "roles.color.heading": { light: "#1d3557", dark: "#f1faee" } };
     expect(render({ roleBindings })).toContain("--squonk-roles-color-heading:#1d3557");
     expect(render({ mode: "dark", roleBindings })).toContain("--squonk-roles-color-heading:#f1faee");
+  });
+});
+
+describe("SquonkThemeProvider nested inside another", () => {
+  const Mode = () => createElement("span", null, useSquonkTheme().mode);
+  const nested = (outer: "light" | "dark", inner?: "light" | "dark") =>
+    renderToStaticMarkup(
+      createElement(SquonkThemeProvider, { mode: outer }, createElement(SquonkThemeProvider, inner ? { mode: inner } : {}, createElement(Mode))),
+    );
+
+  it("keeps the surrounding colour mode when it sets none", () => {
+    expect(nested("dark")).toContain("<span>dark</span>");
+    expect(nested("light")).toContain("<span>light</span>");
+  });
+
+  it("uses its own mode when it sets one", () => {
+    expect(nested("dark", "light")).toContain("<span>light</span>");
+    expect(nested("light", "dark")).toContain("<span>dark</span>");
+  });
+
+  it("is light at the root when it sets none", () => {
+    expect(renderToStaticMarkup(createElement(SquonkThemeProvider, {}, createElement(Mode)))).toContain("<span>light</span>");
   });
 });

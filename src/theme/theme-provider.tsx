@@ -14,7 +14,7 @@ import { SquonkThemeContext } from "./theme-context";
 import type { RoleBindingsOverride } from "./purpose";
 import { changedCssVariables, themeCssVariables } from "./theme-css-vars";
 import { motionLevelCss, type MotionLevel } from "./motion-level";
-import { ThemeMetaContext, defaultThemeMeta, type ThemeMeta } from "./theme-meta-context";
+import { ThemeMetaContext, defaultThemeMeta, useThemeMeta, type ThemeMeta } from "./theme-meta-context";
 import { applyThemeDevtoolsOverride, useThemeDevtoolsOverride, useThemeDevtoolsReport } from "./theme-devtools";
 import { AppliedCssVarsContext, RootCssVarsContext, cssVariablesFor } from "./use-theme-css-vars";
 
@@ -22,7 +22,9 @@ interface SquonkThemeProviderProps {
   children?: React.ReactNode;
   /** Optional primitive-level overrides applied over the library defaults. */
   primitives?: PrimitivesOverride;
-  /** Initial color mode for the subtree (use `<ThemeStyleBlock invertMode>` to flip later). */
+  /** Colour mode for the subtree (use `<ThemeStyleBlock invertMode>` to flip later).
+   *  Defaults to `light` at the app root. A provider nested inside another
+   *  keeps the surrounding mode unless this is set. */
   mode?: ColorMode;
   /** Redirect specific color getters to a different primitive key. */
   colorBindings?: ColorBindingsOverride;
@@ -84,7 +86,7 @@ let defaultVars: ReturnType<typeof themeCssVariables> | undefined;
 export const SquonkThemeProvider = ({
   children,
   primitives,
-  mode = "light",
+  mode: ownMode,
   colorBindings = defaultThemeMeta.colorBindings,
   addedColorPrimitives = defaultThemeMeta.addedColorPrimitives,
   roleBindings = defaultThemeMeta.roleBindings,
@@ -92,6 +94,10 @@ export const SquonkThemeProvider = ({
   motion = "system",
 }: SquonkThemeProviderProps) => {
   const isRoot = useContext(RootCssVarsContext) === null;
+  // A nested provider is a theme scope: it re-points tokens, and must not
+  // drop a dark page back to light text unless asked to.
+  const inheritedMode = useThemeMeta().mode;
+  const mode = ownMode ?? (isRoot ? "light" : inheritedMode);
   const ownPrimitives = useMemo(
     () => mergePrimitives(primitives),
     [primitives]

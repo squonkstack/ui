@@ -21,6 +21,10 @@ export type ScrollBoxProps<E extends React.ElementType = "div"> =
       maxWidth?: string;
       /** Content that may overflow and scroll. */
       children?: React.ReactNode;
+      /** The box is a tab stop by default, so the keyboard can scroll content
+       *  that holds nothing focusable. Pass `-1` when the content has its own
+       *  focusable items and the extra stop only gets in the way. */
+      tabIndex?: number;
     }
   >;
 
@@ -42,6 +46,7 @@ export function ScrollBox<E extends React.ElementType = "div">({
   maxWidth,
   className,
   style,
+  tabIndex = 0,
   ...otherProps
 }: ScrollBoxProps<E>) {
   const Component = as || "div";
@@ -56,6 +61,7 @@ export function ScrollBox<E extends React.ElementType = "div">({
       )}
       style={{ "--scroll-box-max-height": maxHeight, "--scroll-box-max-width": maxWidth, ...style }}
       data-axis={axis}
+      tabIndex={tabIndex}
       {...otherProps}
     >
       {children}

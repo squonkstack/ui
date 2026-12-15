@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Block } from "../../layout-primitive/block/block";
 import { SquonkThemeProvider } from "@src/theme/theme-provider";
 import { HStack } from "../../layout-primitive/hstack/hstack";
 import { Presentation } from "../../style/presentation/presentation";
@@ -118,5 +119,5 @@ export const Dark: Story = {
       <Calendar aria-label="Walk date" locale="en-NZ" defaultValue="2026-12-13" />
     </HStack>
   ),
-  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Story /></SquonkThemeProvider>],
+  decorators: [(Story) => <SquonkThemeProvider mode="dark"><Block background="surface" padding="lg"><Story /></Block></SquonkThemeProvider>],
 };
