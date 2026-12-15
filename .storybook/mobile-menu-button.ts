@@ -14,6 +14,8 @@ const MOBILE_QUERY = "(max-width: 599.98px)";
 
 /** The preview toolbar Storybook shows along the top of a story. */
 const TOOLBAR = '[data-testid="sb-preview-toolbar"]';
+/** Storybook's mobile navigation drawer. */
+const MENU = "#storybook-mobile-menu";
 /** The toolbar's height in Storybook 10. */
 const TOOLBAR_HEIGHT = "40px";
 
@@ -76,6 +78,48 @@ const CSS = `
     ${TOOLBAR} {
       box-sizing: border-box;
       padding-right: ${TOOLBAR_HEIGHT};
+    }
+
+    /* Storybook's navigation drawer. It is a bottom sheet 80% of the screen
+       tall over a dimmed page, which on a phone leaves a dark band above the
+       menu, and larger at Android's text scaling, which narrows the page. The
+       menu fills the screen instead, like a phone app's. */
+    ${MENU} {
+      top: 0 !important;
+      height: 100dvh !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      background: var(--sb-bg) !important;
+      overscroll-behavior: contain;
+    }
+    /* The desktop sidebar's minimum width and divider don't apply here: at
+       large text sizes the minimum is wider than the screen, which pushed the
+       search box off the edge and added a sideways scroll bar. */
+    ${MENU} .sidebar-container {
+      min-width: 0 !important;
+      max-width: 100%;
+      border-right: 0;
+      background: var(--sb-bg);
+    }
+    ${MENU} .sidebar-container > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    /* Storybook focuses its skip link when the drawer opens, so it shows as a
+       large pill. Skipping to the page from inside a modal menu does nothing
+       useful: the close button and links are right there. */
+    ${MENU} a[href="#storybook-preview-wrapper"] {
+      display: none;
+    }
+    /* The header is opaque and in the menu's colour here, and starts at the
+       very top: the frosted strip let the page's glow show through, and the
+       list's top padding left a band above it. */
+    ${MENU} #storybook-sidebar-region .sidebar-header {
+      margin-top: -16px;
+      padding-top: max(14px, env(safe-area-inset-top));
+      background: var(--sb-bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 `;
