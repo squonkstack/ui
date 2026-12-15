@@ -360,11 +360,11 @@ export const primitives = {
   fontFamilyHeading: '"Space Grotesk Variable", "Space Grotesk", "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif',
   fontFamilyCode: 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace',
   borderPx: 1,
-  borderRadiusPx: 12,
+  borderRadiusPx: 6,
   // Corner radius of every control (buttons, fields, selects, pagination).
   // Its own primitive so a theme can make controls pill-shaped (9999) or
   // square (0) without changing surfaces. Bound to `roles.radius.control`.
-  controlRadiusPx: 10,
+  controlRadiusPx: 6,
   depthOpacity: 0.18,
   // Motion personality. `transitionDurationMs` is the tempo every motion
   // duration scales from; the rest give a theme its character.
@@ -463,7 +463,7 @@ export const primitives = {
   /** Print each link's address after its text, so the page still works on paper. */
   printLinkUrls: true,
   /** Pill-shaped controls and tags: fully rounded ends whatever the radius primitives say. */
-  pillControls: true,
+  pillControls: false,
   /**
    * Ruled fields: a single line under each field instead of a box, on the
    * background behind it, with a firm underline in the accent when it has focus.
@@ -810,9 +810,9 @@ export function buildThemeFromPrimitives(
         get none() { return "0px"; },
         get sm() { return `${p.borderRadiusPx / 2}px`; },
         get base() { return `${p.borderRadiusPx}px`; },
-        get md() { return `${p.borderRadiusPx * 3.5}px`; },
+        get md() { return `${p.borderRadiusPx * 1.5}px`; },
         get lg() { return `${p.borderRadiusPx * 2}px`; },
-        get xl() { return `${p.borderRadiusPx * 5.5}px`; },
+        get xl() { return `${p.borderRadiusPx * 3}px`; },
         get full() { return "9999px"; },
       },
     },
@@ -1127,9 +1127,9 @@ export const themeBindings: Record<string, string> = {
   "borders.radius.none":   "literal 0px",
   "borders.radius.sm":     "borderRadiusPx ÷ 2",
   "borders.radius.base":   "borderRadiusPx",
-  "borders.radius.md":     "borderRadiusPx × 3.5",
+  "borders.radius.md":     "borderRadiusPx × 1.5",
   "borders.radius.lg":     "borderRadiusPx × 2",
-  "borders.radius.xl":     "borderRadiusPx × 5.5",
+  "borders.radius.xl":     "borderRadiusPx × 3",
   "borders.radius.full":   "literal 9999px",
 
   "roles.radius.control":  "controlRadiusPx",

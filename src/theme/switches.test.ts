@@ -14,8 +14,8 @@ describe("binding switches", () => {
     expect(buildTheme({ ...off, indicatorStyle: "bar" }).switchBindings).toEqual({});
   });
 
-  it("apply the default theme's pill controls, squeeze and tint indicator", () => {
-    expect(buildTheme().switchBindings).toEqual(switchBindingsFor({ pillControls: true, squeezeOnPress: true, indicatorStyle: "tint" }));
+  it("apply the default theme's squeeze and tint indicator", () => {
+    expect(buildTheme().switchBindings).toEqual(switchBindingsFor({ squeezeOnPress: true, indicatorStyle: "tint" }));
   });
 
   it("only re-point purposes that exist", () => {

@@ -31,7 +31,7 @@ describe("theme tokens derive from primitives", () => {
   });
 
   it("borders.radius.base derives from primitives.borderRadiusPx", () => {
-    expect(theme.borders.radius.base).toBe("12px");
+    expect(theme.borders.radius.base).toBe("6px");
   });
 });
 
@@ -46,13 +46,13 @@ describe("control size tokens", () => {
   });
   it("roles map purposes to the scales, and controlRadiusPx sets every control's shape", () => {
     expect(theme.roles.radius).toEqual({
-      control: "10px", surface: "24px", overlay: "24px", item: "6px", chip: "6px", list: "21.75px", listItem: "16.75px",
+      control: "6px", surface: "12px", overlay: "12px", item: "3px", chip: "3px", list: "12px", listItem: "7px",
     });
     expect(theme.roles.elevation.floating).toBe(theme.shadows.md);
     expect(theme.roles.elevation.overlay).toBe(theme.shadows.lg);
     expect(theme.roles.elevation.raised).toBe(theme.shadows.sm);
     expect(buildTheme({ controlRadiusPx: 9999 }).roles.radius.control).toBe("9999px");
-    expect(buildTheme({ controlRadiusPx: 9999 }).roles.radius.surface).toBe("24px");
+    expect(buildTheme({ controlRadiusPx: 9999 }).roles.radius.surface).toBe("12px");
   });
 });
 

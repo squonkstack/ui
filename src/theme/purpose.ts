@@ -470,6 +470,7 @@ export const componentPurposes = {
     paddingInline: r("spacing.xs", "spacing.sm", "spacing.md", "spacing.lg", "Side padding of a badge, per register."),
     fontSize: r("typography.sizes.xs", "typography.sizes.sm", "typography.sizes.base", "typography.sizes.base", "Text size of a badge, per register."),
     capsFontSize: t("roles.type.fine", "Text size of an all-caps eyebrow badge."),
+    radius: t("roles.radius.chip", "Corners of a badge: a compact label, like a tag, so it is a pill only when the theme makes chips pills."),
   },
   alert: {
     textSize: t("roles.type.small", "Text size of an alert's message."),

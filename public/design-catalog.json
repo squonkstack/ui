@@ -477,7 +477,7 @@
       "storySource": "src/components/functional/badge/badge.stories.tsx",
       "hashes": {
         "source": "4a4caebd055d8cec65a0f4052851040d13334dd8fbc78407316a59499d144594",
-        "documentation": "c0602c59eb6d341d061014ef1820a957bc774a8c573283e5f2d7ddf6aeb2357b",
+        "documentation": "b953eb8b47aebb0f53697a75421a4c4444440d8b602b059d366fb9d2df394122",
         "stories": "850a202224611a3b1fe4a09f78b7e5bc51993ee85b14ef346e508e4456c56a08"
       },
       "docsUrl": "?path=/docs/functional-badge--docs",
