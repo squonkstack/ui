@@ -6,7 +6,8 @@
     --arrow-background: var(--squonk-roles-color-inverse-surface);
     max-width: 240px;
     box-sizing: border-box;
-    padding: var(--squonk-components-tooltip-inset-block) var(--squonk-components-tooltip-inset-inline);
+    padding: var(--squonk-components-tooltip-inset-block)
+      var(--squonk-components-tooltip-inset-inline);
     font-family: var(--squonk-roles-type-font);
     font-size: var(--squonk-components-tooltip-text-size);
     font-weight: var(--squonk-roles-type-regular);
@@ -23,7 +24,10 @@
 
   /* React Aria puts the arrow box against the edge facing the trigger; the
      tip is a square centred on that edge, rotated so one corner points out. */
-  .arrow { width: 0; height: 0; }
+  .arrow {
+    width: 0;
+    height: 0;
+  }
 
   .arrowTip {
     position: absolute;
@@ -35,11 +39,28 @@
     rotate: 45deg;
   }
 
-  .arrow[data-placement="top"] .arrowTip { rotate: 225deg; }
-  .arrow[data-placement="left"] .arrowTip { rotate: 135deg; }
-  .arrow[data-placement="right"] .arrowTip { rotate: -45deg; }
+  .arrow[data-placement="top"] .arrowTip {
+    rotate: 225deg;
+  }
+  .arrow[data-placement="left"] .arrowTip {
+    rotate: 135deg;
+  }
+  .arrow[data-placement="right"] .arrowTip {
+    rotate: -45deg;
+  }
 
   @media print {
-    .content { display: none; }
+    .content {
+      display: none;
+    }
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .content {
+      border: var(--squonk-roles-border-width) solid CanvasText;
+    }
   }
 }

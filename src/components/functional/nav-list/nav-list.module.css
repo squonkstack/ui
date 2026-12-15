@@ -26,7 +26,10 @@
     gap: var(--squonk-roles-space-related);
   }
 
-  .entry { display: flex; min-inline-size: 0; }
+  .entry {
+    display: flex;
+    min-inline-size: 0;
+  }
 
   .item {
     /* At rest an item draws nothing; hover and current set these. */
@@ -58,7 +61,9 @@
       inset 0 0 0 var(--nav-ring) var(--nav-mark);
   }
 
-  .item:dir(rtl) { --nav-bar-side: -1; }
+  .item:dir(rtl) {
+    --nav-bar-side: -1;
+  }
 
   /* The fill, inset to show the marks, with concentric corners. Its padding
      shrinks by the same amounts, so the item never changes size. */
@@ -70,13 +75,36 @@
     min-inline-size: 0;
     margin-block: var(--nav-stand-off) var(--nav-off-end);
     margin-inline: var(--nav-off-start) var(--nav-stand-off);
-    padding-block:
-      max(0px, calc(var(--squonk-roles-space-list-item-inset-block) - var(--nav-stand-off)))
-      max(0px, calc(var(--squonk-roles-space-list-item-inset-block) - var(--nav-off-end)));
-    padding-inline:
-      max(0px, calc(var(--squonk-roles-space-list-item-inset-inline) - var(--nav-off-start)))
-      max(0px, calc(var(--squonk-roles-space-list-item-inset-inline) - var(--nav-stand-off)));
-    border-radius: max(0px, calc(var(--squonk-roles-indicator-radius) - var(--nav-stand-off)));
+    padding-block: max(
+        0px,
+        calc(
+          var(--squonk-roles-space-list-item-inset-block) - var(--nav-stand-off)
+        )
+      )
+      max(
+        0px,
+        calc(
+          var(--squonk-roles-space-list-item-inset-block) - var(--nav-off-end)
+        )
+      );
+    padding-inline: max(
+        0px,
+        calc(
+          var(--squonk-roles-space-list-item-inset-inline) -
+            var(--nav-off-start)
+        )
+      )
+      max(
+        0px,
+        calc(
+          var(--squonk-roles-space-list-item-inset-inline) -
+            var(--nav-stand-off)
+        )
+      );
+    border-radius: max(
+      0px,
+      calc(var(--squonk-roles-indicator-radius) - var(--nav-stand-off))
+    );
     background-color: var(--nav-fill);
   }
 
@@ -117,7 +145,8 @@
 
   .item[data-focus-visible],
   .item:not([data-rac]):focus-visible {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
@@ -135,11 +164,27 @@
     white-space: nowrap;
   }
 
-  .root[data-orientation="horizontal"] .label { flex: none; }
+  .root[data-orientation="horizontal"] .label {
+    flex: none;
+  }
 
   .end {
     flex: none;
     color: var(--squonk-roles-color-text-supporting);
     font-size: var(--squonk-roles-type-meta);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-current] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      --nav-fill: Highlight;
+      --nav-text: HighlightText;
+      --nav-mark: HighlightText;
+    }
   }
 }

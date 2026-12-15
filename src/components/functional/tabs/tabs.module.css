@@ -8,9 +8,15 @@
     color: var(--squonk-roles-color-text);
   }
 
-  .root[data-register="compact"] { --tabs-height: var(--squonk-presentation-control-height-compact); }
-  .root[data-register="large"] { --tabs-height: var(--squonk-presentation-control-height-large); }
-  .root[data-register="hero"] { --tabs-height: var(--squonk-presentation-control-height-hero); }
+  .root[data-register="compact"] {
+    --tabs-height: var(--squonk-presentation-control-height-compact);
+  }
+  .root[data-register="large"] {
+    --tabs-height: var(--squonk-presentation-control-height-large);
+  }
+  .root[data-register="hero"] {
+    --tabs-height: var(--squonk-presentation-control-height-hero);
+  }
 
   /* Scrolls sideways when the tabs don't fit, rather than wrapping. */
   .list {
@@ -42,10 +48,13 @@
   /* The line variant's rule is a shadow too, so the two go together. */
   .root[data-variant="line"] .list[data-sticky="page"] {
     box-shadow:
-      inset 0 calc(var(--squonk-roles-border-width) * -1) 0 var(--squonk-roles-color-divider),
+      inset 0 calc(var(--squonk-roles-border-width) * -1) 0
+        var(--squonk-roles-color-divider),
       0 0 0 100vmax var(--squonk-components-page-background);
   }
-  .list[data-sticky="surface"] { background-color: var(--squonk-roles-color-surface); }
+  .list[data-sticky="surface"] {
+    background-color: var(--squonk-roles-color-surface);
+  }
 
   .trigger {
     position: relative;
@@ -70,16 +79,27 @@
   }
 
   .root[data-register="large"] .trigger,
-  .root[data-register="compact"] .trigger { font-size: var(--squonk-components-tabs-font-size-compact); }
-  .root[data-register="large"] .trigger { font-size: var(--squonk-components-tabs-font-size-large); }
-  .root[data-register="hero"] .trigger { font-size: var(--squonk-components-tabs-font-size-hero); }
+  .root[data-register="compact"] .trigger {
+    font-size: var(--squonk-components-tabs-font-size-compact);
+  }
+  .root[data-register="large"] .trigger {
+    font-size: var(--squonk-components-tabs-font-size-large);
+  }
+  .root[data-register="hero"] .trigger {
+    font-size: var(--squonk-components-tabs-font-size-hero);
+  }
 
-  .trigger[data-hovered]:not([data-disabled]) { color: var(--squonk-roles-color-text); }
+  .trigger[data-hovered]:not([data-disabled]) {
+    color: var(--squonk-roles-color-text);
+  }
 
-  .trigger[data-selected] { color: var(--squonk-roles-color-text); }
+  .trigger[data-selected] {
+    color: var(--squonk-roles-color-text);
+  }
 
   .trigger[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: calc(var(--squonk-roles-border-focus-width) * -1);
     border-radius: var(--squonk-roles-radius-item);
   }
@@ -89,9 +109,13 @@
     opacity: var(--squonk-roles-state-disabled-opacity);
   }
 
-  .adornment { display: inline-flex; }
+  .adornment {
+    display: inline-flex;
+  }
 
-  .fitted .trigger { flex: 1 0 auto; }
+  .fitted .trigger {
+    flex: 1 0 auto;
+  }
 
   /* React Aria renders one indicator in the selected tab and slides it
      (translate and width) from the previous one. */
@@ -107,7 +131,8 @@
 
   /* line: a rule under the list, and a thick primary bar under the tab. */
   .root[data-variant="line"] .list {
-    box-shadow: inset 0 calc(var(--squonk-roles-border-width) * -1) 0 var(--squonk-roles-color-divider);
+    box-shadow: inset 0 calc(var(--squonk-roles-border-width) * -1) 0
+      var(--squonk-roles-color-divider);
   }
 
   .root[data-variant="line"] .indicator {
@@ -132,11 +157,17 @@
     box-shadow: var(--squonk-roles-relief-well-edge);
   }
 
-  .root[data-variant="enclosed"].fitted .list { width: 100%; }
+  .root[data-variant="enclosed"].fitted .list {
+    width: 100%;
+  }
 
   .root[data-variant="enclosed"] .trigger {
-    height: calc(var(--tabs-height) - 2 * var(--squonk-roles-space-segment-gap));
-    border-radius: calc(var(--squonk-roles-radius-control) - var(--squonk-roles-space-segment-gap));
+    height: calc(
+      var(--tabs-height) - 2 * var(--squonk-roles-space-segment-gap)
+    );
+    border-radius: calc(
+      var(--squonk-roles-radius-control) - var(--squonk-roles-space-segment-gap)
+    );
     color: var(--squonk-roles-color-on-well-supporting);
   }
 
@@ -148,14 +179,20 @@
   .root[data-variant="enclosed"] .indicator {
     top: 0;
     height: 100%;
-    border-radius: calc(var(--squonk-roles-radius-control) - var(--squonk-roles-space-segment-gap));
+    border-radius: calc(
+      var(--squonk-roles-radius-control) - var(--squonk-roles-space-segment-gap)
+    );
     background-color: var(--squonk-roles-color-surface);
     background-image: var(--squonk-roles-relief-control-fill);
     background-blend-mode: var(--squonk-roles-relief-blend);
-    box-shadow: var(--squonk-roles-relief-control-edge), var(--squonk-roles-elevation-raised);
+    box-shadow:
+      var(--squonk-roles-relief-control-edge),
+      var(--squonk-roles-elevation-raised);
   }
 
-  .content[data-inert] { display: none; }
+  .content[data-inert] {
+    display: none;
+  }
 
   .content {
     padding-top: var(--squonk-roles-space-panel-gap);
@@ -163,7 +200,23 @@
   }
 
   .content[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    /* The selected tab is told apart by colour alone elsewhere. */
+    .trigger[data-selected] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .indicator {
+      display: none;
+    }
   }
 }

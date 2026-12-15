@@ -20,7 +20,8 @@
   }
 
   .trigger[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
@@ -47,7 +48,8 @@
     flex-direction: column;
     gap: var(--squonk-roles-space-list-gap);
     background-color: var(--squonk-roles-color-surface);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-floating-border);
     border-radius: var(--squonk-roles-radius-list);
     box-shadow: var(--squonk-roles-elevation-floating);
     font-family: var(--squonk-roles-type-font);
@@ -61,7 +63,8 @@
     display: flex;
     align-items: center;
     gap: var(--squonk-roles-space-item-gap);
-    padding: var(--squonk-roles-space-list-item-inset-block) var(--squonk-roles-space-list-item-inset-inline);
+    padding: var(--squonk-roles-space-list-item-inset-block)
+      var(--squonk-roles-space-list-item-inset-inline);
     /* Concentric with the panel's corners. The line height is fixed because
        the panel's radius is limited by the height of a row. */
     border-radius: var(--squonk-roles-radius-list-item);
@@ -73,7 +76,9 @@
     color: var(--item-color);
   }
 
-  .item[data-tone="danger"] { --item-color: var(--squonk-roles-color-danger); }
+  .item[data-tone="danger"] {
+    --item-color: var(--squonk-roles-color-danger);
+  }
 
   /* Focus moves onto items, by keyboard or by following the pointer.
      Keyboard focus also draws the ring. */
@@ -88,7 +93,8 @@
   }
 
   .item[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: calc(var(--squonk-roles-border-focus-offset) * -1);
   }
 
@@ -100,7 +106,19 @@
   .separator {
     height: 0;
     border: none;
-    border-top: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+    border-top: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-divider);
     margin: var(--squonk-roles-space-list-gap) 0;
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-focused] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 }

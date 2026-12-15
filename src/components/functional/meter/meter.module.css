@@ -10,8 +10,12 @@
   }
 
   /* The fill carries severity; the label and value say it in words. */
-  .root[data-level="warning"] { --meter-fill: var(--squonk-colors-tone-warning-solid); }
-  .root[data-level="critical"] { --meter-fill: var(--squonk-colors-tone-error-solid); }
+  .root[data-level="warning"] {
+    --meter-fill: var(--squonk-colors-tone-warning-solid);
+  }
+  .root[data-level="critical"] {
+    --meter-fill: var(--squonk-colors-tone-error-solid);
+  }
 
   .labelRow {
     display: flex;
@@ -36,13 +40,35 @@
     overflow: hidden;
   }
 
-  .track[data-register="compact"] { height: 4px; }
-  .track[data-register="large"] { height: 12px; }
-  .track[data-register="hero"] { height: 16px; }
+  .track[data-register="compact"] {
+    height: 4px;
+  }
+  .track[data-register="large"] {
+    height: 12px;
+  }
+  .track[data-register="hero"] {
+    height: 16px;
+  }
 
   .fill {
     height: 100%;
     background-color: var(--meter-fill);
     border-radius: var(--squonk-roles-radius-pill);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .track {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: var(--squonk-roles-border-width) solid CanvasText;
+      box-sizing: border-box;
+    }
+    .fill {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
   }
 }
