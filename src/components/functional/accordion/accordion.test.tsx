@@ -11,7 +11,7 @@ const items = [
   { value: "change", title: "Can I change frequency?", content: <p>Yes, in settings.</p> },
 ];
 
-test("Renders divided and contained Accordions", async ({ mount, page }) => {
+test("Renders divided and contained Accordions", { tag: "@visual" }, async ({ mount, page }) => {
   const component = await mount(
     <div style={{ display: "grid", gap: 24, padding: 4, width: 480 }}>
       <Accordion items={items} defaultValue={["due"]} />

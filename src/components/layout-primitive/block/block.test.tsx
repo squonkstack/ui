@@ -7,7 +7,7 @@ import Color from "color";
 import { theme } from "../../../theme/theme";
 import { Block } from "./block";
 
-test("Default render of the Block component", async ({ mount }) => {
+test("Default render of the Block component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Block padding="md" background="surface" radius="md" bordered>
       Brand spanking new component

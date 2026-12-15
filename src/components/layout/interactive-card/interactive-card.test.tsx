@@ -25,7 +25,7 @@ for (const mode of ["light", "dark"] as const) {
 // leak through to text inside the card. The fix sets `text-decoration: none`
 // on the styled root. Pin a snapshot of the anchor variant so a stray
 // override doesn't reintroduce the underline.
-test("InteractiveCard as anchor suppresses underline", async ({ mount }) => {
+test("InteractiveCard as anchor suppresses underline", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <InteractiveCard as="a" href="#example">
       Card-shaped link

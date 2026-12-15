@@ -52,12 +52,14 @@ export default defineConfig({
       },
     },
 
-    // Behavior checks complement canonical Chromium/Linux visual baselines.
-    // Keep screenshots in the canonical project; these target engine and mobile interactions.
+    // Behaviour runs in every engine. A test that only compares a screenshot is
+    // tagged @visual and stays in the canonical Chromium/Linux project above;
+    // everything else is behaviour and runs here too, by default.
     ...(!process.env.CT_BROWSER_CHANNEL ? [
-      { name: "firefox-behavior", use: { ...devices["Desktop Firefox"] }, ignoreSnapshots: true, grep: /focus|uncontrolled|reset|disabled|dismiss|reduced|timer|queue|contrast|stable|accessible|overflow|tab|keyboard|escape|override|mode/i },
-      { name: "webkit-behavior", use: { ...devices["Desktop Safari"] }, ignoreSnapshots: true, grep: /focus|uncontrolled|reset|disabled|dismiss|reduced|timer|queue|contrast|stable|accessible|overflow|tab|keyboard|escape|override|mode/i },
-      { name: "mobile-behavior", use: { ...devices["Pixel 5"] }, ignoreSnapshots: true, grep: /focus|uncontrolled|reset|disabled|dismiss|reduced|timer|queue|contrast|stable|accessible|overflow|tab|keyboard|escape/i },
+      { name: "firefox-behavior", use: { ...devices["Desktop Firefox"] }, ignoreSnapshots: true, grepInvert: /@visual|@synthetic-clipboard/ },
+      { name: "webkit-behavior", use: { ...devices["Desktop Safari"] }, ignoreSnapshots: true, grepInvert: /@visual/ },
+      // @desktop marks a test that lays out a canvas wider than a phone.
+      { name: "mobile-behavior", use: { ...devices["Pixel 5"] }, ignoreSnapshots: true, grepInvert: /@visual|@desktop/ },
     ] : []),
   ],
 });

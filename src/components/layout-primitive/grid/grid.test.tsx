@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Grid } from "./grid";
 
-test("Default render of the Grid component", async ({ mount }) => {
+test("Default render of the Grid component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     
     <Grid>Brand spanking new component</Grid>

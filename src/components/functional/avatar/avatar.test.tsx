@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Avatar } from "./avatar";
 
-test("Default render of the Avatar component", async ({ mount }) => {
+test("Default render of the Avatar component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Avatar name="Ada Lovelace" />);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

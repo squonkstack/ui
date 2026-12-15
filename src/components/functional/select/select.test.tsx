@@ -6,7 +6,7 @@ import { settleAnimations } from "../../../../test-setup/animations";
 import { MultiInForm, MultiServerSearch, SearchableInForm } from "./select.harness";
 
 // when updating the snapshot, add .only so that you don"t update the snapshot for all tests, then run npm run test:update
-test("Renders the Select", async ({ mount }) => {
+test("Renders the Select", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Select
       label="Promote from"
@@ -254,7 +254,7 @@ test("MultiSelect disabled and read-only keep their tags without remove buttons"
   await expect(page.getByRole("button", { name: "Remove Wellington" })).toHaveCount(0);
 });
 
-test("Renders a MultiSelect with chosen tags", async ({ mount, page }) => {
+test("Renders a MultiSelect with chosen tags", { tag: "@visual" }, async ({ mount, page }) => {
   const component = await mount(<MultiInForm readOnly />);
   await settleAnimations(page);
   await expect(await component.screenshot()).toMatchSnapshot();

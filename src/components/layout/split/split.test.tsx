@@ -6,7 +6,7 @@ import { Text } from "../../functional-primitive/text/text";
 import { Button } from "../../functional/button/button";
 import { Badge } from "../../functional/badge/badge";
 
-test("Default render of the Split component", async ({ mount }) => {
+test("Default render of the Split component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Split>
       <Heading level={3}>Active sessions</Heading>
@@ -16,7 +16,7 @@ test("Default render of the Split component", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders a title with a status badge", async ({ mount }) => {
+test("Renders a title with a status badge", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Split>
       <Heading level={4}>checkout-flow</Heading>
@@ -28,7 +28,7 @@ test("Renders a title with a status badge", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders a row of plain text pushed to opposite ends", async ({
+test("Renders a row of plain text pushed to opposite ends", { tag: "@visual" }, async ({
   mount,
 }) => {
   const component = await mount(

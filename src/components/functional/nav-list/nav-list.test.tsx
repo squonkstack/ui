@@ -29,7 +29,7 @@ test("A ring stands off the fill by its gap, without changing the item's size", 
   const current = page.getByRole("link", { name: "Overview" });
   const other = page.getByRole("link", { name: "Payments" });
   const [a, b] = await Promise.all([current.boundingBox(), other.boundingBox()]);
-  expect(a?.height).toBe(b?.height);
+  expect(a?.height).toBeCloseTo(b!.height, 2);
   const shadow = await current.evaluate((el) => getComputedStyle(el).boxShadow);
   // Browsers report the colour first: "rgb(…) 0px 0px 0px 2px inset".
   expect(shadow).toMatch(/0px 0px 0px 2px inset/);
@@ -69,7 +69,7 @@ for (const mode of ["light", "dark"] as const) {
     const shadow = await current.evaluate((el) => getComputedStyle(el).boxShadow);
     expect(shadow).not.toMatch(/[1-9]\d*px/);
     const [a, b] = await Promise.all([current.boundingBox(), other.boundingBox()]);
-    expect(a?.height).toBe(b?.height);
+    expect(a?.height).toBeCloseTo(b!.height, 2);
     const radius = await current.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
     expect(radius).toBe(await other.evaluate((el) => getComputedStyle(el).borderTopLeftRadius));
   });

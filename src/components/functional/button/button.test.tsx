@@ -8,7 +8,7 @@ import { ThemeModifier } from "../../style/theme-modifier/theme-modifier";
 import { Card } from "../../layout/card/card";
 import { Text } from "../../functional-primitive/text/text";
 
-test("Renders the button", async ({ mount }) => {
+test("Renders the button", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Button primary={true}>
       Hello World

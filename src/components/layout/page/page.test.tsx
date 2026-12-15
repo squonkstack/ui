@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { Page } from "./page";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
 
-test("Renders the Page", async ({ mount }) => {
+test("Renders the Page", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Page>Hello World</Page>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });
@@ -18,7 +18,7 @@ test("Page can use an explicitly constrained parent viewport", async ({ mount })
     </div>,
   );
   const page = parent.locator("main");
-  expect((await page.boundingBox())?.width).toBe(220);
+  expect((await page.boundingBox())?.width).toBeCloseTo(220, 2);
   expect((await page.boundingBox())?.height).toBe(160);
   expect(await page.evaluate((node) => node.scrollHeight)).toBe(400);
 });

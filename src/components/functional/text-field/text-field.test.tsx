@@ -4,7 +4,7 @@ import { TextField } from "./text-field";
 import { SuggestedAddress } from "./text-field.harness";
 
 // when updating the snapshot, add .only so that you don"t update the snapshot for all tests, then run npm run test:update
-test("Renders the TextField", async ({ mount }) => {
+test("Renders the TextField", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<TextField placeholder={"placeholder"} />);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

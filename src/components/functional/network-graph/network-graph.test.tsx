@@ -223,7 +223,8 @@ test("NetworkGraph fades new nodes in, and with reduced motion draws them still"
   expect(await fades()).toHaveLength(2);
 });
 
-test("NetworkGraph zoom buttons are accessible; wheel and drag change the view and Fit to view restores it", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("NetworkGraph zoom buttons are accessible; wheel and drag change the view and Fit to view restores it", { tag: "@desktop" }, async ({ mount, page }) => {
   await mount(<GraphHarness />);
   await expect(node(page, "Waikato Chapter")).toBeVisible();
   const fitted = await view(page);
@@ -301,7 +302,8 @@ test("NetworkGraph with autoFit and settleOnChange zooms in on what a search lea
   await expect.poll(gap).toBeLessThan(400);
 });
 
-test("NetworkGraph with reduced motion moves the view at once", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("NetworkGraph with reduced motion moves the view at once", { tag: "@desktop" }, async ({ mount, page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await mount(<GraphHarness />);
   await expect(node(page, "Waikato Chapter")).toBeVisible();
@@ -310,7 +312,8 @@ test("NetworkGraph with reduced motion moves the view at once", async ({ mount, 
   expect(await scaleOf(page)).toBeCloseTo(initial * 1.4);
 });
 
-test("NetworkGraph full screen keyboard: focus moves to the way out, the page behind is inert, and focus comes back", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("NetworkGraph full screen keyboard: focus moves to the way out, the page behind is inert, and focus comes back", { tag: "@desktop" }, async ({ mount, page }) => {
   await mount(<FitHarness fullscreen />);
   await expect(node(page, "Waikato Chapter")).toBeVisible();
   await page.getByRole("button", { name: "Full screen" }).click();
@@ -328,7 +331,8 @@ test("NetworkGraph full screen keyboard: focus moves to the way out, the page be
   expect(await narrowIsInert()).toBe(false);
 });
 
-test("NetworkGraph in full screen with autoFit fits again, clear of an aside that opens on selection", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("NetworkGraph in full screen with autoFit fits again, clear of an aside that opens on selection", { tag: "@desktop" }, async ({ mount, page }) => {
   await mount(<FitHarness fullscreen />);
   await expect(node(page, "Waikato Chapter")).toBeVisible();
   await page.getByRole("button", { name: "Full screen" }).click();
@@ -400,7 +404,8 @@ test("NetworkGraph stops link animations with reduced motion", async ({ mount, p
   expect(await dot.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 });
 
-test("NetworkGraph lights the structure around the node pointed at", async ({ mount, page }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("NetworkGraph lights the structure around the node pointed at", { tag: "@desktop" }, async ({ mount, page }) => {
   await mount(<RichHarness hoverHighlight="downstream" />);
   await expect(page.locator("[data-dimmed]")).toHaveCount(0);
   await page.locator('[data-node-id="orchard"]').hover();

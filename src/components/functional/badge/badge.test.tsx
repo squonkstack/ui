@@ -6,7 +6,7 @@ import { Badge } from "./badge";
 const added = { violet: { light: "#7c3aed", dark: "#a78bfa" } };
 const inlineTone = (node: HTMLElement | SVGElement) => node.style.getPropertyValue("--tone-solid");
 
-test("Default render of the Badge component", async ({ mount }) => {
+test("Default render of the Badge component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Badge tone="primary">Beta</Badge>);
   await expect(await component.screenshot()).toMatchSnapshot();
 });
@@ -15,7 +15,7 @@ test("Default render of the Badge component", async ({ mount }) => {
 // which produced a near-ink pill in light mode. The fix keys neutral-subtle
 // off `background.subtle` + `text.secondary` so the chip recedes. Pinning a
 // snapshot here so the receding behaviour isn't silently regressed.
-test("Badge neutral subtle recedes against the page", async ({ mount }) => {
+test("Badge neutral subtle recedes against the page", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Badge tone="neutral" variant="subtle">
       Draft
@@ -27,7 +27,7 @@ test("Badge neutral subtle recedes against the page", async ({ mount }) => {
 // Regression: info-tone subtle previously rendered as a mid-saturation
 // teal-on-pale-teal pill that dipped below WCAG AA. The fix widened the
 // spread (0.5 / 0.4) to match the `Alert` component's subtle styling.
-test("Badge info subtle meets AA contrast", async ({ mount }) => {
+test("Badge info subtle meets AA contrast", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Badge tone="info" variant="subtle">
       Sync

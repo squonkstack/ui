@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { Pagination } from "./pagination";
 import { PaginationLinksHarness } from "./pagination.harness";
 
-test("Renders numbered and compact pagination", async ({ mount, page }) => {
+test("Renders numbered and compact pagination", { tag: "@visual" }, async ({ mount, page }) => {
   await page.setViewportSize({ width: 900, height: 300 });
   const component = await mount(
     <div style={{ display: "grid", gap: 16, padding: 4, width: 760 }}>

@@ -7,7 +7,7 @@ const added = { violet: { light: "#7c3aed", dark: "#a78bfa" } };
 const inlineTone = (node: HTMLElement | SVGElement) => node.style.getPropertyValue("--tone-solid");
 import { LocationIcon } from "../../functional-primitive/icon/icon";
 
-test("Renders tags in each tone and variant", async ({ mount }) => {
+test("Renders tags in each tone and variant", { tag: "@visual" }, async ({ mount }) => {
   const tones = ["neutral", "primary", "info"] as const;
   const component = await mount(
     <div style={{ display: "grid", gap: 8, padding: 4, width: "fit-content" }}>

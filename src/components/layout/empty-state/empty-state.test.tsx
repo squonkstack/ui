@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import { EmptyState } from "./empty-state";
 import { Button } from "../../functional/button/button";
 
-test("Default render of the EmptyState component", async ({ mount }) => {
+test("Default render of the EmptyState component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <EmptyState
       title="No projects yet"
@@ -14,7 +14,7 @@ test("Default render of the EmptyState component", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders without an action", async ({ mount }) => {
+test("Renders without an action", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <EmptyState
       title="All caught up"
@@ -24,7 +24,7 @@ test("Renders without an action", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders title only", async ({ mount }) => {
+test("Renders title only", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<EmptyState title="No results" />);
   await expect(await component.screenshot()).toMatchSnapshot();
 });

@@ -25,7 +25,7 @@ test("Default render of the Section component", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders the surface tone", async ({ mount }) => {
+test("Renders the surface tone", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <Section tone="surface" register="compact">
       <Text>Section content on a raised surface background.</Text>
@@ -34,7 +34,7 @@ test("Renders the surface tone", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders BleedSection edge-to-edge without the inner Container", async ({
+test("Renders BleedSection edge-to-edge without the inner Container", { tag: "@visual" }, async ({
   mount,
 }) => {
   const component = await mount(

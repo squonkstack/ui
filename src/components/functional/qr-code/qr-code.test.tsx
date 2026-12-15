@@ -2,7 +2,7 @@ import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { QrCode } from "./qr-code";
 
-test("renders default QR code", async ({ mount }) => {
+test("renders default QR code", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 200, height: 200 }}>
       <QrCode value="https://squonkstack.io" />
@@ -11,7 +11,7 @@ test("renders default QR code", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("renders QR code with label below", async ({ mount }) => {
+test("renders QR code with label below", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 200, height: 240 }}>
       <QrCode
@@ -24,7 +24,7 @@ test("renders QR code with label below", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("renders QR code with label above", async ({ mount }) => {
+test("renders QR code with label above", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 200, height: 240 }}>
       <QrCode
@@ -37,7 +37,7 @@ test("renders QR code with label above", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("renders QR code with custom colours", async ({ mount }) => {
+test("renders QR code with custom colours", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 200, height: 200 }}>
       <QrCode

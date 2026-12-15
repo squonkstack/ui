@@ -4,7 +4,7 @@ import { DropdownMenu } from "./dropdown-menu";
 import { settleAnimations } from "../../../../test-setup/animations";
 
 // when updating the snapshot, add .only so that you don"t update the snapshot for all tests, then run npm run test:update
-test("Renders the closed DropdownMenu trigger", async ({ mount }) => {
+test("Renders the closed DropdownMenu trigger", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <DropdownMenu
       trigger={<span>Account ▾</span>}

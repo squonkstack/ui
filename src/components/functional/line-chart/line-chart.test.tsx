@@ -78,7 +78,8 @@ test("LineChart shows each series' value on hover and from the keyboard", async 
   await expect(tooltip).toContainText("57,100");
 });
 
-test("LineChart's table view lists every value", async ({ mount }) => {
+// Lays out a desktop-width canvas, so it stays out of the phone project.
+test("LineChart's table view lists every value", { tag: "@desktop" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 640 }}>
       <LineChart title="Dues collected by month" data={data} xKey="month" xLabel="Month" series={series} />

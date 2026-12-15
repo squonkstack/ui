@@ -9,7 +9,7 @@ const options = [
   { value: "deposit", label: "Field-trip deposit", disabled: true },
 ];
 
-test("Renders the CheckboxGroup with a selection and an error", async ({ mount }) => {
+test("Renders the CheckboxGroup with a selection and an error", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <div style={{ width: 360, display: "grid", gap: 24, padding: 4 }}>
       <CheckboxGroup legend="Accounts" helperText="Choose all that apply." options={options} defaultValue={["dues"]} />

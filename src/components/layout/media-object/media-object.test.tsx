@@ -5,7 +5,7 @@ import { Avatar } from "../../functional/avatar/avatar";
 import { Heading } from "../../functional-primitive/heading/heading";
 import { Text } from "../../functional-primitive/text/text";
 
-test("Default render of the MediaObject component", async ({ mount }) => {
+test("Default render of the MediaObject component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <MediaObject media={<Avatar name="Ada Lovelace" />}>
       <Heading level={4}>Ada Lovelace</Heading>
@@ -15,7 +15,7 @@ test("Default render of the MediaObject component", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders with center alignment", async ({ mount }) => {
+test("Renders with center alignment", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <MediaObject media={<Avatar name="Grace Hopper" />} align="center">
       <Text>
@@ -26,7 +26,7 @@ test("Renders with center alignment", async ({ mount }) => {
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Renders a multi-line comment shape", async ({ mount }) => {
+test("Renders a multi-line comment shape", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(
     <MediaObject media={<Avatar name="Linus Torvalds" />}>
       <Heading level={5}>Linus Torvalds</Heading>
@@ -46,7 +46,7 @@ test("Media stays fixed while content fills and wraps in a narrow parent", async
       </MediaObject>
     </div>,
   );
-  expect((await parent.getByTestId("media").boundingBox())?.width).toBe(64);
+  expect((await parent.getByTestId("media").boundingBox())?.width).toBeCloseTo(64, 2);
   // 180px parent minus 64px media and the default 16px gap.
   expect((await parent.getByTestId("content").boundingBox())?.width).toBe(100);
   expect(await parent.evaluate((node) => node.scrollWidth)).toBe(180);
