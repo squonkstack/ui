@@ -99,6 +99,9 @@ test("Searchable: typing filters by label and description; Enter chooses the hig
   const input = page.getByRole("combobox", { name: "Office" });
   await input.fill("otago");
   await expect(page.getByRole("option")).toHaveText(["DunedinOtago"]);
+  // The first match is highlighted a frame after the list filters; Enter
+  // before that has nothing to choose.
+  await expect(page.getByRole("option")).toHaveAttribute("data-focused");
   await page.keyboard.press("Enter");
   await expect(input).toHaveValue("Dunedin");
   await expect(page.getByRole("listbox")).toBeHidden();

@@ -27,7 +27,12 @@ test("Titles are buttons in headings that expand their region", async ({ mount, 
   const trigger = page.getByRole("button", { name: "When are my dues due?" });
   await expect(page.getByRole("heading", { level: 2, name: "When are my dues due?" })).toBeVisible();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByText("On the 28th.")).toBeHidden();
+  // Closed content stays in the page for find-in-page: hidden="until-found"
+  // and no height. Asserted directly because Playwright's own visibility
+  // check does not see this kind of hiding in WebKit.
+  const closed = page.getByText("On the 28th.").locator("xpath=ancestor::*[@role='region']");
+  await expect(closed).toHaveAttribute("hidden", "until-found");
+  await expect(closed).toHaveCSS("height", "0px");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("region", { name: "When are my dues due?" })).toHaveText("On the 28th.");
