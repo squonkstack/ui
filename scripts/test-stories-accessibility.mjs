@@ -176,13 +176,11 @@ async function auditStory(page, origin, story, axeSource) {
         impact: item.impact,
         help: item.help,
         helpUrl: item.helpUrl,
-        nodes: item.nodes
-          .slice(0, 5)
-          .map((node) => ({
-            target: node.target.join(" "),
-            html: node.html.slice(0, 400),
-            summary: node.failureSummary,
-          })),
+        nodes: item.nodes.slice(0, 5).map((node) => ({
+          target: node.target.join(" "),
+          html: node.html.slice(0, 400),
+          summary: node.failureSummary,
+        })),
         nodeCount: item.nodes.length,
       })),
     };
@@ -305,6 +303,28 @@ async function main() {
     resolve(output, "results.json"),
     `${JSON.stringify({ summary, exceptions, results }, null, 2)}\n`
   );
+  // The docs page Foundations/Accessibility report reads this summary. A
+  // full run also places it in the built Storybook, where the page looks.
+  const { buildAccessibilityReport } =
+    await import("./accessibility-report.mjs");
+  const report = `${JSON.stringify(
+    buildAccessibilityReport(
+      { summary, exceptions, results },
+      {
+        axeVersion: createRequire(import.meta.url)("axe-core/package.json")
+          .version,
+        generatedAt: new Date().toISOString(),
+        exceptionCovers,
+      }
+    ),
+    null,
+    2
+  )}\n`;
+  await writeFile(resolve(output, "report.json"), report);
+  if (!only) {
+    await mkdir(resolve(root, "accessibility-report"), { recursive: true });
+    await writeFile(resolve(root, "accessibility-report/report.json"), report);
+  }
 
   for (const result of failedToRender)
     console.error(`${result.story} (${result.mode}): ${result.error}`);

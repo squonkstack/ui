@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { AccessibilityReport, HideSbBar } from "../../documentation-imports/index.ts";
+
+<Meta title="Foundations/Accessibility report" />
+
+<HideSbBar />
+
+# Accessibility report
+
+The result of the latest automated audit, for each component. Every story is
+loaded in light and dark mode and checked with axe against the WCAG 2.2 A and AA
+rules. The audit runs on every pull request, and a pull request cannot merge with
+a finding that is not listed here as an accepted exception.
+
+<AccessibilityReport />
+
+## How to read it
+
+- **No findings** means axe found nothing to report in any story of that
+  component, in either mode.
+- **Accepted exception** means axe reported something that was reviewed and
+  kept, with the reason shown. Each one is listed in
+  `scripts/accessibility-exceptions.json`, and the audit fails when an exception
+  is no longer needed.
+- **Open finding** means a known problem that is not yet fixed.
+
+## What it doesn't tell you
+
+This is evidence, not a certificate. Automated rules catch missing names, wrong
+roles, low contrast and small targets. They can't tell whether a label makes
+sense, whether focus lands in a useful place, or how a screen reads aloud. Those
+are covered by behaviour tests for keyboard, focus and naming in each component,
+and by the manual checks on the [Accessibility](?path=/docs/foundations-accessibility--docs)
+page. Three page-level rules (page title, language and skip link) are switched off
+because a story is a fragment, not a page; your app still has to meet them.
+
+Each component's own page lists its keyboard support and known limits under
+Accessibility.

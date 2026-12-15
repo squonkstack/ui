@@ -478,7 +478,7 @@ const preview: Preview = {
           "Get started",
           ["Introduction", "Getting started", "Working with your agent"],
           "Foundations",
-          ["Overview", "Colour", "Typography", "Space and layout", "Shape and elevation", "Motion", "Icons", "Accessibility", "Theme", "Purpose tokens", "*"],
+          ["Overview", "Colour", "Typography", "Space and layout", "Shape and elevation", "Motion", "Icons", "Accessibility", "Accessibility report", "Theme", "Purpose tokens", "*"],
           "Patterns",
           [
             "Overview",

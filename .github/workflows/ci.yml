@@ -286,6 +286,12 @@ jobs:
         run: |
           mkdir -p storybook-static/test-report
           cp -R test-results-artifact/playwright-report/. storybook-static/test-report/ 2>/dev/null || echo "No Playwright report in this run"
+      # The Foundations/Accessibility report page reads this summary of the
+      # component-tests job's axe audit.
+      - name: Accessibility report
+        run: |
+          mkdir -p storybook-static/accessibility-report
+          cp test-results-artifact/test-results/accessibility/report.json storybook-static/accessibility-report/report.json 2>/dev/null || echo "No accessibility report in this run"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
