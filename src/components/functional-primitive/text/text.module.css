@@ -8,6 +8,8 @@
     line-height: var(--squonk-roles-type-body-line-height);
     color: var(--squonk-roles-color-text);
     text-align: var(--text-align);
+    /* A Link in running text is underlined at rest (see link.module.css). */
+    --squonk-link-in-text: underline;
   }
 
   .root[data-tone="secondary"] { color: var(--squonk-roles-color-text-supporting); }

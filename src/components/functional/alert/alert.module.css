@@ -54,6 +54,8 @@
     flex-direction: column;
     gap: var(--squonk-roles-space-text-gap);
     min-width: 0;
+    /* A Link in the message is underlined at rest (see link.module.css). */
+    --squonk-link-in-text: underline;
   }
 
   .title {

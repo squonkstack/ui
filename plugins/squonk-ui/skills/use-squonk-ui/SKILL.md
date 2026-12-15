@@ -442,6 +442,10 @@ CSS of your own for these jobs; the theme's `printBackgrounds` and
 
 - Use `Button` for actions and `Link` for navigation. Give icon-only controls an
   accessible name.
+- A `Link` inside a `Text` or an `Alert` message is underlined for you, so it is
+  not told from the sentence by colour alone. In your own prose containers set
+  `underline="always"`. The library also redraws state in Windows high contrast
+  (forced colours); don't override it with fixed colours.
 - Form fields take a visible `label`; show problems with the field's `error` prop
   and, for longer forms, a summary `Alert` at the top.
 - Use `Modal` only when the user must respond before continuing. It handles focus

@@ -19,8 +19,12 @@
   .root[data-underline="hover"],
   .root[data-underline="never"] { text-decoration: none; }
   .root[data-underline="hover"]:is([data-hovered], :not([data-rac]):hover) { text-decoration: underline; }
-  /* Unset: the theme decides (the underlineLinks switch); pointing at it always underlines. */
-  .root[data-underline="theme"] { text-decoration-line: var(--squonk-roles-type-link-decoration); }
+  /* Unset: the theme decides (the underlineLinks switch); pointing at it
+     always underlines. Inside running text (Text, an Alert's message) a link
+     is underlined whatever the switch says, because colour alone must not be
+     the only thing that tells it from the words around it (WCAG 1.4.1).
+     Those components set --squonk-link-in-text for the links inside them. */
+  .root[data-underline="theme"] { text-decoration-line: var(--squonk-link-in-text, var(--squonk-roles-type-link-decoration)); }
   .root[data-underline="theme"]:is([data-hovered], :not([data-rac]):hover) { text-decoration-line: underline; }
 
   /* On paper a link can't be followed, so print its address after it (the

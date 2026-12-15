@@ -38,7 +38,7 @@ Five variants cover where a link can live. `default` is the brand-color link for
 
 ## Underline policy
 
-`underline="hover"` is the default — quiet at rest, discoverable on hover. Use `always` for body-copy links where discoverability matters (long-form articles); use `never` for header / footer links where underlines would be visual noise.
+Left unset, a link follows the theme: quiet at rest and underlined on hover, or always underlined when the theme turns `underlineLinks` on. Inside a `Text` or an `Alert` message an unset link is always underlined, so it is never told from the sentence by colour alone. Use `always` for body-copy links where discoverability matters (long-form articles); use `never` for header / footer links where underlines would be visual noise.
 
 <InlineCodeExample>
   <VStack gap="sm">
@@ -79,7 +79,7 @@ Five variants cover where a link can live. `default` is the brand-color link for
 
 - Renders a real `<a>` by default — full browser affordances (middle-click, copy URL, right-click menu).
 - `:focus-visible` outline uses `theme.colors.border.focus` so keyboard users always see the active link.
-- Color is paired with the underline policy — color alone never carries the "this is a link" signal in body copy (use `underline="always"`).
+- Color is paired with the underline policy — color alone never carries the "this is a link" signal in body copy (links inside `Text` and `Alert` are underlined for you; use `underline="always"` in your own prose containers).
 - `external` sets `rel="noopener noreferrer"` to prevent `window.opener` exploitation and keep referrer policy tight.
 
 ## Common pitfalls
