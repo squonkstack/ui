@@ -84,7 +84,11 @@ All commits are **Conventional Commits**, enforced by commitlint (the husky
 minor, `!` or a `BREAKING CHANGE:` footer → major. Header ≤72 chars, lowercase
 subject, scope from the allowlist. Dependabot's commits (`chore(deps):`,
 `chore(deps-dev):`, `ci:`) never release, even when the upstream changelog in
-their body says `BREAKING CHANGE`; `.releaserc.js` sets this.
+their body says `BREAKING CHANGE`; `.releaserc.js` sets this. A visible change that
+isn't breaking (a new default look, say) gets an `UPGRADE NOTE:` footer saying what
+apps will notice and how to keep the old behaviour: it goes under "Upgrade notes" in
+the release notes, which `@squonkstack/ui-mcp`'s `upgrade_library` tool shows agents,
+and doesn't change the version bump.
 
 Choose the type by its effect on the published package. Changes that touch only the
 documentation site, Storybook, stories, MDX, tests, scripts or CI use `docs:`,

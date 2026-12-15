@@ -544,6 +544,7 @@ The library uses Conventional Commits + semantic-release:
 - `feat:` → minor bump (new component, new optional prop, new token)
 - `fix:` → patch bump
 - `feat!:` / `fix!:` / `BREAKING CHANGE:` footer → major bump
+- `UPGRADE NOTE:` footer → no bump of its own; a visible, non-breaking change (such as a default look) listed under "Upgrade notes" in the release notes, which the MCP server's `upgrade_library` tool shows apps that upgrade
 
 Every published entry point and declaration is public API, not only `dist/index.d.ts`. Additive exports, optional props and tokens normally warrant a minor release. Removing/renaming exports or props, narrowing accepted types, changing established defaults, or raising supported runtime/dependency floors requires a major release and migration notes. A bug fix can still be a breaking change. Reviewers classify behavioural and accessibility compatibility; automated checks cannot prove it.
 
