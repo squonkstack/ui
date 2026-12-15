@@ -21,7 +21,7 @@
         {
           "path": "src/components/functional/accordion/accordion.test.tsx",
           "kind": "Playwright component",
-          "sha256": "86576f047c5402733ca1b8bb87fb07fdf005024530b9bbbe59c5709cfaaa8d94"
+          "sha256": "154e48383518c476f4b83ed594ff4c7a09e62b7edc9a9d53aeb4a304dfc24a25"
         }
       ],
       "patterns": [
@@ -240,7 +240,7 @@
         {
           "path": "src/components/functional/area-chart/area-chart.test.tsx",
           "kind": "Playwright component",
-          "sha256": "616866ad9692a3b4ab2496852d6255fa17e26181c1de201f0fe3ac8469d277ec"
+          "sha256": "34a477092595f03a9aa7355c81b392249a0d5b0fce56cf44c5ef9eb095c3614e"
         }
       ],
       "patterns": [
@@ -327,7 +327,7 @@
         {
           "path": "src/components/layout-primitive/aspect-ratio/aspect-ratio.test.tsx",
           "kind": "Playwright component",
-          "sha256": "a6a518609e3051ebca52c41b52f74288bc524daa33e6da91992c445b697bc357"
+          "sha256": "960f2ac92ba854d4690ca1e2c1873998de69da37f657f9f5eafb7417f28b10d4"
         }
       ],
       "patterns": [
@@ -401,7 +401,7 @@
         {
           "path": "src/components/functional/avatar/avatar.test.tsx",
           "kind": "Playwright component",
-          "sha256": "99ff4dfbbdaa7ee600d94e76e7a899b4b3a1b88d5d287e955ffde11a64d4f6b7"
+          "sha256": "1e918bcd0f5e3bf8b3c05ad550fe083bedbd7a0e30813884a8071c39df420631"
         }
       ],
       "patterns": [
@@ -486,7 +486,7 @@
         {
           "path": "src/components/functional/badge/badge.test.tsx",
           "kind": "Playwright component",
-          "sha256": "0ab7761485ef6e2f67577d7d479574665621e0ab33183b029804d57e5a7ef0fc"
+          "sha256": "21af5fe4e43447fa62e880511b01c9a2eec392f93030b15e1d6cfd6ae1d2b73f"
         }
       ],
       "patterns": [
@@ -680,7 +680,7 @@
         {
           "path": "src/components/layout-primitive/block/block.test.tsx",
           "kind": "Playwright component",
-          "sha256": "e1d3f464f1cea11fc3c4e076c3c7afc2f4c278fd033187c727655b2d025ddcde"
+          "sha256": "f7122dceb533e091db3ff50b87bbf4cbee20e7c7f10ccdd654f7eaf958f62110"
         }
       ],
       "patterns": [
@@ -752,7 +752,7 @@
         {
           "path": "src/components/functional/breadcrumb/breadcrumb.test.tsx",
           "kind": "Playwright component",
-          "sha256": "abbf75a2ef0b3643d284b79f79e0e2f367d6afecea70ff27020b76c4ce726cc6"
+          "sha256": "7fd2a96db9ccdde4a36e73b17f28b090ab2ff34b74838345856d3783b1c88598"
         }
       ],
       "patterns": [
@@ -833,7 +833,7 @@
         {
           "path": "src/components/functional/button/button.test.tsx",
           "kind": "Playwright component",
-          "sha256": "72dfd174ad018a749d547963375f20820aa791b64c6cb4c26123077cbf90fdc8"
+          "sha256": "65795b4c21f4f485e1974f4e0611a7eca907ec7c6dec9530b6ae98fdd111e936"
         }
       ],
       "patterns": [
@@ -1077,7 +1077,7 @@
         {
           "path": "src/components/layout-primitive/centered/centered.test.tsx",
           "kind": "Playwright component",
-          "sha256": "d3f85d1ed8f0234e06fc7b4da431cbe3005b52328a6238d6f1bcf9744e35c2c9"
+          "sha256": "a7781c7db62417a3e12e18f6543df8f57844a4033b9c2665e543df33f7e4c59b"
         }
       ],
       "patterns": [
@@ -1140,7 +1140,7 @@
         {
           "path": "src/components/functional/checkbox/checkbox.test.tsx",
           "kind": "Playwright component",
-          "sha256": "e285dd30eb8579ebe1ddedf48bd9153cf9f5a14b1bbfe2a9e162c64737e0d336"
+          "sha256": "45263b845d504252fd920d65f489e2025fe84be3a2c766424e91ac4494c708f9"
         }
       ],
       "patterns": [
@@ -1231,7 +1231,7 @@
         {
           "path": "src/components/functional/checkbox-group/checkbox-group.test.tsx",
           "kind": "Playwright component",
-          "sha256": "40d2f3542f795d20e1db405bd2c2692d069ba7694377e54bd91a32cf686a9953"
+          "sha256": "04406f56a5dea0c9c03bed6d69ff9fb0f6173840f7815bb2e0e5dca4ae66f88c"
         }
       ],
       "patterns": [
@@ -1331,7 +1331,7 @@
         {
           "path": "src/components/layout/cluster/cluster.test.tsx",
           "kind": "Playwright component",
-          "sha256": "c6a5a2421de5968e90414c0aeb94c1e2c68ad1a1beda862a2e124711b49b2029"
+          "sha256": "d76e483f8e9cf478ac09b72cb53b3cf87a5a23cd3c6c644803ed32c64fcae6a8"
         }
       ],
       "patterns": [
@@ -1403,7 +1403,7 @@
         {
           "path": "src/components/functional-primitive/code/code.test.tsx",
           "kind": "Playwright component",
-          "sha256": "ff0621a7efea589837b2d8680055eb921b6347f2c4e29b7c7b4dced4582dbb7d"
+          "sha256": "9f6515f1ec3145424a55e9eecfaea1a773d6c536c752db4fbb4cf4cea316ae6b"
         }
       ],
       "patterns": [
@@ -1464,7 +1464,7 @@
         {
           "path": "src/components/layout-primitive/container/container.test.tsx",
           "kind": "Playwright component",
-          "sha256": "919dfc771003c089dcb432b06bd9acc740518d8a649b181322bc0679fe92fce7"
+          "sha256": "686390b17e3b8029d6f2248e383b7258ac1a541263c11662b975575588304185"
         }
       ],
       "patterns": [
@@ -1655,7 +1655,7 @@
         {
           "path": "src/components/functional/currency-field/currency-field.test.tsx",
           "kind": "Playwright component",
-          "sha256": "1a5849bcb0ac31614117aef59392f775a7982843043ae33e3fe434602e3b0129"
+          "sha256": "be3a1b135170a7f29cd819466ec6f8d554b0ffb8265cab6c705043c608a9ca97"
         }
       ],
       "patterns": [
@@ -1907,7 +1907,7 @@
         {
           "path": "src/components/layout-primitive/divider/divider.test.tsx",
           "kind": "Playwright component",
-          "sha256": "6c0fbe970a45a07e17d377bad059d9dc6ec9ff95f9f3a95550b7323e261b7068"
+          "sha256": "44cedcd1981dffb61503e5d85e4f392d26e3323a0bd51d10ca7217a8a8bce2eb"
         }
       ],
       "patterns": [
@@ -2061,7 +2061,7 @@
         {
           "path": "src/components/functional/drawer/drawer.test.tsx",
           "kind": "Playwright component",
-          "sha256": "e233d2b11ec66eeb59d58c70147a4bd90b351c9e59d1a033e269ddb3b4a67a49"
+          "sha256": "65bf5538006ed635ff965f65ed1950c8d85da088ed534addbddba3af9a0eb09f"
         }
       ],
       "patterns": [
@@ -2145,7 +2145,7 @@
         {
           "path": "src/components/functional/dropdown-menu/dropdown-menu.test.tsx",
           "kind": "Playwright component",
-          "sha256": "39e7cc274bfede5bfe3b37fa6f083de1074d2b0b569a0a9b5a2338df4cda6d99"
+          "sha256": "2dab8e904cad68b1fcf7bbd7b8e656f2536242ff14e3e1fa99ae6be367ef2aa2"
         }
       ],
       "patterns": [
@@ -2234,7 +2234,7 @@
         {
           "path": "src/components/layout/empty-state/empty-state.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9afba01433106a79848fb8aacdcfc0fae5d539ae9a90fc588054141f0c2c8a75"
+          "sha256": "a0167eed835fb8081ff4497b2c00c360a91a8aaf6bb5241a320d42b50ab6893a"
         }
       ],
       "patterns": [
@@ -2316,7 +2316,7 @@
         {
           "path": "src/components/functional/fieldset/fieldset.test.tsx",
           "kind": "Playwright component",
-          "sha256": "57b3042e376ed75f6a204fd009e854b41f44230be8d2d688a0dcb3f5d1f43a87"
+          "sha256": "28cd30e086c0871f3a8213bbc4458a9bd1c678b375feef20b5ddf89330747a9c"
         }
       ],
       "patterns": [
@@ -2488,7 +2488,7 @@
         {
           "path": "src/components/layout/footer/footer.test.tsx",
           "kind": "Playwright component",
-          "sha256": "1a3dc2c5bbaccbbd78ec4319b7a400053003f51ea9f267e550fa5fe1aa851d4f"
+          "sha256": "2cc003cfd093432cd9f6d0b8a0cadd6a802637534cb26f95da2ffb87ec8db34b"
         }
       ],
       "patterns": [
@@ -2617,7 +2617,7 @@
         {
           "path": "src/components/layout-primitive/grid/grid.test.tsx",
           "kind": "Playwright component",
-          "sha256": "a9a2d74e4e649aa0aa7755078f3c189dbfc5e9c732888b316704cbf0ef836581"
+          "sha256": "4f2c17fb86f8642537b8b31cfd1799d651f8be47657e50e927f83bb4408ed39f"
         }
       ],
       "patterns": [
@@ -2790,7 +2790,7 @@
         {
           "path": "src/components/functional-primitive/heading/heading.test.tsx",
           "kind": "Playwright component",
-          "sha256": "be8c1f91543d91e0e446aa257bca7f1e2f6e0e3bd903ce45eba73dcd85801041"
+          "sha256": "75da0a0582e0f171e5b2826501fbd65aad6fa6aa45ef7f6e48cb3c04174c4b34"
         }
       ],
       "patterns": [
@@ -2870,7 +2870,7 @@
         {
           "path": "src/components/layout-primitive/hstack/hstack.test.tsx",
           "kind": "Playwright component",
-          "sha256": "52eb0466710799f2189e0513872f1216fab32fa955797295b0f020efce9343f5"
+          "sha256": "30073f59f42551327f24a7929e8c4b92a149c7ceb060fdf6751a2cdc16fc0968"
         }
       ],
       "patterns": [
@@ -2940,7 +2940,7 @@
         {
           "path": "src/components/functional-primitive/icon/icon.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9de8ccb2e7c5090041e4dde49acb19b696e7baf8da6eb555ceb870a9cc942640"
+          "sha256": "fd7ae78fce1180903f7828d98dcc657b4bd9f1a35210758fdd0e5a6693f36bbc"
         }
       ],
       "patterns": [
@@ -3252,7 +3252,7 @@
         {
           "path": "src/components/functional/icon-button/icon-button.test.tsx",
           "kind": "Playwright component",
-          "sha256": "0232a573521d6eb9536a47fbe1dd58ba2ac5a8291e393b2c918828704204124d"
+          "sha256": "d960bc2f0efdd9123027218e3e8c4281a471e31a6626f1b08a912510ed70fd2d"
         }
       ],
       "patterns": [
@@ -3568,7 +3568,7 @@
         {
           "path": "src/components/layout-primitive/inline/inline.test.tsx",
           "kind": "Playwright component",
-          "sha256": "3ff997d7f5b3c2bf2a07cc9787e835ab419abe0b3b18043dec643225501be4a3"
+          "sha256": "364588628af20af80e81134cc7c1059dabcf85f3605a1bd7d3c650fbdbf13309"
         }
       ],
       "patterns": [
@@ -3628,7 +3628,7 @@
         {
           "path": "src/components/layout/interactive-card/interactive-card.test.tsx",
           "kind": "Playwright component",
-          "sha256": "569573df79440d2a695e1226e315d802f82a8f21bda24f154d6ecbd65945d8b4"
+          "sha256": "4c4cb4f3bbbc5a075416fb966b7071ebe0c04a8a5bf587f3cca6daa76e5ca8e2"
         }
       ],
       "patterns": [
@@ -3706,7 +3706,7 @@
         {
           "path": "src/components/functional-primitive/kbd/kbd.test.tsx",
           "kind": "Playwright component",
-          "sha256": "a22582362d31cfe834c62d7292379f5ca130b7f44f38d303cd4c9b7f7af139dd"
+          "sha256": "d8e4216dfa9256a69797bbcee636a4eed7c7cba12e077c46201853da07b7f6b1"
         }
       ],
       "patterns": [
@@ -3771,7 +3771,7 @@
         {
           "path": "src/components/functional/line-chart/line-chart.test.tsx",
           "kind": "Playwright component",
-          "sha256": "e80629858599d41b5b12a5324fa9fc5f9b08b80bd308ab7eafd22a9d15193172"
+          "sha256": "025f5bbbcc1075c5a734df121b1b626a4620a2a2d5d7ac95820e3fcf06430591"
         }
       ],
       "patterns": [
@@ -3870,7 +3870,7 @@
         {
           "path": "src/components/functional/link/link.test.tsx",
           "kind": "Playwright component",
-          "sha256": "e3d2ecd9e28bc8561ae487b6b32453fe791b853aee389c5e69b70a8723faaecb"
+          "sha256": "b852d6dc093997c5080622d98ebdc0765f07d3973a5d6cd3c75c6a040ef3f1d4"
         }
       ],
       "patterns": [
@@ -3960,7 +3960,7 @@
         {
           "path": "src/components/layout/media-object/media-object.test.tsx",
           "kind": "Playwright component",
-          "sha256": "29911ba21483e93edfd88e97d501570265560b5d692d8ba2966213c6b2243b27"
+          "sha256": "b3ae5af1a780b63c22cc891b696cf3fef9deae59fe22509bbf1499dc13fd53ee"
         }
       ],
       "patterns": [
@@ -4349,7 +4349,7 @@
         {
           "path": "src/components/functional/nav-list/nav-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "20909bf48b86ba213bf7ddd2d135b650d22d9618141de219ecb133723a96068a"
+          "sha256": "7d9a41c8419016b0a20e5025609648eb7e5c7df196c4e1d859948c6fe2fa0f78"
         }
       ],
       "patterns": [
@@ -4450,7 +4450,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",
           "kind": "Playwright component",
-          "sha256": "00b8d3a00e61124de44d4eb8067da25a31c88f29971bde48f885f3f3d571f154"
+          "sha256": "52eef85bb223fb7cab3cd624e645c77bd20eff77f4e387604a8304674e852345"
         }
       ],
       "patterns": [
@@ -4763,7 +4763,7 @@
         {
           "path": "src/components/layout/page/page.test.tsx",
           "kind": "Playwright component",
-          "sha256": "527b38d17f973dc7c3d69ae3ee323cd6a2435e35e719b549537380c9906bb731"
+          "sha256": "47069997207dc5a66af81b1fa39f97105a7aadbb88417948aaf8482d0e5e6493"
         }
       ],
       "patterns": [
@@ -4833,7 +4833,7 @@
         {
           "path": "src/components/functional/pagination/pagination.test.tsx",
           "kind": "Playwright component",
-          "sha256": "48447c655d8f88dd5df46ccdbbd9bf10fd931d588a71470649c8c9599141a9ed"
+          "sha256": "44febe779383ba288ee0763da4a6797debc2a632fd06cc03caa12453804a1da4"
         }
       ],
       "patterns": [
@@ -5085,7 +5085,7 @@
         {
           "path": "src/components/style/printable/printable.test.tsx",
           "kind": "Playwright component",
-          "sha256": "985c04eb95fb2fc8bfcdde31a3466d4d098a3cad9c15c74e7d27c4fc54a1198d"
+          "sha256": "4a114687def11baeeb6b06c75e23994cda8838d8dd51569abf298c29800ee7cb"
         }
       ],
       "patterns": [
@@ -5152,7 +5152,7 @@
         {
           "path": "src/components/functional/progress-bar/progress-bar.test.tsx",
           "kind": "Playwright component",
-          "sha256": "94896927f3d3cc58ffd00f60153763b11a54698917f827997cd403f0c243584f"
+          "sha256": "5c5a51a480e1acd467e2806119da99eea319f7590759aa6274e45c74700f2d05"
         }
       ],
       "patterns": [
@@ -5242,7 +5242,7 @@
         {
           "path": "src/components/functional/qr-code/qr-code.test.tsx",
           "kind": "Playwright component",
-          "sha256": "876709153fa9cd60409594950aec0a547fc08fd59d090b66650fb50a5eff45ae"
+          "sha256": "3641d1da5c311a19b00e0fd7ceba0884294ad0905eaff7f49c751f15af96854a"
         }
       ],
       "patterns": [
@@ -5338,7 +5338,7 @@
         {
           "path": "src/components/functional/radio/radio.test.tsx",
           "kind": "Playwright component",
-          "sha256": "12d7175c68e7de71d1d0c69aa239e9842c1c295732e7087077e7f3fc26c9e6bb"
+          "sha256": "40f0bcca9abe970dc3af209cfa5dcc90edcc1fbe14b02e4f207552d16dcdd96e"
         }
       ],
       "patterns": [
@@ -5483,7 +5483,7 @@
         {
           "path": "src/components/layout/resizable-panels/resizable-panels.test.tsx",
           "kind": "Playwright component",
-          "sha256": "4616a9307250a02495ff99a2837af9efb40d92dc11804e57d91eea1f65ad9c68"
+          "sha256": "6fd005b73b50d492c09c8801ed27ab08dd6d198bdb2166f63ecdd49906f744c0"
         }
       ],
       "patterns": [
@@ -5593,7 +5593,7 @@
         {
           "path": "src/components/functional/scatter-chart/scatter-chart.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2ba0c1fd281def4b2d2ed4d46674549b4eceaa806c6b6e2c11f4806554b9b1c2"
+          "sha256": "222f1e2f45ef021a5e5c5198662eca1da72afe9aed614a49b9f146ff3b93f185"
         }
       ],
       "patterns": [
@@ -5672,7 +5672,7 @@
         {
           "path": "src/components/layout-primitive/scroll-box/scroll-box.test.tsx",
           "kind": "Playwright component",
-          "sha256": "43b9828ff05fe146e7603d82eaedd0501df72dae5b28ebb320f9edabc38b1445"
+          "sha256": "6befc24f3a6fec6587160a1e67da542f59784e5eb986d1627b7af1c8463e5232"
         }
       ],
       "patterns": [
@@ -5741,7 +5741,7 @@
         {
           "path": "src/components/layout/section/section.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2835277317ba6990070fe64dcb0481e9ebea941321cf15e1e555d3d3bdf37cbc"
+          "sha256": "0e2fb989bb7676c504ec4a4f542784ddab8e28974a87e5cb406c7dad38582486"
         }
       ],
       "patterns": [
@@ -5830,7 +5830,7 @@
         {
           "path": "src/components/layout/section-heading/section-heading.test.tsx",
           "kind": "Playwright component",
-          "sha256": "8adc2e3e4a983fc2610e2b1b60e2185fe6602a0fe0eccb0caedd07ebbb8abe3b"
+          "sha256": "686115f5ebace2b538d71b2db8e97f362ec95b3d24d7c691b789882c202de457"
         }
       ],
       "patterns": [
@@ -5910,7 +5910,7 @@
         {
           "path": "src/components/functional/select/select.test.tsx",
           "kind": "Playwright component",
-          "sha256": "44c4afcaff600f5ec551288f1c9d73fa5563396330543d2fa8b6808a82aaffa2"
+          "sha256": "a78e19eeaa96186ca4cbad42a2a5c54d6354c5537185f4e3f4329a714c5d3036"
         }
       ],
       "patterns": [
@@ -6068,7 +6068,7 @@
         {
           "path": "src/components/layout/sidebar/sidebar.test.tsx",
           "kind": "Playwright component",
-          "sha256": "3497c873943504a3610c468d36a77e4f8f7efa6cf0256deea7fb346fb0cc271f"
+          "sha256": "23ffee94d17dfb320d0d74c0a0023cef1ed23dc4a7fe4d1c343b43ac14acd308"
         }
       ],
       "patterns": [
@@ -6140,7 +6140,7 @@
         {
           "path": "src/components/functional/skeleton/skeleton.test.tsx",
           "kind": "Playwright component",
-          "sha256": "428678d6b31ccee9b87fdd316f9bdb4cf3e189b9d707cb073d149c4e5d988ff2"
+          "sha256": "be7a72f352e0022bb71f308812b8425d516c56073b4812ab39e50273d9ca7634"
         }
       ],
       "patterns": [
@@ -6323,7 +6323,7 @@
         {
           "path": "src/components/layout-primitive/spacer/spacer.test.tsx",
           "kind": "Playwright component",
-          "sha256": "4bc1693cb394dd054b96f3117e6eff962b57219d38410d4e4c9d27e77cfa2da6"
+          "sha256": "b5dafa7c5d27a2d818112674abc2e9cd45d90dba713a9a568e8cabf78fa3b16e"
         }
       ],
       "patterns": [
@@ -6383,7 +6383,7 @@
         {
           "path": "src/components/functional/sparkline/sparkline.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9bff4208114793e01ceae87f6fe318993d8676d6720e0b9289fef0f689194d4b"
+          "sha256": "c7af8c40d53e5c31bfc74e20bce9273fb92dcb8a0d72ec30626102e967428f89"
         }
       ],
       "patterns": [
@@ -6466,7 +6466,7 @@
         {
           "path": "src/components/functional/spinner/spinner.test.tsx",
           "kind": "Playwright component",
-          "sha256": "3d3c2be2a02d2850cc66d04be106d06d237653dce1be9ceec1ff31da53d53a47"
+          "sha256": "9541bf792a8f2b3c4aacea1413a9bc2a83e4cd0acf569ba573737f4f55307d10"
         }
       ],
       "patterns": [
@@ -6540,7 +6540,7 @@
         {
           "path": "src/components/layout/split/split.test.tsx",
           "kind": "Playwright component",
-          "sha256": "5f7373c0a112f50bf8711d9b54830faeb64e6bc141d61a03a1c694b1bf8d9a76"
+          "sha256": "267531ff174928fd55dec62fda4159c5d618267a7379a856c771015c4b097ef2"
         }
       ],
       "patterns": [
@@ -6712,7 +6712,7 @@
         {
           "path": "src/components/functional/switch/switch.test.tsx",
           "kind": "Playwright component",
-          "sha256": "804d792adf3ebb1d348b83b01b556d92cdcc460ce846b8c7cd44f6f72ed8c61a"
+          "sha256": "4d873adc0da8ebb7e5467f249eeababfa0d39bc40b75002b9e5bf83c74ac8241"
         }
       ],
       "patterns": [
@@ -6798,7 +6798,7 @@
         {
           "path": "src/components/functional/table/table.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9522bd2fd3808493a2057a8e654ea4805880bfa76a7d1a6d5959651331828fd0"
+          "sha256": "3737d911a49e49dde3fc2c1b2b301c561eadb5958b08c447a9dcb7c3b67e9eb6"
         }
       ],
       "patterns": [
@@ -7022,7 +7022,7 @@
         {
           "path": "src/components/functional/tag/tag.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2dcbc64dea541ae0c827bdf6a97728e7fa448566f6aac474f1ea77e3af0efcff"
+          "sha256": "11acec17ca4aefebe6d0092623148b0f70ed9abf6462a28ef9ca806d917f22bb"
         }
       ],
       "patterns": [
@@ -7225,7 +7225,7 @@
         {
           "path": "src/components/functional/text-field/text-field.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2ac6ac6314e8eb4d46b534c436f7a7e327c55c235f4c0ca63e842e2f07436a77"
+          "sha256": "8c55e8dccc6ee24c92e9756ecafde2619a350fb0d02307f9d8851e945c55bd3d"
         }
       ],
       "patterns": [
@@ -7340,7 +7340,7 @@
         {
           "path": "src/components/functional/textarea/textarea.test.tsx",
           "kind": "Playwright component",
-          "sha256": "17b115576d33bc16ac5b93a1c58a45683e1ba107f00d8001187925aba6a61c90"
+          "sha256": "56f5812af6b93a03f2572515b88fcbc50ad55182b1ca437312b0b37ff959c32a"
         }
       ],
       "patterns": [
@@ -7744,7 +7744,7 @@
         {
           "path": "src/components/layout-primitive/vstack/vstack.test.tsx",
           "kind": "Playwright component",
-          "sha256": "96f6537dfbbd6f0354ab9a6de46b6e4287b4ce343af9c477682cc3f7a2d26cf5"
+          "sha256": "4f4611fe9a0569ae3f7e0751057f1188bac65f866e8e33e3f35e1ffbc125eef1"
         }
       ],
       "patterns": [
@@ -8044,7 +8044,7 @@
         {
           "path": "src/demos/member-sign-in.test.tsx",
           "kind": "Playwright component",
-          "sha256": "1c4f767f381ae5a73f23938be2edf9ebcec17493c51c91789c54aa367b7093c7"
+          "sha256": "3f4cf1a8304ebc0eb90231e52a72844970a768335956cddc08ecc3384ca36b49"
         }
       ],
       "patterns": [
