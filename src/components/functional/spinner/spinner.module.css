@@ -9,12 +9,26 @@
     vertical-align: middle;
   }
 
-  .ring[data-register="compact"] { --spinner-size: 16px; --spinner-stroke: 2px; }
-  .ring[data-register="default"] { --spinner-size: 24px; --spinner-stroke: 3px; }
-  .ring[data-register="large"] { --spinner-size: 32px; --spinner-stroke: 3px; }
-  .ring[data-register="hero"] { --spinner-size: 48px; --spinner-stroke: 4px; }
+  .ring[data-register="compact"] {
+    --spinner-size: 16px;
+    --spinner-stroke: 2px;
+  }
+  .ring[data-register="default"] {
+    --spinner-size: 24px;
+    --spinner-stroke: 3px;
+  }
+  .ring[data-register="large"] {
+    --spinner-size: 32px;
+    --spinner-stroke: 3px;
+  }
+  .ring[data-register="hero"] {
+    --spinner-size: 48px;
+    --spinner-stroke: 4px;
+  }
 
-  .ring[data-tone="neutral"] { border-top-color: var(--squonk-roles-color-text-supporting); }
+  .ring[data-tone="neutral"] {
+    border-top-color: var(--squonk-roles-color-text-supporting);
+  }
   .ring[data-tone="inverse"] {
     border-color: rgba(255, 255, 255, 0.25);
     border-top-color: var(--squonk-components-spinner-inverse-arc);
@@ -30,5 +44,18 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    /* Both border colours are forced to one, which hides the moving arc. */
+    .ring,
+    .ring[data-tone] {
+      forced-color-adjust: none;
+      border-color: GrayText;
+      border-top-color: Highlight;
+    }
   }
 }

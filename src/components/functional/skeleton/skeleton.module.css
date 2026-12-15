@@ -17,13 +17,28 @@
     background-repeat: no-repeat;
   }
 
-  .block[data-shape="text"] { border-radius: var(--squonk-components-skeleton-text-radius); }
-  .block[data-shape="circle"] { border-radius: 50%; }
+  .block[data-shape="text"] {
+    border-radius: var(--squonk-components-skeleton-text-radius);
+  }
+  .block[data-shape="circle"] {
+    border-radius: 50%;
+  }
 
   .lines {
     display: flex;
     flex-direction: column;
     gap: var(--squonk-components-skeleton-line-gap);
     width: var(--skeleton-width);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    /* A placeholder with no fill would vanish. */
+    .block {
+      border: var(--squonk-roles-border-width) dashed GrayText;
+      box-sizing: border-box;
+    }
   }
 }

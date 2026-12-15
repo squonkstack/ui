@@ -1,6 +1,9 @@
 @layer dt.components {
   .root {
-    --combobox-actions: calc(var(--squonk-components-select-actions-inset) + 2 * var(--squonk-presentation-control-height-compact));
+    --combobox-actions: calc(
+      var(--squonk-components-select-actions-inset) + 2 *
+        var(--squonk-presentation-control-height-compact)
+    );
     display: inline-flex;
     flex-direction: column;
     gap: var(--squonk-roles-space-field-gap);
@@ -9,7 +12,9 @@
     color: var(--squonk-roles-color-text);
   }
 
-  .fit { width: fit-content; }
+  .fit {
+    width: fit-content;
+  }
 
   .label {
     font-size: var(--squonk-roles-type-label);
@@ -29,17 +34,20 @@
     width: 100%;
     box-sizing: border-box;
     height: var(--squonk-presentation-control-height-default);
-    padding: 0 var(--combobox-actions) 0 var(--squonk-roles-control-padding-inline-default);
+    padding: 0 var(--combobox-actions) 0
+      var(--squonk-roles-control-padding-inline-default);
     font-size: var(--squonk-roles-control-font-size-default);
     font-family: var(--squonk-roles-type-font);
     line-height: var(--squonk-roles-type-tight-line-height);
     color: var(--squonk-roles-color-field-text);
     background-color: var(--squonk-roles-color-field-background);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-field-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-field-border);
     border-width: var(--squonk-roles-control-field-border);
     background-image: var(--squonk-roles-relief-well-fill);
     background-blend-mode: var(--squonk-roles-relief-blend);
-    box-shadow: var(--squonk-roles-relief-well-edge), var(--squonk-roles-elevation-field);
+    box-shadow:
+      var(--squonk-roles-relief-well-edge), var(--squonk-roles-elevation-field);
     border-radius: var(--squonk-roles-radius-control);
     outline: none;
   }
@@ -59,17 +67,28 @@
     font-size: var(--squonk-roles-control-font-size-hero);
   }
 
-  .input::placeholder { color: var(--squonk-roles-color-placeholder); }
+  .input::placeholder {
+    color: var(--squonk-roles-color-placeholder);
+  }
 
-  .input:hover:not(:disabled) { border-color: var(--squonk-roles-color-field-border-hover); }
+  .input:hover:not(:disabled) {
+    border-color: var(--squonk-roles-color-field-border-hover);
+  }
 
   /* Focus: accent border plus the theme's field halo (by default, 2px of the accent at 20%). */
   .input[data-focus-visible],
   .root[data-open] .input {
     border-color: var(--field-accent);
     box-shadow:
-      0 0 0 var(--squonk-roles-interaction-field-focus-halo) color-mix(in srgb, var(--field-accent) var(--squonk-roles-interaction-field-focus-strength), transparent),
-      inset 0 var(--squonk-roles-interaction-field-focus-underline) 0 var(--field-accent),
+      0 0 0 var(--squonk-roles-interaction-field-focus-halo)
+        color-mix(
+          in srgb,
+          var(--field-accent)
+            var(--squonk-roles-interaction-field-focus-strength),
+          transparent
+        ),
+      inset 0 var(--squonk-roles-interaction-field-focus-underline) 0
+        var(--field-accent),
       var(--squonk-roles-relief-well-edge),
       var(--squonk-roles-elevation-field);
   }
@@ -105,7 +124,13 @@
     padding: 0;
     border: none;
     /* Concentric with the field's end: round inside a round field. */
-    border-radius: max(var(--squonk-roles-radius-item), calc(var(--squonk-roles-radius-control) - var(--squonk-components-select-actions-inset)));
+    border-radius: max(
+      var(--squonk-roles-radius-item),
+      calc(
+        var(--squonk-roles-radius-control) -
+          var(--squonk-components-select-actions-inset)
+      )
+    );
     background: transparent;
     color: var(--squonk-roles-color-field-icon);
     cursor: pointer;
@@ -117,11 +142,14 @@
   }
 
   .action[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: 0;
   }
 
-  .action:disabled { cursor: not-allowed; }
+  .action:disabled {
+    cursor: not-allowed;
+  }
 
   .content {
     min-width: var(--trigger-width);
@@ -132,7 +160,8 @@
     flex-direction: column;
     gap: var(--squonk-roles-space-list-gap);
     background-color: var(--squonk-roles-color-surface);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-floating-border);
     border-radius: var(--squonk-roles-radius-list);
     box-shadow: var(--squonk-roles-elevation-floating);
     z-index: calc(var(--squonk-roles-layer-menu) + var(--layer-index, 0));
@@ -153,7 +182,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--squonk-roles-space-item-gap);
-    padding: var(--squonk-roles-space-list-item-inset-block) var(--squonk-roles-space-list-item-inset-inline);
+    padding: var(--squonk-roles-space-list-item-inset-block)
+      var(--squonk-roles-space-list-item-inset-inline);
     /* Concentric with the panel's corners. The line height is fixed because
        the panel's radius is limited by the height of a row. */
     border-radius: var(--squonk-roles-radius-list-item);
@@ -198,7 +228,9 @@
     color: var(--squonk-roles-color-on-surface-supporting);
   }
 
-  .item[data-focused] .itemDescription { color: var(--squonk-roles-color-on-hover-supporting); }
+  .item[data-focused] .itemDescription {
+    color: var(--squonk-roles-color-on-hover-supporting);
+  }
 
   .itemIndicator {
     display: inline-flex;
@@ -206,7 +238,8 @@
   }
 
   .empty {
-    padding: var(--squonk-roles-space-list-item-inset-block) var(--squonk-roles-space-list-item-inset-inline);
+    padding: var(--squonk-roles-space-list-item-inset-block)
+      var(--squonk-roles-space-list-item-inset-inline);
     font-size: var(--squonk-roles-type-list-item);
     color: var(--squonk-roles-color-on-surface-supporting);
   }
@@ -216,5 +249,22 @@
     color: var(--squonk-roles-color-hint);
   }
 
-  .message[slot="errorMessage"] { color: var(--squonk-roles-color-invalid); }
+  .message[slot="errorMessage"] {
+    color: var(--squonk-roles-color-invalid);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-focused] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .item[data-selected]:not([data-focused]) {
+      outline: var(--squonk-roles-border-width) solid Highlight;
+      outline-offset: calc(-1 * var(--squonk-roles-border-width));
+    }
+  }
 }

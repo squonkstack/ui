@@ -3860,8 +3860,8 @@
       "documentation": "src/components/functional/link/link.mdx",
       "storySource": "src/components/functional/link/link.stories.tsx",
       "hashes": {
-        "source": "c327dc5bbb6e7abe3a41d6a069d8976bc035ed482bb353f75279191d11367375",
-        "documentation": "a88ccfaafd1b8d5b41cd44d3bcdd31046bd0c23c6f81e8341cdfbfb62962629f",
+        "source": "61dcb6b330a0a6707d0ce31af085cf883712507e9059d44daddb1ae83ef0e183",
+        "documentation": "9ddb8d9e855ca34bab4582141090bbaa6f1cda3bd68baeda068248e561aacdd6",
         "stories": "5bc0a8acfa9f5927ff0bc2a1b4c827a3514cc23aa7a1d5c0a7fd8a107d0711f9"
       },
       "docsUrl": "?path=/docs/functional-link--docs",
@@ -3870,7 +3870,7 @@
         {
           "path": "src/components/functional/link/link.test.tsx",
           "kind": "Playwright component",
-          "sha256": "b852d6dc093997c5080622d98ebdc0765f07d3973a5d6cd3c75c6a040ef3f1d4"
+          "sha256": "eb1eb4545ac47b03f6693405e1060f5c556d6a37dad4711a1b144d7f09575588"
         }
       ],
       "patterns": [
@@ -3905,7 +3905,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- Renders a real `<a>` by default — full browser affordances (middle-click, copy URL, right-click menu).\n- `:focus-visible` outline uses `theme.colors.border.focus` so keyboard users always see the active link.\n- Color is paired with the underline policy — color alone never carries the \"this is a link\" signal in body copy (use `underline=\"always\"`).\n- `external` sets `rel=\"noopener noreferrer\"` to prevent `window.opener` exploitation and keep referrer policy tight.",
+        "Accessibility": "- Renders a real `<a>` by default — full browser affordances (middle-click, copy URL, right-click menu).\n- `:focus-visible` outline uses `theme.colors.border.focus` so keyboard users always see the active link.\n- Color is paired with the underline policy — color alone never carries the \"this is a link\" signal in body copy (links inside `Text` and `Alert` are underlined for you; use `underline=\"always\"` in your own prose containers).\n- `external` sets `rel=\"noopener noreferrer\"` to prevent `window.opener` exploitation and keep referrer policy tight.",
         "Common pitfalls": "- **Don't use Link for actions.** Clicking should change the URL. If it submits a form or mutates state, use `Button`.\n- **Don't drop the underline in body copy.** `underline=\"never\"` on inline prose hides the link from anyone who isn't hovering — fine for nav, harmful in an article.\n- **Don't set `target=\"_blank\"` without `external`.** It works, but you lose the safe `rel` attributes. Use `external` so both happen together.\n- **Don't nest a Link inside a Button (or vice versa).** Two interactive elements at the same spot break focus order and screen-reader announcements. Pick one."
       },
       "stories": [

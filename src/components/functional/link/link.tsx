@@ -29,7 +29,8 @@ export type LinkProps<E extends React.ElementType = "a"> =
       variant?: LinkVariant;
       /** Underline policy. Leave unset to follow the theme: underlined only
        *  when pointed at, or always when the theme's `underlineLinks` switch
-       *  is on. Pick `always` for inline body links where discoverability
+       *  is on. Inside a `Text` or an `Alert` message an unset link is always
+       *  underlined, so it never differs from the sentence by colour alone. Pick `always` for inline body links where discoverability
        *  matters; `never` for nav / footer links where you don't want
        *  underline noise; `hover` to underline only when pointed at whatever
        *  the theme says. */

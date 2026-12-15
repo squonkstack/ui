@@ -5,15 +5,22 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--squonk-components-pagination-row-gap) var(--squonk-components-pagination-column-gap);
+    gap: var(--squonk-components-pagination-row-gap)
+      var(--squonk-components-pagination-column-gap);
     font-family: var(--squonk-roles-type-font);
     font-size: var(--squonk-roles-type-meta);
     color: var(--squonk-roles-color-text);
   }
 
-  .root[data-register="compact"] { --pagination-size: var(--squonk-presentation-control-height-compact); }
-  .root[data-register="large"] { --pagination-size: var(--squonk-presentation-control-height-large); }
-  .root[data-register="hero"] { --pagination-size: var(--squonk-presentation-control-height-hero); }
+  .root[data-register="compact"] {
+    --pagination-size: var(--squonk-presentation-control-height-compact);
+  }
+  .root[data-register="large"] {
+    --pagination-size: var(--squonk-presentation-control-height-large);
+  }
+  .root[data-register="hero"] {
+    --pagination-size: var(--squonk-presentation-control-height-hero);
+  }
 
   .range {
     color: var(--squonk-roles-color-text-supporting);
@@ -54,7 +61,8 @@
   }
 
   .button[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
@@ -70,7 +78,9 @@
     cursor: default;
   }
 
-  .step { padding: 0 var(--squonk-components-pagination-step-inset-inline); }
+  .step {
+    padding: 0 var(--squonk-components-pagination-step-inset-inline);
+  }
 
   .ellipsis {
     display: inline-flex;
@@ -109,6 +119,20 @@
 
   /* Page controls do nothing on paper. */
   @media print {
-    .root { display: none; }
+    .root {
+      display: none;
+    }
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-selected] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
   }
 }

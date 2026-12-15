@@ -9,11 +9,19 @@
     color: var(--squonk-roles-color-text);
   }
 
-  .root[data-tone="success"] { --progress-color: var(--squonk-colors-tone-success-solid); }
-  .root[data-tone="warning"] { --progress-color: var(--squonk-colors-tone-warning-solid); }
-  .root[data-tone="error"] { --progress-color: var(--squonk-colors-tone-error-solid); }
+  .root[data-tone="success"] {
+    --progress-color: var(--squonk-colors-tone-success-solid);
+  }
+  .root[data-tone="warning"] {
+    --progress-color: var(--squonk-colors-tone-warning-solid);
+  }
+  .root[data-tone="error"] {
+    --progress-color: var(--squonk-colors-tone-error-solid);
+  }
   /* A colour the theme added: --tone-solid is set inline (src/theme/tone.ts). */
-  .root[data-tone="custom"] { --progress-color: var(--tone-solid); }
+  .root[data-tone="custom"] {
+    --progress-color: var(--tone-solid);
+  }
 
   .labelRow {
     display: flex;
@@ -38,9 +46,15 @@
     overflow: hidden;
   }
 
-  .track[data-register="compact"] { height: 4px; }
-  .track[data-register="large"] { height: 12px; }
-  .track[data-register="hero"] { height: 16px; }
+  .track[data-register="compact"] {
+    height: 4px;
+  }
+  .track[data-register="large"] {
+    height: 12px;
+  }
+  .track[data-register="hero"] {
+    height: 16px;
+  }
 
   .range {
     height: 100%;
@@ -55,5 +69,21 @@
     bottom: 0;
     left: 0;
     width: 30%;
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .track {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: var(--squonk-roles-border-width) solid CanvasText;
+      box-sizing: border-box;
+    }
+    .range {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
   }
 }

@@ -10,7 +10,9 @@
     font-family: var(--squonk-roles-type-font);
   }
 
-  .root[data-invalid] { --radio-accent: var(--squonk-roles-color-invalid); }
+  .root[data-invalid] {
+    --radio-accent: var(--squonk-roles-color-invalid);
+  }
 
   /* Matches Fieldset's legend, so every group in a form reads alike. A
      floated legend joins the flex column like any other child. */
@@ -29,7 +31,9 @@
     color: var(--squonk-roles-color-hint);
   }
 
-  .groupMessage[slot="errorMessage"] { color: var(--squonk-roles-color-invalid-text); }
+  .groupMessage[slot="errorMessage"] {
+    color: var(--squonk-roles-color-invalid-text);
+  }
 
   .options {
     display: flex;
@@ -41,7 +45,8 @@
 
   .root[data-invalid] .options {
     padding-inline-start: var(--squonk-roles-space-invalid-indent);
-    border-inline-start: var(--squonk-roles-border-rule-width) solid var(--squonk-roles-color-invalid);
+    border-inline-start: var(--squonk-roles-border-rule-width) solid
+      var(--squonk-roles-color-invalid);
   }
 
   .root[data-orientation="horizontal"] .options {
@@ -62,11 +67,15 @@
     line-height: var(--squonk-roles-type-tight-line-height);
   }
 
-  .item[data-disabled] { opacity: var(--squonk-roles-state-disabled-opacity); }
+  .item[data-disabled] {
+    opacity: var(--squonk-roles-state-disabled-opacity);
+  }
 
   /* With a hint, the control spans both rows so only the label sets the
      first row's height. */
-  .item:has(> .hint) .control { grid-row: span 2; }
+  .item:has(> .hint) .control {
+    grid-row: span 2;
+  }
 
   .button {
     display: contents;
@@ -74,7 +83,9 @@
     user-select: none;
   }
 
-  .button[data-disabled] { cursor: not-allowed; }
+  .button[data-disabled] {
+    cursor: not-allowed;
+  }
 
   /* The ring matches Checkbox's box: one line of body text tall. */
   .control {
@@ -83,7 +94,8 @@
     height: var(--squonk-roles-size-choice);
     margin-top: var(--squonk-roles-size-choice-offset);
     border-radius: var(--squonk-roles-radius-pill);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-field-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-field-border);
     background-color: var(--squonk-roles-color-field-background);
     display: inline-flex;
     align-items: center;
@@ -91,12 +103,17 @@
     cursor: inherit;
   }
 
-  .root[data-invalid] .control { border-color: var(--squonk-roles-color-invalid); }
+  .root[data-invalid] .control {
+    border-color: var(--squonk-roles-color-invalid);
+  }
   .item[data-selected] .control,
-  .button[data-hovered] .control { border-color: var(--radio-accent); }
+  .button[data-hovered] .control {
+    border-color: var(--radio-accent);
+  }
 
   .button[data-focus-visible] .control {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
@@ -123,5 +140,14 @@
     font-size: var(--squonk-roles-type-hint);
     color: var(--squonk-roles-color-hint);
   }
+}
 
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-selected] .control::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
 }

@@ -8,7 +8,9 @@
     color: var(--squonk-roles-color-text);
   }
 
-  .fit { width: fit-content; }
+  .fit {
+    width: fit-content;
+  }
 
   .label {
     font-size: var(--squonk-roles-type-label);
@@ -30,14 +32,16 @@
     width: 100%;
     box-sizing: border-box;
     height: var(--squonk-presentation-control-height-default);
-    padding: 0 var(--squonk-components-select-indicator-room) 0 var(--squonk-roles-control-padding-inline-default);
+    padding: 0 var(--squonk-components-select-indicator-room) 0
+      var(--squonk-roles-control-padding-inline-default);
     font-size: var(--squonk-roles-control-font-size-default);
     font-family: var(--squonk-roles-type-font);
     line-height: var(--squonk-roles-type-tight-line-height);
     text-align: start;
     color: var(--squonk-roles-color-field-text);
     background-color: var(--squonk-roles-color-field-background);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-field-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-field-border);
     border-width: var(--squonk-roles-control-field-border);
     --select-relief-fill: var(--squonk-roles-relief-control-fill);
     --select-relief-edge: var(--squonk-roles-relief-control-edge);
@@ -51,21 +55,26 @@
 
   .trigger[data-register="compact"] {
     height: var(--squonk-presentation-control-height-compact);
-    padding: 0 var(--squonk-components-select-indicator-room) 0 var(--squonk-roles-control-padding-inline-compact);
+    padding: 0 var(--squonk-components-select-indicator-room) 0
+      var(--squonk-roles-control-padding-inline-compact);
     font-size: var(--squonk-roles-control-font-size-compact);
   }
   .trigger[data-register="large"] {
     height: var(--squonk-presentation-control-height-large);
-    padding: 0 var(--squonk-components-select-indicator-room) 0 var(--squonk-roles-control-padding-inline-large);
+    padding: 0 var(--squonk-components-select-indicator-room) 0
+      var(--squonk-roles-control-padding-inline-large);
     font-size: var(--squonk-roles-control-font-size-large);
   }
   .trigger[data-register="hero"] {
     height: var(--squonk-presentation-control-height-hero);
-    padding: 0 var(--squonk-components-select-indicator-room) 0 var(--squonk-roles-control-padding-inline-hero);
+    padding: 0 var(--squonk-components-select-indicator-room) 0
+      var(--squonk-roles-control-padding-inline-hero);
     font-size: var(--squonk-roles-control-font-size-hero);
   }
 
-  .trigger:has([data-placeholder]) { color: var(--squonk-roles-color-placeholder); }
+  .trigger:has([data-placeholder]) {
+    color: var(--squonk-roles-color-placeholder);
+  }
 
   /* Relief: raised at rest, pushed into the page while pressed or open. */
   .trigger[data-pressed]:not(:disabled),
@@ -74,15 +83,24 @@
     --select-relief-edge: var(--squonk-roles-relief-pressed-edge);
   }
 
-  .trigger:hover:not(:disabled) { border-color: var(--squonk-roles-color-field-border-hover); }
+  .trigger:hover:not(:disabled) {
+    border-color: var(--squonk-roles-color-field-border-hover);
+  }
 
   /* Focus: accent border plus the theme's field halo (by default, 2px of the accent at 20%). */
   .trigger[data-focus-visible],
   .root[data-open] .trigger {
     border-color: var(--field-accent);
     box-shadow:
-      0 0 0 var(--squonk-roles-interaction-field-focus-halo) color-mix(in srgb, var(--field-accent) var(--squonk-roles-interaction-field-focus-strength), transparent),
-      inset 0 var(--squonk-roles-interaction-field-focus-underline) 0 var(--field-accent),
+      0 0 0 var(--squonk-roles-interaction-field-focus-halo)
+        color-mix(
+          in srgb,
+          var(--field-accent)
+            var(--squonk-roles-interaction-field-focus-strength),
+          transparent
+        ),
+      inset 0 var(--squonk-roles-interaction-field-focus-underline) 0
+        var(--field-accent),
       var(--select-relief-edge),
       var(--squonk-roles-elevation-field);
   }
@@ -125,7 +143,10 @@
   /* Sits left of the chevron; the trigger makes room for both. */
   .clear {
     position: absolute;
-    right: calc(var(--squonk-components-select-indicator-inset) + var(--squonk-components-select-clear-size));
+    right: calc(
+      var(--squonk-components-select-indicator-inset) +
+        var(--squonk-components-select-clear-size)
+    );
     top: 50%;
     transform: translateY(-50%);
     display: inline-flex;
@@ -136,7 +157,13 @@
     padding: 0;
     border: none;
     /* Round inside a round trigger, square inside a square one. */
-    border-radius: max(var(--squonk-roles-radius-item), calc(var(--squonk-roles-radius-control) - var(--squonk-components-select-indicator-inset)));
+    border-radius: max(
+      var(--squonk-roles-radius-item),
+      calc(
+        var(--squonk-roles-radius-control) -
+          var(--squonk-components-select-indicator-inset)
+      )
+    );
     background: transparent;
     color: var(--squonk-roles-color-field-icon);
     cursor: pointer;
@@ -148,11 +175,17 @@
   }
 
   .clear[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: 0;
   }
 
-  .control:has(.clear) .trigger { padding-right: calc(var(--squonk-components-select-indicator-room) + var(--squonk-components-select-clear-size)); }
+  .control:has(.clear) .trigger {
+    padding-right: calc(
+      var(--squonk-components-select-indicator-room) +
+        var(--squonk-components-select-clear-size)
+    );
+  }
 
   .content {
     min-width: var(--trigger-width);
@@ -163,7 +196,8 @@
     flex-direction: column;
     gap: var(--squonk-roles-space-list-gap);
     background-color: var(--squonk-roles-color-surface);
-    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
+    border: var(--squonk-roles-border-width) solid
+      var(--squonk-roles-color-floating-border);
     border-radius: var(--squonk-roles-radius-list);
     box-shadow: var(--squonk-roles-elevation-floating);
     z-index: calc(var(--squonk-roles-layer-menu) + var(--layer-index, 0));
@@ -184,7 +218,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--squonk-roles-space-item-gap);
-    padding: var(--squonk-roles-space-list-item-inset-block) var(--squonk-roles-space-list-item-inset-inline);
+    padding: var(--squonk-roles-space-list-item-inset-block)
+      var(--squonk-roles-space-list-item-inset-inline);
     /* Concentric with the panel's corners. The line height is fixed because
        the panel's radius is limited by the height of a row. */
     border-radius: var(--squonk-roles-radius-list-item);
@@ -229,7 +264,9 @@
     color: var(--squonk-roles-color-on-surface-supporting);
   }
 
-  .item[data-focused] .itemDescription { color: var(--squonk-roles-color-on-hover-supporting); }
+  .item[data-focused] .itemDescription {
+    color: var(--squonk-roles-color-on-hover-supporting);
+  }
 
   .itemIndicator {
     display: inline-flex;
@@ -241,5 +278,22 @@
     color: var(--squonk-roles-color-hint);
   }
 
-  .message[slot="errorMessage"] { color: var(--squonk-roles-color-invalid); }
+  .message[slot="errorMessage"] {
+    color: var(--squonk-roles-color-invalid);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-focused] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .item[data-selected]:not([data-focused]) {
+      outline: var(--squonk-roles-border-width) solid Highlight;
+      outline-offset: calc(-1 * var(--squonk-roles-border-width));
+    }
+  }
 }

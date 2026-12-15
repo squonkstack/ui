@@ -12,11 +12,15 @@
     line-height: var(--squonk-roles-type-tight-line-height);
   }
 
-  .root[data-disabled] { opacity: var(--squonk-roles-state-disabled-opacity); }
+  .root[data-disabled] {
+    opacity: var(--squonk-roles-state-disabled-opacity);
+  }
 
   /* With a hint, the control spans both rows so only the label sets the
      first row's height. */
-  .root:has(> .hint) .control { grid-row: span 2; }
+  .root:has(> .hint) .control {
+    grid-row: span 2;
+  }
 
   .button {
     display: contents;
@@ -24,7 +28,9 @@
     user-select: none;
   }
 
-  .button[data-disabled] { cursor: not-allowed; }
+  .button[data-disabled] {
+    cursor: not-allowed;
+  }
 
   /* Track and thumb geometry steps with the register. */
   .control {
@@ -43,14 +49,29 @@
     cursor: inherit;
   }
 
-  .control[data-register="compact"] { --switch-width: var(--squonk-components-switch-track-width-compact); --switch-height: var(--squonk-components-switch-track-height-compact); --switch-thumb: var(--squonk-components-switch-thumb-size-compact); }
-  .control[data-register="large"] { --switch-width: var(--squonk-components-switch-track-width-large); --switch-height: var(--squonk-components-switch-track-height-large); --switch-thumb: var(--squonk-components-switch-thumb-size-large); }
-  .control[data-register="hero"] { --switch-width: var(--squonk-components-switch-track-width-hero); --switch-height: var(--squonk-components-switch-track-height-hero); --switch-thumb: var(--squonk-components-switch-thumb-size-hero); }
+  .control[data-register="compact"] {
+    --switch-width: var(--squonk-components-switch-track-width-compact);
+    --switch-height: var(--squonk-components-switch-track-height-compact);
+    --switch-thumb: var(--squonk-components-switch-thumb-size-compact);
+  }
+  .control[data-register="large"] {
+    --switch-width: var(--squonk-components-switch-track-width-large);
+    --switch-height: var(--squonk-components-switch-track-height-large);
+    --switch-thumb: var(--squonk-components-switch-thumb-size-large);
+  }
+  .control[data-register="hero"] {
+    --switch-width: var(--squonk-components-switch-track-width-hero);
+    --switch-height: var(--squonk-components-switch-track-height-hero);
+    --switch-thumb: var(--squonk-components-switch-thumb-size-hero);
+  }
 
-  .root[data-selected] .control { background-color: var(--squonk-roles-color-accent); }
+  .root[data-selected] .control {
+    background-color: var(--squonk-roles-color-accent);
+  }
 
   .button[data-focus-visible] .control {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
@@ -64,11 +85,16 @@
     background-color: var(--squonk-components-switch-thumb);
     background-image: var(--squonk-roles-relief-control-fill);
     background-blend-mode: var(--squonk-roles-relief-blend);
-    box-shadow: var(--squonk-roles-relief-control-edge), var(--squonk-roles-elevation-raised);
+    box-shadow:
+      var(--squonk-roles-relief-control-edge),
+      var(--squonk-roles-elevation-raised);
   }
 
   .root[data-selected] .thumb {
-    left: calc(var(--switch-width) - var(--switch-thumb) - var(--squonk-components-switch-thumb-inset));
+    left: calc(
+      var(--switch-width) - var(--switch-thumb) -
+        var(--squonk-components-switch-thumb-inset)
+    );
   }
 
   .label {
@@ -81,5 +107,37 @@
     grid-column: 2;
     font-size: var(--squonk-roles-type-hint);
     color: var(--squonk-roles-color-hint);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    /* Fills are dropped here, so the track is drawn as an outline and the
+       thumb and the on state take system colours. */
+    .control {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: var(--squonk-roles-border-width) solid CanvasText;
+      box-shadow: none;
+    }
+    .thumb {
+      forced-color-adjust: none;
+      background: CanvasText;
+      box-shadow: none;
+    }
+    .root[data-selected] .control {
+      background: Highlight;
+      border-color: Highlight;
+    }
+    .root[data-selected] .thumb {
+      background: HighlightText;
+    }
+    .root[data-disabled] .control {
+      border-color: GrayText;
+    }
+    .root[data-disabled] .thumb {
+      background: GrayText;
+    }
   }
 }

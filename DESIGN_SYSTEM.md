@@ -404,6 +404,7 @@ Every component must:
 - Show a visible focus indicator (`:focus-visible` outline using `theme.colors.border.focus`).
 - Meet WCAG AA contrast on supported defaults (4.5:1 normal text, 3:1 large text). Regressions cover default primary/secondary/muted text roles on default/surface/subtle light and dark surfaces, plus supported composed surfaces. Semantic surface boundaries adjust inherited foregrounds while self-painted controls retain their own contrast pairing. Custom colors, explicit tones, CSS expressions and translucent/image composites require consumer verification; defaults are not a blanket accessibility certification.
 - Respect `prefers-reduced-motion` for transitions longer than ~200ms or movements > 50px.
+- Stay readable in forced colours (Windows high contrast). The mode drops background fills and shadows, so a state drawn only as a fill (a track, a thumb, the selected item, a progress fill) is redrawn inside `@media (forced-colors: active)` with system colours: `Canvas` and `CanvasText` for tracks, `Highlight` and `HighlightText` for the selected or filled part, `GrayText` for placeholders. System colour keywords are the one place a stylesheet may name a colour that is not a token. `src/components/forced-colors.test.tsx` covers the core set.
 
 Keyboard behavior, labels, focus, disabled states and reduced motion are mandatory review requirements. Test them with functional assertions; automated audits and screenshots are complementary evidence.
 

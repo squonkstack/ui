@@ -38,15 +38,5 @@
     "rule": "label-content-name-mismatch",
     "story": "functional-network-graph--icons-images-and-sizes",
     "reason": "Portrait nodes draw initials inside the image. The accessible name carries the person's full name and role."
-  },
-  {
-    "rule": "link-in-text-block",
-    "story": "examples-account-settings--overview",
-    "reason": "OPEN: in the default theme a link inside a sentence differs from the surrounding text by colour alone at under 3:1, in light and dark (WCAG 1.4.1). Needs a theme decision: underline links inside text, or change the link colour."
-  },
-  {
-    "rule": "link-in-text-block",
-    "story": "examples-member-dashboard--overview",
-    "reason": "OPEN: same finding as the account settings page. Needs the same theme decision."
   }
 ]

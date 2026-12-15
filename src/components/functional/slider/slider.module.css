@@ -11,13 +11,24 @@
     color: var(--squonk-roles-color-text);
   }
 
-  .root[data-register="compact"] { --slider-track: var(--squonk-components-slider-track-height-compact); --slider-thumb: var(--squonk-components-slider-thumb-size-compact); }
-  .root[data-register="large"] { --slider-track: var(--squonk-components-slider-track-height-large); --slider-thumb: var(--squonk-components-slider-thumb-size-large); }
-  .root[data-register="hero"] { --slider-track: var(--squonk-components-slider-track-height-hero); --slider-thumb: var(--squonk-components-slider-thumb-size-hero); }
+  .root[data-register="compact"] {
+    --slider-track: var(--squonk-components-slider-track-height-compact);
+    --slider-thumb: var(--squonk-components-slider-thumb-size-compact);
+  }
+  .root[data-register="large"] {
+    --slider-track: var(--squonk-components-slider-track-height-large);
+    --slider-thumb: var(--squonk-components-slider-thumb-size-large);
+  }
+  .root[data-register="hero"] {
+    --slider-track: var(--squonk-components-slider-track-height-hero);
+    --slider-thumb: var(--squonk-components-slider-thumb-size-hero);
+  }
 
   /* Without fullWidth, the track keeps a comfortable length rather than
      shrinking to nothing. */
-  .fit { width: 16rem; }
+  .fit {
+    width: 16rem;
+  }
 
   .root[data-orientation="vertical"] {
     width: auto;
@@ -117,7 +128,9 @@
     background-blend-mode: var(--squonk-roles-relief-blend);
     border: var(--squonk-roles-border-width) solid var(--slider-color);
     box-sizing: border-box;
-    box-shadow: var(--squonk-roles-relief-control-edge), var(--squonk-roles-elevation-raised);
+    box-shadow:
+      var(--squonk-roles-relief-control-edge),
+      var(--squonk-roles-elevation-raised);
     cursor: grab;
   }
 
@@ -129,25 +142,67 @@
     border-radius: 50%;
   }
 
-  .root[data-orientation="vertical"] .thumb { left: 50%; }
+  .root[data-orientation="vertical"] .thumb {
+    left: 50%;
+  }
 
-  .thumb[data-dragging] { cursor: grabbing; }
+  .thumb[data-dragging] {
+    cursor: grabbing;
+  }
 
   .thumb[data-focus-visible] {
-    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline: var(--squonk-roles-border-focus-width) solid
+      var(--squonk-roles-color-focus-ring);
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
-  .root[data-invalid] { --slider-color: var(--squonk-roles-color-invalid); }
+  .root[data-invalid] {
+    --slider-color: var(--squonk-roles-color-invalid);
+  }
 
-  .root[data-disabled] { opacity: var(--squonk-roles-state-disabled-opacity); }
+  .root[data-disabled] {
+    opacity: var(--squonk-roles-state-disabled-opacity);
+  }
   .root[data-disabled] .track,
-  .root[data-disabled] .thumb { cursor: not-allowed; }
+  .root[data-disabled] .thumb {
+    cursor: not-allowed;
+  }
 
   .message {
     font-size: var(--squonk-roles-type-hint);
     color: var(--squonk-roles-color-hint);
   }
 
-  .error { color: var(--squonk-roles-color-invalid); }
+  .error {
+    color: var(--squonk-roles-color-invalid);
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .track::before {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: var(--squonk-roles-border-width) solid CanvasText;
+      box-sizing: border-box;
+      box-shadow: none;
+    }
+    .fill {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+    .thumb {
+      forced-color-adjust: none;
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .root[data-disabled] .fill {
+      background: GrayText;
+    }
+    .root[data-disabled] .thumb {
+      border-color: GrayText;
+    }
+  }
 }
