@@ -85,6 +85,29 @@ test("accepts motion settings, and the Motion components' own stylesheet", async
   assert.deepEqual(await findOwnMotion(dir), []);
 });
 
+test("accepts scroll-driven animations and their keyframes, but not timed ones beside them", async () => {
+  const dir = await fixture({
+    "a/a.module.css": [
+      "@supports (animation-timeline: scroll()) {",
+      "  .body {",
+      "    animation: a-edge linear both;",
+      "    animation-timeline: scroll(self);",
+      "    animation-range: 0 8px;",
+      "  }",
+      "}",
+      "@keyframes a-edge { from { opacity: 0; } to { opacity: 1; } }",
+      ".spin {",
+      "  animation: a-spin 1s;",
+      "}",
+      "@keyframes a-spin { to { rotate: 1turn; } }",
+    ].join("\n"),
+  });
+  assert.deepEqual(await findOwnMotion(dir), [
+    `${path.relative(path.resolve(import.meta.dirname, ".."), path.join(dir, "a/a.module.css"))}:10 animation: a-spin 1s;`,
+    `${path.relative(path.resolve(import.meta.dirname, ".."), path.join(dir, "a/a.module.css"))}:12 @keyframes a-spin { to { rotate: 1turn; } }`,
+  ]);
+});
+
 test("flags motion in any other animation stylesheet", async () => {
   const dir = await fixture({ "animation/reveal/reveal.module.css": ".root {\n  transition: opacity 1s;\n}" });
   assert.equal((await findOwnMotion(dir)).length, 1);

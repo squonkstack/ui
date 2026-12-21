@@ -24,6 +24,7 @@
     gap: var(--squonk-roles-space-overlay-gap);
     padding: var(--squonk-roles-space-overlay-inset);
     box-sizing: border-box;
+    /* Only when the title row and footer alone outgrow the dialog. */
     overflow-y: auto;
     background-color: var(--squonk-roles-color-surface);
     color: var(--squonk-roles-color-on-surface);
@@ -64,7 +65,51 @@
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
-  .body { min-height: 0; }
+  /* Past max-height only the body scrolls, so the title row (with its close
+     button) and the footer actions stay in view. Negative margins equal to
+     the padding keep short dialogs laid out exactly as before: the inline
+     pair makes the body (and its hairlines) span the dialog's full width,
+     and the block pair leaves room for focus rings at the scroll edges. */
+  .body {
+    --modal-body-edge: calc(var(--squonk-roles-border-focus-width) + var(--squonk-roles-border-focus-offset));
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: calc(-1 * var(--modal-body-edge)) calc(-1 * var(--squonk-roles-space-overlay-inset));
+    padding: calc(var(--modal-body-edge) - var(--squonk-roles-border-width)) var(--squonk-roles-space-overlay-inset);
+    /* Borders sit outside the scrollport, so scrolled content never covers
+       them. They stay transparent unless content is scrolled under them. */
+    border-block: var(--squonk-roles-border-width) solid transparent;
+  }
+
+  /* A body that scrolls with nothing focusable inside takes Tab focus so it
+     can be scrolled from the keyboard. */
+  .body:focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(var(--squonk-roles-border-focus-width) * -1);
+  }
+
+  /* A hairline between the body and a pinned edge, only while content is
+     scrolled under that edge: none when the dialog fits, none at the end of
+     the scroll it borders. Browsers without scroll-driven animations show
+     no line. */
+  @supports (animation-timeline: scroll()) {
+    .body {
+      animation: modal-scrolled-under-start linear both, modal-scrolled-under-end linear both;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range: 0 var(--squonk-roles-space-overlay-gap), calc(100% - var(--squonk-roles-space-overlay-gap)) 100%;
+    }
+  }
+
+  @keyframes modal-scrolled-under-start {
+    from { border-block-start-color: transparent; }
+    to { border-block-start-color: var(--squonk-roles-color-floating-border); }
+  }
+
+  @keyframes modal-scrolled-under-end {
+    from { border-block-end-color: var(--squonk-roles-color-floating-border); }
+    to { border-block-end-color: transparent; }
+  }
 
   /* Wrap rather than overflow: with flex-end, actions too wide for the
      dialog spill past its left edge and are clipped. */

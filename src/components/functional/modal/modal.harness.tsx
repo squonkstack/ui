@@ -1,5 +1,6 @@
 import React from "react";
 import { Modal } from "./modal";
+import { Button } from "../button/button";
 
 export function NestedModalHarness() {
   const [outer, setOuter] = React.useState(false);
@@ -14,4 +15,25 @@ export function NestedModalHarness() {
       <button onClick={() => setInner(false)}>Finish inner</button>
     </Modal>
   </>;
+}
+
+/** A dialog taller than the viewport, with a title row and footer actions. */
+export function TallModalHarness() {
+  return (
+    <Modal
+      open
+      title="Choose a chat model"
+      onClose={() => {}}
+      footer={
+        <>
+          <Button variant="secondary">Cancel</Button>
+          <Button variant="primary">Use this model</Button>
+        </>
+      }
+    >
+      {Array.from({ length: 30 }, (_, index) => (
+        <p key={index}>Model option {index + 1}, with a sentence describing what it is good at.</p>
+      ))}
+    </Modal>
+  );
 }

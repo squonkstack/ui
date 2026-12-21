@@ -1,7 +1,7 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { ConfirmModal, Modal } from "./modal";
-import { NestedModalHarness } from "./modal.harness";
+import { NestedModalHarness, TallModalHarness } from "./modal.harness";
 import { Button } from "../button/button";
 import { DropdownMenu } from "../dropdown-menu/dropdown-menu";
 import { settleAnimations } from "../../../../test-setup/animations";
@@ -198,4 +198,86 @@ test("A simultaneously mounted child dialog owns focus and Escape", async ({ mou
   await page.keyboard.press("Escape");
   await expect.poll(() => childClosed).toBe(1);
   expect(parentClosed).toBe(0);
+});
+
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 640 }]) {
+  test(`A tall Modal keeps its title row and actions in view at ${viewport.width}px`, async ({ mount, page }) => {
+    await page.setViewportSize(viewport);
+    await mount(<TallModalHarness />);
+    const dialog = page.getByRole("dialog");
+    await settleAnimations(page);
+    const body = dialog.locator("p").first().locator("..");
+    // Only the body scrolls; the dialog box itself does not.
+    expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    expect(await dialog.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
+
+    const box = (await dialog.boundingBox())!;
+    for (const control of [
+      page.getByRole("button", { name: "Close" }),
+      page.getByRole("button", { name: "Cancel" }),
+      page.getByRole("button", { name: "Use this model" }),
+    ]) {
+      const bounds = (await control.boundingBox())!;
+      expect(bounds.y).toBeGreaterThanOrEqual(box.y);
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(box.y + box.height);
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+    }
+
+    await body.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+    await expect(page.getByRole("button", { name: "Use this model" })).toBeInViewport();
+    await expect(page.getByRole("heading", { name: "Choose a chat model" })).toBeInViewport();
+  });
+}
+
+test("Hairlines mark the edges that content is scrolled under, and only those", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await mount(<TallModalHarness />);
+  // Without scroll-driven animations (Firefox today) there are no hairlines.
+  test.skip(!(await page.evaluate(() => CSS.supports("animation-timeline: scroll()"))), "no scroll-driven animations");
+  await settleAnimations(page);
+  const body = page.getByRole("dialog").locator("p").first().locator("..");
+  const edges = () => body.evaluate((el) => {
+    const style = getComputedStyle(el);
+    const visible = (color: string) => color !== "rgba(0, 0, 0, 0)" && color !== "transparent";
+    return { top: visible(style.borderTopColor), bottom: visible(style.borderBottomColor) };
+  });
+  const scrollTo = async (top: number | "end") => {
+    await body.evaluate((el, to) => el.scrollTo({ top: to === "end" ? el.scrollHeight : to }), top);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  };
+
+  expect(await edges()).toEqual({ top: false, bottom: true });
+  await scrollTo(200);
+  expect(await edges()).toEqual({ top: true, bottom: true });
+  await scrollTo("end");
+  expect(await edges()).toEqual({ top: true, bottom: false });
+});
+
+test("A Modal that fits shows no hairlines", async ({ mount, page }) => {
+  await mount(
+    <Modal open title="Invite a user" footer={<Button>Send invite</Button>}>
+      Body content
+    </Modal>
+  );
+  await settleAnimations(page);
+  const body = page.getByText("Body content");
+  const colors = await body.evaluate((el) => [getComputedStyle(el).borderTopColor, getComputedStyle(el).borderBottomColor]);
+  expect(colors).toEqual(["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"]);
+});
+
+test("A body that scrolls with nothing focusable inside takes a tab stop; one that fits does not", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const component = await mount(<TallModalHarness />);
+  await settleAnimations(page);
+  const body = page.getByRole("dialog").locator("p").first().locator("..");
+  await expect(body).toHaveAttribute("tabindex", "0");
+  await page.getByRole("button", { name: "Close" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(body).toBeFocused();
+  await page.keyboard.press("End");
+  await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await component.unmount();
+
+  await mount(<Modal open title="Invite a user">Body content</Modal>);
+  await expect(page.getByText("Body content")).not.toHaveAttribute("tabindex");
 });

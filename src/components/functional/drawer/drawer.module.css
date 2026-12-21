@@ -96,6 +96,13 @@
     gap: var(--squonk-roles-space-overlay-gap);
   }
 
+  /* A body that scrolls with nothing focusable inside takes Tab focus so it
+     can be scrolled from the keyboard. */
+  .body:focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(var(--squonk-roles-border-focus-width) * -1);
+  }
+
   .footer {
     display: flex;
     justify-content: flex-end;
