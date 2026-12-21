@@ -4118,8 +4118,8 @@
       "storySource": "src/components/functional/modal/modal.stories.tsx",
       "hashes": {
         "source": "949cf2e7a8f7db910d3ae33a438ef0cea1508b5babb391e0246cf204c20d4883",
-        "documentation": "2280a0606fc94165d442636c0ea5239cdda6ac7f185e12619b51bb1c2ce70243",
-        "stories": "1f2f34c9fff8e4f8be0c483a68fcee95aed015fb95c1a86299aead4ee5b97879"
+        "documentation": "fe66d64f2e624c178c4dacc44d168f2da8f3419d8ed34cec28968aedf2c7b4c9",
+        "stories": "5977c3c7079d5de15e52ad13dadf10e46daf0b3155579c687b78fe7b8cf3395b"
       },
       "docsUrl": "?path=/docs/functional-modal--docs",
       "purpose": "`Modal` is a centered dialog over a dimmed backdrop, rendered in a portal on `document.body`. It is fully controlled: the consumer owns `open` and gets asked to close via `onClose` — fired by the backdrop press, `Escape`, or the × button.",
@@ -4127,7 +4127,7 @@
         {
           "path": "src/components/functional/modal/modal.test.tsx",
           "kind": "Playwright component",
-          "sha256": "c4415d745c0fb353ee0358987e21e48ce5fe2ab3d4bee94c942c6a55b61a30f6"
+          "sha256": "33bb284b88b2c64ca4d6dc6e070a4065dad99b8fc772a86ccdc8897faa1779bd"
         }
       ],
       "patterns": [
@@ -4177,6 +4177,11 @@
           "export": "Large",
           "id": "functional-modal--large",
           "url": "?path=/story/functional-modal--large"
+        },
+        {
+          "export": "LongContent",
+          "id": "functional-modal--long-content",
+          "url": "?path=/story/functional-modal--long-content"
         },
         {
           "export": "Small",

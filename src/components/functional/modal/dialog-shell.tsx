@@ -62,6 +62,38 @@ function containTab(event: React.KeyboardEvent<HTMLElement>) {
   next.focus();
 }
 
+// A body that scrolls but holds nothing focusable can't be scrolled from the
+// keyboard: give it a tab stop for as long as that is so (as browsers with
+// keyboard-focusable scrollers do), and none while it fits.
+function useScrollableTabStop(): [(node: HTMLDivElement | null) => void, 0 | undefined] {
+  const [node, setNode] = React.useState<HTMLDivElement | null>(null);
+  const [tabStop, setTabStop] = React.useState(false);
+  React.useEffect(() => {
+    if (!node) return;
+    const update = () => setTabStop(
+      node.scrollHeight > node.clientHeight + 1 && tabbableElements(node, null).length === 0,
+    );
+    const resize = new ResizeObserver(update);
+    const observeChildren = () => {
+      resize.disconnect();
+      resize.observe(node);
+      for (const child of Array.from(node.children)) resize.observe(child);
+    };
+    const mutation = new MutationObserver(() => {
+      observeChildren();
+      update();
+    });
+    observeChildren();
+    mutation.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "hidden", "tabindex", "inert"] });
+    update();
+    return () => {
+      resize.disconnect();
+      mutation.disconnect();
+    };
+  }, [node]);
+  return [setNode, tabStop ? 0 : undefined];
+}
+
 // A dialog rendered inside another dialog's content opens only once its
 // parent has opened and taken focus, so it stacks above it and keeps focus.
 const ParentOpenContext = React.createContext(true);
@@ -137,6 +169,7 @@ export function DialogShell({
   const withClose = showCloseButton ?? Boolean(onClose);
   const titleId = React.useId();
   const parentOpen = React.useContext(ParentOpenContext);
+  const [setBody, bodyTabIndex] = useScrollableTabStop();
   const isOpen = open && parentOpen;
   // Set as the dialog mounts; React runs its focus effect before re-rendering,
   // so children open after it has focused itself.
@@ -194,7 +227,7 @@ export function DialogShell({
                     ) : null}
                   </div>
                 ) : null}
-                <div className={classes.body}>{children}</div>
+                <div ref={setBody} tabIndex={bodyTabIndex} className={classes.body}>{children}</div>
                 {footer ? <div className={classes.footer}>{footer}</div> : null}
               </SemanticSurface>
               </ParentOpenContext.Provider>

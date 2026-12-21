@@ -55,7 +55,11 @@ const [open, setOpen] = React.useState(false);
 
 `size` caps the dialog width: `sm` (360px) for confirmations, `md` (480px,
 default) for short forms, `lg` (720px) for long-form content. Height caps at
-85vh with internal scrolling.
+85vh. Past that only the body scrolls: the title row (with its close button)
+and the footer actions stay in view, and a hairline marks each edge that
+content is scrolled under. Dialogs that fit look the same as before.
+
+<ResizableCanvas of={ModalStories.LongContent} />
 
 ## ConfirmModal
 

@@ -72,9 +72,36 @@ export const Large: Story = {
     title: "Release notes",
     size: "lg",
     children:
-      "Room for long-form content — release notes, terms, a wide form. The dialog scrolls internally past 85vh.",
+      "Room for long-form content — release notes, terms, a wide form. Past 85vh only the body scrolls.",
   },
   render: (args) => <ModalDemo {...args} />,
+};
+
+/** Taller than the viewport: the body scrolls while the title row and actions stay in view. */
+export const LongContent: Story = {
+  args: {
+    title: "Choose a chat model",
+    children: (
+      <VStack gap="md">
+        {Array.from({ length: 24 }, (_, index) => (
+          <p key={index} style={{ margin: 0 }}>
+            Model option {index + 1}, with a sentence describing what it is good at.
+          </p>
+        ))}
+      </VStack>
+    ),
+  },
+  render: (args) => (
+    <ModalDemo
+      {...args}
+      footer={
+        <>
+          <Button variant="secondary">Cancel</Button>
+          <Button variant="primary">Use this model</Button>
+        </>
+      }
+    />
+  ),
 };
 
 function ConfirmDemo({ danger }: { danger?: boolean }) {

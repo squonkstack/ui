@@ -39,6 +39,30 @@ export async function findRawTokenUses(dir = path.join(root, "src/components")) 
 // long with --motion-property and --motion-duration.
 const OWN_MOTION = /^\s*(?:@keyframes\b|(?:animation|transition)(?:-[a-z-]+)?\s*:)/;
 
+// A scroll-driven animation (animation-timeline: scroll() or view()) follows
+// the scroll position rather than the clock, so it is not motion: a rule that
+// sets one may declare its animation, and the keyframes it names. Returns the
+// 0-based line numbers of those animation declarations and the keyframe names.
+function scrollLinkedAnimations(source) {
+  const lines = new Set();
+  const keyframes = new Set();
+  const rule = /\{([^{}]*)\}/g;
+  for (const match of source.matchAll(rule)) {
+    const body = match[1];
+    if (!/animation-timeline\s*:[^;]*\b(?:scroll|view)\(/.test(body)) continue;
+    const start = source.slice(0, match.index).split("\n").length - 1;
+    body.split("\n").forEach((line, offset) => {
+      const declaration = line.match(/^\s*animation(?:-[a-z-]+)?\s*:(.*)/);
+      if (!declaration) return;
+      lines.add(start + offset);
+      if (/^\s*animation(?:-name)?\s*:/.test(line)) {
+        for (const name of declaration[1].match(/[a-z][\w-]*/gi) ?? []) keyframes.add(name);
+      }
+    });
+  }
+  return { lines, keyframes };
+}
+
 export async function findOwnMotion(dir = path.join(root, "src/components")) {
   const problems = [];
   for await (const rel of glob("**/*.module.css", { cwd: dir })) {
@@ -46,7 +70,11 @@ export async function findOwnMotion(dir = path.join(root, "src/components")) {
     if (rel.split(path.sep).join("/") === "animation/motion/motion.module.css") continue;
     const file = path.join(dir, rel);
     const source = await readFile(file, "utf8");
+    const { lines: scrollLinked, keyframes } = scrollLinkedAnimations(source);
     source.split("\n").forEach((line, i) => {
+      if (scrollLinked.has(i)) return;
+      const name = line.match(/^\s*@keyframes\s+([\w-]+)/)?.[1];
+      if (name && keyframes.has(name)) return;
       if (OWN_MOTION.test(line)) problems.push(`${path.relative(root, file)}:${i + 1} ${line.trim()}`);
     });
   }
