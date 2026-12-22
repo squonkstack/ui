@@ -22,9 +22,11 @@ test("More is marked while the page you're on is behind it", async ({ mount, pag
 
 test("Every item is an equal share of the bar and at least 44px tall, whatever its label", async ({ mount, page }) => {
   await mount(<BottomNavHarness />);
-  const boxes = await page.getByRole("navigation").locator("li > *").evaluateAll((items) =>
-    items.map((item) => item.getBoundingClientRect()).map(({ width, height }) => ({ width, height })));
-  expect(boxes).toHaveLength(4);
+  const items = page.getByRole("navigation").locator("li > *");
+  // evaluateAll doesn't wait, so wait for the bar to be drawn.
+  await expect(items).toHaveCount(4);
+  const boxes = await items.evaluateAll((nodes) =>
+    nodes.map((node) => node.getBoundingClientRect()).map(({ width, height }) => ({ width, height })));
   for (const box of boxes) {
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.width).toBeCloseTo(boxes[0].width, 0);

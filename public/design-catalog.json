@@ -752,7 +752,7 @@
         {
           "path": "src/components/functional/bottom-nav/bottom-nav.test.tsx",
           "kind": "Playwright component",
-          "sha256": "b51f90ca708077d8c6b871d7590be2eaa0e613b54d4c7877a5c4033062c92d8e"
+          "sha256": "8d3a21102cee3651d1f760fd400baa61798a3833f7be72c203543282cd4829e8"
         }
       ],
       "patterns": [
@@ -6891,7 +6891,7 @@
         {
           "path": "src/components/functional/table/table.test.tsx",
           "kind": "Playwright component",
-          "sha256": "a2d9ff152b27a1bdd3fe90c80f6b4e96400cad78f42df6389782ec0d6cf88690"
+          "sha256": "5c8452cbd39a3fe172bb16cd1de03051bed584269b5044b75dd2f81dd6f823ca"
         }
       ],
       "patterns": [
@@ -8016,7 +8016,7 @@
         {
           "path": "src/demos/join-the-society.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2358e10262dd03dde1e8d6dbacb734490bf2e3a5efd28b7f0278122862078263"
+          "sha256": "f40ebb8cb66ee14c43f840fcd40c6ad98d906d84ddcb0bc416fd4350db7752e5"
         }
       ],
       "patterns": [

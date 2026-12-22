@@ -30,6 +30,8 @@ test("Conditional questions, the error summary, review and application", async (
   // Scroll first: React Aria closes an open list when the page scrolls,
   // and fill's own scroll-into-view can land just after the list opens.
   await form.getByRole("combobox", { name: "Chapter" }).scrollIntoViewIfNeeded();
+  // The scroll event arrives with the next frame, so let it pass.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   await form.getByRole("combobox", { name: "Chapter" }).fill("wellin");
   await expect(page.getByRole("option", { name: "Wellington Chapter" })).toHaveAttribute("data-focused");
   await page.keyboard.press("Enter");

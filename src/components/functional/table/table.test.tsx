@@ -190,9 +190,11 @@ test("narrow=\"stack\" titles each row with its first column and labels the rest
   // A value that renders nothing is left out.
   await expect(page.getByRole("row").nth(2).getByText("G", { exact: true })).toHaveCount(0);
   await expect(page.locator("tbody tr").nth(1).locator("td").nth(2)).toBeHidden();
-  // A ghost button's text starts where the title does.
-  const inset = await actions.getByRole("button").evaluate((el) => el.getBoundingClientRect().x + parseFloat(getComputedStyle(el).paddingInlineStart));
-  expect(inset).toBeCloseTo(boxes[0]!.x, 0);
+  // A ghost button's text starts where the title does, once its margin has eased there.
+  await expect(async () => {
+    const inset = await actions.getByRole("button").evaluate((el) => el.getBoundingClientRect().x + parseFloat(getComputedStyle(el).paddingInlineStart));
+    expect(inset).toBeCloseTo(boxes[0]!.x, 0);
+  }).toPass({ timeout: 5000 });
   // The headers still sort.
   await page.getByRole("button", { name: "Name" }).click();
   await expect(page.getByRole("columnheader", { name: "Name" })).toHaveAttribute("aria-sort", "ascending");
