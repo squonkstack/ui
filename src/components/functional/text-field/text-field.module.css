@@ -106,3 +106,24 @@
     --combobox-actions: calc(var(--squonk-components-select-actions-inset) + var(--squonk-presentation-control-height-compact));
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .input {
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    .input[data-register="default"] {
+      font-size: max(var(--squonk-roles-control-font-size-default), var(--squonk-roles-type-touch-field));
+    }
+    .input[data-register="compact"] {
+      font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
+    }
+    .suggesting.suggesting {
+      --combobox-actions: calc(var(--squonk-components-select-actions-inset) + max(var(--squonk-presentation-control-height-compact), var(--squonk-roles-size-touch-target)));
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

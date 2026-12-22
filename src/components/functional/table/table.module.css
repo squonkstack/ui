@@ -123,6 +123,93 @@
 
   .sortIndicator[data-direction="none"] { opacity: 0.5; }
 
+  /* narrow="stack". The value's box is there for the stacked row alone. */
+  .value { display: contents; }
+
+  .root[data-narrow="stack"] { container: squonk-table / inline-size; }
+
+  /* Under 480px of its own room, wherever it sits, each row is a block: the
+     first column's value as its title, then a label and value to a line. */
+  @container squonk-table not (min-width: 480px) {
+    .table,
+    .table :is(thead, tbody) { display: block; }
+    .table colgroup { display: none; }
+
+    /* Headers that sort stay, as a row of buttons; the values carry the rest. */
+    .table thead tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--squonk-roles-space-distinct);
+      padding-inline: var(--squonk-components-table-cell-padding-inline-default);
+    }
+    .table thead:has([data-sortable]) {
+      border-bottom: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+    }
+    .table .header {
+      display: flex;
+      align-items: center;
+      width: auto !important;
+      padding-inline: 0;
+      border-bottom: none;
+    }
+    .table .header:not([data-sortable], .select) {
+      position: absolute;
+      width: 1px !important;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .record {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--squonk-roles-space-related) var(--squonk-roles-space-separated);
+      padding: var(--squonk-components-table-cell-padding-block-default) var(--squonk-components-table-cell-padding-inline-default);
+      border-bottom: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+    }
+    .record .cell {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+      padding: 0;
+      border-bottom: none;
+      text-align: start;
+    }
+    .record .cell[data-label]::before {
+      content: attr(data-label);
+      color: var(--squonk-roles-color-on-surface-supporting);
+    }
+    .value {
+      display: block;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .cell:not([data-label]) > .value { grid-column: 1 / -1; }
+    .cell:first-child > .value,
+    .select + .cell > .value {
+      font-size: var(--squonk-roles-type-body);
+      font-weight: var(--squonk-roles-type-strong);
+    }
+    /* A label with nothing after it says nothing. */
+    .cell:has(> .value:empty) { display: none; }
+
+    /* The checkbox sits beside the title, clear of the values. */
+    .record:has(> .select) { padding-inline-start: calc(var(--squonk-components-table-cell-padding-inline-default) + var(--squonk-roles-size-touch-target)); }
+    .record .select {
+      grid-column: auto;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: var(--squonk-components-table-cell-padding-inline-default);
+      display: block;
+      width: auto;
+      margin-block-start: var(--squonk-components-table-cell-padding-block-default);
+    }
+  }
+
   .pager { padding-top: var(--squonk-components-table-pager-gap); }
 
   /* On paper the whole table prints: no scrolling box, the header row
@@ -133,5 +220,19 @@
     .table thead { display: table-header-group; }
     .table tr { break-inside: avoid; }
     .pager { display: none; }
+  }
+}
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows over the space around the text, so nothing moves. */
+    .sortButton {
+      padding-block: max(0px, calc((var(--squonk-roles-size-touch-target) - 1lh) / 2));
+      margin-block: min(0px, calc((1lh - var(--squonk-roles-size-touch-target)) / 2));
+    }
+    .header[data-allows-sorting] {
+      height: var(--squonk-roles-size-touch-target);
+    }
   }
 }

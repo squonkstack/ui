@@ -80,3 +80,17 @@
     white-space: nowrap;
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows over the space around the text, so nothing moves. */
+    .item :is(.link, .expand) {
+      padding-block: max(0px, calc((var(--squonk-roles-size-touch-target) - 1lh) / 2));
+      margin-block: min(0px, calc((1lh - var(--squonk-roles-size-touch-target)) / 2));
+    }
+    .expand {
+      min-width: var(--squonk-roles-size-touch-target);
+    }
+  }
+}

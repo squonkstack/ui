@@ -81,3 +81,20 @@
     .group { display: none; }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .action {
+      position: relative;
+    }
+    .action::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: max(100%, var(--squonk-roles-size-touch-target));
+      translate: 0 -50%;
+    }
+  }
+}

@@ -28,3 +28,19 @@ const months: TableColumn<{ id: number }>[] = Array.from({ length: 12 }, (_, mon
 export function TableCompactCurrencyHarness() {
   return <Table columns={months} rows={[{ id: 1 }, { id: 2 }]} rowKey="id" caption="Dues collected" />;
 }
+
+const people: TableColumn<Row>[] = [
+  { key: "name", header: "Name", sortable: true },
+  { key: "created", header: "Joined", render: row => row.created.toISOString().slice(0, 10) },
+  { key: "metadata", header: "Code", stackLabel: "Badge code", render: row => (row.id === 1 ? row.metadata.code : "") },
+  { key: "actions", header: "Actions", stackLabel: "", render: () => <button>Open</button> },
+];
+
+/** Records that stack when their container is narrow, whatever the window's width. */
+export function TableStackHarness({ width, selectable = false }: { width: number; selectable?: boolean }) {
+  return (
+    <div style={{ width }}>
+      <Table columns={people} rows={rows} rowKey="id" caption="People" narrow="stack" selectable={selectable} />
+    </div>
+  );
+}

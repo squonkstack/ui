@@ -206,3 +206,22 @@
     }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .track {
+      height: max(var(--slider-thumb), var(--squonk-roles-size-touch-target));
+    }
+    .root[data-orientation="vertical"] .track {
+      width: max(var(--slider-thumb), var(--squonk-roles-size-touch-target));
+      height: auto;
+    }
+    .thumb::after {
+      inset: min(0px, calc((var(--slider-thumb) - max(24px, var(--squonk-roles-size-touch-target))) / 2));
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

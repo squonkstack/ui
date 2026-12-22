@@ -14,7 +14,8 @@ get back. Compose it from [Header](?path=/docs/layout-header--docs),
 [Sidebar](?path=/docs/layout-sidebar--docs), [NavList](?path=/docs/components-navigation-navlist--docs)
 for the links between pages, [Breadcrumb](?path=/docs/functional-breadcrumb--docs),
 [Link](?path=/docs/functional-link--docs) and, on phones, a
-[Drawer](?path=/docs/functional-drawer--docs) for the menu.
+[BottomNav](?path=/docs/components-navigation-bottomnav--docs) for the busiest pages,
+with a [Drawer](?path=/docs/functional-drawer--docs) for the rest.
 
 <Example caption="Named navigation with the current page marked, and a breadcrumb that ends at the page's own heading.">
   <AppFrameExample />
@@ -28,6 +29,9 @@ for the links between pages, [Breadcrumb](?path=/docs/functional-breadcrumb--doc
   make the page's heading match the item.
 - **Keep the reading order sensible** when the sidebar stacks above the content
   on a phone, and add a skip link when the navigation is long.
+- **Put the busiest pages under the thumb on a phone.** Three to five in a
+  BottomNav; a menu button in the top corner is the hardest place to reach and
+  hides where people can go.
 - **Your app owns routing.** Pass your router's link component to Breadcrumb's
   `linkAs`; Sidebar is a layout region, not a router or a modal.
 

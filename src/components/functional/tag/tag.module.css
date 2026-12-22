@@ -133,3 +133,22 @@
     gap: var(--squonk-roles-space-control-group-gap);
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target runs over the label rather than the next tag. */
+    .remove {
+      position: relative;
+    }
+    .remove::after {
+      content: "";
+      position: absolute;
+      inset-block: min(0px, calc((1.25em - var(--squonk-roles-size-touch-target)) / 2));
+      inset-inline: min(0px, calc(1.25em - var(--squonk-roles-size-touch-target))) 0;
+    }
+    .list {
+      row-gap: max(var(--squonk-roles-space-control-group-gap), var(--squonk-roles-space-grouped));
+    }
+  }
+}

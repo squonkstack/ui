@@ -297,3 +297,35 @@
     }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .trigger {
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    .trigger[data-register="default"] {
+      font-size: max(var(--squonk-roles-control-font-size-default), var(--squonk-roles-type-touch-field));
+    }
+    .trigger[data-register="compact"] {
+      font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
+    }
+    /* Towards the value, not over the chevron. */
+    .clear::after {
+      content: "";
+      position: absolute;
+      inset-block: min(0px, calc((var(--squonk-components-select-clear-size) - var(--squonk-roles-size-touch-target)) / 2));
+      inset-inline: min(0px, calc(var(--squonk-components-select-clear-size) - var(--squonk-roles-size-touch-target))) 0;
+    }
+    .item {
+      min-height: var(--squonk-roles-size-touch-row);
+      box-sizing: border-box;
+    }
+    .itemDescription {
+      font-size: max(var(--squonk-roles-type-supporting), var(--squonk-roles-type-touch-fine));
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

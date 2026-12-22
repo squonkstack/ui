@@ -15,7 +15,7 @@
   .overlay:has([data-placement="start"]) { justify-content: flex-start; }
   .overlay:has([data-placement="bottom"]) { flex-direction: column; justify-content: flex-end; }
 
-  /* Widths 320 / 420 / 640px (heights 40 / 60 / 85vh at the bottom) are
+  /* Widths 320 / 420 / 640px (heights 40 / 60 / 85dvh at the bottom) are
      component geometry; never wider than the screen less a gutter. */
   .content {
     --drawer-size: 420px;
@@ -30,6 +30,8 @@
     box-shadow: var(--squonk-roles-elevation-overlay);
     font-family: var(--squonk-roles-type-font);
     outline: none;
+    /* Clear of a phone's notch and home indicator. */
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   }
 
   .content[data-size="sm"] { --drawer-size: 320px; }
@@ -39,16 +41,17 @@
   .content[data-placement="start"] { border-inline-end: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border); }
 
   .content[data-placement="bottom"] {
-    --drawer-size: 60vh;
+    --drawer-size: 60dvh;
     width: 100%;
     height: auto;
     max-height: var(--drawer-size);
+    padding-block-start: 0;
     border-top: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
     border-radius: var(--squonk-roles-radius-overlay) var(--squonk-roles-radius-overlay) 0 0;
   }
 
-  .content[data-placement="bottom"][data-size="sm"] { --drawer-size: 40vh; }
-  .content[data-placement="bottom"][data-size="lg"] { --drawer-size: 85vh; }
+  .content[data-placement="bottom"][data-size="sm"] { --drawer-size: 40dvh; }
+  .content[data-placement="bottom"][data-size="lg"] { --drawer-size: 85dvh; }
 
   .content:focus-visible {
     outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
@@ -111,5 +114,20 @@
     padding: var(--squonk-components-drawer-footer-inset-block) var(--squonk-roles-space-overlay-inset);
     border-top: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
     background-color: var(--squonk-components-drawer-footer-background);
+  }
+}
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows into the space around the icon, so nothing moves. */
+    .close {
+      align-items: center;
+      justify-content: center;
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+      margin-block: min(0px, calc((var(--squonk-roles-size-close-icon) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+      margin-inline-end: min(0px, calc((var(--squonk-roles-size-close-icon) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+    }
   }
 }

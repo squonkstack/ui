@@ -1,5 +1,5 @@
 import type {} from "./table.typecheck";
-import { TableCompactCurrencyHarness, TableStatefulHarness } from "./table.harness";
+import { TableCompactCurrencyHarness, TableStackHarness, TableStatefulHarness } from "./table.harness";
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Table, type TableColumn } from "./table";
@@ -171,4 +171,42 @@ test("Visually hidden cell content stays inside the scroll area at phone width",
   const size = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
   // 1px of slack: emulated phones round the layout viewport (981 against 980).
   expect(size.scroll).toBeLessThanOrEqual(size.client + 1);
+});
+
+test("narrow=\"stack\" titles each row with its first column and labels the rest, by the table's own width", async ({ mount, page }) => {
+  await mount(<TableStackHarness width={320} />);
+  const row = page.getByRole("row").nth(1);
+  const [title, joined, code, actions] = await row.getByRole("cell").all();
+  const boxes = await Promise.all([title, joined, code, actions].map((cell) => cell.boundingBox()));
+  // One under another, not side by side.
+  for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.y).toBeGreaterThan(boxes[i - 1]!.y);
+  const label = (cell: typeof title) => cell.evaluate((el) => getComputedStyle(el, "::before").content);
+  expect(await label(joined)).toBe('"Joined"');
+  expect(await label(code)).toBe('"Badge code"');
+  expect(await label(title)).toBe("none");
+  expect(await label(actions)).toBe("none");
+  // A value that renders nothing is left out.
+  await expect(page.getByRole("row").nth(2).getByText("G", { exact: true })).toHaveCount(0);
+  await expect(page.locator("tbody tr").nth(1).locator("td").nth(2)).toBeHidden();
+  // The headers still sort.
+  await page.getByRole("button", { name: "Name" }).click();
+  await expect(page.getByRole("columnheader", { name: "Name" })).toHaveAttribute("aria-sort", "ascending");
+});
+
+test("A stacking table keeps its table roles, and is an ordinary table with 480px or more", { tag: "@desktop" }, async ({ mount, page }) => {
+  await mount(<TableStackHarness width={600} />);
+  const table = page.getByRole("table", { name: "People" });
+  await expect(table.getByRole("columnheader")).toHaveCount(4);
+  const [title, joined] = await table.getByRole("row").nth(1).getByRole("cell").all();
+  expect((await title.boundingBox())!.y).toBeCloseTo((await joined.boundingBox())!.y, 0);
+  expect(await joined.evaluate((el) => getComputedStyle(el, "::before").content)).toBe("none");
+});
+
+test("A stacked row's checkbox selects it", async ({ mount, page }) => {
+  await mount(<TableStackHarness width={320} selectable />);
+  const row = page.getByRole("row").nth(1);
+  await row.getByRole("checkbox").click({ force: true });
+  await expect(row).toHaveAttribute("aria-selected", "true");
+  const [box, title] = await Promise.all([row.locator("label").first().locator("span").last().boundingBox(), row.getByRole("rowheader").boundingBox()]);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(title!.x);
 });

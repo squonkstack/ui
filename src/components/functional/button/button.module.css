@@ -182,3 +182,15 @@
     .root { display: none; }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .root {
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    .root[data-icon-only] {
+      min-width: var(--squonk-roles-size-touch-target);
+    }
+  }
+}

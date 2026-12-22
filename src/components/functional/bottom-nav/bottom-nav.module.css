@@ -1,0 +1,131 @@
+/* BottomNav. Each item shares the width equally and fills the bar's height,
+   so the whole of it is the target. The current item's mark is a pill behind
+   its icon, drawn from the theme's indicator tokens as NavList draws its own;
+   the bar and underline marks have no edge to sit on here, so a theme that
+   uses them shows the accent on the icon instead. */
+@layer dt.components {
+  .root {
+    box-sizing: border-box;
+    inline-size: 100%;
+    /* Clear of the phone's home indicator and its rounded corners. */
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    background-color: var(--squonk-components-bottom-nav-background);
+    color: var(--squonk-components-bottom-nav-text);
+    border-block-start: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+    font-family: var(--squonk-roles-type-font);
+  }
+
+  .root[data-position="sticky"] {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--squonk-roles-layer-sticky);
+  }
+
+  .list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry {
+    display: flex;
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .item {
+    appearance: none;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--squonk-roles-space-adjoining);
+    min-inline-size: 0;
+    min-block-size: var(--squonk-components-bottom-nav-height);
+    margin: 0;
+    padding: var(--squonk-roles-space-adjoining);
+    border: none;
+    background: transparent;
+    color: var(--squonk-components-bottom-nav-text);
+    font: inherit;
+    font-size: var(--squonk-roles-type-fine);
+    line-height: var(--squonk-roles-type-tight-line-height);
+    text-decoration: none;
+    cursor: pointer;
+    /* The browser's own flash over the whole item; the mark answers instead. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--squonk-roles-space-adjoining);
+    padding-inline: var(--squonk-components-bottom-nav-mark-inset);
+    border-radius: var(--squonk-roles-radius-pill);
+  }
+
+  .icon {
+    display: inline-flex;
+    font-size: var(--squonk-components-bottom-nav-icon-size);
+  }
+
+  .label {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* On the icon's far corner. */
+  .badge {
+    position: absolute;
+    inset-block-start: var(--squonk-roles-space-adjoining);
+    inset-inline-start: calc(50% + var(--squonk-components-bottom-nav-icon-size) / 3);
+  }
+
+  .item[data-hovered] .mark,
+  .item:not([data-rac]):hover .mark {
+    background-color: var(--squonk-roles-indicator-hover-background);
+    color: var(--squonk-roles-indicator-hover-text);
+  }
+
+  .item[data-current] {
+    color: var(--squonk-components-bottom-nav-current-text);
+    font-weight: var(--squonk-roles-indicator-current-weight);
+  }
+
+  .item[data-current] .mark {
+    background-color: var(--squonk-roles-indicator-current-background);
+    color: var(--squonk-roles-indicator-current-text);
+    box-shadow: inset 0 0 0 var(--squonk-roles-indicator-current-ring) var(--squonk-roles-indicator-current-color);
+  }
+
+  .item[data-focus-visible],
+  .item:not([data-rac]):focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(var(--squonk-roles-border-focus-width) * -1);
+    border-radius: var(--squonk-roles-radius-item);
+  }
+
+  /* Navigation can't be followed on paper. */
+  @media print {
+    .root { display: none; }
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast and other forced-colour modes. */
+  @media (forced-colors: active) {
+    .item[data-current] .mark {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

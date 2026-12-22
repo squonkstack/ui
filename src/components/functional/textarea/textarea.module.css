@@ -124,3 +124,24 @@
     white-space: nowrap;
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .textarea[data-register] {
+      min-height: max(var(--textarea-line), var(--squonk-roles-size-touch-target));
+    }
+    .textarea[data-register="default"] {
+      font-size: max(var(--squonk-roles-control-font-size-default), var(--squonk-roles-type-touch-field));
+    }
+    .textarea[data-register="compact"] {
+      font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+    .count {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

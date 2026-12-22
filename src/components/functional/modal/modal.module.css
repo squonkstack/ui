@@ -14,11 +14,13 @@
     background-color: var(--squonk-roles-color-backdrop);
   }
 
-  /* Max-width steps per size (360 / 480 / 720px) are component geometry. */
+  /* Max-width steps per size (360 / 480 / 720 / 1088px) are component geometry. */
   .content {
     width: 100%;
     max-width: 480px;
     max-height: 85vh;
+    /* Less the browser's own bars, where they come and go. */
+    max-height: 85dvh;
     display: flex;
     flex-direction: column;
     gap: var(--squonk-roles-space-overlay-gap);
@@ -36,6 +38,35 @@
 
   .content[data-size="sm"] { max-width: 360px; }
   .content[data-size="lg"] { max-width: 720px; }
+  .content[data-size="xl"] { max-width: 1088px; }
+
+  /* narrow="fill": the whole screen, unless it's at least 768px wide and tall
+     enough to float a dialog over (480px: a phone on its side is wide but
+     short). The height follows the on-screen keyboard, so the footer stays
+     above it. */
+  @media not all and (min-width: 768px) and (min-height: 480px) {
+    .overlay:has([data-narrow="fill"]) {
+      align-items: flex-start;
+      padding: 0;
+    }
+    .content[data-narrow="fill"] {
+      max-width: none;
+      height: var(--visual-viewport-height, 100dvh);
+      max-height: none;
+      padding-block:
+        max(var(--squonk-roles-space-surface-inset), env(safe-area-inset-top, 0px))
+        max(var(--squonk-roles-space-surface-inset), env(safe-area-inset-bottom, 0px));
+      padding-inline: var(--squonk-roles-space-surface-inset);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .content[data-narrow="fill"] .body {
+      flex: 1;
+      margin-inline: calc(-1 * var(--squonk-roles-space-surface-inset));
+      padding-inline: var(--squonk-roles-space-surface-inset);
+    }
+  }
 
   .titleRow {
     display: flex;
@@ -118,5 +149,20 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--squonk-roles-space-action-gap);
+  }
+}
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows into the space around the icon, so nothing moves. */
+    .close {
+      align-items: center;
+      justify-content: center;
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+      margin-block: min(0px, calc((var(--squonk-roles-size-close-icon) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+      margin-inline-end: min(0px, calc((var(--squonk-roles-size-close-icon) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+    }
   }
 }

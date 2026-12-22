@@ -151,3 +151,29 @@
 
   .message[slot="errorMessage"] { color: var(--squonk-roles-color-invalid); }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .group {
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    .group[data-register="default"] {
+      font-size: max(var(--squonk-roles-control-font-size-default), var(--squonk-roles-type-touch-field));
+    }
+    .group[data-register="compact"] {
+      font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
+    }
+    .stepper {
+      align-self: stretch;
+    }
+    .step {
+      align-self: stretch;
+      height: auto;
+      min-width: var(--squonk-roles-size-touch-target);
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

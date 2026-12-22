@@ -220,3 +220,17 @@
     }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .trigger {
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    /* The tray's own inset is part of the target. */
+    .root[data-variant="enclosed"] .trigger {
+      min-height: calc(var(--squonk-roles-size-touch-target) - 2 * var(--squonk-roles-space-segment-gap));
+    }
+  }
+}

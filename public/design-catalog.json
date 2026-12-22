@@ -735,6 +735,87 @@
       ]
     },
     {
+      "id": "bottom-nav",
+      "kind": "component",
+      "title": "BottomNav",
+      "source": "src/components/functional/bottom-nav/bottom-nav.tsx",
+      "documentation": "src/components/functional/bottom-nav/bottom-nav.mdx",
+      "storySource": "src/components/functional/bottom-nav/bottom-nav.stories.tsx",
+      "hashes": {
+        "source": "f409f58c11ebe4328a98e5f83b621e6424f8454099baf7b12a679e9c7208b588",
+        "documentation": "8575addf1a7642323065f69c4243b7b9ae75cd73146ec72a69f2a6499ab79f09",
+        "stories": "7ae3eae55ad9e356faa70911d50d18c3df360bc7d007b6e98ef0d481b1a38f87"
+      },
+      "docsUrl": "?path=/docs/components-navigation-bottomnav--docs",
+      "purpose": "The main pages of an app along the bottom of a phone's screen, where a thumb reaches. Each page is an icon over a label, and the current one is marked.",
+      "tests": [
+        {
+          "path": "src/components/functional/bottom-nav/bottom-nav.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "b51f90ca708077d8c6b871d7590be2eaa0e613b54d4c7877a5c4033062c92d8e"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "app-navigation",
+          "url": "?path=/docs/patterns-app-navigation--docs"
+        },
+        {
+          "id": "choosing-components",
+          "url": "?path=/docs/patterns-choosing-components--docs"
+        },
+        {
+          "id": "page-layouts",
+          "url": "?path=/docs/patterns-page-layouts-and-app-shells--docs"
+        }
+      ],
+      "documentationSections": [
+        "When to use it",
+        "More than five pages",
+        "Badges",
+        "Where it sits",
+        "How the current page is marked",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- `label` names the navigation; a page often has several, so it's required.\n- The current link has `aria-current=\"page\"`. A button that holds the current\n  page has `aria-current=\"true\"`.\n- Labels are always shown. An icon alone is a guess.\n- Items share the width equally and fill the bar's height, so each is well over\n  44px in both directions with up to five on a 320px screen.",
+        "Common pitfalls": "- **More than five items.** Targets get narrow and labels are cut off. Use More.\n- **Actions in the bar.** It's for places. Put a page's main action in the page.\n- **Leaving it up while typing.** On a phone the keyboard takes half the\n  screen; hide the bar while a message box has focus."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-navigation-bottomnav--default",
+          "url": "?path=/story/components-navigation-bottomnav--default"
+        },
+        {
+          "export": "IndicatorStyles",
+          "id": "components-navigation-bottomnav--indicator-styles",
+          "url": "?path=/story/components-navigation-bottomnav--indicator-styles"
+        },
+        {
+          "export": "MorePagesInASheet",
+          "id": "components-navigation-bottomnav--more-pages-in-a-sheet",
+          "url": "?path=/story/components-navigation-bottomnav--more-pages-in-a-sheet"
+        },
+        {
+          "export": "WithABadge",
+          "id": "components-navigation-bottomnav--with-a-badge",
+          "url": "?path=/story/components-navigation-bottomnav--with-a-badge"
+        }
+      ],
+      "importPath": "@squonkstack/ui/bottom-nav",
+      "category": "functional",
+      "exports": [
+        "BottomNav"
+      ],
+      "types": [
+        "BottomNavItem",
+        "BottomNavPosition",
+        "BottomNavProps"
+      ]
+    },
+    {
       "id": "breadcrumb",
       "kind": "component",
       "title": "Breadcrumb",
@@ -833,7 +914,7 @@
         {
           "path": "src/components/functional/button/button.test.tsx",
           "kind": "Playwright component",
-          "sha256": "65795b4c21f4f485e1974f4e0611a7eca907ec7c6dec9530b6ae98fdd111e936"
+          "sha256": "6c4a1d166f78e0737eec72e6cd7ce842e8218c2ebc4556c1ae51b57c5ef0174c"
         }
       ],
       "patterns": [
@@ -3252,7 +3333,7 @@
         {
           "path": "src/components/functional/icon-button/icon-button.test.tsx",
           "kind": "Playwright component",
-          "sha256": "d960bc2f0efdd9123027218e3e8c4281a471e31a6626f1b08a912510ed70fd2d"
+          "sha256": "6c1c2a8babf3f0bc1383ba6b60ae6001241c9b441aff4f78791af73021b724c2"
         }
       ],
       "patterns": [
@@ -4117,9 +4198,9 @@
       "documentation": "src/components/functional/modal/modal.mdx",
       "storySource": "src/components/functional/modal/modal.stories.tsx",
       "hashes": {
-        "source": "949cf2e7a8f7db910d3ae33a438ef0cea1508b5babb391e0246cf204c20d4883",
-        "documentation": "fe66d64f2e624c178c4dacc44d168f2da8f3419d8ed34cec28968aedf2c7b4c9",
-        "stories": "5977c3c7079d5de15e52ad13dadf10e46daf0b3155579c687b78fe7b8cf3395b"
+        "source": "39f887200c1d456178d277ccea3b71a1a6ca8fc406601dd5ddca9b1286e664b9",
+        "documentation": "a166d91db460756a864c716a924ffbcda21ca85e31b65991ef4c1666472343b9",
+        "stories": "51b9a9da63f0e1b17ba10ac122ef10ec3cf23bced927375bf2fd1d851c2ea82f"
       },
       "docsUrl": "?path=/docs/functional-modal--docs",
       "purpose": "`Modal` is a centered dialog over a dimmed backdrop, rendered in a portal on `document.body`. It is fully controlled: the consumer owns `open` and gets asked to close via `onClose` — fired by the backdrop press, `Escape`, or the × button.",
@@ -4127,7 +4208,7 @@
         {
           "path": "src/components/functional/modal/modal.test.tsx",
           "kind": "Playwright component",
-          "sha256": "33bb284b88b2c64ca4d6dc6e070a4065dad99b8fc772a86ccdc8897faa1779bd"
+          "sha256": "d54adb14daa3df76b57176b3ce75f708d7a2a2a76e6e4df4f424a9524cae9cf6"
         }
       ],
       "patterns": [
@@ -4147,6 +4228,7 @@
       "documentationSections": [
         "Anatomy",
         "Sizes",
+        "On a phone",
         "ConfirmModal",
         "Accessibility",
         "Pitfalls",
@@ -4174,6 +4256,11 @@
           "url": "?path=/story/functional-modal--default"
         },
         {
+          "export": "FillsAPhone",
+          "id": "functional-modal--fills-a-phone",
+          "url": "?path=/story/functional-modal--fills-a-phone"
+        },
+        {
           "export": "Large",
           "id": "functional-modal--large",
           "url": "?path=/story/functional-modal--large"
@@ -4197,6 +4284,7 @@
       ],
       "types": [
         "ConfirmModalProps",
+        "ModalNarrow",
         "ModalProps",
         "ModalSize"
       ]
@@ -6793,9 +6881,9 @@
       "documentation": "src/components/functional/table/table.mdx",
       "storySource": "src/components/functional/table/table.stories.tsx",
       "hashes": {
-        "source": "b9a315672fe396a03e3e9c51e3e9acb94619975555a6b8c88570f2682b4d71f5",
-        "documentation": "23d3d71b7d3d3c3c49ed92fbe1e200a82382066ada2a719ed0c66c62e0573a8b",
-        "stories": "3ce75114fcb35160591e956d38adaf53e547590def5d4df62ff59898d3544c3a"
+        "source": "d252f559afe970e67ccf21f9b335af46f2915c770ef2468f69e0e5e60b36a0b9",
+        "documentation": "7d8e15a0031a9eed6c4b9dd579ca4a299ca742253082bf5fee1f8aca484fb4c0",
+        "stories": "f31186a96520fec6dfbf48c2cb474beb279ef3c17a13265e06ab60be2eac5a55"
       },
       "docsUrl": "?path=/docs/functional-table--docs",
       "purpose": "`Table` renders typed column definitions over an array of rows — the workhorse for admin lists, reports, and any grid of records. The outermost element is a horizontally-scrolling wrapper, so a wide table scrolls inside its container instead of stretching the page.",
@@ -6803,7 +6891,7 @@
         {
           "path": "src/components/functional/table/table.test.tsx",
           "kind": "Playwright component",
-          "sha256": "3737d911a49e49dde3fc2c1b2b301c561eadb5958b08c447a9dcb7c3b67e9eb6"
+          "sha256": "ae84599e000622fafa11aa615a56cb6791efe139eb5e7880d37463a570b1cb6f"
         }
       ],
       "patterns": [
@@ -6838,6 +6926,7 @@
         "Striped and compact",
         "Sorting, filtering and paging",
         "Selection and the interactive grid",
+        "On a phone",
         "Accessibility",
         "Pitfalls",
         "Typed columns and stable rows",
@@ -6847,7 +6936,7 @@
       "guidance": {
         "Accessibility": "- Renders a real `<table>` with `<thead>` / `<th scope=\"col\">` semantics, so\n  screen readers announce column context per cell.\n- `caption` renders a visually-hidden `<caption>` naming the table — set it\n  whenever the surrounding page doesn't already title the data.\n- A visually hidden live region announces the row count after filtering and,\n  in a reading table, sort changes (\"Sorted by Age, descending\"). In a grid,\n  React Aria announces sort and selection changes itself.\n- In a reading table with `pageSize`, the table sets `aria-rowcount` to the\n  full filtered count and each row its `aria-rowindex`, so position is\n  announced across pages.\n- As an interactive grid (`role=\"grid\"`, React Aria's `Table`), the grid is a\n  single tab stop, so `Tab` moves past it. Focus starts on a row; `↑`/`↓`\n  move between rows, `←`/`→` move into and between the row's cells and up to\n  the column headers, `Home`/`End` and `Ctrl+Home`/`Ctrl+End` jump, `Space`\n  selects the row, and `Enter` on a sortable column header sorts it. Selected\n  rows carry `aria-selected`. If the focused row is filtered out or deleted,\n  focus moves to a remaining row. On Android, React Aria describes the sort\n  order instead of setting `aria-sort`, which TalkBack ignores.",
         "Pitfalls": "- Keys in `rows` objects are looked up by `column.key` only when `render` is\n  absent; non-primitive values should always go through `render`.\n- Provide `rowKey` whenever rows can reorder — the index fallback breaks\n  React reconciliation for dynamic data.",
-        "Reading and responsive contract": "By default this is a semantic reading table, not an ARIA grid: embedded links and buttons stay in the normal tab sequence. Opt into the grid only when rows are selectable or cells hold controls that would otherwise make Tab tedious; see the [WAI table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) and [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) patterns, and the [Tables and grids](?path=/docs/patterns-tables-and-grids--docs) guidance.\n\nAt narrow widths, preserve header-to-cell relationships and allow the existing wrapper to scroll. Check that keyboard users can reach overflowing content, and place filters or pagination outside that horizontal scroller. Compose [Skeleton](?path=/docs/functional-skeleton--docs) for loading, [Alert](?path=/docs/functional-alert--docs) for load failure, and [EmptyState](?path=/docs/layout-empty-state--docs) for a successful query with no records; an empty `rows` array cannot distinguish these states itself."
+        "Reading and responsive contract": "By default this is a semantic reading table, not an ARIA grid: embedded links and buttons stay in the normal tab sequence. Opt into the grid only when rows are selectable or cells hold controls that would otherwise make Tab tedious; see the [WAI table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) and [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) patterns, and the [Tables and grids](?path=/docs/patterns-tables-and-grids--docs) guidance.\n\nAt narrow widths, preserve header-to-cell relationships: let the wrapper scroll, or stack the rows with `narrow=\"stack\"`, which keeps the table roles. Check that keyboard users can reach overflowing content, and place filters or pagination outside that horizontal scroller. Compose [Skeleton](?path=/docs/functional-skeleton--docs) for loading, [Alert](?path=/docs/functional-alert--docs) for load failure, and [EmptyState](?path=/docs/layout-empty-state--docs) for a successful query with no records; an empty `rows` array cannot distinguish these states itself."
       },
       "stories": [
         {
@@ -6881,6 +6970,11 @@
           "url": "?path=/story/functional-table--sortable-and-paged"
         },
         {
+          "export": "Stacked",
+          "id": "functional-table--stacked",
+          "url": "?path=/story/functional-table--stacked"
+        },
+        {
           "export": "Striped",
           "id": "functional-table--striped",
           "url": "?path=/story/functional-table--striped"
@@ -6893,6 +6987,7 @@
       ],
       "types": [
         "TableColumn",
+        "TableNarrow",
         "TableProps",
         "TableSort",
         "TableSortDirection"

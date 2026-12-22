@@ -30,7 +30,8 @@ needs a denser or larger theme as a whole.
 | The headline of a landing page | `hero` | The first Section of a marketing page |
 
 Start with `default`. Move to `compact` only when people need to see more at
-once and will use a pointer; touch users need the default sizes.
+once. Where the main pointer is a finger, controls in any register still grow to
+a 44px target, so a compact screen stays usable on a tablet.
 
 ## How to set it
 
@@ -62,8 +63,8 @@ See [Theme](?path=/docs/foundations-theme--docs).
 
 ## Accessibility
 
-- Compact controls are smaller targets. Keep them for pointer-heavy screens, and
-  check that they still meet the minimum target size you support.
+- Compact controls are smaller targets for a mouse. On a touch screen they grow
+  to `roles.size.touchTarget` (44px), which a theme can change.
 - Registers change size, not contrast or focus: focus rings and text contrast
   stay the same in every register.
 - Check the page zoomed to 200% in each register you use.
@@ -73,8 +74,7 @@ See [Theme](?path=/docs/foundations-theme--docs).
 - **Per-component overrides** with `style` or CSS to change a size. They break
   alignment with neighbouring controls and drift from the theme.
 - **`hero` in an app.** It's for marketing headlines, not page titles.
-- **Compact on phones.** Small targets and small text on a small screen are hard
-  to use.
+- **Compact on phones.** Targets grow for a finger, but the text stays small.
 
 ## Related
 

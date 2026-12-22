@@ -151,3 +151,46 @@
     }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The rows carry their own room, so they sit together. */
+    .options {
+      row-gap: 0;
+    }
+    /* The label's row grows to the target and reaches back over the box, so a
+       finger can land on either. The box stays centred on the first line. */
+    .item:has(.label) .control {
+      margin-top: max(var(--squonk-roles-size-choice-offset), calc((var(--squonk-roles-size-touch-target) - var(--squonk-roles-size-choice)) / 2));
+    }
+    .label {
+      position: relative;
+      padding-block: max(0px, calc((var(--squonk-roles-size-touch-target) - var(--squonk-roles-type-body) * var(--squonk-roles-type-tight-line-height)) / 2));
+    }
+    .label::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(-1 * (var(--squonk-roles-size-choice) + var(--squonk-roles-space-choice-gap))) 0;
+    }
+    /* The hint keeps its place under the label; a touch on it falls through
+       to the label unless it holds a link. */
+    .hint {
+      margin-top: min(0px, calc((var(--squonk-roles-type-body) * var(--squonk-roles-type-tight-line-height) - var(--squonk-roles-size-touch-target)) / 2));
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+    .hint:not(:has(a, button)) {
+      pointer-events: none;
+    }
+    /* Without a label (a table row's checkbox) the box's own target grows. */
+    .item:not(:has(.label)) .control {
+      position: relative;
+    }
+    .item:not(:has(.label)) .control::before {
+      content: "";
+      position: absolute;
+      inset: min(0px, calc((var(--squonk-roles-size-choice) - var(--squonk-roles-size-touch-target)) / 2)) min(0px, calc((var(--squonk-roles-size-choice) - var(--squonk-roles-size-touch-target)) / 2));
+    }
+  }
+}

@@ -23,7 +23,7 @@ fits, compose existing components before asking for a new one.
 | [Wait for something](#wait-for-something) | Skeleton, Spinner, ProgressBar, Button `pending` |
 | [Nothing to show, or it failed](#nothing-to-show-or-it-failed) | EmptyState, Alert |
 | [Show more without leaving](#show-more-without-leaving-the-page) | Accordion, Tabs, Popover, Tooltip, Drawer, Modal |
-| [Navigate](#navigate) | NavList, Breadcrumb, Tabs, Link, Pagination |
+| [Navigate](#navigate) | NavList, BottomNav, Breadcrumb, Tabs, Link, Pagination |
 | [Show a collection](#show-a-collection) | Table, a list, Card grid, InfiniteList |
 | [Show figures and trends](#show-figures-and-trends) | Stat, Sparkline, charts, Meter |
 | [Lay out a page](#lay-out-a-page) | Page, Header, Sidebar, Section, Container, Grid, Split, ResizablePanels |
@@ -145,7 +145,8 @@ Details: [Overlays and disclosures](?path=/docs/patterns-overlays-and-disclosure
 | Switching views of one thing, same URL | [Tabs](?path=/docs/functional-tabs--docs) |
 | A link in a sentence, or to another site | [Link](?path=/docs/functional-link--docs) |
 | Moving through pages of records | [Pagination](?path=/docs/functional-pagination--docs), or Table `pageSize` |
-| The app's menu on a phone | NavList in a [Drawer](?path=/docs/functional-drawer--docs) `placement="start"` |
+| The app's main pages on a phone | [BottomNav](?path=/docs/components-navigation-bottomnav--docs), with a More button for the rest |
+| The rest of the app's pages on a phone | NavList in a [Drawer](?path=/docs/functional-drawer--docs) `placement="bottom"` |
 
 Details: [App navigation](?path=/docs/patterns-app-navigation--docs).
 

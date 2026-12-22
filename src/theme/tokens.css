@@ -342,6 +342,8 @@
     --squonk-roles-type-button-tracking: normal;
     --squonk-roles-type-link-decoration: none;
     --squonk-roles-type-hint: 12px;
+    --squonk-roles-type-touch-fine: 13px;
+    --squonk-roles-type-touch-field: 16px;
     --squonk-roles-type-legend: 16px;
     --squonk-roles-type-group-hint: 14px;
     --squonk-roles-type-meta: 14px;
@@ -472,6 +474,8 @@
     --squonk-roles-size-close-icon: 20px;
     --squonk-roles-size-choice: 18px;
     --squonk-roles-size-choice-offset: 2px;
+    --squonk-roles-size-touch-target: 44px;
+    --squonk-roles-size-touch-row: 48px;
     --squonk-roles-layer-menu: 1400;
     --squonk-roles-layer-sticky: 1100;
     --squonk-roles-layer-fixed: 1200;
@@ -523,6 +527,12 @@
     --squonk-components-header-text: #1f1f1f;
     --squonk-components-header-translucent-background: rgba(251, 246, 236, 0.8);
     --squonk-components-footer-padding-block: 24px;
+    --squonk-components-bottom-nav-background: #fbf6ec;
+    --squonk-components-bottom-nav-text: #4f463e;
+    --squonk-components-bottom-nav-current-text: #1f1f1f;
+    --squonk-components-bottom-nav-height: 56px;
+    --squonk-components-bottom-nav-icon-size: 20px;
+    --squonk-components-bottom-nav-mark-inset: 16px;
     --squonk-components-card-featured-elevation: 0 14px 40px rgba(0, 0, 0, 0.2);
     --squonk-components-card-hover-elevation: 0 8px 30px rgba(0, 0, 0, 0.07);
     --squonk-components-card-hover-border: #bfae94;

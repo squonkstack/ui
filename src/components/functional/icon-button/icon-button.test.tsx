@@ -18,7 +18,7 @@ test("Renders the IconButton variants", { tag: "@visual" }, async ({ mount }) =>
   await expect(await component.screenshot()).toMatchSnapshot();
 });
 
-test("Is square and as tall as a Button in every register", async ({ mount }) => {
+test("Is square and as tall as a Button in every register", async ({ mount, page }) => {
   const component = await mount(
     <div>
       {(["compact", "default", "large", "hero"] as const).map((register) => (
@@ -31,7 +31,10 @@ test("Is square and as tall as a Button in every register", async ({ mount }) =>
       ))}
     </div>
   );
-  for (const [register, height] of [["compact", 28], ["default", 40], ["large", 48], ["hero", 56]] as const) {
+  // A finger's target is never under 44px, whatever the register.
+  const least = await page.evaluate(() => (matchMedia("(pointer: coarse)").matches ? 44 : 0));
+  for (const [register, size] of [["compact", 28], ["default", 40], ["large", 48], ["hero", 56]] as const) {
+    const height = Math.max(size, least);
     const box = await component.getByRole("button", { name: `Download ${register}` }).boundingBox();
     const buttonBox = await component.locator(`[data-register-row=${register}]`).getByRole("button", { name: "Export" }).boundingBox();
     // Firefox reports sub-pixel sizes such as 40.00000763.

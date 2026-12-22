@@ -85,3 +85,18 @@
 
   .dismiss:hover { opacity: 0.7; }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows into the space around the icon, so nothing moves. */
+    .dismiss {
+      align-items: center;
+      justify-content: center;
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+      margin-block: min(0px, calc((var(--squonk-components-alert-dismiss-size) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+      margin-inline-end: min(0px, calc((var(--squonk-components-alert-dismiss-size) + 2 * var(--squonk-roles-space-close-inset) - var(--squonk-roles-size-touch-target)) / 2));
+    }
+  }
+}

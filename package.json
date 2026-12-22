@@ -101,6 +101,11 @@
       "import": "./dist/components/layout-primitive/block/block.mjs",
       "require": "./dist/components/layout-primitive/block/block.cjs"
     },
+    "./bottom-nav": {
+      "types": "./dist/components/functional/bottom-nav/bottom-nav.d.ts",
+      "import": "./dist/components/functional/bottom-nav/bottom-nav.mjs",
+      "require": "./dist/components/functional/bottom-nav/bottom-nav.cjs"
+    },
     "./breadcrumb": {
       "types": "./dist/components/functional/breadcrumb/breadcrumb.d.ts",
       "import": "./dist/components/functional/breadcrumb/breadcrumb.mjs",

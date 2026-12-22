@@ -90,6 +90,8 @@ export const rolePurposes = {
     buttonTracking: t("switches.buttonTracking", "Letter spacing of button labels: normal, or a little open (0.04em) for uppercase labels. Set by the uppercaseControls switch."),
     linkDecoration: t("switches.linkDecoration", "Whether links in text are underlined at rest (underline) or only when pointed at (none). Set by the underlineLinks switch."),
     hint: t("roles.type.fine", "Help and error text under a field."),
+    touchFine: t("13px", "The smallest that hints and descriptions go on a touch screen, so they stay readable on a phone held at arm's length. 0px turns it off."),
+    touchField: t("16px", "The smallest that text typed into a field goes on a touch screen. Below 16px, iOS zooms the page when the field takes focus. 0px turns it off."),
     legend: t("roles.type.body", "A group's legend: the question its options answer."),
     groupHint: t("roles.type.small", "Help and error text under a group's legend."),
     meta: t("roles.type.small", "Secondary text: table cells, breadcrumbs, captions, menu items."),
@@ -248,6 +250,8 @@ export const rolePurposes = {
     closeIcon: t("roles.type.large", "The close icon of a dialog or drawer."),
     choice: t("18px", "The box of a checkbox and the ring of a radio: one line of body text tall."),
     choiceOffset: t("2px", "Nudges a checkbox box or radio ring down onto its label's first line."),
+    touchTarget: t("44px", "The least height and width of anything pressed with a finger, on a touch screen. A mouse keeps the register's size. 0px turns it off."),
+    touchRow: t("48px", "The least height of a row in a menu, list of options or navigation, on a touch screen. 0px turns it off."),
   },
   layer: {
     menu: t(
@@ -338,6 +342,14 @@ export const componentPurposes = {
   },
   footer: {
     paddingBlock: t("spacing.lg", "Top and bottom padding of the page footer."),
+  },
+  bottomNav: {
+    background: t("roles.color.surface", "The bar of pages along the bottom of a phone's screen."),
+    text: t("roles.color.onSurfaceSupporting", "Icons and labels in the bottom bar."),
+    currentText: t("roles.color.onSurface", "The label of the current page in the bottom bar."),
+    height: t("56px", "The bottom bar's height, above the phone's home indicator."),
+    iconSize: t("20px", "The icons in the bottom bar."),
+    markInset: t("spacing.md", "How far the current page's mark reaches either side of its icon in the bottom bar."),
   },
   card: {
     featuredElevation: t("shadows.pop", "The shadow that makes the featured card stand forward of its siblings."),
