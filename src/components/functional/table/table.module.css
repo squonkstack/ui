@@ -194,6 +194,8 @@
       font-size: var(--squonk-roles-type-body);
       font-weight: var(--squonk-roles-type-strong);
     }
+    /* A ghost button's text lines up with the values, not its invisible edge. */
+    .value [data-variant="ghost"]:first-child { margin-inline-start: calc(-1 * var(--squonk-components-button-padding-inline-default)); }
     /* A label with nothing after it says nothing. */
     .cell:has(> .value:empty) { display: none; }
 

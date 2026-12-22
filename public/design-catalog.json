@@ -6891,7 +6891,7 @@
         {
           "path": "src/components/functional/table/table.test.tsx",
           "kind": "Playwright component",
-          "sha256": "ae84599e000622fafa11aa615a56cb6791efe139eb5e7880d37463a570b1cb6f"
+          "sha256": "7267c861c6b9910979a6a4b351098dafccfea66f1213e885d894a2e8213f4f75"
         }
       ],
       "patterns": [
