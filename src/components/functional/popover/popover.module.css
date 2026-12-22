@@ -129,3 +129,17 @@
     margin-top: var(--squonk-components-popover-footer-offset);
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The target grows into the space around the icon, so nothing moves. */
+    .close {
+      --popover-close-grow: max(0px, calc((var(--squonk-roles-size-touch-target) - var(--squonk-presentation-control-height-compact)) / 2));
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+      margin: calc(-1 * (var(--squonk-components-popover-close-offset) + var(--popover-close-grow)));
+      margin-inline-start: 0;
+    }
+  }
+}

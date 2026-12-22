@@ -37,3 +37,12 @@ export function TallModalHarness() {
     </Modal>
   );
 }
+
+/** A form that takes the whole of a phone's screen, with its action pinned. */
+export function FillModalHarness() {
+  return (
+    <Modal open narrow="fill" size="xl" title="Project details" onClose={() => {}} footer={<Button variant="primary">Save</Button>}>
+      {Array.from({ length: 40 }, (_, index) => <p key={index}>Detail {index + 1}</p>)}
+    </Modal>
+  );
+}

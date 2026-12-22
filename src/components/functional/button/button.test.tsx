@@ -43,7 +43,7 @@ for (const background of ["transparent", "rgba(0, 0, 0, 0.05)"]) {
 }
 
 for (const [register, height] of [["compact", 28], ["default", 40], ["large", 48], ["hero", 56]] as const) {
-  test(`Button, TextField and Select share one ${register} control height`, async ({ mount }) => {
+  test(`Button, TextField and Select share one ${register} control height`, async ({ mount, page }) => {
     const component = await mount(
       <Presentation register={register}>
         <div>
@@ -53,12 +53,14 @@ for (const [register, height] of [["compact", 28], ["default", 40], ["large", 48
         </div>
       </Presentation>
     );
+    // A finger's target is never under 44px, whatever the register.
+    const least = await page.evaluate(() => (matchMedia("(pointer: coarse)").matches ? 44 : 0));
     for (const control of [
       component.getByRole("button", { name: "Save" }),
       component.getByRole("textbox", { name: "Name" }),
       component.getByRole("button", { name: /Plan/ }),
     ]) {
-      await expect.poll(() => control.evaluate((el) => el.getBoundingClientRect().height)).toBe(height);
+      await expect.poll(() => control.evaluate((el) => el.getBoundingClientRect().height)).toBe(Math.max(height, least));
     }
   });
 }

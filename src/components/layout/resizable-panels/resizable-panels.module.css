@@ -189,3 +189,15 @@
     background-color: var(--squonk-components-resizable-grip-dot-color);
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .handle:not([data-orientation="vertical"])::before {
+      inline-size: max(var(--squonk-components-resizable-hit-area), var(--squonk-roles-size-touch-target));
+    }
+    .handle[data-orientation="vertical"]::before {
+      block-size: max(var(--squonk-components-resizable-hit-area), var(--squonk-roles-size-touch-target));
+    }
+  }
+}

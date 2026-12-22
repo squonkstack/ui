@@ -137,7 +137,10 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   `href` and optional `icon`/`end`, and `current`; the theme decides how the
   current page is marked, so don't restyle it. An item with `disabled` is a
   page that can't be opened yet: it shows dimmed and isn't a link, and
-  `title` says why, such as "Coming later").
+  `title` says why, such as "Coming later"). On phones, `BottomNav`
+  (`@squonkstack/ui/bottom-nav`) holds the three to five busiest pages along the
+  bottom: `items` as for `NavList` with a required `icon`, and a button item
+  (`onPress`, `opens`, `expanded`) such as More for the rest.
 - Money: `CurrencyField` (`@squonkstack/ui/currency-field`) to enter an amount and
   `Currency` (`@squonkstack/ui/currency`) to show one. Both take `currency` (ISO
   4217, default `"NZD"`) and `locale`; set `locale` in a single-country app.
@@ -458,7 +461,14 @@ CSS of your own for these jobs; the theme's `printBackgrounds` and
 - Form fields take a visible `label`; show problems with the field's `error` prop
   and, for longer forms, a summary `Alert` at the top.
 - Use `Modal` only when the user must respond before continuing. It handles focus
-  and Escape; always give it a `title`.
+  and Escape; always give it a `title`. Set `narrow="fill"` on long forms and
+  details, so they take the whole screen on a phone.
+- Don't size controls for touch yourself. Where the main pointer is a finger,
+  controls grow to 44px and menu, option and navigation rows to 48px, and typed
+  text stays at 16px so iOS doesn't zoom. Set `viewport-fit=cover` and
+  `interactive-widget=resizes-content` in the viewport tag.
+- Give a `Table` of records `narrow="stack"` so each row reads as a labelled
+  block on a phone; keep the default sideways scroll for comparing figures.
 - Prefer `Text` tones (`secondary`, `muted`) to custom greys; they meet contrast
   requirements in light and dark mode. Check custom colours in both modes.
 - Design the loading, empty and error states, not just the populated one:

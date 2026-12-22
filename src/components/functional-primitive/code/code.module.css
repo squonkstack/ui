@@ -7,6 +7,8 @@
     padding: var(--squonk-components-code-inset-block) var(--squonk-components-code-inset-inline);
     border-radius: var(--squonk-roles-radius-mark);
     border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    /* An address or a key has no spaces: break it before it leaves its box. */
+    overflow-wrap: break-word;
   }
 
   .block {

@@ -7,7 +7,9 @@ import { DialogShell, type DialogShellClasses } from "./dialog-shell";
 import styles from "./modal.module.css";
 import { Motion } from "../../animation/motion/motion";
 
-export type ModalSize = "sm" | "md" | "lg";
+export type ModalSize = "sm" | "md" | "lg" | "xl";
+
+export type ModalNarrow = "inset" | "fill";
 
 export interface ModalProps
   extends Omit<React.ComponentProps<"div">, "children" | "title"> {
@@ -21,8 +23,10 @@ export interface ModalProps
   children?: React.ReactNode;
   /** Action row rendered under the body — usually Buttons. */
   footer?: React.ReactNode;
-  /** Max width of the dialog. Defaults to `"md"`. */
+  /** Max width of the dialog. Defaults to `"md"`. `"xl"` is for a page's worth of detail. */
   size?: ModalSize;
+  /** How the dialog sits on a phone. `"inset"` (default) floats it over the page, for a question or a short form; `"fill"` takes the whole screen, for long forms and details. Wider screens float both. */
+  narrow?: ModalNarrow;
   /** Close when the backdrop is pressed. Defaults to `true`. */
   closeOnBackdrop?: boolean;
   /** Render the close button. Defaults to `true` when `onClose` is set. */
@@ -45,8 +49,8 @@ const classes: DialogShellClasses = {
  * scroll-locked, nested dialogs stack, and focus returns to where it was
  * when the dialog closes.
  */
-export function Modal({ size = "md", ...props }: ModalProps) {
-  return <DialogShell {...props} classes={classes} backdropPace="overlay" motion={(dialog) => <Motion.Pop pace="arrive">{dialog}</Motion.Pop>} data-size={size} />;
+export function Modal({ size = "md", narrow = "inset", ...props }: ModalProps) {
+  return <DialogShell {...props} classes={classes} backdropPace="overlay" motion={(dialog) => <Motion.Pop pace="arrive">{dialog}</Motion.Pop>} data-size={size} data-narrow={narrow} />;
 }
 
 export interface ConfirmModalProps {

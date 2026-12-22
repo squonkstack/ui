@@ -54,12 +54,24 @@ const [open, setOpen] = React.useState(false);
 ## Sizes
 
 `size` caps the dialog width: `sm` (360px) for confirmations, `md` (480px,
-default) for short forms, `lg` (720px) for long-form content. Height caps at
+default) for short forms, `lg` (720px) for long-form content, `xl` (1088px) for
+a page's worth of detail. Height caps at
 85vh. Past that only the body scrolls: the title row (with its close button)
 and the footer actions stay in view, and a hairline marks each edge that
 content is scrolled under. Dialogs that fit look the same as before.
 
 <ResizableCanvas of={ModalStories.LongContent} />
+
+## On a phone
+
+By default a dialog floats over the page at every size, with a margin around
+it. For a long form or a page of details that margin is wasted, so
+`narrow="fill"` gives the dialog the whole screen on phones, on their side too:
+the title and close button stay at the top, the footer at the bottom, above the
+keyboard. From a tablet up it floats as usual. Keep questions and confirmations
+floating; they read as an interruption because the page is still there.
+
+<ResizableCanvas of={ModalStories.FillsAPhone} />
 
 ## ConfirmModal
 

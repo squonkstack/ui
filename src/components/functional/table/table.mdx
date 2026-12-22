@@ -85,6 +85,24 @@ same keyboard model without selection, for tables whose cells hold controls.
 
 <ResizableCanvas of={TableStories.Selectable} />
 
+## On a phone
+
+A table with less than 480px to itself scrolls sideways, which suits figures
+that are compared across a row. For records people read one at a time, set
+`narrow="stack"`: each row becomes a block, with the first column as its title
+and the other values labelled underneath. It responds to the table's own width,
+not the window's, so it works in a narrow panel too. Headers that sort stay as a
+row of buttons.
+
+The label is the column's `header` when that's text. Set `stackLabel` on a
+column to change it, or `stackLabel=""` for a value that needs none, such as a
+row's buttons. A value that renders nothing is left out, label and all.
+
+A stacking table takes its width from its container, so give it one: it can't
+size a `fit-content` parent.
+
+<ResizableCanvas of={TableStories.Stacked} />
+
 ## Accessibility
 
 - Renders a real `<table>` with `<thead>` / `<th scope="col">` semantics, so
@@ -126,7 +144,7 @@ A column with `render` passes a function, so in the Next.js App Router define th
 
 By default this is a semantic reading table, not an ARIA grid: embedded links and buttons stay in the normal tab sequence. Opt into the grid only when rows are selectable or cells hold controls that would otherwise make Tab tedious; see the [WAI table](https://www.w3.org/WAI/ARIA/apg/patterns/table/) and [grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) patterns, and the [Tables and grids](?path=/docs/patterns-tables-and-grids--docs) guidance.
 
-At narrow widths, preserve header-to-cell relationships and allow the existing wrapper to scroll. Check that keyboard users can reach overflowing content, and place filters or pagination outside that horizontal scroller. Compose [Skeleton](?path=/docs/functional-skeleton--docs) for loading, [Alert](?path=/docs/functional-alert--docs) for load failure, and [EmptyState](?path=/docs/layout-empty-state--docs) for a successful query with no records; an empty `rows` array cannot distinguish these states itself.
+At narrow widths, preserve header-to-cell relationships: let the wrapper scroll, or stack the rows with `narrow="stack"`, which keeps the table roles. Check that keyboard users can reach overflowing content, and place filters or pagination outside that horizontal scroller. Compose [Skeleton](?path=/docs/functional-skeleton--docs) for loading, [Alert](?path=/docs/functional-alert--docs) for load failure, and [EmptyState](?path=/docs/layout-empty-state--docs) for a successful query with no records; an empty `rows` array cannot distinguish these states itself.
 
 ## UX guidance
 

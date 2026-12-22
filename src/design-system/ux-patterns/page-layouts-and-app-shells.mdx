@@ -42,9 +42,11 @@ so the title and the actions part on wide screens and stack on narrow ones.
   with `current`.
 - **The heading matches the item.** The page's `h1` says the same as the
   navigation item that led there.
-- **On phones**, hide the Sidebar and open the same NavList in a
-  [Drawer](?path=/docs/functional-drawer--docs) `placement="start"` from a menu
-  IconButton in the header. Close it with NavList's `onNavigate`.
+- **On phones**, hide the Sidebar and put the busiest pages in a
+  [BottomNav](?path=/docs/components-navigation-bottomnav--docs). When there are
+  more than five, give its last place to More, which opens the rest as a NavList
+  in a [Drawer](?path=/docs/functional-drawer--docs) `placement="bottom"`. Close
+  it with NavList's `onNavigate`.
 - **One scroll area.** The main column scrolls; the header and sidebar stay put.
   Avoid a second scroll inside the page unless a region really needs one
   ([ScrollBox](?path=/docs/layout-primitives-scrollbox--docs)).
@@ -114,11 +116,12 @@ and let components respond to the space they're given.
 
 | Part | On a phone | From tablet (768px) | From desktop (1024px) |
 | --- | --- | --- | --- |
-| Side navigation | In a Drawer, opened from the header | Sidebar | Sidebar |
+| Main navigation | BottomNav, with a Drawer for the pages that don't fit | Sidebar | Sidebar |
 | Page header | Title, then actions below it (Split wraps) | Title and actions on one row | Same |
 | Card and figure grids | One column | Two or three (`Grid columns={{ mobile: 1, tablet: 3 }}`) | Same, or more on `wide` |
 | Forms | One column, full-width fields | One column; pair short related fields | Same: forms don't need more columns |
-| Tables | Scroll sideways inside their own area, or show fewer columns | Full table | Full table |
+| Tables | `narrow="stack"` to read records one at a time; scroll sideways to compare figures | Full table | Full table |
+| Dialogs | `narrow="fill"` for long forms and details; a question floats | Floating | Floating |
 | Resizable panels | One panel at a time | Side by side | Side by side |
 
 - **Prefer fluid layouts** (`Grid minColumnWidth`, `Cluster`, `Split wrap`) over
@@ -126,8 +129,14 @@ and let components respond to the space they're given.
   sidebar also works.
 - **Keep the reading order.** What stacks first on a phone should be what comes
   first in the source; never reorder visually with CSS alone.
-- **Touch targets** stay at least as big as the library makes them. Don't shrink
-  controls on phones; use the `compact` register only where a pointer is likely.
+- **Touch targets** are handled for you: where the main pointer is a finger,
+  controls grow to 44px and menu, option and navigation rows to 48px
+  (`roles.size.touchTarget` and `roles.size.touchRow`), in every register. With a
+  mouse they keep the register's size. Leave 8px between your own targets.
+- **The screen's edges.** With `viewport-fit=cover` in the viewport tag, pinned
+  headers, BottomNav, drawers and full-screen dialogs keep clear of the notch and
+  the home indicator. Add `interactive-widget=resizes-content` so Android's
+  keyboard makes room instead of covering a pinned footer.
 - **Test at real widths** (320px, 768px, 1280px) and with long content, not only
   at the window sizes you design for.
 

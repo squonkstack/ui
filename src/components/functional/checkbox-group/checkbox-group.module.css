@@ -11,3 +11,13 @@
     column-gap: var(--squonk-roles-space-choice-list-gap-inline);
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    /* The rows carry their own room, so they sit together. */
+    .options {
+      row-gap: 0;
+    }
+  }
+}

@@ -402,3 +402,37 @@
     }
   }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .group {
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    .group[data-register="default"] {
+      font-size: max(var(--squonk-roles-control-font-size-default), var(--squonk-roles-type-touch-field));
+    }
+    .group[data-register="compact"] {
+      font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
+    }
+    .action {
+      align-self: stretch;
+      height: auto;
+      min-width: var(--squonk-roles-size-touch-target);
+    }
+    .navButton {
+      min-width: var(--squonk-roles-size-touch-target);
+      min-height: var(--squonk-roles-size-touch-target);
+    }
+    /* A week still fits the narrowest phones. */
+    .calendar[data-register] {
+      --calendar-cell: max(
+        var(--squonk-components-calendar-cell-size-default),
+        min(var(--squonk-roles-size-touch-target), calc((100vw - 4 * var(--squonk-roles-space-surface-inset)) / 7))
+      );
+    }
+    .message {
+      font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine));
+    }
+  }
+}

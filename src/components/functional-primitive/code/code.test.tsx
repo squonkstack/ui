@@ -28,3 +28,9 @@ test("Block code contains long lines without a global reset", async ({ mount }) 
   expect(dimensions.scroll).toBeGreaterThan(dimensions.client);
   expect(dimensions.parentScroll).toBe(dimensions.parentClient);
 });
+
+test("A long address in inline code breaks instead of leaving its box", async ({ mount }) => {
+  const parent = await mount(<div style={{ width: 200 }}>Open <Code>https://displays.example.com/{"a".repeat(60)}</Code> now</div>);
+  const size = await parent.evaluate((node) => ({ client: node.clientWidth, scroll: node.scrollWidth }));
+  expect(size.scroll).toBe(size.client);
+});

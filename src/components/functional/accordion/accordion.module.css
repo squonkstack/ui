@@ -121,3 +121,12 @@
   .body > :first-child { margin-top: 0; }
   .body > :last-child { margin-bottom: 0; }
 }
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .trigger {
+      min-height: max(var(--squonk-presentation-control-height-default), var(--squonk-roles-size-touch-target));
+    }
+  }
+}

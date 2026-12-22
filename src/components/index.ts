@@ -72,6 +72,7 @@ export * from "./functional/link/link";
 export * from "./functional/line-chart/line-chart";
 export * from "./functional/meter/meter";
 export * from "./functional/modal/modal";
+export * from "./functional/bottom-nav/bottom-nav";
 export * from "./functional/nav-list/nav-list";
 export * from "./functional/network-graph/network-graph";
 export * from "./functional/number-field/number-field";

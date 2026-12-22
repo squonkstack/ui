@@ -41,3 +41,12 @@ test("RelativeTime timer: the words keep up with the clock", async ({ mount, pag
   await page.clock.fastForward("40:00");
   await expect(component.getByText("1 hour ago")).toBeVisible();
 });
+
+test("A finger gets at least 24px of height on a time, and the line keeps its own", async ({ mount, page }) => {
+  await mount(<BylineHarness />);
+  const time = page.getByRole("button", { name: /^2 hours ago, / });
+  const coarse = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  const [target, line] = await time.evaluate((el) => [el.getBoundingClientRect().height, el.parentElement!.getBoundingClientRect().height]);
+  if (coarse) expect(target).toBeGreaterThanOrEqual(24);
+  expect(line).toBeLessThan(24);
+});

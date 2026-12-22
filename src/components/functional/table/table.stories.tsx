@@ -43,6 +43,7 @@ const meta: Meta<typeof Table<DemoUser>> = {
   component: Table,
   argTypes: {
     striped: { control: "boolean" },
+    narrow: { control: "inline-radio", options: ["scroll", "stack"] },
     caption: { control: "text" },
     columns: { control: false },
     rows: { control: false },
@@ -70,6 +71,18 @@ export const Striped: Story = {
     rows: users,
     rowKey: (row) => row.email,
     striped: true,
+  },
+};
+
+/** `narrow="stack"` in 360px: each row is a block, titled by its first column. */
+export const Stacked: Story = {
+  decorators: [(Story) => <div style={{ maxWidth: 360 }}><Story /></div>],
+  args: {
+    columns: columns.map((column) => (column.key === "name" ? { ...column, sortable: true } : column)) as TableColumn<DemoUser>[],
+    rows: users,
+    rowKey: (row) => row.email,
+    caption: "Project users",
+    narrow: "stack",
   },
 };
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { ConfirmModal, Modal } from "./modal";
-import { NestedModalHarness, TallModalHarness } from "./modal.harness";
+import { FillModalHarness, NestedModalHarness, TallModalHarness } from "./modal.harness";
 import { Button } from "../button/button";
 import { DropdownMenu } from "../dropdown-menu/dropdown-menu";
 import { settleAnimations } from "../../../../test-setup/animations";
@@ -280,4 +280,29 @@ test("A body that scrolls with nothing focusable inside takes a tab stop; one th
 
   await mount(<Modal open title="Invite a user">Body content</Modal>);
   await expect(page.getByText("Body content")).not.toHaveAttribute("tabindex");
+});
+
+for (const [where, viewport] of [["a phone", { width: 390, height: 720 }], ["a phone on its side", { width: 844, height: 390 }]] as const) {
+  test(`narrow="fill" takes the whole of ${where}, with the title and actions in view`, async ({ mount, page }) => {
+    await page.setViewportSize(viewport);
+    await mount(<FillModalHarness />);
+    await settleAnimations(page);
+    // Polled: the dialog grows a little as it arrives.
+    await expect.poll(async () => {
+      const box = (await page.getByRole("dialog").boundingBox())!;
+      return [box.x, box.y, box.width, box.height].map(Math.round);
+    }).toEqual([0, 0, viewport.width, viewport.height]);
+    await expect(page.getByRole("heading", { name: "Project details" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Save" })).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('narrow="fill" floats from a tablet up', { tag: "@desktop" }, async ({ mount, page }) => {
+  await page.setViewportSize({ width: 820, height: 900 });
+  await mount(<FillModalHarness />);
+  await settleAnimations(page);
+  const box = (await page.getByRole("dialog").boundingBox())!;
+  expect(box.x).toBeGreaterThan(0);
+  expect(box.y).toBeGreaterThan(0);
+  expect(box.height).toBeLessThanOrEqual(900 * 0.85 + 1);
 });

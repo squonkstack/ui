@@ -1,0 +1,87 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./bottom-nav.stories";
+
+<Meta of={Stories} />
+
+# BottomNav
+
+The main pages of an app along the bottom of a phone's screen, where a thumb
+reaches. Each page is an icon over a label, and the current one is marked.
+
+```tsx
+import { BottomNav } from "@squonkstack/ui/bottom-nav";
+
+<BottomNav
+  label="Main"
+  current="sightings"
+  items={[
+    { id: "overview", label: "Overview", href: "/", icon: <HomeIcon /> },
+    { id: "sightings", label: "Sightings", href: "/sightings", icon: <DocumentIcon /> },
+    { id: "more", label: "More", icon: <MenuIcon />, onPress: openMore, opens: "dialog", expanded: moreOpen },
+  ]}
+/>
+```
+
+<Canvas of={Stories.Default} />
+
+<Controls />
+
+## When to use it
+
+- **Use it** on narrow screens, for the three to five pages people move
+  between most.
+- **Use a `Sidebar` with a `NavList`** from the tablet breakpoint up. Render
+  one or the other, not both.
+- **Use `Tabs`** to switch between views of the same content on one page.
+
+## More than five pages
+
+Keep the busiest pages in the bar and give the last place to a button item,
+such as More, that opens the rest in a `Drawer` with `placement="bottom"`.
+`opens` and `expanded` tell assistive technology what it does. When the page
+you're on is one of the rest, pass More's `id` as `current`.
+
+<Canvas of={Stories.MorePagesInASheet} />
+
+## Badges
+
+`badge` puts something small on the icon's corner. Use it for a count that
+needs attention, not for decoration.
+
+<Canvas of={Stories.WithABadge} />
+
+## Where it sits
+
+`position="sticky"` (the default) holds the bar to the bottom of whatever
+scrolls: put it last inside the scrolling page. `position="static"` leaves it
+in the flow, for a shell whose content scrolls in an area of its own above the
+bar.
+
+The bar pads itself clear of the phone's home indicator. The browser reports
+that space only when the page asks for the whole screen, so set
+`viewport-fit=cover` in the page's viewport tag.
+
+## How the current page is marked
+
+By the theme, from the same `roles.indicator.*` tokens as `NavList`: the
+current page's fill, text and ring sit behind its icon, and its label takes the
+weight. The bar and underline marks have no edge to sit on here, so they aren't
+drawn. Sizes and colours are the `components.bottomNav.*` tokens.
+
+<Canvas of={Stories.IndicatorStyles} />
+
+## Accessibility
+
+- `label` names the navigation; a page often has several, so it's required.
+- The current link has `aria-current="page"`. A button that holds the current
+  page has `aria-current="true"`.
+- Labels are always shown. An icon alone is a guess.
+- Items share the width equally and fill the bar's height, so each is well over
+  44px in both directions with up to five on a 320px screen.
+
+## Common pitfalls
+
+- **More than five items.** Targets get narrow and labels are cut off. Use More.
+- **Actions in the bar.** It's for places. Put a page's main action in the page.
+- **Leaving it up while typing.** On a phone the keyboard takes half the
+  screen; hide the bar while a message box has focus.

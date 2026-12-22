@@ -59,6 +59,10 @@ interface ColumnPresentation {
   /** Let people sort by this column from its header. Rendered columns also
    *  need `sortValue`. */
   sortable?: boolean;
+  /** The label before the column's value in a stacked row (`narrow="stack"`).
+   *  Defaults to a text `header`. Pass `""` for a value that needs none, such
+   *  as a row's buttons. */
+  stackLabel?: string;
 }
 
 /** Scalar fields can render automatically; derived/object fields require a renderer. */
@@ -74,6 +78,8 @@ export type TableColumn<Row> = ColumnPresentation & (
       sortValue?: (row: Row) => string | number;
     }
 );
+
+export type TableNarrow = "scroll" | "stack";
 
 export type TableSortDirection = "asc" | "desc";
 
@@ -116,6 +122,11 @@ export interface TableProps<Row>
   defaultSelectedKeys?: string[];
   /** Called with the selected row keys. */
   onSelectionChange?: (keys: string[]) => void;
+  /** How the table fits when it has less than 480px. `"scroll"` (default) keeps
+   *  the columns and scrolls sideways, for comparing figures; `"stack"` turns
+   *  each row into a block, with the first column as its title and the other
+   *  values labelled underneath, for reading one record at a time. */
+  narrow?: TableNarrow;
   /** Render as an interactive grid even without selection, for tables whose
    *  cells hold controls: arrow keys move between cells and Tab leaves. */
   interactive?: boolean;
@@ -193,6 +204,7 @@ export function Table<Row>({
   defaultSelectedKeys = [],
   onSelectionChange,
   interactive = false,
+  narrow = "scroll",
   className,
   style,
   ...otherProps
@@ -201,6 +213,10 @@ export function Table<Row>({
   const themeVars = useThemeCssVars();
   const isGrid = selectable || interactive;
   const captionId = React.useId();
+  const stacks = narrow === "stack";
+  // Browsers drop a table's own semantics when its parts stop displaying as a
+  // table, so a table that can stack says them outright.
+  const role = (name: string) => (stacks ? name : undefined);
 
   const [sorting, setSorting] = useControllable<SortingState>(
     sort === undefined ? undefined : sort ? [{ id: sort.key, desc: sort.direction === "desc" }] : [],
@@ -287,8 +303,13 @@ export function Table<Row>({
     setSelected([...selected.filter((key) => !visibleKeys.includes(key)), ...Array.from(keys, String)]);
   };
 
-  const cellContent = (column: TableColumn<Row>, row: (typeof visibleRows)[number]) =>
-    themeVars.provide(column.render ? column.render(row.original as Row, row.index) : automaticValue(row.original, column.key));
+  const cellContent = (column: TableColumn<Row>, row: (typeof visibleRows)[number]) => {
+    const content = themeVars.provide(column.render ? column.render(row.original as Row, row.index) : automaticValue(row.original, column.key));
+    // One box for the value, so it lines up beside its label when stacked.
+    return stacks ? <div className={styles.value}>{content}</div> : content;
+  };
+  const cellLabel = (column: TableColumn<Row>, index: number) =>
+    stacks && index > 0 ? column.stackLabel ?? (typeof column.header === "string" && column.header ? column.header : undefined) : undefined;
   const rowBackground = (rowIndex: number) => (striped && rowIndex % 2 === 1 ? stripedBackground : tableBackground);
   const firstRowIndex = pageSize ? pagination.pageIndex * pageSize : 0;
   const sortIcon = (direction: "ascending" | "descending" | undefined) => (
@@ -298,13 +319,13 @@ export function Table<Row>({
   );
 
   const readingTable = (
-    <table className={styles.table} aria-labelledby={caption ? captionId : undefined} aria-rowcount={pageSize ? filteredCount + 1 : undefined}>
+    <table role={role("table")} className={styles.table} aria-labelledby={caption ? captionId : undefined} aria-rowcount={pageSize ? filteredCount + 1 : undefined}>
       {caption ? <caption id={captionId} className={styles.visuallyHidden}>{caption}</caption> : null}
       <colgroup>
         {columns.map((column) => <col key={column.key} style={column.width ? { width: column.width } : undefined} />)}
       </colgroup>
-      <thead>
-        <tr aria-rowindex={pageSize ? 1 : undefined}>
+      <thead role={role("rowgroup")}>
+        <tr role={role("row")} aria-rowindex={pageSize ? 1 : undefined}>
           {columns.map((column) => {
             const tableColumn = table.getColumn(column.key);
             const sorted = tableColumn?.getIsSorted();
@@ -313,6 +334,8 @@ export function Table<Row>({
               <th
                 key={column.key}
                 scope="col"
+                role={role("columnheader")}
+                data-sortable={tableColumn?.getCanSort() || undefined}
                 className={styles.header}
                 data-register={register}
                 data-align={column.align ?? "left"}
@@ -331,16 +354,16 @@ export function Table<Row>({
       </thead>
       {/* Rows glide to their new places when sorted or filtered. */}
       <Motion.Layout>
-      <tbody>
+      <tbody role={role("rowgroup")}>
         {visibleRows.length === 0 ? (
-          <tr>
-            <td colSpan={columns.length} className={styles.empty} data-register={register}>{empty ?? "No data"}</td>
+          <tr role={role("row")}>
+            <td role={role("cell")} colSpan={columns.length} className={styles.empty} data-register={register}>{empty ?? "No data"}</td>
           </tr>
         ) : visibleRows.map((row, rowIndex) => (
           <SemanticSurface key={row.id} background={rowBackground(rowIndex)}>
-            <tr className={clsx(striped && styles.striped)} aria-rowindex={pageSize ? firstRowIndex + rowIndex + 2 : undefined}>
-              {columns.map((column) => (
-                <td key={column.key} className={styles.cell} data-register={register} data-align={column.align ?? "left"}>
+            <tr role={role("row")} className={clsx(styles.record, striped && styles.striped)} aria-rowindex={pageSize ? firstRowIndex + rowIndex + 2 : undefined}>
+              {columns.map((column, index) => (
+                <td key={column.key} role={role("cell")} data-label={cellLabel(column, index) || undefined} className={styles.cell} data-register={register} data-align={column.align ?? "left"}>
                   {cellContent(column, row)}
                 </td>
               ))}
@@ -378,6 +401,7 @@ export function Table<Row>({
               isRowHeader={index === 0}
               allowsSorting={canSort}
               className={styles.header}
+              data-sortable={canSort || undefined}
               data-register={register}
               data-align={column.align ?? "left"}
               style={column.width ? { width: column.width } : undefined}
@@ -403,17 +427,15 @@ export function Table<Row>({
       >
         {visibleRows.map((row, rowIndex) => (
           <SemanticSurface key={row.id} background={striped && rowIndex % 2 === 1 ? stripedBackground : tableBackground}>
-            <AriaRow id={row.id} className={clsx(styles.row, striped && styles.striped)}>
+            <AriaRow id={row.id} className={clsx(styles.row, styles.record, striped && styles.striped)}>
               {selectable ? (
                 <Cell className={clsx(styles.cell, styles.select)} data-register={register}>
                   <Checkbox slot="selection" aria-label={`Select row ${firstRowIndex + rowIndex + 1}`} />
                 </Cell>
               ) : null}
-              {columns.map((column) => (
-                <Cell key={column.key} className={styles.cell} data-register={register} data-align={column.align ?? "left"}>
-                  {themeVars.provide(
-                    column.render ? column.render(row.original as Row, row.index) : automaticValue(row.original, column.key)
-                  )}
+              {columns.map((column, index) => (
+                <Cell key={column.key} data-label={cellLabel(column, index) || undefined} className={styles.cell} data-register={register} data-align={column.align ?? "left"}>
+                  {cellContent(column, row)}
                 </Cell>
               ))}
             </AriaRow>
@@ -425,7 +447,7 @@ export function Table<Row>({
   );
 
   return (
-    <div className={clsx(styles.root, className)} style={{ ...themeVars.style, ...style }} {...otherProps}>
+    <div className={clsx(styles.root, className)} data-narrow={narrow} style={{ ...themeVars.style, ...style }} {...otherProps}>
       <SemanticSurface background={tableBackground}>
         <div className={styles.scroll}>
           {isGrid ? grid : readingTable}
