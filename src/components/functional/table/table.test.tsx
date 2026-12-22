@@ -180,7 +180,9 @@ test("narrow=\"stack\" titles each row with its first column and labels the rest
   const boxes = await Promise.all([title, joined, code, actions].map((cell) => cell.boundingBox()));
   // One under another, not side by side.
   for (let i = 1; i < boxes.length; i++) expect(boxes[i]!.y).toBeGreaterThan(boxes[i - 1]!.y);
-  const label = (cell: typeof title) => cell.evaluate((el) => getComputedStyle(el, "::before").content);
+  // Firefox reports the attr() as written, the others the text it stands for.
+  const label = (cell: typeof title) => cell.evaluate((el) =>
+    getComputedStyle(el, "::before").content.replace(/^attr\((.+)\)$/, (_, name: string) => JSON.stringify(el.getAttribute(name))));
   expect(await label(joined)).toBe('"Joined"');
   expect(await label(code)).toBe('"Badge code"');
   expect(await label(title)).toBe("none");
