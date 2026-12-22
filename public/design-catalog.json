@@ -1484,7 +1484,7 @@
         {
           "path": "src/components/functional-primitive/code/code.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9f6515f1ec3145424a55e9eecfaea1a773d6c536c752db4fbb4cf4cea316ae6b"
+          "sha256": "a448dfe8006fe41219fc4b042e6d200d13f54bc1353872a493eb6f92c8ee819b"
         }
       ],
       "patterns": [
@@ -5512,7 +5512,7 @@
         {
           "path": "src/components/functional/relative-time/relative-time.test.tsx",
           "kind": "Playwright component",
-          "sha256": "4b35b5a558a1569d033e8de0f868f0f7d34dd52d853ec68bbe72e7fc559d4421"
+          "sha256": "34e7748eb16ea8b5e6bdd06d6a887809793b1b17cf8fecfda175d87f8404c44d"
         }
       ],
       "patterns": [

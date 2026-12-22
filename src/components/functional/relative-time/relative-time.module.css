@@ -30,3 +30,13 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+@layer dt.components {
+  /* Touch: a taller target inside a line of text, which keeps its height. */
+  @media (pointer: coarse) {
+    .trigger {
+      padding-block: min(var(--squonk-roles-space-related), var(--squonk-roles-size-touch-target));
+      margin-block: calc(-1 * min(var(--squonk-roles-space-related), var(--squonk-roles-size-touch-target)));
+    }
+  }
+}
