@@ -262,6 +262,15 @@
       "owner": "UI maintainers",
       "reason": "Bundled inside npm 12.2.2, which @semantic-release/npm runs to publish. The advisory covers every release up to 4.0.0, the latest, so no fixed version exists (checked 2026-12-22), and overrides cannot replace bundled files. Track the next promzard and npm releases and drop this entry when npm bundles a fix.",
       "mitigation": "Excluded from the published runtime dependency graph. npm loads promzard only for npm init, which the release does not run; publish runs only in protected CI on reviewed main. Production and critical-development audits still block delivery."
+    },
+    {
+      "package": "postcss-selector-parser",
+      "url": "https://github.com/advisories/GHSA-67xj-gfww-g738",
+      "versions": ["7.1.6"],
+      "expires": "2027-01-24T00:00:00Z",
+      "owner": "UI maintainers",
+      "reason": "Bundled inside npm 12.2.2, which @semantic-release/npm runs to publish; the latest release, 12.2.3, still bundles the same version (checked 2026-12-23), and overrides cannot replace bundled files. The other copy is updated to the fixed 7.2.1. Track the next npm release and drop this entry when it bundles the fix.",
+      "mitigation": "Excluded from the published runtime dependency graph; publish runs only in protected CI on reviewed main. Production and critical-development audits still block delivery."
     }
   ]
 }
