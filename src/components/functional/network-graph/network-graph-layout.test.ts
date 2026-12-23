@@ -11,6 +11,8 @@ import {
   nodeRadius,
   simulationPositions,
   fitView,
+  labelScale,
+  readableLabels,
   graphSignature,
   layoutGraph,
   linkBows,
@@ -365,6 +367,42 @@ describe("fitView and zoomView", () => {
   it("keeps the zoom within its limits", () => {
     expect(zoomView({ k: 1, x: 0, y: 0 }, 100).k).toBe(MAX_ZOOM);
     expect(zoomView({ k: 1, x: 0, y: 0 }, 0.001).k).toBe(MIN_ZOOM);
+  });
+});
+
+describe("labels when zoomed out", () => {
+  it("never draws a label smaller than its natural size", () => {
+    for (const k of [0.2, 0.35, 0.8, 1]) expect(labelScale(k) * k).toBeCloseTo(1);
+    expect(labelScale(2)).toBe(1);
+  });
+
+  const labels = [
+    { id: "hub", text: "Harbour Foods", x: 0, y: 0 },
+    { id: "near", text: "Harbour Freight", x: 40, y: 4 },
+    { id: "far", text: "Kauri Mills", x: 900, y: 0 },
+  ];
+
+  it("draws every label at the natural size", () => {
+    expect([...readableLabels(labels, 1, new Set())]).toEqual(["hub", "near", "far"]);
+  });
+
+  it("leaves out a label that would run into a more important one", () => {
+    expect([...readableLabels(labels, 0.3, new Set())]).toEqual(["hub", "far"]);
+  });
+
+  it("always draws the labels in use, and leaves out what they cover", () => {
+    expect([...readableLabels(labels, 0.3, new Set(["near"]))].sort()).toEqual(["far", "near"]);
+  });
+});
+
+describe("labels beside nodes and edges", () => {
+  const labels = [{ id: "mill", text: "Kauri Mills", x: 100, y: 20 }];
+
+  it("leaves out a label that would cover a node, or be cut off at the side", () => {
+    expect(readableLabels(labels, 0.5, new Set(), { nodes: [{ x: 100, y: 0 }], left: 0, right: 200 }).size).toBe(1);
+    expect(readableLabels(labels, 0.5, new Set(), { nodes: [{ x: 110, y: 24 }] }).size).toBe(0);
+    expect(readableLabels(labels, 0.5, new Set(), { left: 80 }).size).toBe(0);
+    expect(readableLabels(labels, 0.5, new Set(["mill"]), { left: 80 }).size).toBe(1);
   });
 });
 

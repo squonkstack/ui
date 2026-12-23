@@ -35,7 +35,7 @@ A graph is the slowest way to read a single fact and the fastest way to see a pa
 Three checks before you reach for a graph:
 
 - **Are the links the point?** If people mostly read the nodes and rarely the links, it is a list with a "related" column.
-- **Is it small enough to read?** Up to about 30 nodes, people read individual nodes and links. Up to about 150 they see clusters and outliers but can no longer read labels without zooming. Past that, filter first: show one item's neighbourhood, or one kind at a time.
+- **Is it small enough to read?** Up to about 30 nodes, people read individual nodes and links. Up to about 150 they see clusters and outliers, but only the best connected nodes keep a label until they zoom in. Past that, filter first: show one item's neighbourhood, or one kind at a time.
 - **Does it have many-to-many links?** If every item has exactly one parent, a nested list is clearer and works on a phone.
 
 A graph is rarely enough alone. Pair it with a table of the same items for looking things up, or show the selected node's details beside it. People who use a screen reader get the same data as tables (see [Accessibility](#accessibility)).
@@ -70,6 +70,8 @@ A node has an `id`, a `label` and a `kind`. A link goes from a `source` id to a 
 ```
 
 Link labels appear while the link, or a node at either end, is hovered, focused or selected. Showing them all at once would bury the drawing. Long node labels are cut to 24 characters; the full text is in the tooltip and in the node's accessible name.
+
+Labels never draw smaller than their natural size. When the graph is zoomed out to fit, a label that would run into another, cover a node or be cut off at the side is left out, best connected nodes first. Selecting, focusing or pointing at a node always shows its label, and zooming in brings the rest back.
 
 ## Kinds
 

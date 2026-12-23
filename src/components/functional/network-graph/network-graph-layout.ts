@@ -339,6 +339,61 @@ export function truncateLabel(label: string, max = 24): string {
   return `${characters.slice(0, max - 1).join("").trimEnd()}…`;
 }
 
+/**
+ * How much larger than the drawing its labels are drawn, so that zooming out
+ * never makes them smaller than their natural size.
+ */
+export const labelScale = (k: number) => Math.max(1, 1 / k);
+
+/** A label's rough width for each character, and its height, in pixels at its natural size. */
+const LABEL_BOX = { character: 6.5, height: 16 };
+
+/** A label to place, by the point it is drawn under. */
+export interface GraphLabel {
+  id: string;
+  text: string;
+  x: number;
+  y: number;
+}
+
+/**
+ * The labels to draw at zoom `k`. At the natural size and closer in, all of
+ * them. Zoomed out, labels keep their size while the nodes draw together, so
+ * a label is left out when it would run into one already placed, cover a node
+ * or be cut off at the side of the box. `labels` is in order of importance;
+ * those in `always` are drawn whatever they cover.
+ */
+export function readableLabels(
+  labels: readonly GraphLabel[],
+  k: number,
+  always: ReadonlySet<string>,
+  /** The nodes to keep clear, and the box's sides, all in graph units. */
+  around: { nodes?: readonly GraphPoint[]; left?: number; right?: number } = {},
+): Set<string> {
+  if (k >= 1) return new Set(labels.map((label) => label.id));
+  const placed: { left: number; right: number; y: number }[] = [];
+  const drawn = new Set<string>();
+  const place = (label: GraphLabel, force: boolean) => {
+    const half = (Array.from(label.text).length * LABEL_BOX.character) / 2;
+    const box = { left: label.x * k - half, right: label.x * k + half, y: label.y * k };
+    const clear =
+      box.left >= (around.left ?? -Infinity) * k &&
+      box.right <= (around.right ?? Infinity) * k &&
+      placed.every(
+        (other) => box.right < other.left || box.left > other.right || Math.abs(box.y - other.y) >= LABEL_BOX.height,
+      ) &&
+      !around.nodes?.some(
+        (node) => node.x * k > box.left && node.x * k < box.right && Math.abs(node.y * k - box.y) < LABEL_BOX.height / 2,
+      );
+    if (!force && !clear) return;
+    placed.push(box);
+    drawn.add(label.id);
+  };
+  for (const label of labels) if (always.has(label.id)) place(label, true);
+  for (const label of labels) if (!always.has(label.id)) place(label, false);
+  return drawn;
+}
+
 /** Pan and zoom: a point at (x, y) is drawn at the middle of the box plus (tx, ty) plus k × (x, y). */
 export interface GraphView {
   k: number;
@@ -350,13 +405,16 @@ export const MIN_ZOOM = 0.2;
 export const MAX_ZOOM = 4;
 /** Room kept around the nodes for the labels under and beside them. */
 const FIT_PADDING = { x: 72, y: 44 };
+/** The most of the box that room takes on each side when the graph is drawn smaller than its natural size. */
+const FIT_PADDING_SHARE = 0.15;
 
 export const clampZoom = (k: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
 
 /**
  * The view that shows every given position inside a box of the given size.
  * It never zooms in past `maxZoom` (1 by default), so a small graph keeps
- * its natural size unless the caller asks for more.
+ * its natural size unless the caller asks for more. Labels keep their size
+ * when the graph is drawn smaller, so the room for them does too.
  */
 export function fitView(points: readonly GraphPoint[], width: number, height: number, maxZoom = 1): GraphView {
   if (points.length === 0 || width <= 0 || height <= 0) return { k: 1, x: 0, y: 0 };
@@ -372,7 +430,13 @@ export function fitView(points: readonly GraphPoint[], width: number, height: nu
   }
   const spanX = maxX - minX + FIT_PADDING.x * 2;
   const spanY = maxY - minY + FIT_PADDING.y * 2;
-  const k = clampZoom(Math.min(maxZoom, width / spanX, height / spanY));
+  let scale = Math.min(maxZoom, width / spanX, height / spanY);
+  if (scale < 1) {
+    const roomX = width - 2 * Math.min(FIT_PADDING.x, width * FIT_PADDING_SHARE);
+    const roomY = height - 2 * Math.min(FIT_PADDING.y, height * FIT_PADDING_SHARE);
+    scale = Math.min(1, maxZoom, roomX / (maxX - minX), roomY / (maxY - minY));
+  }
+  const k = clampZoom(scale);
   return { k, x: round(-k * ((minX + maxX) / 2)), y: round(-k * ((minY + maxY) / 2)) };
 }
 
