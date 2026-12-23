@@ -153,6 +153,33 @@ const forLightText = (fill: string, balance: number = DEFAULT_LIGHT_TEXT_BALANCE
   }
 };
 
+// The two ends of a gradient that carries text. Where neither black nor white
+// passes AA on both, the ends that fall short move until one does: darker for
+// white text when white nearly reads on both (as `forLightText` decides),
+// otherwise whichever way changes the colours least. Ends that already share
+// a readable text colour, and colours only a browser can resolve, stay as given.
+const readableStops = (from: string, to: string, balance: number = DEFAULT_LIGHT_TEXT_BALANCE): [string, string] => {
+  try {
+    const stops = [Color(from), Color(to)];
+    if (stops.some((stop) => stop.alpha() < 1)) return [from, to];
+    const weakest = (text: typeof WHITE) => Math.min(...stops.map((stop) => stop.contrast(text)));
+    const [onWhite, onBlack] = [weakest(WHITE), weakest(BLACK)];
+    if (Math.max(onWhite, onBlack) >= 4.5) return [from, to];
+    const { lightFrom } = lightTextBalanceSettings(balance);
+    const light = onWhite >= lightFrom || onWhite >= onBlack;
+    const [text, away] = light ? [WHITE, BLACK] : [BLACK, WHITE];
+    const settle = (given: string) => {
+      let color = Color(given);
+      // A little past 4.5, so rounding to a hex colour never tips it back.
+      for (let i = 0; i < 60 && color.contrast(text) < 4.6; i++) color = color.mix(away, 0.03);
+      return color.hex();
+    };
+    return [from, to].map((stop, i) => (stops[i].contrast(text) >= 4.5 ? stop : settle(stop))) as [string, string];
+  } catch {
+    return [from, to];
+  }
+};
+
 // A soft fill (a selected row, a tinted chip, an alert's wash) under body
 // text: lighten it toward white, in light mode, until that text reads at 7:1,
 // so it's clearly a light tint. A dark brand colour's tint then stays a tint,
@@ -220,6 +247,7 @@ export const themeHelpers = {
     getForegroundColorByDesiredContrastRatio(baseColor, 3, balance),
   getForegroundColorByDesiredContrastRatio,
   forLightText,
+  readableStops,
   softUnder,
   createGradient: (
     gradientValues: string[],
@@ -487,7 +515,8 @@ export const primitives = {
   /**
    * Fill the primary button with a gradient from `primaryGradientStart` to the
    * primary, over its solid colour, instead of the solid primary alone. Text
-   * on it is chosen to read on both ends of the gradient.
+   * on it is chosen to read on both ends of the gradient, and an end where it
+   * would fall below 4.5:1 is deepened or lightened until it passes.
    */
   primaryGradient: true,
   /** The direction of the primary gradient, as a CSS angle in degrees: 90 runs from the start edge to the end. */

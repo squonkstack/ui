@@ -94,6 +94,14 @@
     pointer-events: none;
   }
 
+  /* Labels undo the drawing's scale when it is zoomed out, so they never
+     draw smaller than their natural size. */
+  .linkLabel,
+  .nodeLabel {
+    transform-origin: 0 0;
+    transform: translate(var(--network-graph-label-x), var(--network-graph-label-y)) scale(var(--network-graph-label-scale, 1));
+  }
+
   .linkLabel {
     font-size: var(--squonk-roles-type-fine);
     fill: var(--squonk-components-network-graph-link-label);

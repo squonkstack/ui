@@ -57,7 +57,8 @@ const translucent = (background: string): string => {
  * - `primary-gradient` (`-hover`, `-active`) — the primary gradient, from
  *   `gradients.primaryStart` to the primary fill in each state, or `none` when
  *   the primaryGradient switch is off. With it on, the `contrast-primary` and
- *   `on-primary*` text colours are picked to read on both ends.
+ *   `on-primary*` text colours are picked to read on both ends, and an end no
+ *   text could share with the other at 4.5:1 is deepened or lightened until it can.
  * - `on-X` — readable text on X, preferring `text.primary` (ink) when it
  *   already meets 4.5:1. `on-ink` prefers `background.surface` instead.
  * - `on-background-B` — readable primary text on background B; `-secondary`
@@ -134,7 +135,8 @@ export function derivedColorTokens(theme: SquonkTheme) {
 
   // The primary gradient (the primaryGradient switch) runs from its start
   // colour to the primary fill, in each state. Text on it must read on both
-  // ends, so it is the candidate whose weaker contrast is strongest.
+  // ends, so it is the candidate whose weaker contrast is strongest, and the
+  // ends move just enough for some text to pass AA on both.
   const gradientStart = theme.gradients.primaryStart;
   const start = gradientStart === "none" ? null : states(gradientStart);
   const linear = (from: string, to: string) => `linear-gradient(${theme.gradients.primaryAngle}, ${from}, ${to})`;
@@ -142,15 +144,21 @@ export function derivedColorTokens(theme: SquonkTheme) {
     const weaker = (text: string) => Math.min(contrastRatio(text, a), contrastRatio(text, b));
     return [...candidates, "#000000", "#ffffff"].reduce((best, text) => (weaker(text) > weaker(best) ? text : best));
   };
-  const gradient = start && {
-    primaryGradient: linear(gradientStart, primaryFill),
-    primaryGradientHover: linear(start.hover, primary.hover),
-    primaryGradientActive: linear(start.active, primary.active),
-    contrastPrimary: onBoth(primaryFill, gradientStart, [primary.contrast, start.contrast]),
-    onPrimary: onBoth(primaryFill, gradientStart, [primary.on, start.on, primary.contrast, start.contrast]),
-    onPrimaryHover: onBoth(primary.hover, start.hover, [primary.onHover, start.onHover]),
-    onPrimaryActive: onBoth(primary.active, start.active, [primary.onActive, start.onActive]),
-  };
+  const readableEnds = (from: string, to: string) => themeHelpers.readableStops(from, to, balance);
+  const gradient = start && (() => {
+    const [restFrom, restTo] = readableEnds(gradientStart, primaryFill);
+    const [hoverFrom, hoverTo] = readableEnds(start.hover, primary.hover);
+    const [activeFrom, activeTo] = readableEnds(start.active, primary.active);
+    return {
+      primaryGradient: linear(restFrom, restTo),
+      primaryGradientHover: linear(hoverFrom, hoverTo),
+      primaryGradientActive: linear(activeFrom, activeTo),
+      contrastPrimary: onBoth(restTo, restFrom, [primary.contrast, start.contrast]),
+      onPrimary: onBoth(restTo, restFrom, [primary.on, start.on, primary.contrast, start.contrast]),
+      onPrimaryHover: onBoth(hoverTo, hoverFrom, [primary.onHover, start.onHover]),
+      onPrimaryActive: onBoth(activeTo, activeFrom, [primary.onActive, start.onActive]),
+    };
+  })();
 
   return {
     primaryFill,

@@ -273,6 +273,10 @@ The library has four kinds of component, and they divide the work:
 | Functional primitives | `Text`, `Heading`, `Code`, `Kbd`, `Currency` | Meaning: `tone`, `weight`, `level` |
 | Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `NumberField`, `Slider`, `DatePicker`, `FileDropZone`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `ToastProvider`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
 
+A clickable card is an `InteractiveCard`: `as="a"` with `href`, or `onClick`. If it
+also holds its own buttons or links, leave those off and put a `CardAction` (from
+`@squonkstack/ui/interactive-card`, `href` or `onClick`) around its title.
+
 Rules that keep screens consistent:
 
 - Arrange with layout primitives and put spacing on the parent (`gap`), never as

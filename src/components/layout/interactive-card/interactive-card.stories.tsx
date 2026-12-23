@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { commonArgTypes } from "@src/utils";
-import { InteractiveCard } from "./interactive-card";
+import { CardAction, InteractiveCard } from "./interactive-card";
+import { Button } from "../../functional/button/button";
+import { HStack } from "../../layout-primitive/hstack/hstack";
 import { VStack } from "../../layout-primitive/vstack/vstack";
 import { Heading } from "../../functional-primitive/heading/heading";
 import { Text } from "../../functional-primitive/text/text";
@@ -79,6 +81,25 @@ export const AsLink: Story = {
       <VStack gap="xs">
         <Heading level={4}>Shipping faster with snapshot tests</Heading>
         <Text tone="secondary">A short note on visual regression in practice.</Text>
+      </VStack>
+    ),
+  },
+};
+
+/** A card with a main action and buttons of its own: the title is the action, and the rest of the card presses it. */
+export const WithOtherControls: Story = {
+  args: {
+    variant: "outlined",
+    children: (
+      <VStack gap="sm">
+        <Heading level={4}>
+          <CardAction href="#checkout-flow">checkout-flow</CardAction>
+        </Heading>
+        <Text tone="secondary">Press anywhere on the card to open it.</Text>
+        <HStack gap="sm" wrap>
+          <Button variant="secondary">Redeploy</Button>
+          <Button variant="ghost">View logs</Button>
+        </HStack>
       </VStack>
     ),
   },

@@ -1,6 +1,6 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
-import { InteractiveCard } from "./interactive-card";
+import { CardAction, InteractiveCard } from "./interactive-card";
 import Color from "color";
 import { Text } from "../../functional-primitive/text/text";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
@@ -67,4 +67,33 @@ test("Native button cards activate once and default to a non-submitting button",
   await page.keyboard.press("Space");
   await expect.poll(() => activated).toBe(2);
   expect(submitted).toBe(0);
+});
+
+test("CardAction covers the card, and the card's other controls keep their own actions", async ({ mount, page }) => {
+  let opened = 0;
+  let approved = 0;
+  const component = await mount(<div><InteractiveCard data-testid="card">
+    <h3><CardAction onClick={() => opened++}>Year 5 camp</CardAction></h3>
+    <p>Permission slip due Friday.</p>
+    <button onClick={() => approved++}>Approve</button>
+  </InteractiveCard></div>);
+  const card = component.getByTestId("card");
+  await expect(card).not.toHaveAttribute("role");
+  await expect(card).not.toHaveAttribute("tabindex");
+  // The card's far edge belongs to the action.
+  const box = (await card.boundingBox())!;
+  await page.mouse.click(box.x + box.width - 12, box.y + box.height / 2);
+  await expect.poll(() => opened).toBe(1);
+  await page.getByRole("button", { name: "Approve" }).click();
+  await expect.poll(() => approved).toBe(1);
+  expect(opened).toBe(1);
+  await page.getByRole("button", { name: "Year 5 camp" }).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect.poll(() => opened).toBe(3);
+});
+
+test("CardAction with href is a link that names the card", async ({ mount, page }) => {
+  await mount(<InteractiveCard><CardAction href="#project">Open project</CardAction></InteractiveCard>);
+  await expect(page.getByRole("link", { name: "Open project" })).toHaveAttribute("href", "#project");
 });

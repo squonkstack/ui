@@ -36,12 +36,14 @@ import {
   fitView,
   graphSignature,
   highlightStructure,
+  labelScale,
   layoutGraph,
   linkBows,
   linkGeometry,
   linksAmong,
   nextFocusId,
   nodeRadius,
+  readableLabels,
   shapePath,
   simulationPositions,
   truncateLabel,
@@ -218,6 +220,10 @@ const DOUBLE_CLICK_MS = 350;
 const FOCUS_MARGIN = 48;
 /** The gap between a node's edge and its label. */
 const LABEL_GAP = 16;
+/** From a node's edge to the middle of its label. */
+const LABEL_MIDDLE = 12;
+/** A link's label among the labels to place. No node id can hold the separator. */
+const linkLabelId = (index: number) => `\u0001${index}`;
 /** How hot a dragged node keeps the live layout. */
 const DRAG_HEAT = 0.3;
 /** Dots travelling along a link with the `particles` animation. */
@@ -250,6 +256,9 @@ const FULLSCREEN_BOX: React.CSSProperties = {
 /** The token for the room kept between the full screen toolbar or aside and the nodes a fit places. */
 const OVERLAY_GAP_VAR = "--squonk-components-network-graph-overlay-gap";
 
+/** How much larger than the drawing its labels are drawn; the stylesheet reads it. */
+const LABEL_SCALE_VAR = "--network-graph-label-scale";
+
 /**
  * Whether a move can run frame by frame. A hidden page gets no animation
  * frames, so a move started there would wait until the page shows again.
@@ -262,6 +271,10 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 
 
 const viewTransform = (size: { width: number; height: number }, view: GraphView) =>
   `translate(${size.width / 2 + view.x} ${size.height / 2 + view.y}) scale(${view.k})`;
+
+/** Where a label is drawn from, in graph units. The stylesheet scales it about that point. */
+const labelAt = (x: number, y: number) =>
+  ({ "--network-graph-label-x": `${x}px`, "--network-graph-label-y": `${y}px` }) as React.CSSProperties;
 
 /** How wide an icon is drawn on a node, as a share of the node's radius: 14 on the usual 12. */
 const NODE_ICON_SCALE = 14 / NODE_RADIUS;
@@ -577,6 +590,7 @@ export function NetworkGraph({
       const e = easeInOut(t);
       const at = { k: start.k + (target.k - start.k) * e, x: start.x + (target.x - start.x) * e, y: start.y + (target.y - start.y) * e };
       sceneRef.current?.setAttribute("transform", viewTransform(box, at));
+      sceneRef.current?.style.setProperty(LABEL_SCALE_VAR, String(labelScale(at.k)));
       tween.current = { frame: requestAnimationFrame(step), view: at };
     };
     tween.current = { frame: requestAnimationFrame(step), view: start };
@@ -1048,6 +1062,39 @@ export function NetworkGraph({
     return count === 0 ? "no connections" : count === 1 ? "1 connection" : `${count} connections`;
   };
   const showDescriptions = shown.nodes.some((node) => node.description);
+  // Zoomed out, labels keep their size and the ones that would collide are
+  // left out. The nodes in use and the links shown for them always keep
+  // theirs; then come the nodes they connect to, and the rest, best connected
+  // first.
+  const scale = currentView?.k ?? 1;
+  const inUse = new Set([activeId, pointedId, focusedId].filter((id): id is string => id !== null));
+  const beside = new Set([...inUse].flatMap((id) => [...(neighbours.get(id) ?? [])]));
+  const nodeLabels = shown.nodes
+    .filter((node) => drawnAt[node.id])
+    .map((node) => ({
+      id: node.id,
+      text: truncateLabel(node.label),
+      x: drawnAt[node.id].x,
+      y: drawnAt[node.id].y + nodeRadius(node) + LABEL_MIDDLE / scale,
+    }))
+    .sort((a, b) => (neighbours.get(b.id)?.size ?? 0) - (neighbours.get(a.id)?.size ?? 0));
+  const linkLabels = drawnLinks.flatMap(({ index, text, geometry, labelled }) =>
+    geometry && labelled && text
+      ? [{ id: linkLabelId(index), text: truncateLabel(text, 32), x: geometry.labelX, y: geometry.labelY }]
+      : [],
+  );
+  const drawnLabels = readableLabels(
+    [...nodeLabels.filter(({ id }) => beside.has(id)), ...nodeLabels.filter(({ id }) => !beside.has(id)), ...linkLabels],
+    scale,
+    new Set([...inUse, ...linkLabels.map(({ id }) => id)]),
+    size && currentView
+      ? {
+          nodes: Object.values(drawnAt),
+          left: (-size.width / 2 - currentView.x) / scale,
+          right: (size.width / 2 - currentView.x) / scale,
+        }
+      : undefined,
+  );
   // In full screen the graph is drawn at the end of the body, so no
   // transformed or clipped ancestor can hold it inside the page.
   const scope = fullscreen ? portalVars : themeVars;
@@ -1084,7 +1131,11 @@ export function NetworkGraph({
               </defs>
             ) : null}
             {size && currentView ? (
-              <g ref={sceneRef} transform={viewTransform(size, currentView)}>
+              <g
+                ref={sceneRef}
+                transform={viewTransform(size, currentView)}
+                style={{ [LABEL_SCALE_VAR]: labelScale(currentView.k) } as React.CSSProperties}
+              >
                 {leaving ? (
                   <g aria-hidden="true">
                     {leaving.items
@@ -1103,7 +1154,7 @@ export function NetworkGraph({
                             >
                               <path className={styles.nodeShape} d={shapePath(kind.shape, radius)} />
                               <NodeIcon icon={node.icon ?? kind.icon} radius={radius} />
-                              <text className={styles.nodeLabel} y={radius + LABEL_GAP}>
+                              <text className={styles.nodeLabel} y={LABEL_GAP} style={labelAt(0, radius)}>
                                 {truncateLabel(node.label)}
                               </text>
                             </g>
@@ -1263,9 +1314,11 @@ export function NetworkGraph({
                             </g>
                           </g>
                         ) : null}
-                        <text className={styles.nodeLabel} y={radius + LABEL_GAP} aria-hidden="true">
-                          {truncateLabel(node.label)}
-                        </text>
+                        {drawnLabels.has(node.id) ? (
+                          <text className={styles.nodeLabel} y={LABEL_GAP} style={labelAt(0, radius)} aria-hidden="true">
+                            {truncateLabel(node.label)}
+                          </text>
+                        ) : null}
                       </g>
                     );
                   })}
@@ -1277,8 +1330,7 @@ export function NetworkGraph({
                         key={`${link.source}\u0001${link.target}\u0001${index}`}
                         className={styles.linkLabel}
                         data-dimmed={dimmed || undefined}
-                        x={geometry.labelX}
-                        y={geometry.labelY}
+                        style={labelAt(geometry.labelX, geometry.labelY)}
                       >
                         {truncateLabel(text, 32)}
                       </text>
