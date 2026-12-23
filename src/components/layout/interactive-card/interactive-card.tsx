@@ -19,7 +19,7 @@ export type InteractiveCardProps<E extends React.ElementType = "section"> =
     {
       /** Same variants as `Card`. */
       variant?: CardVariant;
-      /** Card content. Avoid nesting links or buttons when the card itself is a link or button. */
+      /** Card content. For a card that also holds its own links or buttons, leave out `onClick` and put a `CardAction` in its heading. */
       children?: React.ReactNode;
     }
   >;
@@ -29,6 +29,10 @@ export type InteractiveCardProps<E extends React.ElementType = "section"> =
  * "this card responds to interaction". Use it for a card that links
  * somewhere (combine with `as="a" href="…"`) or that opens a detail panel
  * on click. For a static information card, use `Card`.
+ *
+ * A card that also holds its own buttons or links takes a `CardAction` for
+ * its main action, in place of `as` or `onClick`: screen readers then meet
+ * separate controls, not a button full of buttons.
  *
  * Like `Card`, it exposes only the `variant` intent prop — layout is
  * delegated to a `VStack` / `HStack` / `Grid` / `Block` inside, padding adapts to the
@@ -84,10 +88,7 @@ export function InteractiveCard<E extends React.ElementType = "section">({
   return (
     <Motion.Feedback>
       <Component
-        className={clsx(cardStyles.root, styles.root, className)}
-        style={{ ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...style }}
-        data-variant={variant}
-        {...(Component === "button" ? { type: "button" as const } : {})}
+        {...shared}
         {...otherProps}
         role={role ?? (emulateButton ? "button" : undefined)}
         tabIndex={tabIndex ?? (emulateButton ? 0 : undefined)}
@@ -114,5 +115,45 @@ export function InteractiveCard<E extends React.ElementType = "section">({
         {content}
       </Component>
     </Motion.Feedback>
+  );
+}
+
+export interface CardActionProps {
+  /** Where the card goes. With it the action is a link; without it, a button. */
+  href?: string;
+  /** Where a link opens, such as `_blank`. */
+  target?: React.HTMLAttributeAnchorTarget;
+  /** The link's relationship to the page it opens, such as `noopener`. */
+  rel?: string;
+  /** Called when the reader presses the action, or anywhere on the card outside its other controls. */
+  onClick?: React.MouseEventHandler<HTMLElement>;
+  /** Stops the action being used. It applies to a button, not a link. */
+  disabled?: boolean;
+  /** Names the action when its visible text is not enough. Keep the visible words in it. */
+  "aria-label"?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  /** The visible words that name the action: usually the card's title. */
+  children: React.ReactNode;
+}
+
+/**
+ * The main action of an `InteractiveCard` that holds other controls. It is a
+ * real link or button around the card's title, and its press area covers the
+ * whole card; the card's other buttons and links stay above it and keep their
+ * own actions. Use one to a card, inside the card's `Heading` or title `Text`.
+ */
+export function CardAction({ href, target, rel, onClick, disabled, className, style, children, ...otherProps }: CardActionProps) {
+  const shared = { ...otherProps, onClick: onClick as React.MouseEventHandler<Element> | undefined, className: clsx(styles.action, className), style };
+  // No press animation of its own: a transform here would shrink the press
+  // area to the title, and the card already lifts.
+  return href !== undefined ? (
+    <AriaLink {...shared} href={href} target={target} rel={rel}>
+      {children}
+    </AriaLink>
+  ) : (
+    <AriaButton {...shared} isDisabled={disabled}>
+      {children}
+    </AriaButton>
   );
 }

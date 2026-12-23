@@ -73,7 +73,8 @@ table or a list in disguise. See
 ## Accessibility
 
 - Tables need a `caption` and real column headers; lists need list markup.
-- An InteractiveCard's heading names it; never nest buttons or links inside one.
+- An InteractiveCard's heading names it. If it also holds buttons or links, put a
+  `CardAction` around the heading instead of making the whole card a link or button.
 - Keep one tab stop per item where you can: the item's link. Selecting rows is
   the Table's grid mode, not checkboxes in a list.
 - Statuses in any form say their meaning in words, not colour alone.

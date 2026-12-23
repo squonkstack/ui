@@ -4,7 +4,8 @@ import { InlineCodeExample } from "../../../utils/blocks.tsx";
 import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
 import * as InteractiveCardStories from "./interactive-card.stories.tsx";
 import meta from "./interactive-card.stories.tsx";
-import { InteractiveCard } from "./interactive-card.tsx";
+import { CardAction, InteractiveCard } from "./interactive-card.tsx";
+import { Button } from "../../functional/button/button.tsx";
 import { Card } from "../card/card.tsx";
 import { Grid } from "../../layout-primitive/grid/grid.tsx";
 import { VStack } from "../../layout-primitive/vstack/vstack.tsx";
@@ -62,6 +63,25 @@ Pass `as="a"` with `href` to make the whole card a real navigable link — keybo
   </InteractiveCard>
 </InlineCodeExample>
 
+## With other controls
+
+A link or button can't contain other links or buttons, so a card with a main action *and* secondary ones takes a `CardAction`. Put it around the card's title, and leave `as` and `onClick` off the card. The title becomes a real link (with `href`) or button (with `onClick`), its press area covers the whole card, and the other controls stay above it.
+
+<InlineCodeExample>
+  <InteractiveCard variant="outlined">
+    <VStack gap="sm">
+      <Heading level={4}><CardAction href="#">checkout-flow</CardAction></Heading>
+      <Text tone="secondary">Production traffic, deployed 4h ago.</Text>
+      <HStack gap="sm" wrap>
+        <Button variant="secondary">Redeploy</Button>
+        <Button variant="ghost">View logs</Button>
+      </HStack>
+    </VStack>
+  </InteractiveCard>
+</InlineCodeExample>
+
+Screen readers meet a named action, then each control, instead of one button that reads out the whole card. The trade-off is that text under the press area can't be selected with the pointer.
+
 ## Composition — card grid
 
 `InteractiveCard` is the natural fit for a clickable grid of items — a list of projects, articles, or search results.
@@ -95,11 +115,12 @@ Pass `as="a"` with `href` to make the whole card a real navigable link — keybo
 - The `&:focus-visible` state renders `theme.colors.border.focus` as a 2px outline — don't suppress it with a custom `outline: none`.
 - Use `as="button" onClick={...}` for an action. Native buttons already provide Tab, Enter and Space behavior; do not add redundant keyboard handlers. The default type is `button`; opt into `type="submit"` explicitly for a form submission.
 - A native element such as the default section with `onClick` gains `role="button"`, `tabIndex={0}`, Enter activation and Space activation on release. Caller keyboard handlers can prevent the default activation. Custom routing components retain their own semantics.
-- Supply clear visible action text or an `aria-label`/`aria-labelledby`. Bubbled clicks from nested controls do not activate the card; keyboard activation applies only when the card itself has focus. Prefer separate sibling actions because a button role can flatten descendant semantics for assistive technology.
+- Supply clear visible action text or an `aria-label`/`aria-labelledby`. Bubbled clicks from nested controls do not activate the card; keyboard activation applies only when the card itself has focus. If the card holds other controls, use a `CardAction` instead of `onClick`: a button role flattens what is inside it for assistive technology.
 
 ## Common pitfalls
 
-- **Don't nest another interactive element inside an anchor or button card.** Nested buttons/links create invalid or ambiguous native interaction. If the card needs a secondary action, put it visually inside but move it outside the anchor in the DOM, or reconsider the composition.
+- **Don't nest another interactive element inside an anchor or button card.** Nested buttons/links create invalid or ambiguous native interaction. If the card needs a secondary action, use a `CardAction` for the main one.
+- **Use one `CardAction` to a card.** Its press area covers the card, so a second would cover the first.
 - **Don't use `InteractiveCard` for a card that doesn't do anything on click.** If there's no navigation or handler, the hover-lift is a promise the UI doesn't keep — use `Card`.
 - **Don't override `text-decoration`.** It's already suppressed for the `as="a"` case; re-adding an underline via a wrapper style fights the component's intent.
 

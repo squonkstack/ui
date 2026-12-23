@@ -3699,9 +3699,9 @@
       "documentation": "src/components/layout/interactive-card/interactive-card.mdx",
       "storySource": "src/components/layout/interactive-card/interactive-card.stories.tsx",
       "hashes": {
-        "source": "5854c7dffa2698ffb4eda54317dc60557509e4e679dfea139bf10bfce9ac68d3",
-        "documentation": "d56b32bb266479ed290d2804f349a1805970602d26005c7099a6edf54dcda6c9",
-        "stories": "e392b776001181226c0247d8021b57c7f48891aab06e260cf42821775fc36cf3"
+        "source": "5104b8c55f7fce367c57c745df662b89c3f1216099338005ba3f469a6ac59cca",
+        "documentation": "1be3c591beb14e96ce077d0fe332f2e492f58ef79df806efbd5063321839ade1",
+        "stories": "bfe29438e7327e49f05c6de424c8f8c4fbc8a267f3c9326e01d4b95771a2d251"
       },
       "docsUrl": "?path=/docs/layout-interactive-card--docs",
       "purpose": "`InteractiveCard` is `Card` plus a hover-lift state — it slightly rises and casts a shadow on hover, signalling \"this responds to interaction.\" Use it for a card that links somewhere (`as=\"a\" href=\"…\"`) or opens a detail panel on click. For a static, non-interactive card use `Card` instead — reserving the lift for things that actually do something keeps the cue meaningful.",
@@ -3709,7 +3709,7 @@
         {
           "path": "src/components/layout/interactive-card/interactive-card.test.tsx",
           "kind": "Playwright component",
-          "sha256": "4c4cb4f3bbbc5a075416fb966b7071ebe0c04a8a5bf587f3cca6daa76e5ca8e2"
+          "sha256": "2324a68d9f901af87cce24fd94ac4f7fbc937217692c72eba880cd20c9b6dfc9"
         }
       ],
       "patterns": [
@@ -3729,14 +3729,15 @@
       "documentationSections": [
         "Variants",
         "As a link",
+        "With other controls",
         "Composition — card grid",
         "Accessibility",
         "Common pitfalls",
         "Composed content"
       ],
       "guidance": {
-        "Accessibility": "- When `as=\"a\"`, the card behaves like any link: focusable via Tab, activatable via Enter, and announced by screen readers using its accessible name (the visible text content).\n- The `&:focus-visible` state renders `theme.colors.border.focus` as a 2px outline — don't suppress it with a custom `outline: none`.\n- Use `as=\"button\" onClick={...}` for an action. Native buttons already provide Tab, Enter and Space behavior; do not add redundant keyboard handlers. The default type is `button`; opt into `type=\"submit\"` explicitly for a form submission.\n- A native element such as the default section with `onClick` gains `role=\"button\"`, `tabIndex={0}`, Enter activation and Space activation on release. Caller keyboard handlers can prevent the default activation. Custom routing components retain their own semantics.\n- Supply clear visible action text or an `aria-label`/`aria-labelledby`. Bubbled clicks from nested controls do not activate the card; keyboard activation applies only when the card itself has focus. Prefer separate sibling actions because a button role can flatten descendant semantics for assistive technology.",
-        "Common pitfalls": "- **Don't nest another interactive element inside an anchor or button card.** Nested buttons/links create invalid or ambiguous native interaction. If the card needs a secondary action, put it visually inside but move it outside the anchor in the DOM, or reconsider the composition.\n- **Don't use `InteractiveCard` for a card that doesn't do anything on click.** If there's no navigation or handler, the hover-lift is a promise the UI doesn't keep — use `Card`.\n- **Don't override `text-decoration`.** It's already suppressed for the `as=\"a\"` case; re-adding an underline via a wrapper style fights the component's intent."
+        "Accessibility": "- When `as=\"a\"`, the card behaves like any link: focusable via Tab, activatable via Enter, and announced by screen readers using its accessible name (the visible text content).\n- The `&:focus-visible` state renders `theme.colors.border.focus` as a 2px outline — don't suppress it with a custom `outline: none`.\n- Use `as=\"button\" onClick={...}` for an action. Native buttons already provide Tab, Enter and Space behavior; do not add redundant keyboard handlers. The default type is `button`; opt into `type=\"submit\"` explicitly for a form submission.\n- A native element such as the default section with `onClick` gains `role=\"button\"`, `tabIndex={0}`, Enter activation and Space activation on release. Caller keyboard handlers can prevent the default activation. Custom routing components retain their own semantics.\n- Supply clear visible action text or an `aria-label`/`aria-labelledby`. Bubbled clicks from nested controls do not activate the card; keyboard activation applies only when the card itself has focus. If the card holds other controls, use a `CardAction` instead of `onClick`: a button role flattens what is inside it for assistive technology.",
+        "Common pitfalls": "- **Don't nest another interactive element inside an anchor or button card.** Nested buttons/links create invalid or ambiguous native interaction. If the card needs a secondary action, use a `CardAction` for the main one.\n- **Use one `CardAction` to a card.** Its press area covers the card, so a second would cover the first.\n- **Don't use `InteractiveCard` for a card that doesn't do anything on click.** If there's no navigation or handler, the hover-lift is a promise the UI doesn't keep — use `Card`.\n- **Don't override `text-decoration`.** It's already suppressed for the `as=\"a\"` case; re-adding an underline via a wrapper style fights the component's intent."
       },
       "stories": [
         {
@@ -3758,14 +3759,21 @@
           "export": "Outlined",
           "id": "layout-interactive-card--outlined",
           "url": "?path=/story/layout-interactive-card--outlined"
+        },
+        {
+          "export": "WithOtherControls",
+          "id": "layout-interactive-card--with-other-controls",
+          "url": "?path=/story/layout-interactive-card--with-other-controls"
         }
       ],
       "importPath": "@squonkstack/ui/interactive-card",
       "category": "layout",
       "exports": [
+        "CardAction",
         "InteractiveCard"
       ],
       "types": [
+        "CardActionProps",
         "InteractiveCardProps"
       ]
     },
@@ -4523,8 +4531,8 @@
       "documentation": "src/components/functional/network-graph/network-graph.mdx",
       "storySource": "src/components/functional/network-graph/network-graph.stories.tsx",
       "hashes": {
-        "source": "10595fbfde271bafa885410d871c55505a814b7b296c226ef629a20780d7ac76",
-        "documentation": "e6f5aeab2d2160fca33f9de5c68a5fe2f96ed5dd045d60c9f6e90ed7e4628e47",
+        "source": "79540d21045db269392df601a28f515cb6534a2dbf740a679425dac3c2d84ee4",
+        "documentation": "a8782c1f22c21ac4c76927b06628c073d2b59e1502756f27074ecc017369e60f",
         "stories": "ba2f08ed7988092f611b8ec485f2af21592b69d24039ff81b2f857ff870e0454"
       },
       "docsUrl": "?path=/docs/functional-network-graph--docs",
@@ -4538,7 +4546,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph-layout.test.ts",
           "kind": "Vitest unit",
-          "sha256": "4cae318d1954d1bdcb775c6d4582c0c634a038450bf9f3efe3c88465dd2310b1"
+          "sha256": "6305a413e14be4f84d7fc7edc15cebc51efc6920cb6d752ad4061bf6173727ee"
         },
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",

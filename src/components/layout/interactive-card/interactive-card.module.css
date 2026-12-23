@@ -24,6 +24,52 @@
     outline-offset: var(--squonk-roles-border-focus-offset);
   }
 
+  /* A card with a CardAction: the action's press area covers the card, and
+     the card's other controls sit above it. */
+  .root:has(.action) {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .action {
+    appearance: none;
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .action::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--squonk-roles-radius-surface);
+  }
+
+  .action[data-focus-visible]::after {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+
+  .action[data-disabled],
+  .root:has(.action[data-disabled]) {
+    cursor: default;
+  }
+
+  /* No specificity, so a control that sets its own position keeps it. */
+  :where(.root:has(.action) :is(a, button, input, select, textarea, summary, label, [role="button"], [role="link"], [tabindex]):not(.action)) {
+    position: relative;
+    z-index: 1;
+  }
+
   @media print {
     .root { break-inside: avoid; }
   }
