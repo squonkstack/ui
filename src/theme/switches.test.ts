@@ -189,3 +189,29 @@ describe("indicatorStyle", () => {
     expect(parseThemeDocument(JSON.stringify({ version: 1, primitives: { indicatorStyle: "sparkle" } })).ok).toBe(false);
   });
 });
+
+describe("primaryGradient contrast", () => {
+  const stops = (value: string) => value.match(/#[0-9a-f]{6}|(?:rgb|hsl)a?\([^)]*\)/gi)!;
+  const pairs = [
+    ["#2f9a5c", "#1f7a46"], // neither black nor white passed on both
+    ["#0f766e", "#6d28d9"],
+    ["#ffd400", "#1d3557"],
+    ["#8f7bff", "#94d500"],
+    ["#777777", "#767676"],
+  ];
+  it.each(pairs)("reads at AA on both ends from %s to %s, in every state", (primaryGradientStart, primary) => {
+    for (const lightTextBalance of [0, 50, 100]) {
+      const v = vars({ primaryGradient: true, lightTextBalance, colors: { primary, primaryGradientStart } });
+      for (const state of ["", "-hover", "-active"]) {
+        const ends = stops(v[`--squonk-colors-primary-gradient${state}`]);
+        expect(ends).toHaveLength(2);
+        for (const end of ends) expect(Color(end).contrast(Color(v[`--squonk-colors-on-primary${state}`]))).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("leaves ends that already share a readable text colour as given", () => {
+    const v = vars({ primaryGradient: true, colors: { primary: "#6d28d9", primaryGradientStart: "#0f766e" } });
+    expect(stops(v["--squonk-colors-primary-gradient"]).map((end) => end.toLowerCase())).toEqual(["#0f766e", "#6d28d9"]);
+  });
+});
