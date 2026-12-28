@@ -102,6 +102,8 @@ for (const mode of ["light", "dark"] as const) {
     expect(parsed(rest.fill).alpha()).toBeLessThan(1);
     expect(parsed(current.fill).alpha()).toBe(1);
     expect(parsed(current.text).contrast(parsed(current.fill))).toBeGreaterThanOrEqual(4.5);
+    // The current item's label is never fainter than the rest.
+    expect(current.text).toBe(rest.text);
     // At rest the tint lies over the page colour: the label still reads on the two mixed.
     const mixed = parsed(rest.fill).alpha(1).mix(parsed(page_), 1 - parsed(rest.fill).alpha());
     expect(parsed(rest.text).contrast(mixed)).toBeGreaterThanOrEqual(4.5);

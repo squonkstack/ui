@@ -132,7 +132,8 @@
 
   /* An item with its own colour (nav-list.tsx points --tone-* at the tone's
      palette): a tint of it at rest, its full wash when pointed at or
-     current, and the theme's marks drawn in the tone. */
+     current, and the theme's marks drawn in the tone. Its label keeps the
+     full text colour, so the current item never reads fainter than the rest. */
   .item[data-tone] {
     --nav-fill: color-mix(in srgb, var(--tone-wash) var(--squonk-components-nav-list-tone-rest), transparent);
   }
@@ -141,7 +142,7 @@
   .item[data-tone]:not([data-rac]):hover,
   .item[data-tone][data-current] {
     --nav-fill: var(--tone-wash);
-    --nav-text: var(--tone-on-wash);
+    --nav-text: var(--squonk-roles-color-text);
     --nav-mark: var(--tone-solid);
   }
 
