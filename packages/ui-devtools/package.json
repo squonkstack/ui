@@ -12,7 +12,7 @@
     "test:e2e": "vite build && vite build --mode content && vite build --mode fixture && node test/e2e.mjs"
   },
   "devDependencies": {
-    "@types/chrome": "^0.3.9"
+    "@types/chrome": "^0.3.10"
   },
   "repository": {
     "type": "git",
