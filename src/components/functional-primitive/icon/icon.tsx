@@ -13,7 +13,7 @@ import {
   LuChevronsDownUp, LuChevronsLeft, LuChevronsRight, LuChevronsUpDown, LuCircleAlert, LuCircleCheck,
   LuCircleDashed, LuCircleDollarSign, LuCircleHelp, LuCircleUser, LuCircleX, LuClipboardPaste, LuClock,
   LuCloud, LuCloudDownload, LuCloudOff, LuCloudUpload, LuCode, LuCoins, LuColumns3, LuCommand, LuCompass,
-  LuContact, LuCopy, LuCopyPlus, LuCreditCard, LuDatabase, LuDownload, LuEllipsis, LuEllipsisVertical,
+  LuContact, LuCookingPot, LuCopy, LuCopyPlus, LuCreditCard, LuDatabase, LuDownload, LuEllipsis, LuEllipsisVertical,
   LuExternalLink, LuEye, LuEyeOff, LuFile, LuFileArchive, LuFileCode, LuFileInput, LuFileOutput,
   LuFileSpreadsheet, LuFileText, LuFilter, LuFingerprint, LuFlag, LuFolder, LuFolderOpen, LuFolderPlus,
   LuForward, LuGift, LuGlobe, LuGrip, LuHeading, LuHeart, LuHistory, LuHourglass, LuHouse, LuIdCard, LuImage,
@@ -31,7 +31,7 @@ import {
   LuStrikethrough, LuSun, LuTable, LuTablet, LuTag, LuTarget, LuThumbsDown, LuThumbsUp, LuTimer, LuTrash2,
   LuTrendingDown, LuTrendingUp, LuTriangleAlert, LuTrophy, LuTruck, LuUnderline, LuUndo2, LuUnlink, LuUnplug,
   LuUpload, LuUser, LuUserCheck, LuUserCog, LuUserMinus, LuUserPlus, LuUsers, LuVideo, LuVolume2, LuVolumeX,
-  LuWallet, LuWifi, LuWifiOff, LuX, LuZoomIn, LuZoomOut,
+  LuWallet, LuWifi, LuWifiOff, LuWrench, LuX, LuZoomIn, LuZoomOut,
 } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { usePresentation } from "../../style/presentation/presentation";
@@ -212,6 +212,8 @@ export const BookmarkIcon = /* @__PURE__ */ createIcon(LuBookmark, "bookmark");
 export const FlagIcon = /* @__PURE__ */ createIcon(LuFlag, "flag");
 export const StarIcon = /* @__PURE__ */ createIcon(LuStar, "star");
 export const FavoriteIcon = /* @__PURE__ */ createIcon(LuHeart, "favorite");
+export const ToolsIcon = /* @__PURE__ */ createIcon(LuWrench, "tools");
+export const CookingIcon = /* @__PURE__ */ createIcon(LuCookingPot, "cooking");
 export const LightModeIcon = /* @__PURE__ */ createIcon(LuSun, "lightMode");
 export const DarkModeIcon = /* @__PURE__ */ createIcon(LuMoon, "darkMode");
 

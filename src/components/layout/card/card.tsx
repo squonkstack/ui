@@ -4,6 +4,8 @@ import { clsx } from "clsx";
 import React, { useMemo } from "react";
 import { theme as defaultTheme } from "../../../theme/theme";
 import { SemanticSurface } from "../../../theme/semantic-surface";
+import { derivedColorTokens } from "../../../theme/theme-css-vars";
+import { toneProps, type ToneProps } from "../../../theme/tone";
 import { purposeValue, useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { PolymorphicComponentProps } from "../../../types/polymorphic-types";
 import {
@@ -15,6 +17,9 @@ import type { SquonkTheme } from "../../../theme/theme-context";
 import { Motion } from "../../animation/motion/motion";
 
 export type CardVariant = "elevated" | "outlined" | "filled" | "featured";
+
+/** The tones every theme has. Any other tone is the key of a colour the theme added. */
+export type CardTone = "neutral" | "primary" | "success" | "warning" | "error" | "info";
 
 export type CardProps<E extends React.ElementType = "section"> =
   PolymorphicComponentProps<
@@ -28,15 +33,36 @@ export type CardProps<E extends React.ElementType = "section"> =
        *    text, popping shadow) — for marking the "recommended" option
        *    in a comparison group. */
       variant?: CardVariant;
+      /** Washes the card in a tone's colour, to show whose it is or what
+       *  kind of thing it holds: a built-in tone, or the key of a colour the
+       *  theme added. The text keeps its contrast on the wash. A `featured`
+       *  card ignores it. Leave it out for the plain surface. */
+      tone?: CardTone | (string & {});
       /** Card content. Lay it out with a `VStack`, `HStack`, `Grid` or `Block`. */
       children?: React.ReactNode;
     }
   >;
 
-export const cardBackground = (theme: SquonkTheme, variant: CardVariant): string =>
+/** The wash the theme derived for `tone`, if it has that tone. */
+const toneWash = (theme: SquonkTheme, tone: string): string | undefined => {
+  const palettes: Record<string, { wash: string } | undefined> = derivedColorTokens(theme).tone;
+  return palettes[tone]?.wash;
+};
+
+// Must match the backgrounds in card.module.css: SemanticSurface checks the
+// text inside against this colour.
+export const cardBackground = (theme: SquonkTheme, variant: CardVariant, tone?: string): string =>
   variant === "featured" ? purposeValue(theme, "roles.color.inverseSurface")
-    : variant === "filled" ? purposeValue(theme, "roles.color.page")
-      : purposeValue(theme, "roles.color.surface");
+    : (tone && toneWash(theme, tone))
+      || (variant === "filled" ? purposeValue(theme, "roles.color.page") : purposeValue(theme, "roles.color.surface"));
+
+/**
+ * What a card spreads on its root for a `tone`: the `--tone-*` properties
+ * pointed at that tone's palette, for the one `[data-tone]` rule in
+ * card.module.css. Nothing without a tone.
+ */
+export const cardToneProps = (tone: string | undefined): Partial<ToneProps> =>
+  tone ? toneProps(tone, []) : {};
 
 export const cardVariantStyles = (
   theme: SquonkTheme,
@@ -92,22 +118,25 @@ export function Card<E extends React.ElementType = "section">({
   as,
   children,
   variant = "outlined",
+  tone,
   className,
   style,
   ...otherProps
 }: CardProps<E>) {
   const Component = as || "section";
   const register = usePresentation();
-  const background = useMemo(() => (theme: SquonkTheme) => cardBackground(theme, variant), [variant]);
+  const background = useMemo(() => (theme: SquonkTheme) => cardBackground(theme, variant, tone), [variant, tone]);
   const themeVars = useThemeCssVars();
+  const toned = cardToneProps(tone);
 
   // Feedback fades a card's colours when its theme or variant changes.
   return (
     <Motion.Feedback>
       <Component
         className={clsx(styles.root, className)}
-        style={{ ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...style }}
+        style={{ ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...toned.style, ...style }}
         data-variant={variant}
+        data-tone={toned["data-tone"]}
         {...otherProps}
       >
         {themeVars.provide(<SemanticSurface background={background}>{children}</SemanticSurface>)}

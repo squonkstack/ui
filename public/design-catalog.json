@@ -391,7 +391,7 @@
       "documentation": "src/components/functional/avatar/avatar.mdx",
       "storySource": "src/components/functional/avatar/avatar.stories.tsx",
       "hashes": {
-        "source": "013ffc7ca7d32e1b608fd511c2e6ddcb276b414160a9a6e95ba33792bc77760d",
+        "source": "e4bd9450402b24a333d8ddaca5b9d72d16a8aecaa90161c5ca6f9860604e47f1",
         "documentation": "2486cef029e241183334d79003f9615cdf5dbeb3db1add463de433e4fdb4f9c7",
         "stories": "8d4f7901de32e50221fcd69619818044e0bd1d29ffffbdfa1e644f3f52b26f66"
       },
@@ -1034,7 +1034,7 @@
       "documentation": "src/components/layout/card/card.mdx",
       "storySource": "src/components/layout/card/card.stories.tsx",
       "hashes": {
-        "source": "620c3663c2d7813ec50836c3ed808fcbe9d8fdf33819b796ee7bbf2177f0f6b7",
+        "source": "52ab5029962b302cfff52ff12b7ca69ddb258e7bd6685192d6ed5a58469a8d90",
         "documentation": "26dccb7ea6cf28cdcd8cc371edf31cd9cc04604136ceb6710dab2433eacf5ea1",
         "stories": "ec2265ebe4f942a5fd8ed8c4432ab908fb685ca96501a6a191ed58de0810e768"
       },
@@ -1133,10 +1133,12 @@
         "Card",
         "cardBackground",
         "cardPaddingByRegister",
+        "cardToneProps",
         "cardVariantStyles"
       ],
       "types": [
         "CardProps",
+        "CardTone",
         "CardVariant"
       ]
     },
@@ -3006,7 +3008,7 @@
       "documentation": "src/components/functional-primitive/icon/icon.mdx",
       "storySource": "src/components/functional-primitive/icon/icon.stories.tsx",
       "hashes": {
-        "source": "2603fa61a0ed17322760154944d3ef4bf5e16de32af9034f3ea29e8b95d4f2ef",
+        "source": "26f3df887171f56330a092be29c406904424ae4e4555f24bf3fc15f146724c78",
         "documentation": "269475dda67bec01b4d022627edb8d1295245f84e1d2bb9824451b64f33d7101",
         "stories": "91f9e8f589945111b2f1d95203791e72fdcd127c9513728b4366a7f8003b7e64"
       },
@@ -3131,6 +3133,7 @@
         "CommentIcon",
         "ConnectedIcon",
         "ContactIcon",
+        "CookingIcon",
         "CopyIcon",
         "CriticalIcon",
         "CutIcon",
@@ -3286,6 +3289,7 @@
         "TerminalIcon",
         "ThemeIcon",
         "TimerIcon",
+        "ToolsIcon",
         "TransferIcon",
         "TrendDownIcon",
         "TrendUpIcon",
@@ -3699,7 +3703,7 @@
       "documentation": "src/components/layout/interactive-card/interactive-card.mdx",
       "storySource": "src/components/layout/interactive-card/interactive-card.stories.tsx",
       "hashes": {
-        "source": "5104b8c55f7fce367c57c745df662b89c3f1216099338005ba3f469a6ac59cca",
+        "source": "bff177beaa32f6c91dfeaf2b6be25bc7422a0ace5064b6a766829abd114ab8d6",
         "documentation": "1be3c591beb14e96ce077d0fe332f2e492f58ef79df806efbd5063321839ade1",
         "stories": "bfe29438e7327e49f05c6de424c8f8c4fbc8a267f3c9326e01d4b95771a2d251"
       },
@@ -4305,7 +4309,7 @@
       "documentation": "src/components/animation/motion/motion.mdx",
       "storySource": "src/components/animation/motion/motion.stories.tsx",
       "hashes": {
-        "source": "633701726480dd2816eba631cafb5fe38a5b7230202907b6bf0ee0e98aa52913",
+        "source": "9c6f567e0901e379c88f01937e3b7462f422bb2dd741748f6f12311596c5e4a6",
         "documentation": "8e7da097dcc09372aa228a195d548d32642bf5001b223581612891a838e5290c",
         "stories": "d9e26b2442cd101947c033204d578b32078da9ea8071bad07f90649a54eba675"
       },
@@ -4429,7 +4433,8 @@
         "ShiftProps",
         "SlideProps",
         "StaggerProps",
-        "SwapProps"
+        "SwapProps",
+        "WorkLoopProps"
       ]
     },
     {
