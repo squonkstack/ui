@@ -39,13 +39,12 @@
   }
 
   /* A tone washes the card in its colour: whose it is, or what kind of
-     thing. card.tsx points --tone-* at the tone's palette. The edge is the
-     tone's border colour, quietened toward the wash so a group of toned
-     cards stays calm. A featured card keeps its inverse surface. */
+     thing. card.tsx points --tone-* at the tone's palette. A featured card
+     keeps its inverse surface. */
   .root[data-tone]:not([data-variant="featured"]) {
     background-color: var(--tone-wash);
     color: var(--tone-on-wash);
-    border-color: color-mix(in srgb, var(--tone-wash-border) 45%, var(--tone-wash));
+    border-color: var(--tone-wash-border);
   }
 
   /* Keep a card on one page where it fits. */

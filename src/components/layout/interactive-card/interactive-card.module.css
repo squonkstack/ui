@@ -19,9 +19,9 @@
     border-color: var(--squonk-components-card-hover-border);
   }
 
-  /* A toned card's edge comes forward in its own colour. */
+  /* A toned card's edge deepens to the tone itself. */
   .root[data-tone][data-variant="outlined"]:is([data-hovered], :not([data-rac]):hover) {
-    border-color: var(--tone-wash-border);
+    border-color: var(--tone-solid);
   }
 
   .root:is([data-focus-visible], :not([data-rac]):focus-visible) {
