@@ -4321,7 +4321,7 @@
       "documentation": "src/components/animation/motion/motion.mdx",
       "storySource": "src/components/animation/motion/motion.stories.tsx",
       "hashes": {
-        "source": "7c360a296e110d0cfe1d714adfcc22fce7a08270668d021587affc8415e35cc7",
+        "source": "5b5209efbaf8357255ba41c6303f2e31fbfdf973d3ec2255945ce14eb79f17c0",
         "documentation": "839f3e2037c70ad5dfd65c2011d2042a32d9fb40d511fcd22ca5cccd55ed4b9b",
         "stories": "49b8a8029ba70d7ab5dcdd09909f08ef0f31e2d642c09bc31fc5bebd0f987035"
       },
@@ -4432,6 +4432,112 @@
       "category": "animation",
       "exports": [
         "Motion"
+      ],
+      "members": [
+        {
+          "name": "Motion.Feedback",
+          "purpose": "A control's response to hover, press, focus and selection: it appears the moment the control is touched and fades back to rest. The state may sit on the child, on its parent (a checkbox's box inside its label) or, for selection, on the field around that."
+        },
+        {
+          "name": "Motion.Pop",
+          "purpose": "An overlay fading and growing in as it opens, and shrinking away as it closes. Follows React Aria's `data-entering` and `data-exiting` on the child or on its backdrop."
+        },
+        {
+          "name": "Motion.Dim",
+          "purpose": "The page dimming behind a dialog or drawer as it opens, and clearing as it closes."
+        },
+        {
+          "name": "Motion.Slide",
+          "purpose": "A panel arriving from an edge of the screen and retracing its path as it leaves."
+        },
+        {
+          "name": "Motion.Collapse",
+          "purpose": "A disclosure panel growing open and shrinking closed. It takes its height from the `--disclosure-panel-height` React Aria sets while it moves."
+        },
+        {
+          "name": "Motion.Shift",
+          "purpose": "A small change within the page easing into place: a colour shifting, a chevron turning, an indicator sliding."
+        },
+        {
+          "name": "Motion.Spin",
+          "purpose": "One full turn, repeating: a spinner. Slows down with reduced motion."
+        },
+        {
+          "name": "Motion.Sweep",
+          "purpose": "A bar sweeping across its track, repeating: indeterminate progress. Slows down with reduced motion."
+        },
+        {
+          "name": "Motion.Shimmer",
+          "purpose": "A highlight passing across a placeholder, repeating: loading skeletons. The child paints the highlight as a 200px-wide background image. Stops with reduced motion."
+        },
+        {
+          "name": "Motion.Pulse",
+          "purpose": "A gentle breathing, repeating: a live status dot. Stops with reduced motion."
+        },
+        {
+          "name": "Motion.Flow",
+          "purpose": "A line's dashes marching from its start to its end, repeating: something flowing along a link. The child sets its own `stroke-dasharray`, and `--motion-flow-period` to the length of one dash and its gap (18px by default). `--motion-loop-duration` sets the pace. Stops with reduced motion."
+        },
+        {
+          "name": "Motion.Travel",
+          "purpose": "Something travelling along a path from start to end, repeating: a dot moving along a line. The child sets `offset-path`; `--motion-loop-duration` sets the pace and a negative `--motion-loop-delay` starts it part way along. Hidden with reduced motion, where it would stand still mid-path."
+        },
+        {
+          "name": "Motion.Orbit",
+          "purpose": "A light travelling round an element's edge, repeating: work is under way inside it, such as an assistant answering in a card. It is drawn in the element's `::after` over its border and follows its corner radius, so the element must not use `::after` itself. The light takes the element's tone when it has one (a toned `Card` or `Avatar`), otherwise the accent colour; `--motion-orbit-color` overrides it, `--motion-orbit-width` sets its thickness and `--motion-loop-duration` its pace. With reduced motion it holds still as an even ring, so the state still shows. Say what is happening in words too: the light alone tells a screen reader nothing.",
+          "keywords": [
+            "loading border",
+            "animated border",
+            "glowing border",
+            "AI working",
+            "assistant working",
+            "agent working",
+            "AI thinking",
+            "in progress card"
+          ]
+        },
+        {
+          "name": "Motion.Glimmer",
+          "purpose": "A wave of light passing through a line of text, repeating: the words say what is being worked on (\"Running the tests…\"). The text keeps its own colour and the wave is a fainter band of it, or `--motion-glimmer-color`; `--motion-loop-duration` sets the pace. Stops with reduced motion, leaving the plain text.",
+          "keywords": [
+            "shimmer text",
+            "shimmering text",
+            "animated text",
+            "loading text",
+            "text wave",
+            "AI thinking",
+            "assistant thinking",
+            "working text"
+          ]
+        },
+        {
+          "name": "Motion.Reveal",
+          "purpose": "Content fading and rising into place as it scrolls into view, for page sections and cards arriving, never for content someone is working with. Content already on screen, or focused, shows at once, and it stays visible if the animation never runs (no IntersectionObserver). With reduced motion it only fades."
+        },
+        {
+          "name": "Motion.Stagger",
+          "purpose": "Items arriving one after another rather than all at once. Gives the Motion.Reveal, Presence and Swap inside each child a delay of one stagger step (`--squonk-roles-motion-stagger`) more than the child before, up to twelve steps. Adds no markup."
+        },
+        {
+          "name": "Motion.Presence",
+          "purpose": "An element joining or leaving the page: it fades and nudges in when `show` turns on, and fades and nudges out before it unmounts when `show` turns off. For things that come and go in response to someone's action (an alert dismissed, a row of filters added) that aren't React Aria overlays, which move with Pop, Slide and Dim."
+        },
+        {
+          "name": "Motion.Swap",
+          "purpose": "Content replaced in place easing in: the new content fades and rises a little into place each time `watch` changes. A tab's panel, loaded content replacing its placeholder, the next step of a flow. Nothing plays on first render. An element hidden and shown again (a tab panel) replays it as it shows."
+        },
+        {
+          "name": "Motion.Highlight",
+          "purpose": "Something that just changed drawing the eye: its background flashes the highlight colour and fades back to its own. For a value updated by someone else or by the system (a recalculated total, a row saved elsewhere), where the change might otherwise go unnoticed. Nothing plays on first render unless `playOnMount` is set."
+        },
+        {
+          "name": "Motion.Layout",
+          "purpose": "A list's items gliding to their new places when it's sorted, filtered, or gains or loses an item, instead of jumping. Joining items fade in. Interrupted glides carry on from where they are. With reduced motion items move at once. Works on any container whose children React keys: it follows the container's children in the DOM."
+        },
+        {
+          "name": "Motion.Count",
+          "purpose": "A figure counting to its new value rather than jumping: a total recalculating, a KPI updating. The digits keep one width as it counts. Assistive technology hears only the final value. With reduced motion the figure changes at once."
+        }
       ],
       "types": [
         "CollapseProps",

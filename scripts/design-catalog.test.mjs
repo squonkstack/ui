@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildCatalog, documentationMetadata, sourceMetadata, writeCatalog, renderComponentList } from './design-catalog.mjs';
+import { buildCatalog, componentMembers, documentationMetadata, sourceMetadata, writeCatalog, renderComponentList } from './design-catalog.mjs';
 import { discoverEntries } from './discover-component-entries.mjs';
 import mdxLoader from '@storybook/addon-docs/mdx-loader';
 
@@ -48,6 +48,26 @@ test('AST inventory ignores code examples and distinguishes exported values from
   assert.deepEqual(metadata.imports, ['Button', 'Text']);
   assert.equal(metadata.title, 'Group/Widget');
   assert.equal(metadata.storyId, 'special-widget');
+});
+
+test('a component exported as an object lists its parts, with their JSDoc and search words', () => {
+  const source = `
+    /**
+     * A light round
+     * an edge. Second sentence.
+     * @keywords loading border, AI working
+     */
+    function Orbit() {}
+    /** Plain. */
+    function Fade() {}
+    export const Motion = { Orbit, Fade };
+    export const settings = { Orbit };
+  `;
+  assert.deepEqual(componentMembers(source, 'fixture.tsx'), [
+    { name: 'Motion.Orbit', purpose: 'A light round an edge. Second sentence.', keywords: ['loading border', 'AI working'] },
+    { name: 'Motion.Fade', purpose: 'Plain.' },
+  ]);
+  assert.throws(() => componentMembers('function Bare() {} export const Kit = { Bare };', 'fixture.tsx'), /Document Kit\.Bare/);
 });
 
 test('documentation inventory does not treat fenced example headings as documentation', () => {

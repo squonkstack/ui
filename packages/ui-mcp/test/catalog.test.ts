@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { findComponents, getComponent, type Catalog } from "../src/catalog.ts";
 
@@ -27,5 +28,37 @@ describe("getComponent", () => {
     expect(getComponent(catalog, "log a sighting")?.id).toBe("log-a-sighting");
     expect(getComponent(catalog, "modal")).not.toHaveProperty("hashes");
     expect(getComponent(catalog, "nope")).toBeUndefined();
+  });
+});
+
+describe("parts of a component", () => {
+  // The catalog this repository ships, so the search words in the source are what is tested.
+  const shipped = JSON.parse(readFileSync(new URL("../../../public/design-catalog.json", import.meta.url), "utf8")) as Catalog;
+  const top = (query: string) => findComponents(shipped, query)[0];
+
+  it.each([
+    ["loading border", "Motion.Orbit"],
+    ["AI loading border style", "Motion.Orbit"],
+    ["AI working", "Motion.Orbit"],
+    ["Motion.Orbit", "Motion.Orbit"],
+    ["shimmer text", "Motion.Glimmer"],
+    ["glimmer", "Motion.Glimmer"],
+  ])("finds the part for %s", (query, part) => {
+    expect(top(query).id).toBe("motion");
+    expect(top(query).members?.map((m) => m.name)).toContain(part);
+  });
+
+  it("doesn't put Motion ahead of the components for an ordinary search", () => {
+    for (const query of ["loading", "border", "text", "card", "progress", "loading placeholder", "page layout", "layout", "count", "collapse"]) expect(top(query).id, query).not.toBe("motion");
+  });
+
+  it("names no parts when none match", () => {
+    expect(findComponents(shipped, "motion")[0]).not.toHaveProperty("members");
+  });
+
+  it("gets the component by a part's name, after any exact match", () => {
+    expect(getComponent(shipped, "Motion.Orbit")?.id).toBe("motion");
+    expect(getComponent(shipped, "glimmer")?.id).toBe("motion");
+    expect(getComponent(shipped, "motion")?.members?.find((m) => m.name === "Motion.Orbit")?.purpose).toMatch(/work is under way inside it/);
   });
 });
