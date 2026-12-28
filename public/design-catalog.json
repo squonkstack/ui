@@ -1054,7 +1054,7 @@
       "hashes": {
         "source": "91026f2eb689c7c6aaff1be51f1534012d93a0dd31c4792c66eef3c12750e29b",
         "documentation": "8118fa18a5e3dc67e93b51c7bb9e164612875a3dbee90276659bc6d7ca005abb",
-        "stories": "5af3fa61991e46db0dd0b8258d81c8c507595bb4035fdfc4eeaf1cb08b7b8765"
+        "stories": "3753ca39f615dcdbef5f0f1507ed1b83127768c7373fe463f75e66be913ef724"
       },
       "docsUrl": "?path=/docs/layout-card--docs",
       "purpose": "`Card` is a themed visual container — background, border, radius, and shadow driven by `variant`. It exposes no layout knobs on purpose: internal padding adapts to the surrounding `Presentation` register, and the arrangement of children is whatever `VStack` / `HStack` / `Grid` / `Block` you put inside. For a card with a hover-lift state, use `InteractiveCard`; for a fully clickable card, use `InteractiveCard as=\"a\"`.",

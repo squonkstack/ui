@@ -72,11 +72,6 @@ export const FeaturedDark: Story = {
   decorators: [(Story) => <SquonkThemeProvider mode="dark"><Story /></SquonkThemeProvider>],
 };
 
-/**
- * A theme can give the outlined card a shadow beside its border, through
- * `components.card.outlinedElevation`. It draws nothing by default.
- */
-/** A tone washes the card: a built-in tone, or a colour the theme added (here `violet`), in light and dark. */
 /** A card that waits for the person has a still, heavier edge in the attention colour, outside its own; with or without a tone, in light and dark. */
 export const Attention: Story = {
   render: () => (
@@ -96,6 +91,7 @@ export const Attention: Story = {
   ),
 };
 
+/** A tone washes the card: a built-in tone, or a colour the theme added (here `violet`), in light and dark. */
 export const Toned: Story = {
   render: () => (
     <HStack gap="md" wrap>
@@ -114,6 +110,10 @@ export const Toned: Story = {
   ),
 };
 
+/**
+ * A theme can give the outlined card a shadow beside its border, through
+ * `components.card.outlinedElevation`. It draws nothing by default.
+ */
 export const OutlinedWithShadow: Story = {
   args: {
     variant: "outlined",
