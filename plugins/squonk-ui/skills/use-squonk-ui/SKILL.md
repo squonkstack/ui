@@ -210,7 +210,12 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   hide a kind. Keep node ids stable: when data updates, nodes that stay keep
   their place and only new ones are placed. When a search or filter narrows
   the graph, pass `autoFit`, `settleOnChange` and `maxFitZoom` (about 1.75)
-  so what is left draws together and fills the view. `allowFullscreen` adds a Full screen button. Pass the page's
+  so what is left draws together and fills the view. When links have details
+  of their own, give each an `id` and hold `selectedLinkId` and
+  `onLinkSelectionChange`. In an editor, pass `onConnect(sourceId, targetId)`
+  so people can draw a link by dragging, by two presses or with the C key, and
+  ask what the link means in a window. For a small graph whose link names are
+  the point, set `linkLabels="always"`. `allowFullscreen` adds a Full screen button. Pass the page's
   search and filters as `fullscreenToolbar` and the selected node's details
   as `fullscreenAside` so they stay usable in full screen. A node or kind can
   carry an `icon` (a library icon), a node an `image` URL and a `size`

@@ -75,9 +75,11 @@ export interface NetworkGraphNode {
 
 /** One relationship, drawn as an arrow from `source` to `target`. */
 export interface NetworkGraphLink {
+  /** Unique among the links. Needed only for a link the reader can select. See `onLinkSelectionChange`. */
+  id?: string;
   /** The `id` of the node the arrow leaves. */
   source: string;
-  /** The `id` of the node the arrow points at. */
+  /** The `id` of the node the arrow points at. The same as `source` draws a loop. */
   target: string;
   /** Words shown on the link while it, or a node at either end, is hovered, focused or selected. Defaults to its kind's label. */
   label?: string;

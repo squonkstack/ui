@@ -65,6 +65,27 @@
     stroke-width: calc(var(--network-graph-link-width) + 1px);
   }
 
+  /* A link the reader can select. Selected: text ink and a heavier line, with
+     its label in bold. Focused: the theme's focus ring colour along the line. */
+  .link[data-link-id] {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .link[data-selected] {
+    --network-graph-link-color: var(--squonk-roles-color-text);
+  }
+
+  .link[data-selected] .linkLine {
+    stroke-width: calc(var(--network-graph-link-width) + 1px);
+  }
+
+  .link[data-link-id]:focus-visible .linkHit {
+    stroke: var(--squonk-roles-color-focus-ring);
+    stroke-width: calc(var(--network-graph-link-width) + var(--squonk-roles-border-focus-width) * 2);
+    vector-effect: non-scaling-stroke;
+  }
+
   /* A wide, invisible line over each link, so it is easy to point at. */
   .linkHit {
     fill: none;
@@ -113,6 +134,63 @@
     stroke: var(--squonk-components-network-graph-canvas);
     stroke-width: 4px;
     stroke-linejoin: round;
+  }
+
+  .linkLabel[data-link-id] {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .linkLabel[data-selected] {
+    fill: var(--squonk-roles-color-text);
+    font-weight: var(--squonk-roles-type-strong);
+  }
+
+  /* A link being drawn: a dashed line from the node to the pointer. */
+  .connection {
+    stroke: var(--squonk-roles-color-focus-ring);
+    stroke-width: 2px;
+    stroke-dasharray: 5 4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .svg[data-connecting],
+  .svg[data-connecting] .node {
+    cursor: crosshair;
+  }
+
+  /* The handle a link is drawn from: a plus beside the node. */
+  .handle {
+    cursor: crosshair;
+  }
+
+  .handleHit {
+    fill: transparent;
+  }
+
+  .handleDot {
+    fill: var(--squonk-components-network-graph-canvas);
+    stroke: var(--squonk-roles-color-text);
+    stroke-width: 1.5px;
+  }
+
+  .handleCross {
+    fill: none;
+    stroke: var(--squonk-roles-color-text);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+  }
+
+  .handle:hover .handleDot,
+  .node[data-connecting] .handleDot {
+    fill: var(--squonk-roles-color-text);
+  }
+
+  .handle:hover .handleCross,
+  .node[data-connecting] .handleCross {
+    stroke: var(--squonk-components-network-graph-canvas);
   }
 
   /* Nodes. The shape carries the kind's colour; the label stays in text ink. */
@@ -217,6 +295,7 @@
     pointer-events: none;
   }
 
+  .node[data-landing] .selectionRing,
   .node[data-selected] .selectionRing {
     stroke: var(--squonk-roles-color-text);
     stroke-width: 2px;

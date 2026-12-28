@@ -119,6 +119,35 @@ const [selectedId, setSelectedId] = useState<string | null>(null);
 
 Only one node can be selected. A `selectedId` that is hidden or no longer in `nodes` highlights nothing.
 
+### Selecting a link
+
+Give links an `id` and pass `onLinkSelectionChange`, and the reader can select a relationship as well as a thing: by its line, its label or the keyboard. The link and the two nodes it joins stay lit and the rest is set back. A node or a link is selected, never both, so clear one when you set the other.
+
+## Editing the graph
+
+`onConnect` lets the reader join two nodes. The node pointed at, focused or selected gets a handle: drag it to another node, or press it and then press the other node, which also works by touch. The graph reports the two ids and draws nothing new until `links` has it, so you can ask what the relationship is called first, or refuse it.
+
+`linkLabels="always"` keeps the relationships' names on the drawing. Use it for a small graph where the names are the point, such as a data model.
+
+<Canvas of={NetworkGraphStories.EditableModel} />
+
+```tsx
+<NetworkGraph
+  label="What the garden club keeps and how it connects"
+  nodes={nodes}
+  links={links.map((link) => ({ ...link, id: link.key }))}
+  nodeKinds={nodeKinds}
+  linkLabels="always"
+  selectedId={selected?.node ?? null}
+  onSelectionChange={(node) => setSelected(node ? { node } : null)}
+  selectedLinkId={selected?.link ?? null}
+  onLinkSelectionChange={(link) => setSelected(link ? { link } : null)}
+  onConnect={(from, to) => askForRelationship(from, to)}
+/>
+```
+
+Put adding, renaming and removing in buttons and a dialog beside the graph. The graph shows and points; it holds no form.
+
 ## The legend, and hiding kinds
 
 `NetworkGraphLegend` lists the node kinds with their shapes and the link kinds with their lines. Give it `nodes` and `links` and it lists only the kinds that occur, each with its count.
@@ -316,6 +345,9 @@ The usual node size, link length and arrowheads are fixed geometry: the layout d
   | Enter, Space | Select the focused node, or clear it if it is already selected |
   | Escape | Clear the selection |
   | P | Pin or unpin the focused node, when pinning is on |
+  | C | Start a link from the focused node, when `onConnect` is given. Move to another node and press Enter to end it there, or Escape to drop it. |
+
+  Selectable links are a second tab stop, before the nodes: arrow keys go from link to link, and Enter selects one. Each is named with its label and its two ends.
 
   A focused node shows its links' labels and lights the `hoverHighlight` structure, and the view pans to keep it in sight. A pinned node's name ends in "pinned". Zoom in, Zoom out and Fit to view are buttons after the drawing.
 - **The same data as tables.** Screen readers get two visually hidden tables after the drawing: the nodes (name, kind, description, what each connects to) and the links (from, to, relationship). They list what is on show, so a hidden kind is left out of them too.
