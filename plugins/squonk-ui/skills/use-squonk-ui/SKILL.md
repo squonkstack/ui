@@ -137,7 +137,13 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   `href` and optional `icon`/`end`, and `current`; the theme decides how the
   current page is marked, so don't restyle it. An item with `disabled` is a
   page that can't be opened yet: it shows dimmed and isn't a link, and
-  `title` says why, such as "Coming later"). On phones, `BottomNav`
+  `title` says why, such as "Coming later". For a list of people, assistants
+  or rooms, an item takes `start` (an `Avatar` in place of the icon), its own
+  `tone` (the row is tinted in it and washed when current) and a `status`
+  drawn round the row, never written on it: `working` is a light travelling
+  round it, `attention` a still edge for something that waits for the person,
+  with the count as `<Badge variant="count">` in `end` and the words in
+  `statusLabel` for assistive technology). On phones, `BottomNav`
   (`@squonkstack/ui/bottom-nav`) holds the three to five busiest pages along the
   bottom: `items` as for `NavList` with a required `icon`, and a button item
   (`onPress`, `opens`, `expanded`) such as More for the rest.
@@ -307,6 +313,14 @@ Rules that keep screens consistent:
 - `Badge variant="dot"` is a dot and bold text with no pill: a quiet status in
   a dense list, table row or card, where a pill on every row is too heavy.
   Keep `subtle` or `solid` for the status a page is about.
+- Something that waits for the person is drawn, not written. `attention` on
+  a `Card` or `InteractiveCard` gives it a still, heavier edge in the theme's
+  attention colour (work under way is `Motion.Orbit`; use one or the other).
+  How many things wait is `<Badge tone="warning" variant="count">2</Badge>`: a
+  solid round mark holding only a number, named with `aria-label` ("Needs your
+  input on 2 things"). Put it at the end of a row, or on a picture's corner
+  with `Avatar`'s `mark` at the default size or larger. Don't build either
+  from your own CSS.
 - `Alert variant="tinted"` is the tone's wash with no accent edge or border,
   for a notice inside a card or beside other bordered panels. The default
   (`accent`) suits a notice at the top of a page or form.
