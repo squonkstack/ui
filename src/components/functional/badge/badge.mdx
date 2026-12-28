@@ -79,6 +79,18 @@ A badge's corners are `--squonk-components-badge-radius`, which follows the them
   </VStack>
 </InlineCodeExample>
 
+## Count
+
+`variant="count"` is a small solid round mark that holds a number: how many things wait, failed or are unread. One digit makes a circle and more digits widen it. It is still, and it is a shape as well as a colour, so it reads apart from the travelling light of `Motion.Orbit` (work under way). Put it on an `Avatar`'s `mark`, in a `NavList` item's `end`, or at the end of a row. A bare number says little to a screen reader, so give it an `aria-label` that says what is counted.
+
+<InlineCodeExample>
+  <HStack gap="sm" align="center">
+    <Badge tone="warning" variant="count" aria-label="Needs your input on 1 thing">1</Badge>
+    <Badge tone="warning" variant="count" aria-label="Needs your input on 3 things">3</Badge>
+    <Badge tone="error" variant="count" aria-label="12 failed">12</Badge>
+  </HStack>
+</InlineCodeExample>
+
 ## A theme's own colours as tones
 
 `tone` also takes the key of a colour the theme added with `addedColorPrimitives`. The theme derives the same palette for it as for a built-in tone, in light and dark mode, so every variant works. Use an added colour to tell categories apart; the built-in tones keep their meaning, and a built-in name always means the built-in tone.

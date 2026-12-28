@@ -38,6 +38,13 @@ export type CardProps<E extends React.ElementType = "section"> =
        *  theme added. The text keeps its contrast on the wash. A `featured`
        *  card ignores it. Leave it out for the plain surface. */
       tone?: CardTone | (string & {});
+      /** Marks the card as waiting for the person, such as one that holds a
+       *  question only they can answer: a still, heavier edge in the
+       *  theme's attention colour, outside the card's own. It never moves,
+       *  so it reads apart from `Motion.Orbit`, which says work is under
+       *  way. Say what it waits for in the card's own words too: the edge
+       *  alone tells a screen reader nothing. */
+      attention?: boolean;
       /** Card content. Lay it out with a `VStack`, `HStack`, `Grid` or `Block`. */
       children?: React.ReactNode;
     }
@@ -119,6 +126,7 @@ export function Card<E extends React.ElementType = "section">({
   children,
   variant = "outlined",
   tone,
+  attention = false,
   className,
   style,
   ...otherProps
@@ -137,6 +145,7 @@ export function Card<E extends React.ElementType = "section">({
         style={{ ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...toned.style, ...style }}
         data-variant={variant}
         data-tone={toned["data-tone"]}
+        data-attention={attention || undefined}
         {...otherProps}
       >
         {themeVars.provide(<SemanticSurface background={background}>{children}</SemanticSurface>)}

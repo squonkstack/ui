@@ -156,6 +156,7 @@ export const rolePurposes = {
     onTextSelection: t("colors.tone.primary.onSubtle", "Text the user has selected, readable on its highlight."),
     divider: t("roles.color.edge", "Lines between rows and sections."),
     focusRing: t("colors.border.focus", "The keyboard focus ring."),
+    attention: t("colors.tone.warning.solid", "Something that waits for the person: the still edge round a card or a row with a question to answer, and the count mark on it."),
     backdrop: t("colors.background.overlay", "The dimmed page behind a dialog or drawer."),
     inverseSurface: t("colors.text.primary", "Dark-on-light flips: tooltips, the featured card."),
     onInverseSurface: t("colors.onInk", "Text on an inverse surface."),
@@ -177,6 +178,8 @@ export const rolePurposes = {
     ruleWidth: t("borders.focusWidth", "The error rule beside an invalid group."),
     focusWidth: t("borders.focusWidth", "Thickness of the keyboard focus ring."),
     focusOffset: t("borders.focusOffset", "Gap between a control and its focus ring."),
+    attentionWidth: t("borders.focusWidth", "Thickness of the still edge round a card or row that waits for the person: heavier than a hairline, so it reads without motion."),
+    attentionOffset: t("borders.focusOffset", "Gap between a card and its attention edge, so the edge reads as a second line outside the card's own."),
   },
   radius: {
     pill: t("borders.radius.full", "Fully rounded ends: switches, avatars, counts."),
@@ -353,6 +356,9 @@ export const componentPurposes = {
     iconSize: t("20px", "The icons in the bottom bar."),
     markInset: t("spacing.md", "How far the current page's mark reaches either side of its icon in the bottom bar."),
   },
+  navList: {
+    toneRest: t("50%", "How much of its own colour washes a toned item at rest: a tint that tells the items apart, with the full wash kept for the one pointed at or current."),
+  },
   card: {
     featuredElevation: t("shadows.pop", "The shadow that makes the featured card stand forward of its siblings."),
     hoverElevation: t("roles.elevation.soft", "The shadow a clickable card gains when pointed at."),
@@ -485,6 +491,8 @@ export const componentPurposes = {
     fontSize: r("typography.sizes.xs", "typography.sizes.sm", "typography.sizes.base", "typography.sizes.base", "Text size of a badge, per register."),
     capsFontSize: t("roles.type.fine", "Text size of an all-caps eyebrow badge."),
     radius: t("roles.radius.chip", "Corners of a badge: a compact label, like a tag, so it is a pill only when the theme makes chips pills."),
+    countSize: t("1.5em", "Height, and least width, of a count badge: a round mark just big enough for one digit, growing sideways for more."),
+    countInset: t("0.3em", "Side padding of a count badge, which shows once it holds more than one digit."),
   },
   alert: {
     textSize: t("roles.type.small", "Text size of an alert's message."),
@@ -562,6 +570,8 @@ export const componentPurposes = {
   },
   avatar: {
     roundedRadius: t("borders.radius.base", "Corners of a rounded (not circular) avatar."),
+    markOverhang: t("spacing.xs", "How far a mark on an avatar's corner, such as a count, stands out past its edge."),
+    markRing: t("borders.focusWidth", "The ring in the surface colour round a mark on an avatar, which parts it from the picture."),
   },
   textarea: {
     paddingBlock: r("spacing.xs", "spacing.sm", "spacing.sm", "spacing.md", "Top and bottom padding of a textarea, per register."),

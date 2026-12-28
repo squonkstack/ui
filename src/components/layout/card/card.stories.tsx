@@ -77,6 +77,25 @@ export const FeaturedDark: Story = {
  * `components.card.outlinedElevation`. It draws nothing by default.
  */
 /** A tone washes the card: a built-in tone, or a colour the theme added (here `violet`), in light and dark. */
+/** A card that waits for the person has a still, heavier edge in the attention colour, outside its own; with or without a tone, in light and dark. */
+export const Attention: Story = {
+  render: () => (
+    <HStack gap="md" wrap>
+      {(["light", "dark"] as const).map((mode) => (
+        <SquonkThemeProvider key={mode} mode={mode}>
+          <Block background="default" padding="md" radius="md">
+            <VStack gap="md">
+              <Card attention>Kitchen asks: order the groceries for $84.20?</Card>
+              <Card attention tone="info">A toned card that waits for you.</Card>
+              <Card>A card that waits for nothing.</Card>
+            </VStack>
+          </Block>
+        </SquonkThemeProvider>
+      ))}
+    </HStack>
+  ),
+};
+
 export const Toned: Story = {
   render: () => (
     <HStack gap="md" wrap>

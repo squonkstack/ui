@@ -43,4 +43,23 @@
 
   .image[hidden],
   .fallback[hidden] { display: none; }
+
+  /* An avatar with a mark on its corner, such as a count. The mark overhangs
+     the top end corner and a ring in the surface colour parts it from the
+     picture. It is still: nothing here moves. */
+  .marked {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .mark {
+    position: absolute;
+    inset-block-start: calc(-1 * var(--squonk-components-avatar-mark-overhang));
+    inset-inline-end: calc(-1 * var(--squonk-components-avatar-mark-overhang));
+    display: inline-flex;
+    border-radius: var(--squonk-roles-radius-pill);
+    box-shadow: 0 0 0 var(--squonk-components-avatar-mark-ring) var(--squonk-roles-color-surface);
+    line-height: 1;
+  }
 }

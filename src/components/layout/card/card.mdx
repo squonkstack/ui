@@ -73,6 +73,21 @@ Four variants cover the common surfaces. `outlined` is the safe default; `elevat
 
 Keep the built-in tones for what they mean (an error, a success): for a message, use `Alert`. A theme's `softToneStrength` sets how much colour every wash carries.
 
+## Waiting for the person
+
+`attention` marks a card that waits for the person, such as one that holds a question only they can answer. It draws a still, heavier edge in the theme's attention colour (`roles.color.attention`) outside the card's own, so the card keeps its size, its tone and its shadow. It is the counterpart of `Motion.Orbit`: a light that travels says work is under way, an edge that holds still says it is the person's turn. `InteractiveCard` takes it too.
+
+<Canvas of={CardStories.Attention} />
+
+```tsx
+<Card attention tone="orange">
+  <Avatar name="Kitchen" mark={<Badge tone="warning" variant="count" aria-label="Needs your input">1</Badge>} />
+  …the question, and the buttons that answer it
+</Card>
+```
+
+Say what the card waits for in its own words too. The edge alone tells a screen reader nothing.
+
 ## A border and a shadow together
 
 An outlined card has a border and no shadow. A theme can add one with `components.card.outlinedElevation`, the outlined card's `box-shadow` beside its border. It draws nothing by default, so outlined cards look as they did until a theme sets it.

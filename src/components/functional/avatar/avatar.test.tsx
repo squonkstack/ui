@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/experimental-ct-react";
 import Color from "color";
 import { Avatar } from "./avatar";
 import { AiIcon } from "../../functional-primitive/icon/icon";
+import { Badge } from "../badge/badge";
 import { Motion } from "../../animation/motion/motion";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
 
@@ -50,4 +51,32 @@ test("Avatar takes a Motion component's class, so a light can orbit it", async (
   const component = await mount(<Motion.Orbit><Avatar name="Assistant" icon={<AiIcon />} /></Motion.Orbit>);
   await expect(component).toHaveClass(/orbit/);
   await expect(component).toHaveAccessibleName("Assistant");
+});
+
+test("A mark sits on the avatar's top end corner, outside the picture, and is read after the name", async ({ mount }) => {
+  const component = await mount(
+    <div style={{ padding: 16, display: "inline-block" }}>
+      <Avatar name="Kitchen" icon={<AiIcon />} tone="info" shape="rounded" mark={<Badge tone="warning" variant="count" aria-label="Needs your input on 2 things">2</Badge>} />
+    </div>,
+  );
+  const picture = (await component.getByRole("img", { name: "Kitchen" }).boundingBox())!;
+  const mark = (await component.getByLabel("Needs your input on 2 things").boundingBox())!;
+  // It overhangs the top and the end edge, and is not clipped by the picture's rounded box.
+  expect(mark.y).toBeLessThan(picture.y);
+  expect(mark.x + mark.width).toBeGreaterThan(picture.x + picture.width);
+  await expect(component.getByLabel("Needs your input on 2 things")).toBeVisible();
+  // The mark is not inside the role="img" wrapper, where its words would be lost.
+  await expect(component.getByRole("img", { name: "Kitchen" }).getByLabel("Needs your input on 2 things")).toHaveCount(0);
+});
+
+test("An avatar with a mark keeps the size of one without", async ({ mount }) => {
+  const component = await mount(
+    <div style={{ display: "flex", gap: 24, padding: 16 }}>
+      <Avatar name="Plain" />
+      <Avatar name="Marked" mark={<Badge tone="warning" variant="count">1</Badge>} />
+    </div>,
+  );
+  const plain = (await component.getByRole("img", { name: "Plain" }).boundingBox())!;
+  const marked = (await component.getByRole("img", { name: "Marked" }).boundingBox())!;
+  expect([marked.width, marked.height]).toEqual([plain.width, plain.height]);
 });

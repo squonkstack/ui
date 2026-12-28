@@ -16,7 +16,7 @@ export type BadgeTone =
   | "warning"
   | "error"
   | "info";
-export type BadgeVariant = "solid" | "subtle" | "outline" | "dot";
+export type BadgeVariant = "solid" | "subtle" | "outline" | "dot" | "count";
 
 const builtInTones: readonly BadgeTone[] = ["neutral", "primary", "success", "warning", "error", "info"];
 
@@ -28,7 +28,10 @@ export type BadgeProps<E extends React.ElementType = "span"> =
        *  added (`addedColorPrimitives`), such as `"violet"`. */
       tone?: BadgeTone | (string & {});
       /** Filled vs subtle vs outlined visual. `dot` is a filled dot and bold
-       *  text with no pill: a quiet status in a dense list or card. */
+       *  text with no pill: a quiet status in a dense list or card. `count`
+       *  is a small solid round mark that holds a number, such as how many
+       *  things wait for the person: put it on an `Avatar`'s `mark`, or at
+       *  the end of a row. Give it an `aria-label` that says what is counted. */
       variant?: BadgeVariant;
       /** Small-caps treatment: uppercases the text, widens the tracking,
        *  and bumps the weight. Use for "eyebrow" labels above a headline. */
