@@ -59,6 +59,20 @@ Four variants cover the common surfaces. `outlined` is the safe default; `elevat
   </Grid>
 </InlineCodeExample>
 
+## Tone
+
+`tone` washes a card in a colour, to show whose it is or what kind of thing it holds: one colour for each assistant, team or calendar, say. It takes a built-in tone or the key of a colour the theme added with `addedColorPrimitives`, and the theme works out the wash, its edge and the text colour for light and dark mode, so the words keep their contrast. A `featured` card ignores it. `InteractiveCard` takes the same prop.
+
+<Canvas of={CardStories.Toned} />
+
+```tsx
+<SquonkThemeProvider addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}>
+  <Card tone="violet">…</Card>
+</SquonkThemeProvider>
+```
+
+Keep the built-in tones for what they mean (an error, a success): for a message, use `Alert`. A theme's `softToneStrength` sets how much colour every wash carries.
+
 ## A border and a shadow together
 
 An outlined card has a border and no shadow. A theme can add one with `components.card.outlinedElevation`, the outlined card's `box-shadow` beside its border. It draws nothing by default, so outlined cards look as they did until a theme sets it.

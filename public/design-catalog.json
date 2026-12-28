@@ -392,8 +392,8 @@
       "storySource": "src/components/functional/avatar/avatar.stories.tsx",
       "hashes": {
         "source": "e4bd9450402b24a333d8ddaca5b9d72d16a8aecaa90161c5ca6f9860604e47f1",
-        "documentation": "2486cef029e241183334d79003f9615cdf5dbeb3db1add463de433e4fdb4f9c7",
-        "stories": "8d4f7901de32e50221fcd69619818044e0bd1d29ffffbdfa1e644f3f52b26f66"
+        "documentation": "9b2dfece3d52f2065686096978657fc4aa7283f736d6151ea88494f8dc1e32d8",
+        "stories": "66d57833e4e954b5258def962838c7a633cd08ad72b9a678223413d566c9fbab"
       },
       "docsUrl": "?path=/docs/functional-avatar--docs",
       "purpose": "`Avatar` represents a person — preferring a photo when available, falling back to initials when not. The fallback background is hashed from `name` so the same user gets the same color across sessions and surfaces. Sizing is driven by the surrounding `Presentation` register, not a prop, so a stack of avatars stays in scale with its parent.",
@@ -421,6 +421,7 @@
       "documentationSections": [
         "With and without an image",
         "Shapes",
+        "Icons and tones",
         "Sizing via Presentation",
         "Overriding initials",
         "Group",
@@ -436,6 +437,11 @@
           "export": "Group",
           "id": "functional-avatar--group",
           "url": "?path=/story/functional-avatar--group"
+        },
+        {
+          "export": "IconAndTone",
+          "id": "functional-avatar--icon-and-tone",
+          "url": "?path=/story/functional-avatar--icon-and-tone"
         },
         {
           "export": "Initials",
@@ -1035,8 +1041,8 @@
       "storySource": "src/components/layout/card/card.stories.tsx",
       "hashes": {
         "source": "52ab5029962b302cfff52ff12b7ca69ddb258e7bd6685192d6ed5a58469a8d90",
-        "documentation": "26dccb7ea6cf28cdcd8cc371edf31cd9cc04604136ceb6710dab2433eacf5ea1",
-        "stories": "ec2265ebe4f942a5fd8ed8c4432ab908fb685ca96501a6a191ed58de0810e768"
+        "documentation": "7f9052cb291c90cd61fa4731fc9d656bd1aabe9f9ac774cc48d2965ca7901e0c",
+        "stories": "89eaa95d9380b95482852b36b09c7c330182c17f3650b51c2679a9a0f3a042aa"
       },
       "docsUrl": "?path=/docs/layout-card--docs",
       "purpose": "`Card` is a themed visual container — background, border, radius, and shadow driven by `variant`. It exposes no layout knobs on purpose: internal padding adapts to the surrounding `Presentation` register, and the arrangement of children is whatever `VStack` / `HStack` / `Grid` / `Block` you put inside. For a card with a hover-lift state, use `InteractiveCard`; for a fully clickable card, use `InteractiveCard as=\"a\"`.",
@@ -1083,6 +1089,7 @@
       ],
       "documentationSections": [
         "Variants",
+        "Tone",
         "A border and a shadow together",
         "Padding via Presentation",
         "Composition",
@@ -1125,6 +1132,11 @@
           "export": "OutlinedWithShadow",
           "id": "layout-card--outlined-with-shadow",
           "url": "?path=/story/layout-card--outlined-with-shadow"
+        },
+        {
+          "export": "Toned",
+          "id": "layout-card--toned",
+          "url": "?path=/story/layout-card--toned"
         }
       ],
       "importPath": "@squonkstack/ui/card",
@@ -4310,8 +4322,8 @@
       "storySource": "src/components/animation/motion/motion.stories.tsx",
       "hashes": {
         "source": "9c6f567e0901e379c88f01937e3b7462f422bb2dd741748f6f12311596c5e4a6",
-        "documentation": "8e7da097dcc09372aa228a195d548d32642bf5001b223581612891a838e5290c",
-        "stories": "d9e26b2442cd101947c033204d578b32078da9ea8071bad07f90649a54eba675"
+        "documentation": "839f3e2037c70ad5dfd65c2011d2042a32d9fb40d511fcd22ca5cccd55ed4b9b",
+        "stories": "49b8a8029ba70d7ab5dcdd09909f08ef0f31e2d642c09bc31fc5bebd0f987035"
       },
       "docsUrl": "?path=/docs/animation-motion--docs",
       "purpose": "Every animation and transition in the library comes from these components. Components don't declare motion in their own styles: they wrap the element that moves. So menus, dialogs and drawers all move alike, every timing comes from the [motion purposes](?path=/docs/foundations-motion--docs), and reduced motion is handled in one place.",
@@ -4334,6 +4346,7 @@
         "Pop, Dim and Slide",
         "Collapse and Shift",
         "Loops",
+        "Work under way",
         "Reveal",
         "Stagger",
         "Presence",
@@ -4408,6 +4421,11 @@
           "export": "Swap",
           "id": "animation-motion--swap",
           "url": "?path=/story/animation-motion--swap"
+        },
+        {
+          "export": "WorkUnderWay",
+          "id": "animation-motion--work-under-way",
+          "url": "?path=/story/animation-motion--work-under-way"
         }
       ],
       "importPath": "@squonkstack/ui/motion",

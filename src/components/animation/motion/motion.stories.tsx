@@ -11,6 +11,12 @@ import {
   ModalOverlay,
   Popover,
 } from "react-aria-components";
+import { Avatar } from "../../functional/avatar/avatar";
+import { AiIcon } from "../../functional-primitive/icon/icon";
+import { Text } from "../../functional-primitive/text/text";
+import { Card } from "../../layout/card/card";
+import { HStack } from "../../layout-primitive/hstack/hstack";
+import { VStack } from "../../layout-primitive/vstack/vstack";
 import { Motion } from "./motion";
 import styles from "./motion-stories.module.css";
 
@@ -128,6 +134,35 @@ export const Loops: Story = {
       </svg>
     </div>
   ),
+};
+
+/** Work under way inside a card: a light round its edge and its avatar, and a wave through the words that say what is happening. */
+export const WorkUnderWay: Story = {
+  render: function Render() {
+    const [working, setWorking] = React.useState(true);
+    return (
+      <VStack gap="sm" align="start">
+        <Motion.Orbit active={working}>
+          <Card tone="info">
+            <HStack gap="sm" align="center">
+              <Motion.Orbit active={working}>
+                <Avatar name="Assistant" icon={<AiIcon />} tone="info" shape="rounded" />
+              </Motion.Orbit>
+              <VStack gap="none">
+                <Text weight="bold">Assistant</Text>
+                <Motion.Glimmer active={working}>
+                  <Text as="span" tone="info">{working ? "Running the tests…" : "All tests pass"}</Text>
+                </Motion.Glimmer>
+              </VStack>
+            </HStack>
+          </Card>
+        </Motion.Orbit>
+        <AriaButton className={styles.control} onPress={() => setWorking((now) => !now)}>
+          {working ? "Finish the work" : "Start the work"}
+        </AriaButton>
+      </VStack>
+    );
+  },
 };
 
 /** Content rising into place as it scrolls into view, staggered. */

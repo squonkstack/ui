@@ -43,6 +43,7 @@ the rest.
 | `Shift` | A small change within the page: a colour, a chevron turning, an indicator sliding. | Any change to the properties it names |
 | `Spin`, `Sweep`, `Shimmer`, `Pulse` | Work in progress, loading placeholders and live status. | Always running |
 | `Flow`, `Travel` | Something moving along a line, such as traffic along a graph's link. | Always running |
+| `Orbit`, `Glimmer` | Work under way inside a card or behind a line of text, such as an assistant answering. | Their `active` prop |
 | `Reveal` | Page sections and cards arriving as they scroll into view. | The element entering the viewport, or focus inside it |
 | `Stagger` | Several arrivals playing in sequence rather than at once. | Its children's order |
 | `Presence` | An element joining or leaving the page that isn't a React Aria overlay: a notice dismissed, a row of filters added. | Its `show` prop |
@@ -101,6 +102,33 @@ wide gradient, as the Skeleton does.
 moves its child along the `offset-path` the child sets. Both take their pace from
 `--motion-loop-duration` (which `Pulse` also reads), and `Travel` takes a negative `--motion-loop-delay` to start part
 way along. NetworkGraph uses both for its link animations.
+
+## Work under way
+
+<Canvas of={MotionStories.WorkUnderWay} />
+
+`Orbit` sends a light round the edge of a card, an avatar or any element with a
+border, for as long as work is under way inside it. It follows the element's
+corner radius and takes the element's tone when it has one (a toned `Card` or
+`Avatar`), otherwise the accent colour. `Glimmer` passes a wave of light through
+a line of text that says what is being worked on. Both take `active`, so the
+element stays mounted when the work ends.
+
+```tsx
+<Motion.Orbit active={working}>
+  <Card tone="violet">
+    <Motion.Glimmer active={working}>
+      <Text as="span">Running the tests…</Text>
+    </Motion.Glimmer>
+  </Card>
+</Motion.Orbit>
+```
+
+`Orbit` draws in the element's `::after`, so the element must not use that
+itself. `--motion-orbit-color` and `--motion-orbit-width` set the light's colour
+and thickness, `--motion-glimmer-color` the wave's colour, and
+`--motion-loop-duration` the pace of either. Use them where something is truly
+working, and keep the words: the light says nothing to a screen reader.
 
 ## Reveal
 
@@ -175,7 +203,8 @@ the app's choice with `<SquonkThemeProvider motion="reduced">` (or `"none"` for
 screenshots and tests). With motion reduced, nothing travels or grows:
 overlays, drawers, presence and revealed content fade in place, panels open at
 once, list items move at once and figures change at once. The decorative loops
-(`Shimmer`, `Pulse`, `Flow`) stop, `Travel` hides, and the loops that show work is happening (`Spin`,
+(`Shimmer`, `Pulse`, `Flow`, `Glimmer`) stop, `Travel` hides, `Orbit` holds still as an even ring so
+the state still shows, and the loops that show work is happening (`Spin`,
 `Sweep`) slow down instead. `Feedback` and `Highlight` colour fades stay: they
 don't move anything. With `none`, every change is immediate.
 
