@@ -202,6 +202,8 @@ export const rolePurposes = {
     loop: t("1.4s", "One pass of a loading shimmer or an indeterminate progress bar."),
     loopReduced: t("3s", "One pass of an indeterminate progress bar with reduced motion."),
     pulse: t("2.4s", "One breath of a live status dot: slow, so it never competes with content."),
+    orbit: t("3.2s", "One lap of the light round a card or avatar while work is under way inside it: unhurried, so it shows activity without pulling the eye."),
+    glimmer: t("2.4s", "One pass of the wave through a line of text that says what is being worked on."),
     reveal: t("550ms", "Content arriving as it scrolls into view: long enough to notice, over before it's read."),
     revealEasing: t("cubic-bezier(0.16, 1, 0.3, 1)", "Easing for content arriving as it scrolls into view: quick to start, settling gently."),
     spring: t("motion.easings.spring", "Easing for things that arrive and settle: popovers, menus, toasts, content appearing. It overshoots a little when the theme has bounce."),

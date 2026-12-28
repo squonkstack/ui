@@ -235,7 +235,8 @@
     content: "";
     position: absolute;
     inset: calc(var(--squonk-roles-border-width) * -1);
-    padding: var(--motion-orbit-width, 2px);
+    /* Twice the border, so the light reads over it. */
+    padding: var(--motion-orbit-width, calc(var(--squonk-roles-border-width) * 2));
     border-radius: inherit;
     background: conic-gradient(
       from var(--motion-orbit-angle),
@@ -247,20 +248,20 @@
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     pointer-events: none;
-    animation: squonk-orbit var(--motion-loop-duration, calc(var(--squonk-roles-motion-loop) * 2.5)) linear infinite;
+    animation: squonk-orbit var(--motion-loop-duration, var(--squonk-roles-motion-orbit)) linear infinite;
     animation-play-state: var(--squonk-motion-level-decor, running);
   }
 
   /* A wave of light through a line of text that says what is being worked
-     on. The text is painted by a gradient of its own colour with a lighter
-     band, clipped to the letters. Decorative, so it stops with reduced
+     on. The text is painted by a gradient of its own colour with a fainter
+     band, clipped to the letters, so it works on any surface in either mode. Decorative, so it stops with reduced
      motion, and the band takes the text's own colour wherever it stopped. */
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
     .glimmer {
       background-image: linear-gradient(
         90deg,
         currentColor 40%,
-        color-mix(in oklab, currentColor calc(var(--squonk-motion-level-reduced, 0) * 100%), var(--motion-glimmer-color, color-mix(in oklab, currentColor 35%, white))) 50%,
+        color-mix(in srgb, currentColor calc(var(--squonk-motion-level-reduced, 0) * 100%), var(--motion-glimmer-color, color-mix(in srgb, currentColor 35%, transparent))) 50%,
         currentColor 60%
       );
       background-size: 250% 100%;
@@ -269,7 +270,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: squonk-glimmer var(--motion-loop-duration, calc(var(--squonk-roles-motion-loop) * 1.6)) linear infinite;
+      animation: squonk-glimmer var(--motion-loop-duration, var(--squonk-roles-motion-glimmer)) linear infinite;
       animation-play-state: var(--squonk-motion-level-decor, running);
     }
   }

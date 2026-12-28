@@ -213,7 +213,7 @@ function Orbit({ children, active = true, ...forwarded }: WorkLoopProps) {
 /**
  * A wave of light passing through a line of text, repeating: the words say
  * what is being worked on ("Running the tests…"). The text keeps its own
- * colour and the wave is a lighter band of it, or `--motion-glimmer-color`;
+ * colour and the wave is a fainter band of it, or `--motion-glimmer-color`;
  * `--motion-loop-duration` sets the pace. Stops with reduced motion, leaving
  * the plain text.
  */
