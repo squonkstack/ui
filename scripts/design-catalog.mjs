@@ -117,6 +117,42 @@ const sorted = values => [...new Set(values)].sort();
 const exported = node => node.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword);
 const unwrap = node => node && (ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node)) ? unwrap(node.expression) : node;
 
+/** What a declaration's JSDoc says: its description on one line, and the search words in its `@keywords` tag. */
+function jsDoc(node) {
+  const purpose = (ts.getTextOfJSDocComment(node.jsDoc?.at(-1)?.comment) ?? '').replace(/\s+/g, ' ').trim();
+  const keywords = ts.getJSDocTags(node).filter(tag => tag.tagName.text === 'keywords')
+    .flatMap(tag => (ts.getTextOfJSDocComment(tag.comment) ?? '').split(',')).map(word => word.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return { purpose, keywords };
+}
+
+/**
+ * The parts of a component exported as an object of components, such as
+ * `Motion = { Orbit, Glimmer }`: each one's name as an app writes it, what
+ * its JSDoc says it is for, and any search words. `exports` names only the
+ * object, so without these an agent can't find the parts.
+ */
+export function componentMembers(source, path) {
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const functions = new Map(tree.statements.filter(node => ts.isFunctionDeclaration(node) && node.name).map(node => [node.name.text, node]));
+  const members = [];
+  for (const node of tree.statements) {
+    if (!ts.isVariableStatement(node) || !exported(node)) continue;
+    for (const d of node.declarationList.declarations) {
+      const object = unwrap(d.initializer);
+      if (!/^[A-Z]/.test(d.name.getText(tree)) || !object || !ts.isObjectLiteralExpression(object)) continue;
+      for (const property of object.properties) {
+        const component = ts.isShorthandPropertyAssignment(property) && functions.get(property.name.text);
+        if (!component) continue;
+        const name = `${d.name.getText(tree)}.${property.name.text}`;
+        const { purpose, keywords } = jsDoc(component);
+        if (!purpose) throw new Error(`Document ${name} in ${path}`);
+        members.push({ name, purpose, ...(keywords.length ? { keywords } : {}) });
+      }
+    }
+  }
+  return members;
+}
+
 export function sourceMetadata(source, path) {
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const values = [], types = [], imports = [];
@@ -176,7 +212,7 @@ export async function buildCatalog(root = ROOT) {
       const testPath = `${dirname(path)}/${name}`;
       return { path: testPath, kind: name.endsWith('.test.tsx') ? 'Playwright component' : name.endsWith('.test.ts') ? 'Vitest unit' : 'Node', sha256: hash(await read(testPath)) };
     }));
-    const api = sourceMetadata(source, path), metadata = sourceMetadata(stories, storySource), guidance = documentationMetadata(docs);
+    const api = sourceMetadata(source, path), metadata = sourceMetadata(stories, storySource), guidance = documentationMetadata(docs), members = componentMembers(source, path);
     if (!metadata.title || !metadata.exports.length) throw new Error(`Missing story metadata: ${storySource}`);
     const id = metadata.storyId ?? toId(metadata.title);
     return {
@@ -189,7 +225,7 @@ export async function buildCatalog(root = ROOT) {
       documentationSections: guidance.sections.map(s => s.title),
       guidance: Object.fromEntries(guidance.sections.filter(s => /accessibility|pitfalls|contract|ownership|production boundary|interaction and states/i.test(s.title)).map(s => [s.title, s.content])),
       stories: metadata.exports.map(name => ({ export: name, id: toId(id, storyNameFromExport(name)), url: `?path=/story/${toId(id, storyNameFromExport(name))}` })),
-      ...(kind === 'component' ? { importPath: `@squonkstack/ui/${path.split('/').at(-2)}`, category: path.split('/')[2], exports: api.exports, types: api.types } : { components: metadata.imports }),
+      ...(kind === 'component' ? { importPath: `@squonkstack/ui/${path.split('/').at(-2)}`, category: path.split('/')[2], exports: api.exports, ...(members.length ? { members } : {}), types: api.types } : { components: metadata.imports }),
     };
   }
   const base = 'src/components';

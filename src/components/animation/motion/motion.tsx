@@ -204,6 +204,7 @@ export interface WorkLoopProps extends LoopProps {
  * `--motion-loop-duration` its pace. With reduced motion it holds still as
  * an even ring, so the state still shows. Say what is happening in words
  * too: the light alone tells a screen reader nothing.
+ * @keywords loading border, animated border, glowing border, AI working, assistant working, agent working, AI thinking, in progress card
  */
 function Orbit({ children, active = true, ...forwarded }: WorkLoopProps) {
   const child = forward(children, forwarded);
@@ -216,6 +217,7 @@ function Orbit({ children, active = true, ...forwarded }: WorkLoopProps) {
  * colour and the wave is a fainter band of it, or `--motion-glimmer-color`;
  * `--motion-loop-duration` sets the pace. Stops with reduced motion, leaving
  * the plain text.
+ * @keywords shimmer text, shimmering text, animated text, loading text, text wave, AI thinking, assistant thinking, working text
  */
 function Glimmer({ children, active = true, ...forwarded }: WorkLoopProps) {
   const child = forward(children, forwarded);
