@@ -72,8 +72,8 @@ Opening the folder in the desktop app as a WSL project, so the session itself ru
 
 | Tool | Arguments | What it does |
 | --- | --- | --- |
-| `find_components` | `query?` | Searches the installed catalog. Returns the import path, exports, purpose and UX patterns for each match. No query lists everything. |
-| `get_component` | `id` | Returns a component's full catalog entry: types, documented sections, accessibility guidance and pitfalls, with each pattern linked to its guide. Takes an id, title or export name. |
+| `find_components` | `query?` | Searches the installed catalog. Returns the import path, exports, purpose and UX patterns for each match, and names the parts that match, such as `Motion.Orbit` for "loading border". No query lists everything. |
+| `get_component` | `id` | Returns a component's full catalog entry: types, its parts and when to use each, documented sections, accessibility guidance and pitfalls, with each pattern linked to its guide. Takes an id, title, export name or part name (`Motion.Orbit`). |
 | `find_guidance` | `query?` | Searches the design guides (Foundations, Patterns, Forms). Returns each match's id, summary and sections. No query lists every guide. |
 | `get_guide` | `id` | Returns one guide as markdown: rules, do and don't examples with code, and links to components and other guides. Takes an id or title. |
 | `list_stories` | `query?`, `component?`, `limit?` | Lists the stories shipped with the installed `@squonkstack/ui`: every component's variants and the example screens. With no arguments it lists them all, briefly: each story's id, "Component / Story" name, component and a short description, with `kind: "demo"` on the example screens. `query` ranks matches, best first. |

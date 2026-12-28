@@ -164,8 +164,8 @@ export function createServer(root: string, options: ServerOptions = {}) {
     {
       title: "Find @squonkstack/ui components",
       description:
-        "Search the installed @squonkstack/ui catalog. Returns each match's import path, exported names, one-line purpose and the UX patterns it belongs to. Leave `query` empty to list every component. Use before writing any UI so you compose what exists instead of rebuilding it.",
-      inputSchema: { query: z.string().optional().describe("Words describing the need, e.g. 'date input', 'confirmation dialog', 'empty list'.") },
+        "Search the installed @squonkstack/ui catalog. Returns each match's import path, exported names, one-line purpose and the UX patterns it belongs to, plus any of its parts that match, such as Motion.Orbit. Leave `query` empty to list every component. Use before writing any UI so you compose what exists instead of rebuilding it.",
+      inputSchema: { query: z.string().optional().describe("Words describing the need, e.g. 'date input', 'confirmation dialog', 'empty list', 'loading border'.") },
       annotations: LOOKUP_HINTS,
     },
     guarded(({ query }: { query?: string }, { catalog, project }) => {
@@ -180,8 +180,8 @@ export function createServer(root: string, options: ServerOptions = {}) {
     {
       title: "Get a @squonkstack/ui component",
       description:
-        "Full catalog entry for one component or composition recipe: import path, exports and types, purpose, documented sections, accessibility guidance and common pitfalls. Accepts an id ('text-field'), a title ('Text Field') or an export name ('TextField').",
-      inputSchema: { id: z.string().describe("Component id, title or export name.") },
+        "Full catalog entry for one component or composition recipe: import path, exports and types, purpose, its parts and when to use each (for a component such as Motion), documented sections, accessibility guidance and common pitfalls. Accepts an id ('text-field'), a title ('Text Field'), an export name ('TextField') or a part ('Motion.Orbit').",
+      inputSchema: { id: z.string().describe("Component id, title, export name or part name.") },
       annotations: LOOKUP_HINTS,
     },
     guarded(({ id }: { id: string }, { catalog, guides }) => {
