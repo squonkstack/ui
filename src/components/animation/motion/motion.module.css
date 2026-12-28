@@ -20,6 +20,13 @@
  */
 @layer dt.tokens, dt.components, dt.motion;
 
+/* The angle Motion.Orbit's light has reached. Registered so it can animate. */
+@property --motion-orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @layer dt.motion {
   /* Shared terms. --motion-travel scales every distance: 1, or 0 when motion
      is reduced. --motion-time scales every duration and delay. */
@@ -209,6 +216,78 @@
     animation: squonk-travel var(--motion-loop-duration, var(--squonk-roles-motion-loop)) linear infinite;
     animation-delay: var(--motion-loop-delay, 0ms);
     animation-play-state: var(--squonk-motion-level-decor, running);
+  }
+
+  /* A light travelling round an element's edge: work under way inside it.
+     Drawn in ::after over the border, clipped to a ring that follows the
+     element's corners. The angle is a registered property so the gradient
+     can turn. With reduced motion the light holds still as an even ring:
+     the state stays visible, the movement goes. */
+  .orbit {
+    position: relative;
+  }
+
+  .orbit::after {
+    --motion-reduced: var(--squonk-motion-level-reduced, 0);
+    --motion-orbit-ink: var(--motion-orbit-color, var(--tone-solid, var(--squonk-roles-color-accent)));
+    --motion-orbit-rest: color-mix(in srgb, var(--motion-orbit-ink) calc(var(--motion-reduced) * 70%), transparent);
+    --motion-orbit-light: color-mix(in srgb, var(--motion-orbit-ink) calc(100% - var(--motion-reduced) * 30%), transparent);
+    content: "";
+    position: absolute;
+    inset: calc(var(--squonk-roles-border-width) * -1);
+    /* Twice the border, so the light reads over it. */
+    padding: var(--motion-orbit-width, calc(var(--squonk-roles-border-width) * 2));
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--motion-orbit-angle),
+      var(--motion-orbit-rest) 0 55%,
+      var(--motion-orbit-light) 88%,
+      var(--motion-orbit-rest) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: squonk-orbit var(--motion-loop-duration, var(--squonk-roles-motion-orbit)) linear infinite;
+    animation-play-state: var(--squonk-motion-level-decor, running);
+  }
+
+  /* A wave of light through a line of text that says what is being worked
+     on. The text is painted by a gradient of its own colour with a fainter
+     band, clipped to the letters, so it works on any surface in either mode. Decorative, so it stops with reduced
+     motion, and the band takes the text's own colour wherever it stopped. */
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .glimmer {
+      background-image: linear-gradient(
+        90deg,
+        currentColor 40%,
+        color-mix(in srgb, currentColor calc(var(--squonk-motion-level-reduced, 0) * 100%), var(--motion-glimmer-color, color-mix(in srgb, currentColor 35%, transparent))) 50%,
+        currentColor 60%
+      );
+      background-size: 250% 100%;
+      background-position: 100% 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: squonk-glimmer var(--motion-loop-duration, var(--squonk-roles-motion-glimmer)) linear infinite;
+      animation-play-state: var(--squonk-motion-level-decor, running);
+    }
+  }
+
+  /* Forced colours drop background images, which would leave the letters
+     with no paint at all. */
+  @media (forced-colors: active) {
+    .glimmer {
+      background-image: none;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+
+    .orbit::after {
+      background: CanvasText;
+      animation: none;
+    }
   }
 
   /* ── Reveal: content arriving as it scrolls into view ──
@@ -411,6 +490,15 @@
   @keyframes squonk-travel {
     from { offset-distance: 0%; }
     to { offset-distance: 100%; }
+  }
+
+  @keyframes squonk-orbit {
+    to { --motion-orbit-angle: 360deg; }
+  }
+
+  @keyframes squonk-glimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
   }
 
   @keyframes squonk-pulse {

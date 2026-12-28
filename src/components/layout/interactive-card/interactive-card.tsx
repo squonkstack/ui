@@ -6,7 +6,7 @@ import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import { SemanticSurface } from "../../../theme/semantic-surface";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { PolymorphicComponentProps } from "../../../types/polymorphic-types";
-import { cardBackground, type CardVariant } from "../card/card";
+import { cardBackground, cardToneProps, type CardTone, type CardVariant } from "../card/card";
 import cardStyles from "../card/card.module.css";
 import { usePresentation } from "../../style/presentation/presentation";
 import styles from "./interactive-card.module.css";
@@ -19,6 +19,9 @@ export type InteractiveCardProps<E extends React.ElementType = "section"> =
     {
       /** Same variants as `Card`. */
       variant?: CardVariant;
+      /** Same as `Card`: washes the card in a tone's colour, a built-in
+       *  tone or the key of a colour the theme added. */
+      tone?: CardTone | (string & {});
       /** Card content. For a card that also holds its own links or buttons, leave out `onClick` and put a `CardAction` in its heading. */
       children?: React.ReactNode;
     }
@@ -42,6 +45,7 @@ export function InteractiveCard<E extends React.ElementType = "section">({
   as,
   children,
   variant = "outlined",
+  tone,
   onClick,
   onKeyDown,
   onKeyUp,
@@ -61,12 +65,14 @@ export function InteractiveCard<E extends React.ElementType = "section">({
     const control = target.closest('a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [contenteditable="true"], [tabindex]');
     return control !== null && control !== event.currentTarget && event.currentTarget.contains(control);
   };
-  const background = useMemo(() => (theme: SquonkTheme) => cardBackground(theme, variant), [variant]);
+  const background = useMemo(() => (theme: SquonkTheme) => cardBackground(theme, variant, tone), [variant, tone]);
   const themeVars = useThemeCssVars();
+  const toned = cardToneProps(tone);
   const shared = {
     className: clsx(cardStyles.root, styles.root, className),
-    style: { ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...style },
+    style: { ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...toned.style, ...style },
     "data-variant": variant,
+    "data-tone": toned["data-tone"],
   };
   const content = themeVars.provide(<SemanticSurface background={background}>{children}</SemanticSurface>);
 

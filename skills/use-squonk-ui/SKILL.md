@@ -297,8 +297,11 @@ Rules that keep screens consistent:
   sizes or spacing. Use the props, the register, or a theme scope (below).
 - A theme's own colours are tones. Add them once on `SquonkThemeProvider`
   (`addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}`)
-  and pass the key as `tone` on `Badge`, `Tag`, `Alert`, `Text` or
-  `ProgressBar` (`<Badge tone="violet">`). Use them to tell categories apart;
+  and pass the key as `tone` on `Badge`, `Tag`, `Alert`, `Text`,
+  `ProgressBar`, `Card`, `InteractiveCard` or `Avatar`
+  (`<Badge tone="violet">`). A toned card is washed in the colour with
+  readable text, for showing whose a card is; an `Avatar` takes an `icon`
+  in place of initials for something that is not a person. Use them to tell categories apart;
   status stays on the built-in tones, and a built-in name always means the
   built-in tone. Don't colour these components with your own CSS.
 - `Badge variant="dot"` is a dot and bold text with no pill: a quiet status in
@@ -332,7 +335,9 @@ Rules that keep screens consistent:
   hover and press, `Motion.Pop` for a menu or popover, `Motion.Dim` and
   `Motion.Slide` for a backdrop and side panel, `Motion.Collapse` for a
   disclosure panel, `Motion.Shift` for a small change, `Motion.Spin` and
-  friends for loops, `Motion.Reveal` for a section arriving on scroll,
+  friends for loops, `Motion.Orbit active={…}` around a card or avatar and
+  `Motion.Glimmer active={…}` around a line of text while work is under way
+  inside it, `Motion.Reveal` for a section arriving on scroll,
   `Motion.Presence show={…}` for an element that joins and leaves (keep it
   mounted and turn `show` off so it can play its exit), `Motion.Swap
   watch={…}` for content replaced in place, `Motion.Highlight watch={…}` for

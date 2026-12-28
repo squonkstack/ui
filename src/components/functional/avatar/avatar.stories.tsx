@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Avatar } from "./avatar";
+import { AiIcon, UsersIcon } from "../../functional-primitive/icon/icon";
 import { Presentation } from "../../style/presentation/presentation";
 
 const meta: Meta<typeof Avatar> = {
@@ -29,6 +30,17 @@ export const WithImage: Story = {
 
 export const Rounded: Story = {
   args: { name: "Linus Torvalds", shape: "rounded" },
+};
+
+/** An icon in place of initials, for something that is not a person, in a tone. */
+export const IconAndTone: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+      <Avatar name="Assistant" icon={<AiIcon />} tone="info" shape="rounded" />
+      <Avatar name="Design team" icon={<UsersIcon />} tone="success" shape="rounded" />
+      <Avatar name="Ada Lovelace" tone="primary" />
+    </div>
+  ),
 };
 
 export const Scale: Story = {

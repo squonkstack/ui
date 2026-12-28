@@ -35,6 +35,12 @@
     display: block;
   }
 
+  /* An icon in place of initials: half the avatar, so it reads at every size. */
+  .icon {
+    display: inline-flex;
+    font-size: calc(var(--avatar-size) * 0.5);
+  }
+
   .image[hidden],
   .fallback[hidden] { display: none; }
 }

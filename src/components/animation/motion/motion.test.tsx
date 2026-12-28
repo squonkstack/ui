@@ -155,3 +155,50 @@ test("Count counts to its new value and announces only the final one", async ({ 
   await expect(figure.locator("[aria-hidden=true]")).toHaveText("NZ$5,000.00");
   await expect(figure).toHaveText(/NZ\$5,000\.00$/);
 });
+
+test("Orbit turns a light round the element's edge, and holds it still with reduced motion", async ({ mount, page }) => {
+  const component = await mount(
+    <div style={{ padding: 40 }}>
+      <Motion.Orbit>
+        <div data-testid="box" style={{ border: "1px solid", borderRadius: 12, width: 120, height: 60 }}>Working</div>
+      </Motion.Orbit>
+    </div>
+  );
+  const box = component.getByTestId("box");
+  const ring = (property: string) => box.evaluate((el, name) => getComputedStyle(el, "::after").getPropertyValue(name), property);
+  await expect(box).toHaveClass(/orbit/);
+  expect(await ring("animation-play-state")).toBe("running");
+  // The ring follows the element's corners and never takes its clicks.
+  expect(await ring("border-top-left-radius")).toBe("12px");
+  expect(await ring("pointer-events")).toBe("none");
+  const angle = await ring("--motion-orbit-angle");
+  await expect.poll(() => ring("--motion-orbit-angle")).not.toBe(angle);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => ring("animation-play-state")).toBe("paused");
+});
+
+test("Glimmer passes a wave through the text, and stops with reduced motion", async ({ mount, page }) => {
+  const component = await mount(
+    <div style={{ padding: 40 }}>
+      <Motion.Glimmer><span data-testid="words">Running the tests…</span></Motion.Glimmer>
+    </div>
+  );
+  const words = component.getByTestId("words");
+  await expect(words).toHaveClass(/glimmer/);
+  await expect(words).toHaveCSS("animation-play-state", "running");
+  await expect(words).toHaveCSS("background-clip", "text");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(words).toHaveCSS("animation-play-state", "paused");
+});
+
+test("Orbit and Glimmer leave the element as it is when the work is not under way", async ({ mount }) => {
+  const component = await mount(
+    <div>
+      <Motion.Orbit active={false}><div data-testid="box" className="own">Done</div></Motion.Orbit>
+      <Motion.Glimmer active={false}><span data-testid="words" className="own">All tests pass</span></Motion.Glimmer>
+    </div>
+  );
+  await expect(component.getByTestId("box")).toHaveClass("own");
+  await expect(component.getByTestId("words")).toHaveClass("own");
+  await expect(component.getByTestId("words")).toHaveCSS("animation-name", "none");
+});

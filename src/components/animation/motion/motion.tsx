@@ -189,6 +189,39 @@ function Travel({ children, ...forwarded }: LoopProps) {
   return withMotion(forward(children, forwarded), styles.travel);
 }
 
+export interface WorkLoopProps extends LoopProps {
+  /** Whether the work is under way. While false the element is left as it is. Defaults to true. */
+  active?: boolean;
+}
+
+/**
+ * A light travelling round an element's edge, repeating: work is under way
+ * inside it, such as an assistant answering in a card. It is drawn in the
+ * element's `::after` over its border and follows its corner radius, so the
+ * element must not use `::after` itself. The light takes the element's tone
+ * when it has one (a toned `Card` or `Avatar`), otherwise the accent colour;
+ * `--motion-orbit-color` overrides it, `--motion-orbit-width` sets its thickness and
+ * `--motion-loop-duration` its pace. With reduced motion it holds still as
+ * an even ring, so the state still shows. Say what is happening in words
+ * too: the light alone tells a screen reader nothing.
+ */
+function Orbit({ children, active = true, ...forwarded }: WorkLoopProps) {
+  const child = forward(children, forwarded);
+  return active ? withMotion(child, styles.orbit) : child;
+}
+
+/**
+ * A wave of light passing through a line of text, repeating: the words say
+ * what is being worked on ("Running the tests…"). The text keeps its own
+ * colour and the wave is a fainter band of it, or `--motion-glimmer-color`;
+ * `--motion-loop-duration` sets the pace. Stops with reduced motion, leaving
+ * the plain text.
+ */
+function Glimmer({ children, active = true, ...forwarded }: WorkLoopProps) {
+  const child = forward(children, forwarded);
+  return active ? withMotion(child, styles.glimmer) : child;
+}
+
 
 /** The position of the nearest Motion.Stagger child this sits in, if any. */
 const StaggerIndex = React.createContext<number | undefined>(undefined);
@@ -693,6 +726,8 @@ export const Motion = {
   Pulse,
   Flow,
   Travel,
+  Orbit,
+  Glimmer,
   Reveal,
   Stagger,
   Presence,

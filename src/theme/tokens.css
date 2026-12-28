@@ -442,6 +442,8 @@
     --squonk-roles-motion-loop: 1.4s;
     --squonk-roles-motion-loop-reduced: 3s;
     --squonk-roles-motion-pulse: 2.4s;
+    --squonk-roles-motion-orbit: 3.2s;
+    --squonk-roles-motion-glimmer: 2.4s;
     --squonk-roles-motion-reveal: 550ms;
     --squonk-roles-motion-reveal-easing: cubic-bezier(0.16, 1, 0.3, 1);
     --squonk-roles-motion-spring: linear(0, 0.023, 0.08, 0.16, 0.253, 0.351, 0.447, 0.54, 0.624, 0.701, 0.767, 0.825, 0.873, 0.912, 0.944, 0.969, 0.988, 1.001, 1.011, 1.018, 1.022, 1.023, 1.024, 1.023, 1.021, 1.019, 1.017, 1.015, 1.012, 1.01, 1.008, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1, 1, 1);

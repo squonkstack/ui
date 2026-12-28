@@ -6,6 +6,9 @@ import { Text } from "../../functional-primitive/text/text";
 import { Code } from "../../functional-primitive/code/code";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
 import { ThemeModifier } from "../../style/theme-modifier/theme-modifier";
+import { Block } from "../../layout-primitive/block/block";
+import { HStack } from "../../layout-primitive/hstack/hstack";
+import { VStack } from "../../layout-primitive/vstack/vstack";
 
 const meta: Meta<typeof Card> = {
   title: "Components/Layout/Surfaces/Card",
@@ -73,6 +76,25 @@ export const FeaturedDark: Story = {
  * A theme can give the outlined card a shadow beside its border, through
  * `components.card.outlinedElevation`. It draws nothing by default.
  */
+/** A tone washes the card: a built-in tone, or a colour the theme added (here `violet`), in light and dark. */
+export const Toned: Story = {
+  render: () => (
+    <HStack gap="md" wrap>
+      {(["light", "dark"] as const).map((mode) => (
+        <SquonkThemeProvider key={mode} mode={mode} addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}>
+          <Block background="default" padding="md" radius="md">
+            <VStack gap="sm">
+              <Card tone="violet">A card in a colour the theme added.</Card>
+              <Card tone="info">A card in a built-in tone.</Card>
+              <Card>A plain card.</Card>
+            </VStack>
+          </Block>
+        </SquonkThemeProvider>
+      ))}
+    </HStack>
+  ),
+};
+
 export const OutlinedWithShadow: Story = {
   args: {
     variant: "outlined",

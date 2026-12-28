@@ -38,6 +38,15 @@
     box-shadow: var(--card-relief-edge), var(--squonk-components-card-featured-elevation);
   }
 
+  /* A tone washes the card in its colour: whose it is, or what kind of
+     thing. card.tsx points --tone-* at the tone's palette. A featured card
+     keeps its inverse surface. */
+  .root[data-tone]:not([data-variant="featured"]) {
+    background-color: var(--tone-wash);
+    color: var(--tone-on-wash);
+    border-color: var(--tone-wash-border);
+  }
+
   /* Keep a card on one page where it fits. */
   @media print {
     .root { break-inside: avoid; }

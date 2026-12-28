@@ -1,4 +1,4 @@
-import { Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
 import { HideSbBar } from "../../../documentation-imports/index.ts";
 import { InlineCodeExample } from "../../../utils/blocks.tsx";
 import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
@@ -46,6 +46,18 @@ Provide `src` for a photo; the wrapper still labels the image with `name` for sc
     <Avatar name="Build Bot" shape="rounded" />
   </HStack>
 </InlineCodeExample>
+
+## Icons and tones
+
+For something that is not a person (an assistant, a team, a room), pass a library icon as `icon`: it takes the place of the initials. `tone` gives the avatar a colour you choose in place of the one worked out from the name: a built-in tone, or the key of a colour the theme added, so the avatar matches a `Card` or `Badge` in the same tone. A picture in `src` still covers both once it loads.
+
+<Canvas of={AvatarStories.IconAndTone} />
+
+```tsx
+<Avatar name="Assistant" icon={<AiIcon />} tone="violet" shape="rounded" />
+```
+
+While the thing an avatar stands for is working, wrap it in `Motion.Orbit`.
 
 ## Sizing via Presentation
 
