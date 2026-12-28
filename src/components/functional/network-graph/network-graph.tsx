@@ -140,6 +140,32 @@ export interface NetworkGraphProps {
   defaultSelectedId?: string | null;
   /** Called with the node's `id` when the reader selects one, and with `null` when they clear the selection. */
   onSelectionChange?: (selectedId: string | null) => void;
+  /**
+   * The selected link's `id`, or `null` for none, when the parent holds the
+   * selection. A node or a link is selected, never both.
+   */
+  selectedLinkId?: string | null;
+  /**
+   * Called with the link's `id` when the reader selects one, and with `null`
+   * when they clear it. Giving it makes every link that has an `id`
+   * selectable, by its line, its label or the keyboard.
+   */
+  onLinkSelectionChange?: (selectedLinkId: string | null) => void;
+  /**
+   * When links show their labels. `in-use` (the default): while the link, or
+   * a node at either end, is pointed at, focused or selected. `always`: all
+   * the time, leaving out the ones that would collide when zoomed out. Use
+   * `always` for a small graph where the relationships are the point.
+   */
+  linkLabels?: "in-use" | "always";
+  /**
+   * Lets the reader join two nodes. The node pointed at, focused or selected
+   * gets a handle: drag it to another node, or press it and then press the
+   * other node. From the keyboard, C on a focused node starts a link and
+   * Enter on another ends it there. Called with the two nodes' ids; the
+   * graph draws nothing new until `links` has it.
+   */
+  onConnect?: (sourceId: string, targetId: string) => void;
   /** Shown in place of the drawing when `nodes` is empty. Defaults to "No data to show". */
   empty?: React.ReactNode;
   /** Merged onto the root element. Set the graph's height here or on its parent. */
@@ -228,6 +254,11 @@ const linkLabelId = (index: number) => `\u0001${index}`;
 const DRAG_HEAT = 0.3;
 /** Dots travelling along a link with the `particles` animation. */
 const PARTICLES = 3;
+/** From a node's edge to the middle of its connect handle, and the handle's radius. */
+const HANDLE_GAP = 14;
+const HANDLE_RADIUS = 7;
+/** How far outside a node's edge a link being drawn still lands on it. */
+const CONNECT_REACH = 8;
 /** Height kept clear at the bottom when fitting: the zoom buttons and their inset. */
 const CONTROLS_STRIP = 48;
 const NAVIGATION_KEYS: readonly string[] = [
@@ -312,6 +343,10 @@ interface Gesture {
   travel: number;
   /** The node the gesture started on, if any. */
   nodeId: string | null;
+  /** The selectable link the gesture started on, if any. */
+  linkId: string | null;
+  /** The node whose connect handle the gesture started on, if any. */
+  handleOf: string | null;
   /** Whether the gesture is moving that node, not the view. */
   dragging: boolean;
   /** The last click on a node, to tell a double-click. */
@@ -335,6 +370,10 @@ export function NetworkGraph({
   selectedId,
   defaultSelectedId = null,
   onSelectionChange,
+  selectedLinkId,
+  onLinkSelectionChange,
+  linkLabels: linkLabelsShown = "in-use",
+  onConnect,
   empty,
   className,
   style,
@@ -361,7 +400,8 @@ export function NetworkGraph({
   const toolbarRef = React.useRef<HTMLDivElement>(null);
   const asideRef = React.useRef<HTMLDivElement>(null);
   const nodeElements = React.useRef(new Map<string, SVGGElement>());
-  const gesture = React.useRef<Gesture>({ pointers: new Map(), travel: 0, nodeId: null, dragging: false, lastClick: null });
+  const linkElements = React.useRef(new Map<string, SVGGElement>());
+  const gesture = React.useRef<Gesture>({ pointers: new Map(), travel: 0, nodeId: null, linkId: null, handleOf: null, dragging: false, lastClick: null });
   const seenIds = React.useRef<Set<string> | null>(null);
   const clipId = `${React.useId().replace(/[^A-Za-z0-9_-]/g, "")}-network-graph-image`;
   const simulation = React.useRef<Simulation<SimNode, undefined> | null>(null);
@@ -462,6 +502,11 @@ export function NetworkGraph({
   const [focusedId, setFocusedId] = React.useState<string | null>(null);
   const [lastFocusedId, setLastFocusedId] = React.useState<string | null>(null);
   const [keyboardFocusId, setKeyboardFocusId] = React.useState<string | null>(null);
+  const [ownSelectedLinkId, setOwnSelectedLinkId] = React.useState<string | null>(null);
+  const [focusedLinkId, setFocusedLinkId] = React.useState<string | null>(null);
+  const [lastFocusedLinkId, setLastFocusedLinkId] = React.useState<string | null>(null);
+  /** A link being drawn: the node it leaves, and where the pointer is, in graph units. */
+  const [connecting, setConnecting] = React.useState<{ from: string; at: { x: number; y: number } | null } | null>(null);
   const [draggingId, setDraggingId] = React.useState<string | null>(null);
   const [ownPinnedIds, setOwnPinnedIds] = React.useState<readonly string[]>(defaultPinnedIds ?? []);
   const [fullscreen, setFullscreen] = React.useState(false);
@@ -501,14 +546,46 @@ export function NetworkGraph({
   const chosenId = selectedId !== undefined ? selectedId : ownSelectedId;
   // A selection that is hidden or gone highlights nothing.
   const activeId = chosenId !== null && shownIds.has(chosenId) ? chosenId : null;
-  const near = activeId ? new Set([activeId, ...(neighbours.get(activeId) ?? [])]) : null;
+  const linksSelectable = onLinkSelectionChange !== undefined;
+  const selectableLinks = linksSelectable ? shown.links.filter((link) => link.id !== undefined) : [];
+  const chosenLinkId = selectedLinkId !== undefined ? selectedLinkId : ownSelectedLinkId;
+  const activeLink = activeId === null ? (selectableLinks.find((link) => link.id === chosenLinkId) ?? null) : null;
+  const linkTabStopId =
+    selectableLinks.find((link) => link.id === lastFocusedLinkId)?.id ?? activeLink?.id ?? selectableLinks[0]?.id ?? null;
+  const connectingFrom = connecting && shownIds.has(connecting.from) ? connecting.from : null;
+  const near = activeId
+    ? new Set([activeId, ...(neighbours.get(activeId) ?? [])])
+    : activeLink
+      ? new Set([activeLink.source, activeLink.target])
+      : null;
   const tabStopId =
     lastFocusedId !== null && shownIds.has(lastFocusedId) ? lastFocusedId : (activeId ?? shown.nodes[0]?.id ?? null);
 
-  const select = (id: string | null) => {
+  const setChosen = (id: string | null) => {
     if (id === chosenId) return;
     if (selectedId === undefined) setOwnSelectedId(id);
     onSelectionChange?.(id);
+  };
+  const setChosenLink = (id: string | null) => {
+    if (id === chosenLinkId) return;
+    if (selectedLinkId === undefined) setOwnSelectedLinkId(id);
+    onLinkSelectionChange?.(id);
+  };
+  // One selection at a time: a node or a link.
+  const select = (id: string | null) => {
+    setChosenLink(null);
+    setChosen(id);
+  };
+  const selectLink = (id: string) => {
+    if (id === chosenLinkId) return setChosenLink(null);
+    setChosen(null);
+    setChosenLink(id);
+  };
+
+  /** Ends the link being drawn at a node, or drops it. */
+  const connectTo = (id: string | null) => {
+    if (connectingFrom !== null && id !== null) onConnect?.(connectingFrom, id);
+    setConnecting(null);
   };
 
   const togglePin = (id: string) => {
@@ -863,6 +940,19 @@ export function NetworkGraph({
     };
   };
 
+  /** The node a link being drawn would land on at a point, nearest first. */
+  const nodeAt = (point: { x: number; y: number } | null) => {
+    if (!point) return null;
+    let best: { id: string; distance: number } | null = null;
+    for (const node of shown.nodes) {
+      const at = positions[node.id];
+      if (!at) continue;
+      const distance = Math.hypot(at.x - point.x, at.y - point.y);
+      if (distance <= nodeRadius(node) + CONNECT_REACH && (!best || distance < best.distance)) best = { id: node.id, distance };
+    }
+    return best?.id ?? null;
+  };
+
   /** Moves a dragged node: in the live layout it pulls its neighbours; otherwise it moves alone. */
   const moveNode = (id: string, clientX: number, clientY: number) => {
     const point = toGraph(clientX, clientY);
@@ -905,6 +995,8 @@ export function NetworkGraph({
       const element = (event.target as Element).closest<SVGGElement>("[data-node-id]");
       state.travel = 0;
       state.nodeId = element?.dataset.nodeId ?? null;
+      state.linkId = (event.target as Element).closest<SVGElement>("[data-link-id]")?.dataset.linkId ?? null;
+      state.handleOf = (event.target as Element).closest("[data-connect-handle]") ? state.nodeId : null;
       state.dragging = false;
     }
     state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -914,6 +1006,10 @@ export function NetworkGraph({
   const onPointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
     const state = gesture.current;
     const last = state.pointers.get(event.pointerId);
+    // A link started by a press follows the pointer to the node it ends at.
+    if (connectingFrom !== null && state.pointers.size === 0) {
+      setConnecting({ from: connectingFrom, at: toGraph(event.clientX, event.clientY) });
+    }
     if (!last) return;
     const dx = event.clientX - last.x;
     const dy = event.clientY - last.y;
@@ -921,6 +1017,11 @@ export function NetworkGraph({
       state.travel += Math.hypot(dx, dy);
       state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (state.travel < CLICK_TRAVEL) return;
+      // Dragging a node's handle draws a link from it.
+      if (state.handleOf !== null) {
+        setConnecting({ from: state.handleOf, at: toGraph(event.clientX, event.clientY) });
+        return;
+      }
       // Dragging a node moves it; dragging anything else pans.
       if (draggable && state.nodeId !== null) {
         if (!state.dragging) {
@@ -956,12 +1057,21 @@ export function NetworkGraph({
     const state = gesture.current;
     if (!state.pointers.delete(event.pointerId) || state.pointers.size > 0) return;
     if (panning) setPanning(false);
+    if (state.handleOf !== null) {
+      const from = state.handleOf;
+      state.handleOf = null;
+      if (cancelled) return setConnecting(null);
+      // Pressed, not dragged: the next node pressed ends the link.
+      if (state.travel < CLICK_TRAVEL) return setConnecting(connectingFrom === from ? null : { from, at: null });
+      return connectTo(nodeAt(toGraph(event.clientX, event.clientY)));
+    }
     if (state.dragging && state.nodeId !== null) {
       endDrag(state.nodeId);
       state.dragging = false;
       return;
     }
     if (cancelled || state.travel >= CLICK_TRAVEL) return;
+    if (connectingFrom !== null) return connectTo(state.nodeId ?? nodeAt(toGraph(event.clientX, event.clientY)));
     // A second click on the same node soon after the first pins or unpins it.
     const now = event.timeStamp;
     const previous = state.lastClick;
@@ -971,6 +1081,7 @@ export function NetworkGraph({
       return;
     }
     state.lastClick = state.nodeId !== null ? { nodeId: state.nodeId, at: now } : null;
+    if (state.nodeId === null && state.linkId !== null) return selectLink(state.linkId);
     // A click: on a node it selects (or, on the selected node, clears);
     // on the background it clears.
     select(state.nodeId !== null && state.nodeId !== chosenId ? state.nodeId : null);
@@ -979,7 +1090,13 @@ export function NetworkGraph({
   const onNodeKeyDown = (event: React.KeyboardEvent<SVGGElement>, id: string) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      select(id === chosenId ? null : id);
+      if (connectingFrom !== null) connectTo(id);
+      else select(id === chosenId ? null : id);
+      return;
+    }
+    if (onConnect && (event.key === "c" || event.key === "C") && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      setConnecting(connectingFrom === id ? null : { from: id, at: null });
       return;
     }
     if (pinnable && (event.key === "p" || event.key === "P") && !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -994,12 +1111,29 @@ export function NetworkGraph({
     if (next) nodeElements.current.get(next)?.focus({ preventScroll: true });
   };
 
+  // The selectable links are one tab stop: any arrow key goes to the one before or after.
+  const onLinkKeyDown = (event: React.KeyboardEvent<SVGGElement>, id: string) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectLink(id);
+      return;
+    }
+    if (!NAVIGATION_KEYS.includes(event.key)) return;
+    event.preventDefault();
+    const at = selectableLinks.findIndex((link) => link.id === id);
+    const back = event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp";
+    const to = event.key === "Home" ? 0 : event.key === "End" ? selectableLinks.length - 1 : at + (back ? -1 : 1);
+    const next = selectableLinks[to]?.id;
+    if (next !== undefined) linkElements.current.get(next)?.focus({ preventScroll: true });
+  };
+
   const onKeyDown = (event: React.KeyboardEvent<SVGSVGElement>) => {
-    // Escape clears a selection; with none, it is left for a dialog or drawer.
-    if (event.key !== "Escape" || chosenId === null) return;
+    // Escape drops a link being drawn, then clears a selection; with neither, it is left for a dialog or drawer.
+    if (event.key !== "Escape" || (connectingFrom === null && chosenId === null && activeLink === null)) return;
     event.preventDefault();
     event.stopPropagation();
-    select(null);
+    if (connectingFrom !== null) setConnecting(null);
+    else select(null);
   };
 
   const onNodeFocus = (event: React.FocusEvent<SVGGElement>, id: string) => {
@@ -1034,7 +1168,12 @@ export function NetworkGraph({
     const source = drawnAt[link.source];
     const target = drawnAt[link.target];
     const thickness = linkThickness(link.thickness, kind);
-    const inUse = [hoveredId, focusedId, activeId].some((id) => id !== null && (id === link.source || id === link.target));
+    const selectable = linksSelectable && link.id !== undefined;
+    const selected = activeLink !== null && link.id === activeLink.id;
+    const inUse =
+      selected ||
+      (selectable && link.id === focusedLinkId) ||
+      [hoveredId, focusedId, activeId].some((id) => id !== null && (id === link.source || id === link.target));
     return {
       link,
       index,
@@ -1050,9 +1189,16 @@ export function NetworkGraph({
               arrowScale: thickness ? Math.max(1, Math.sqrt(thickness / 1.5)) : 1,
             })
           : null,
-      labelled: hoveredLink === index || inUse,
+      selectable,
+      selected,
+      inUse: hoveredLink === index || inUse,
+      labelled: linkLabelsShown === "always" || hoveredLink === index || inUse,
       highlighted: lit !== null && lit.links.has(index),
-      dimmed: lit ? !lit.links.has(index) : activeId !== null && link.source !== activeId && link.target !== activeId,
+      dimmed: lit
+        ? !lit.links.has(index)
+        : activeLink !== null
+          ? !selected
+          : activeId !== null && link.source !== activeId && link.target !== activeId,
     };
   });
   const hasImages = shown.nodes.some((node) => node.image);
@@ -1083,10 +1229,11 @@ export function NetworkGraph({
       ? [{ id: linkLabelId(index), text: truncateLabel(text, 32), x: geometry.labelX, y: geometry.labelY }]
       : [],
   );
+  const linkLabelsInUse = drawnLinks.filter((drawn) => drawn.inUse).map((drawn) => linkLabelId(drawn.index));
   const drawnLabels = readableLabels(
     [...nodeLabels.filter(({ id }) => beside.has(id)), ...nodeLabels.filter(({ id }) => !beside.has(id)), ...linkLabels],
     scale,
-    new Set([...inUse, ...linkLabels.map(({ id }) => id)]),
+    new Set([...inUse, ...linkLabelsInUse]),
     size && currentView
       ? {
           nodes: Object.values(drawnAt),
@@ -1117,6 +1264,7 @@ export function NetworkGraph({
             focusable="false"
             data-panning={panning || undefined}
             data-dragging={draggingId !== null || undefined}
+            data-connecting={connectingFrom !== null || undefined}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={(event) => endPointer(event, false)}
@@ -1164,7 +1312,7 @@ export function NetworkGraph({
                   </g>
                 ) : null}
                 <g>
-                  {drawnLinks.map(({ link, index, kind, geometry, dimmed, highlighted, thickness, animation, duration }) =>
+                  {drawnLinks.map(({ link, index, kind, geometry, text, dimmed, highlighted, thickness, animation, duration, selectable, selected }) =>
                     geometry ? (
                       <Motion.Shift key={`${link.source}\u0001${link.target}\u0001${link.kind ?? ""}\u0001${index}`}>
                         <g
@@ -1175,9 +1323,32 @@ export function NetworkGraph({
                           data-animation={animation !== "none" ? animation : undefined}
                           data-dimmed={dimmed || undefined}
                           data-highlighted={highlighted || undefined}
+                          data-selected={selected || undefined}
+                          {...(selectable
+                            ? {
+                                "data-link-id": link.id,
+                                ref: (element: SVGGElement | null) => {
+                                  if (element) linkElements.current.set(link.id!, element);
+                                  else linkElements.current.delete(link.id!);
+                                },
+                                role: "button",
+                                tabIndex: link.id === linkTabStopId ? 0 : -1,
+                                "aria-label": `${text}, from ${labels.get(link.source) ?? link.source} to ${labels.get(link.target) ?? link.target}`,
+                                "aria-pressed": selected,
+                                onKeyDown: (event: React.KeyboardEvent<SVGGElement>) => onLinkKeyDown(event, link.id!),
+                                onClick: (event: React.MouseEvent) => {
+                                  if (event.detail === 0) selectLink(link.id!);
+                                },
+                                onFocus: () => {
+                                  setFocusedLinkId(link.id!);
+                                  setLastFocusedLinkId(link.id!);
+                                },
+                                onBlur: () => setFocusedLinkId((current) => (current === link.id ? null : current)),
+                              }
+                            : {})}
                           style={
                             {
-                              ...(kind.color ? { "--network-graph-link-color": kind.color } : {}),
+                              ...(kind.color && !selected ? { "--network-graph-link-color": kind.color } : {}),
                               ...(thickness ? { "--network-graph-link-width": `${thickness}px` } : {}),
                               ...(animation !== "none" ? { "--motion-loop-duration": `${duration}ms` } : {}),
                             } as React.CSSProperties
@@ -1227,6 +1398,12 @@ export function NetworkGraph({
                     const radius = nodeRadius(node);
                     const color = nodeColor(node.tone, kind);
                     const selected = node.id === activeId;
+                    const landing = connectingFrom !== null && connecting?.at != null && nodeAt(connecting.at) === node.id;
+                    const connectable =
+                      onConnect !== undefined &&
+                      (connectingFrom !== null
+                        ? connectingFrom === node.id
+                        : draggingId === null && (selected || hoveredId === node.id || focusedId === node.id));
                     const isPinned = pinned.has(node.id);
                     const dimmed = lit ? !lit.nodes.has(node.id) : near !== null && !near.has(node.id);
                     const name = [node.label, kind.label, node.description, connectionCount(node.id), isPinned ? "pinned" : null]
@@ -1254,6 +1431,8 @@ export function NetworkGraph({
                         data-pinned={isPinned || undefined}
                         data-draggable={draggable || undefined}
                         data-dragging={draggingId === node.id || undefined}
+                        data-connecting={connectingFrom === node.id || undefined}
+                        data-landing={landing || undefined}
                         style={{ "--network-graph-node-color": color } as React.CSSProperties}
                         onKeyDown={(event) => onNodeKeyDown(event, node.id)}
                         onClick={(event) => {
@@ -1314,6 +1493,18 @@ export function NetworkGraph({
                             </g>
                           </g>
                         ) : null}
+                        {connectable ? (
+                          <g
+                            className={styles.handle}
+                            data-connect-handle=""
+                            transform={`translate(${radius + HANDLE_GAP} 0)`}
+                            aria-hidden="true"
+                          >
+                            <circle className={styles.handleHit} r={HANDLE_RADIUS + 5} />
+                            <circle className={styles.handleDot} r={HANDLE_RADIUS} />
+                            <path className={styles.handleCross} d="M-3,0H3M0,-3V3" />
+                          </g>
+                        ) : null}
                         {drawnLabels.has(node.id) ? (
                           <text className={styles.nodeLabel} y={LABEL_GAP} style={labelAt(0, radius)} aria-hidden="true">
                             {truncateLabel(node.label)}
@@ -1323,13 +1514,27 @@ export function NetworkGraph({
                     );
                   })}
                 </g>
+                {connectingFrom !== null && connecting?.at && drawnAt[connectingFrom] ? (
+                  <line
+                    className={styles.connection}
+                    x1={drawnAt[connectingFrom].x}
+                    y1={drawnAt[connectingFrom].y}
+                    x2={connecting.at.x}
+                    y2={connecting.at.y}
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <g aria-hidden="true">
-                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed }) =>
-                    geometry && labelled && text ? (
+                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed, selectable, selected }) =>
+                    geometry && labelled && text && drawnLabels.has(linkLabelId(index)) ? (
                       <text
                         key={`${link.source}\u0001${link.target}\u0001${index}`}
                         className={styles.linkLabel}
                         data-dimmed={dimmed || undefined}
+                        data-selected={selected || undefined}
+                        data-link-id={selectable ? link.id : undefined}
+                        onPointerEnter={selectable ? () => setHoveredLink(index) : undefined}
+                        onPointerLeave={selectable ? () => setHoveredLink((current) => (current === index ? null : current)) : undefined}
                         style={labelAt(geometry.labelX, geometry.labelY)}
                       >
                         {truncateLabel(text, 32)}
@@ -1364,6 +1569,11 @@ export function NetworkGraph({
                   />
                 ) : null}
               </div>
+              {onConnect ? (
+                <div className={styles.visuallyHidden} role="status">
+                  {connectingFrom !== null ? `Linking from ${labels.get(connectingFrom) ?? connectingFrom}. Choose where it goes, or press Escape.` : ""}
+                </div>
+              ) : null}
               <div className={styles.visuallyHidden}>
                 <table>
                   <caption>{label}: nodes</caption>

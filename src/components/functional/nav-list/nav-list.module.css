@@ -130,6 +130,30 @@
     font-weight: var(--squonk-roles-indicator-current-weight);
   }
 
+  /* An item with its own colour (nav-list.tsx points --tone-* at the tone's
+     palette): a tint of it at rest, its full wash when pointed at or
+     current, and the theme's marks drawn in the tone. Its label keeps the
+     full text colour, so the current item never reads fainter than the rest. */
+  .item[data-tone] {
+    --nav-fill: color-mix(in srgb, var(--tone-wash) var(--squonk-components-nav-list-tone-rest), transparent);
+  }
+
+  .item[data-tone][data-hovered],
+  .item[data-tone]:not([data-rac]):hover,
+  .item[data-tone][data-current] {
+    --nav-fill: var(--tone-wash);
+    --nav-text: var(--squonk-roles-color-text);
+    --nav-mark: var(--tone-solid);
+  }
+
+  /* It waits for the person: a still, heavier edge in the attention colour,
+     drawn over the fill just inside the item's edge, so the item keeps its
+     size. Nothing here moves, unlike the light of work under way. */
+  .item[data-status="attention"] {
+    outline: var(--squonk-roles-border-attention-width) solid var(--squonk-roles-color-attention);
+    outline-offset: calc(-1 * var(--squonk-roles-border-attention-width));
+  }
+
   /* A page that can't be opened yet: dimmed, with no hover marks. */
   .item[data-disabled],
   .item[data-disabled]:hover {
@@ -154,6 +178,22 @@
     display: inline-flex;
     flex: none;
     font-size: var(--squonk-presentation-icon-size-default);
+  }
+
+  /* An avatar or other picture in place of the icon. */
+  .start {
+    display: inline-flex;
+    flex: none;
+  }
+
+  /* A status in words, for assistive technology only. */
+  .spoken {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .label {

@@ -95,9 +95,13 @@ export function visibleGraph<N extends GraphNodeLike, L extends GraphLinkLike>(
   const hiddenNodes = new Set(hidden.nodes ?? []);
   const hiddenLinks = new Set(hidden.links ?? []);
   const shown = nodes.filter((node) => node.kind === undefined || !hiddenNodes.has(node.kind));
+  const ids = new Set(shown.map((node) => node.id));
   return {
     nodes: shown,
-    links: soundLinks(shown, links).filter((link) => link.kind === undefined || !hiddenLinks.has(link.kind)),
+    // A link from a node to itself is drawn as a loop; it takes no part in the layout.
+    links: links.filter(
+      (link) => ids.has(link.source) && ids.has(link.target) && (link.kind === undefined || !hiddenLinks.has(link.kind)),
+    ),
   };
 }
 
@@ -480,6 +484,9 @@ const ARROW_HALF_WIDTH = 4.5;
 /** How far apart two links between the same pair of nodes bow. */
 export const PARALLEL_LINK_SPREAD = 28;
 
+/** How far the loop of a link from a node to itself reaches past the node, and how much further each one after it does. */
+const LOOP_REACH = 34;
+
 export interface LinkGeometry {
   /** The link's line, from the source's edge to the base of the arrowhead. */
   path: string;
@@ -511,6 +518,7 @@ export function linkGeometry(
 ): LinkGeometry {
   const dx = target.x - source.x;
   const dy = target.y - source.y;
+  if (dx === 0 && dy === 0) return loopGeometry(source, Math.abs(bow), radius, arrowScale);
   const length = Math.hypot(dx, dy) || 1;
   const ux = dx / length;
   const uy = dy / length;
@@ -545,6 +553,37 @@ export function linkGeometry(
 }
 
 /**
+ * A link from a node to itself: a loop over the top of the node, leaving at
+ * its upper left and arriving at its upper right. `extra` raises it, so
+ * several loops on one node nest.
+ */
+function loopGeometry(at: GraphPoint, extra: number, radius: number, arrowScale: number): LinkGeometry {
+  const edge = radius + LINK_GAP;
+  const reach = edge + LOOP_REACH + extra;
+  const lean = Math.SQRT1_2;
+  // The loop's two control points lie out along the diagonals it leaves and arrives by.
+  const wide = reach * 0.9;
+  const tip = { x: at.x + edge * lean, y: at.y - edge * lean };
+  const control = { x: at.x + wide, y: at.y - reach - edge * lean };
+  const d = Math.hypot(tip.x - control.x, tip.y - control.y) || 1;
+  const arrive = { x: (tip.x - control.x) / d, y: (tip.y - control.y) / d };
+  const length = ARROW_LENGTH * arrowScale;
+  const half = ARROW_HALF_WIDTH * arrowScale;
+  const base = { x: tip.x - arrive.x * length, y: tip.y - arrive.y * length };
+  const start = { x: at.x - edge * lean, y: at.y - edge * lean };
+  const p = (value: number) => round(value);
+  return {
+    path: `M${p(start.x)},${p(start.y)}C${p(at.x - wide)},${p(control.y)} ${p(control.x)},${p(control.y)} ${p(base.x)},${p(base.y)}`,
+    arrow: `M${p(tip.x)},${p(tip.y)}L${p(base.x - arrive.y * half)},${p(base.y + arrive.x * half)}L${p(base.x + arrive.y * half)},${p(
+      base.y - arrive.x * half,
+    )}Z`,
+    // The top of the curve: a quarter of its ends and three quarters of its controls.
+    labelX: p(at.x),
+    labelY: p((start.y + base.y) / 8 + (control.y * 3) / 4),
+  };
+}
+
+/**
  * The sideways bow of each link, in order, so that links sharing the same
  * two nodes (in either direction) fan out instead of overlapping. A link
  * that is alone between its nodes is straight (0).
@@ -559,6 +598,11 @@ export function linkBows(links: readonly GraphLinkLike[]): number[] {
   for (const members of groups.values()) {
     if (members.length < 2) continue;
     members.forEach((i, place) => {
+      // Loops on one node nest, each reaching further than the last.
+      if (links[i].source === links[i].target) {
+        bows[i] = place * PARALLEL_LINK_SPREAD;
+        return;
+      }
       const offset = (place - (members.length - 1) / 2) * PARALLEL_LINK_SPREAD;
       // Bow is relative to the link's own direction; flip it for links that
       // run against the pair's canonical direction so they part, not cross.

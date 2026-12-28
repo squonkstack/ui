@@ -5,6 +5,7 @@ import { SquonkThemeProvider } from "../../../theme/theme-provider";
 import { Card } from "../../layout/card/card";
 import { NetworkGraph } from "./network-graph";
 import {
+  EditHarness,
   FitHarness,
   GraphHarness,
   IconHarness,
@@ -478,4 +479,55 @@ test("NetworkGraph with the static layout moves only the dragged node when nodes
   const after = await places(page);
   expect(after.avery).not.toBe(before.avery);
   for (const id of Object.keys(before).filter((id) => id !== "avery")) expect(after[id]).toBe(before[id]);
+});
+
+test("NetworkGraph selects a link by its label or the keyboard, and never a node and a link together", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const link = page.getByRole("button", { name: "Funds, from Waikato Chapter to Hemlock Hollow Chapter" });
+  await page.locator('text[data-link-id="l2"]').click();
+  await expect(link).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Selected: l2")).toBeVisible();
+  await expect(page.locator('[data-node-id="priya"]')).toHaveAttribute("data-dimmed", "true");
+  await node(page, "Priya Singh").click();
+  await expect(page.getByText("Selected: priya")).toBeVisible();
+  await expect(link).toHaveAttribute("aria-pressed", "false");
+  await link.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Selected: self")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("Selected: nothing")).toBeVisible();
+});
+
+test("NetworkGraph draws a link by dragging the handle, by two presses and from the keyboard", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const middle = async (id: string) => {
+    const box = (await page.locator(`[data-node-id="${id}"] circle`).first().boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  await page.locator('[data-node-id="avery"]').hover();
+  const handle = page.locator('[data-node-id="avery"] [data-connect-handle]');
+  await handle.hover();
+  await page.mouse.down();
+  const to = await middle("priya");
+  await page.mouse.move(to.x, to.y, { steps: 8 });
+  await expect(page.locator('[data-node-id="priya"]')).toHaveAttribute("data-landing", "true");
+  await page.mouse.up();
+  await expect(page.getByText("Joined: avery to priya")).toBeVisible();
+
+  await page.locator('[data-node-id="avery"]').hover();
+  await handle.click();
+  await expect(page.getByRole("status")).toHaveText(/Linking from Avery Chen/);
+  await node(page, "Hemlock Hollow Chapter").click();
+  await expect(page.getByText("Joined: avery to hollow")).toBeVisible();
+  await expect(page.getByText("Selected: nothing")).toBeVisible();
+
+  await node(page, "Priya Singh").focus();
+  await page.keyboard.press("c");
+  await page.keyboard.press("Home");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Joined: priya to waikato")).toBeVisible();
+  await page.keyboard.press("c");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("status")).toHaveText("");
 });

@@ -138,3 +138,37 @@ for (const mode of ["light", "dark"] as const) {
     expect(await color("featured", "backgroundColor")).not.toBe(await color("added", "backgroundColor"));
   });
 }
+
+for (const mode of ["light", "dark"] as const) {
+  test(`A ${mode} card that waits for the person has a still edge outside its own, and keeps its size`, async ({ mount }) => {
+    const component = await mount(
+      <SquonkThemeProvider mode={mode}>
+        <div style={{ display: "grid", gap: 24, padding: 16 }}>
+          <Card data-testid="plain">Words</Card>
+          <Card attention data-testid="waits">Words</Card>
+          <Card attention tone="info" data-testid="toned">Words</Card>
+        </div>
+      </SquonkThemeProvider>,
+    );
+    const edge = (testId: string) =>
+      component.getByTestId(testId).evaluate((node) => {
+        const s = getComputedStyle(node);
+        return { style: s.outlineStyle, width: parseFloat(s.outlineWidth), offset: parseFloat(s.outlineOffset), color: s.outlineColor, border: s.borderTopColor, background: s.backgroundColor, animation: s.animationName };
+      });
+    const plain = await edge("plain");
+    expect(plain.style).toBe("none");
+    for (const card of ["waits", "toned"]) {
+      const waits = await edge(card);
+      expect(waits.style).toBe("solid");
+      // Heavier than a hairline, standing off the card, in a colour that is not the card's own edge.
+      expect(waits.width).toBeGreaterThan(1);
+      expect(waits.offset).toBeGreaterThan(0);
+      expect(waits.color).not.toBe(waits.border);
+      expect(Color(waits.color).contrast(Color(waits.background))).toBeGreaterThanOrEqual(3);
+      // It holds still.
+      expect(waits.animation).toBe("none");
+    }
+    const [a, b] = await Promise.all([component.getByTestId("plain").boundingBox(), component.getByTestId("waits").boundingBox()]);
+    expect([b!.width, b!.height]).toEqual([a!.width, a!.height]);
+  });
+}

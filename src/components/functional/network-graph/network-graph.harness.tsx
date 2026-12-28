@@ -240,3 +240,30 @@ export function PinHarness({ controlled = false }: { controlled?: boolean }) {
     </div>
   );
 }
+
+/** A small model to edit: links can be selected and drawn, and what was asked for is written below. */
+export function EditHarness() {
+  const [said, setSaid] = React.useState("");
+  const [selected, setSelected] = React.useState<{ node: string | null; link: string | null }>({ node: null, link: null });
+  return (
+    <div>
+      <div style={frame}>
+        <NetworkGraph
+          label="Chapter links in the Waikato region"
+          nodes={nodes}
+          links={[...links.map((link, i) => ({ ...link, id: `l${i}` })), { id: "self", source: "waikato", target: "waikato", label: "Reviews" }]}
+          nodeKinds={nodeKinds}
+          linkKinds={linkKinds}
+          linkLabels="always"
+          selectedId={selected.node}
+          onSelectionChange={(node) => setSelected((was) => ({ ...was, node }))}
+          selectedLinkId={selected.link}
+          onLinkSelectionChange={(link) => setSelected((was) => ({ ...was, link }))}
+          onConnect={(from, to) => setSaid(`${from} to ${to}`)}
+        />
+      </div>
+      <p>Joined: {said || "nothing"}</p>
+      <p>Selected: {selected.node ?? selected.link ?? "nothing"}</p>
+    </div>
+  );
+}

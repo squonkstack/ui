@@ -895,6 +895,53 @@ export const OperationsMap: Story = {
   },
 };
 
+/** A small data model to edit: select a thing or a relationship, or draw a new relationship from a thing's handle. */
+function ModelEditor(args: React.ComponentProps<typeof NetworkGraph>) {
+  const [links, setLinks] = React.useState(args.links);
+  const [selected, setSelected] = React.useState<{ node?: string; link?: string }>({});
+  return (
+    <Card>
+      <NetworkGraph
+        {...args}
+        links={links}
+        selectedId={selected.node ?? null}
+        onSelectionChange={(node) => setSelected(node ? { node } : {})}
+        selectedLinkId={selected.link ?? null}
+        onLinkSelectionChange={(link) => setSelected(link ? { link } : {})}
+        onConnect={(source, target) => {
+          const id = `new-${links.length}`;
+          setLinks([...links, { id, source, target, label: "relates to" }]);
+          setSelected({ link: id });
+        }}
+      />
+    </Card>
+  );
+}
+
+export const EditableModel: Story = {
+  render: (args) => <ModelEditor {...args} />,
+  args: {
+    label: "What the garden club keeps and how it connects",
+    linkLabels: "always",
+    maxFitZoom: 1.4,
+    style: { height: 420 },
+    nodeKinds: { thing: { label: "Kind of thing" } },
+    nodes: [
+      { id: "Member", label: "Member", kind: "thing" },
+      { id: "Plot", label: "Plot", kind: "thing" },
+      { id: "Plant", label: "Plant", kind: "thing" },
+      { id: "Task", label: "Task", kind: "thing" },
+    ],
+    links: [
+      { id: "tends", source: "Member", target: "Plot", label: "tends" },
+      { id: "grows", source: "Plot", target: "Plant", label: "grows" },
+      { id: "does", source: "Member", target: "Task", label: "does" },
+      { id: "in", source: "Task", target: "Plot", label: "is in" },
+      { id: "mentors", source: "Member", target: "Member", label: "mentors" },
+    ],
+  },
+};
+
 export const DarkMode: Story = {
   render: (args) => (
     <ThemeStyleBlock invertMode>

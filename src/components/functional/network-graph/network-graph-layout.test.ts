@@ -556,3 +556,19 @@ describe("createLiveSimulation", () => {
     expect(after[pinnedId]).toEqual(start[pinnedId]);
   });
 });
+
+describe("a link from a node to itself", () => {
+  const at = { x: 40, y: 60 };
+  it("loops over the top of the node, with its label at the top of the loop", () => {
+    const loop = linkGeometry(at, at);
+    expect(loop.path).toMatch(/C/);
+    expect(loop.path).not.toMatch(/NaN/);
+    expect(loop.labelX).toBe(at.x);
+    expect(loop.labelY).toBeLessThan(at.y - NODE_RADIUS * 2);
+  });
+  it("nests several loops, each further out", () => {
+    const self = { source: "acme", target: "acme" };
+    const [first, second] = linkBows([self, self]);
+    expect(linkGeometry(at, at, second).labelY).toBeLessThan(linkGeometry(at, at, first).labelY);
+  });
+});

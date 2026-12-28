@@ -391,9 +391,9 @@
       "documentation": "src/components/functional/avatar/avatar.mdx",
       "storySource": "src/components/functional/avatar/avatar.stories.tsx",
       "hashes": {
-        "source": "e4bd9450402b24a333d8ddaca5b9d72d16a8aecaa90161c5ca6f9860604e47f1",
-        "documentation": "9b2dfece3d52f2065686096978657fc4aa7283f736d6151ea88494f8dc1e32d8",
-        "stories": "66d57833e4e954b5258def962838c7a633cd08ad72b9a678223413d566c9fbab"
+        "source": "8847e1097f84dbbb9927fbba4959d04b1d25faab98db325dd925dcc20c48e8a5",
+        "documentation": "5c5f400d6e8bbd2d7fd58094765d870d3ce58c2149ccd22bf94bb0ebd7cbf132",
+        "stories": "35b5b4477c9287e6a0bdbf8952f3bb1d013003c03c82b42cf3d624ceb4ddc77c"
       },
       "docsUrl": "?path=/docs/functional-avatar--docs",
       "purpose": "`Avatar` represents a person — preferring a photo when available, falling back to initials when not. The fallback background is hashed from `name` so the same user gets the same color across sessions and surfaces. Sizing is driven by the surrounding `Presentation` register, not a prop, so a stack of avatars stays in scale with its parent.",
@@ -401,7 +401,7 @@
         {
           "path": "src/components/functional/avatar/avatar.test.tsx",
           "kind": "Playwright component",
-          "sha256": "babf4afb6d81dd2dfaee742d6d12665eabd5c8a6b7b203f2aaafc3649208e879"
+          "sha256": "5a505127af2970720500aea54b43c9c6000ec32199145016cd65a01bcef52b19"
         }
       ],
       "patterns": [
@@ -422,6 +422,7 @@
         "With and without an image",
         "Shapes",
         "Icons and tones",
+        "A mark on the corner",
         "Sizing via Presentation",
         "Overriding initials",
         "Group",
@@ -429,7 +430,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- The wrapper carries `role=\"img\"` and `aria-label={name}`, so the user is always identified — image or initials.\n- The inner `<img>` uses empty `alt=\"\"` to prevent screen readers from announcing the same name twice.\n- The deterministic background color always meets contrast with the computed text color via `getMinContrastTextColor` — pastel hashes don't break legibility.\n- A native `title` attribute provides a hover tooltip for sighted users.",
+        "Accessibility": "- The wrapper carries `role=\"img\"` and `aria-label={name}`, so the user is always identified — image or initials.\n- The inner `<img>` uses empty `alt=\"\"` to prevent screen readers from announcing the same name twice.\n- The deterministic background color always meets contrast with the computed text color via `getMinContrastTextColor` — pastel hashes don't break legibility.\n- A native `title` attribute provides a hover tooltip for sighted users.\n- A `mark` sits outside the `role=\"img\"` wrapper, so it is read after the name. Give it an `aria-label` that says what it counts.",
         "Common pitfalls": "- **Don't pass a size prop — there isn't one.** To scale, wrap in a `Presentation` register; that way nested controls (buttons, badges) scale together.\n- **Don't use `circle` for non-human entities.** Bots, services, and workspaces should be `rounded` so the shape carries meaning.\n- **Don't rely on the hashed color as a brand color.** It's deterministic but not curated — fine for differentiation, not for marketing surfaces.\n- **Don't omit `name`.** It's the alt text, the tooltip, and the seed for initials and color — without it the avatar is meaningless to assistive tech."
       },
       "stories": [
@@ -462,6 +463,11 @@
           "export": "WithImage",
           "id": "functional-avatar--with-image",
           "url": "?path=/story/functional-avatar--with-image"
+        },
+        {
+          "export": "WithMark",
+          "id": "functional-avatar--with-mark",
+          "url": "?path=/story/functional-avatar--with-mark"
         }
       ],
       "importPath": "@squonkstack/ui/avatar",
@@ -482,9 +488,9 @@
       "documentation": "src/components/functional/badge/badge.mdx",
       "storySource": "src/components/functional/badge/badge.stories.tsx",
       "hashes": {
-        "source": "4a4caebd055d8cec65a0f4052851040d13334dd8fbc78407316a59499d144594",
-        "documentation": "b953eb8b47aebb0f53697a75421a4c4444440d8b602b059d366fb9d2df394122",
-        "stories": "850a202224611a3b1fe4a09f78b7e5bc51993ee85b14ef346e508e4456c56a08"
+        "source": "6b1317e9d35910032a026f51c7d89baa78e454d9b9446efa2facbaf21aa55597",
+        "documentation": "6d53c951c94c2d9aa1e5d91e356d8bc4ac3e7eee76b596f6163d05d008335207",
+        "stories": "4c59250397dd9bdd74feafc776f4c5d59b9319b83fd1086ef1f0bb97bf7eb9ea"
       },
       "docsUrl": "?path=/docs/functional-badge--docs",
       "purpose": "`Badge` reports the state or count of the thing beside it: \"Overdue\", \"Paid\", \"3\". The system sets it and it changes on its own; people never act on it. Use the `tone` for *meaning* (success, warning, error) and the `variant` for *emphasis* (`subtle` for ambient state, `solid` for headline status, `outline` for a quieter callout). A value people chose or can remove is a `Tag`; a flow-level message is an `Alert`.",
@@ -492,7 +498,7 @@
         {
           "path": "src/components/functional/badge/badge.test.tsx",
           "kind": "Playwright component",
-          "sha256": "21af5fe4e43447fa62e880511b01c9a2eec392f93030b15e1d6cfd6ae1d2b73f"
+          "sha256": "a1038ca1c339ba065c64ceb8d80c486c60ad11cc953c375797b5a9be9bd03c92"
         }
       ],
       "patterns": [
@@ -514,6 +520,7 @@
         "Tones",
         "Variants",
         "Dot",
+        "Count",
         "A theme's own colours as tones",
         "Pulsing status dot",
         "Eyebrow caps",
@@ -531,6 +538,11 @@
           "export": "AddedTone",
           "id": "functional-badge--added-tone",
           "url": "?path=/story/functional-badge--added-tone"
+        },
+        {
+          "export": "Count",
+          "id": "functional-badge--count",
+          "url": "?path=/story/functional-badge--count"
         },
         {
           "export": "Default",
@@ -1040,9 +1052,9 @@
       "documentation": "src/components/layout/card/card.mdx",
       "storySource": "src/components/layout/card/card.stories.tsx",
       "hashes": {
-        "source": "52ab5029962b302cfff52ff12b7ca69ddb258e7bd6685192d6ed5a58469a8d90",
-        "documentation": "7f9052cb291c90cd61fa4731fc9d656bd1aabe9f9ac774cc48d2965ca7901e0c",
-        "stories": "89eaa95d9380b95482852b36b09c7c330182c17f3650b51c2679a9a0f3a042aa"
+        "source": "91026f2eb689c7c6aaff1be51f1534012d93a0dd31c4792c66eef3c12750e29b",
+        "documentation": "8118fa18a5e3dc67e93b51c7bb9e164612875a3dbee90276659bc6d7ca005abb",
+        "stories": "3753ca39f615dcdbef5f0f1507ed1b83127768c7373fe463f75e66be913ef724"
       },
       "docsUrl": "?path=/docs/layout-card--docs",
       "purpose": "`Card` is a themed visual container — background, border, radius, and shadow driven by `variant`. It exposes no layout knobs on purpose: internal padding adapts to the surrounding `Presentation` register, and the arrangement of children is whatever `VStack` / `HStack` / `Grid` / `Block` you put inside. For a card with a hover-lift state, use `InteractiveCard`; for a fully clickable card, use `InteractiveCard as=\"a\"`.",
@@ -1050,7 +1062,7 @@
         {
           "path": "src/components/layout/card/card.test.tsx",
           "kind": "Playwright component",
-          "sha256": "c97d1e6a065cb5863ebcdd74aa27c9b7b9da26ee1a9ec0c76398a1d371f61770"
+          "sha256": "d5387493a4ecdfb743530f69781861cc63aa42a8b265857fefc132f82419a1ac"
         }
       ],
       "patterns": [
@@ -1090,6 +1102,7 @@
       "documentationSections": [
         "Variants",
         "Tone",
+        "Waiting for the person",
         "A border and a shadow together",
         "Padding via Presentation",
         "Composition",
@@ -1103,6 +1116,11 @@
         "Common pitfalls": "- **Don't reach for a `padding` prop — there isn't one.** Wrap the card (or its ancestor `Section`) in a `Presentation` register; the padding follows.\n- **Don't put two cards inside a card.** Nested cards turn into a stack of borders. Use a `VStack` inside one card instead.\n- **Don't make a non-interactive `Card` clickable.** A bare `Card` with an `onClick` has no focus, no keyboard support, and no `role=\"button\"`. Use `InteractiveCard` (or wrap in a `Link`).\n- **Don't use `featured` for more than one card per group.** Its job is to single out the recommended option — two \"recommended\" cards mean none of them are."
       },
       "stories": [
+        {
+          "export": "Attention",
+          "id": "layout-card--attention",
+          "url": "?path=/story/layout-card--attention"
+        },
         {
           "export": "Elevated",
           "id": "layout-card--elevated",
@@ -3715,7 +3733,7 @@
       "documentation": "src/components/layout/interactive-card/interactive-card.mdx",
       "storySource": "src/components/layout/interactive-card/interactive-card.stories.tsx",
       "hashes": {
-        "source": "bff177beaa32f6c91dfeaf2b6be25bc7422a0ace5064b6a766829abd114ab8d6",
+        "source": "51c702f3e2e6d6f6d26a02dc761de96ce01e70bd14491cd16589d56779c7bcbd",
         "documentation": "1be3c591beb14e96ce077d0fe332f2e492f58ef79df806efbd5063321839ade1",
         "stories": "bfe29438e7327e49f05c6de424c8f8c4fbc8a267f3c9326e01d4b95771a2d251"
       },
@@ -4569,9 +4587,9 @@
       "documentation": "src/components/functional/nav-list/nav-list.mdx",
       "storySource": "src/components/functional/nav-list/nav-list.stories.tsx",
       "hashes": {
-        "source": "0b956ffaa5ca22096037e7aa9d6fb76406dbdba233da7efda3f087f210e77cbc",
-        "documentation": "915ac2d5c7824600c2018cb122f8de361824c14b61cb0ef62ea44884d652689f",
-        "stories": "6f6329b546aaca463e8760a70d3cd9fc8e16516700bd92e813781e22d7c70455"
+        "source": "5f2ec47b469aeb25daaa269bff83aee483e965694db87e3eb263f3f05ca98d6a",
+        "documentation": "87d39114d4d5284e84cc1dceb50c03990387505d9de42cb0bda73ce7f542d3c1",
+        "stories": "46396ea04437b7569946d036ea2c110b3e40eab33655e60e883f8d7cd8673acd"
       },
       "docsUrl": "?path=/docs/components-navigation-navlist--docs",
       "purpose": "Navigation between the pages of an app, marking the one you're on. Use it in a `Sidebar` for an app's main navigation, or across the top of a section for its sub-pages.",
@@ -4579,7 +4597,7 @@
         {
           "path": "src/components/functional/nav-list/nav-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "7d9a41c8419016b0a20e5025609648eb7e5c7df196c4e1d859948c6fe2fa0f78"
+          "sha256": "4432be4d47b1cb43cb76ec85242d0e30f2e3d61826ccfd6d5803e68c455b2b11"
         }
       ],
       "patterns": [
@@ -4599,6 +4617,7 @@
       "documentationSections": [
         "When to use it",
         "Icons, counts and badges",
+        "Items with a colour, a picture and a status",
         "Horizontal",
         "How the current page is marked",
         "Routing",
@@ -4606,7 +4625,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- `label` names the navigation; a page often has several, so it's required.\n- The current page has `aria-current=\"page\"`, so screen readers announce it.\n- Links are in the tab order, and Enter follows them. Focus shows the theme's\n  focus ring, separate from the current-page mark.\n- The current page is marked by more than colour: its label is stronger, and\n  the bar, underline or ring is a shape.",
+        "Accessibility": "- `label` names the navigation; a page often has several, so it's required.\n- The current page has `aria-current=\"page\"`, so screen readers announce it.\n- Links are in the tab order, and Enter follows them. Focus shows the theme's\n  focus ring, separate from the current-page mark.\n- The current page is marked by more than colour: its label is stronger, and\n  the bar, underline or ring is a shape.\n- A `status` is drawn, not written, so `statusLabel` carries it in words: it\n  is read after the label (\"Kitchen, needs your input on 1 thing\"). When\n  `statusLabel` already gives the count, hide the count badge in `end` with\n  `aria-hidden`, so it is not read twice.\n- `working` stands still as an even ring for people who ask for less motion,\n  and `attention` never moves.",
         "Common pitfalls": "- **Styling the current page in app CSS.** Set `indicatorStyle` or re-point\n  `roles.indicator.*` so every navigation agrees.\n- **Using it for tabs.** Tabs switch content in place and have their own\n  keyboard pattern; use `Tabs`.\n- **Leaving `current` unset.** Without it, no page is marked as the one\n  you're on."
       },
       "stories": [
@@ -4636,6 +4655,11 @@
           "url": "?path=/story/components-navigation-navlist--indicator-styles"
         },
         {
+          "export": "TonedItemsWithStatus",
+          "id": "components-navigation-navlist--toned-items-with-status",
+          "url": "?path=/story/components-navigation-navlist--toned-items-with-status"
+        },
+        {
           "export": "WithIconsAndCounts",
           "id": "components-navigation-navlist--with-icons-and-counts",
           "url": "?path=/story/components-navigation-navlist--with-icons-and-counts"
@@ -4648,6 +4672,7 @@
       ],
       "types": [
         "NavListItem",
+        "NavListItemStatus",
         "NavListOrientation",
         "NavListProps"
       ]
@@ -4660,9 +4685,9 @@
       "documentation": "src/components/functional/network-graph/network-graph.mdx",
       "storySource": "src/components/functional/network-graph/network-graph.stories.tsx",
       "hashes": {
-        "source": "79540d21045db269392df601a28f515cb6534a2dbf740a679425dac3c2d84ee4",
-        "documentation": "a8782c1f22c21ac4c76927b06628c073d2b59e1502756f27074ecc017369e60f",
-        "stories": "ba2f08ed7988092f611b8ec485f2af21592b69d24039ff81b2f857ff870e0454"
+        "source": "6de3591c0bc3eda12094e54c19fa476b48887c46657fb2c998e7da08b89f3bf8",
+        "documentation": "37953204a9579e99d7b1e2ebe266d5bd5ba1ad5c217040332935dca2f28c0b6d",
+        "stories": "d188be5343f0e207430bf51f5954115d6d77ef06dfa8c1c5fd8d4d452b400ba7"
       },
       "docsUrl": "?path=/docs/functional-network-graph--docs",
       "purpose": "`NetworkGraph` draws things as nodes and the relationships between them as arrows, and arranges them so that connected things sit together. The reader can pan, zoom and select a node to see what it connects to. `NetworkGraphLegend` is its key, and can hide and show each kind of node and link.",
@@ -4675,12 +4700,12 @@
         {
           "path": "src/components/functional/network-graph/network-graph-layout.test.ts",
           "kind": "Vitest unit",
-          "sha256": "6305a413e14be4f84d7fc7edc15cebc51efc6920cb6d752ad4061bf6173727ee"
+          "sha256": "b83e445fde336db1281de8576f874ebf9f8d9cced8080d507a5ce697ef65a248"
         },
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",
           "kind": "Playwright component",
-          "sha256": "52eef85bb223fb7cab3cd624e645c77bd20eff77f4e387604a8304674e852345"
+          "sha256": "dd321efc26f1196e6d8e91015a0f2765f93f42f174c904dc69dbc35586e5f777"
         }
       ],
       "patterns": [
@@ -4695,6 +4720,7 @@
         "Kinds",
         "Dashed nodes and links",
         "Selection",
+        "Editing the graph",
         "The legend, and hiding kinds",
         "Icons, images and size",
         "Drawing nodes yourself",
@@ -4713,7 +4739,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- **Name the graph.** `label` is required and names both the graph and its tables. Say what the nodes and links are: \"Funding and map sharing between chapters in the Waikato region\", not \"Graph\".\n- **Every node is a button** named with its label, its kind, its `description` and how many connections it has (\"Waikato Chapter, Chapter, 5 connections\"). `aria-pressed` says whether it is selected.\n- **Keyboard.** The graph is one tab stop. Inside it:\n\n  | Key | Does |\n  | --- | --- |\n  | Arrow keys | Move to the connected node that lies most nearly in that direction. Nothing happens when no linked node lies that way. |\n  | Page Down, Page Up | Move to the next or previous node in the order of `nodes`, so nodes with no links can be reached |\n  | Home, End | Move to the first or last node |\n  | Enter, Space | Select the focused node, or clear it if it is already selected |\n  | Escape | Clear the selection |\n  | P | Pin or unpin the focused node, when pinning is on |\n\n  A focused node shows its links' labels and lights the `hoverHighlight` structure, and the view pans to keep it in sight. A pinned node's name ends in \"pinned\". Zoom in, Zoom out and Fit to view are buttons after the drawing.\n- **The same data as tables.** Screen readers get two visually hidden tables after the drawing: the nodes (name, kind, description, what each connects to) and the links (from, to, relationship). They list what is on show, so a hidden kind is left out of them too.\n- **Not colour alone.** Kinds differ by shape, dashed nodes and links by their line, the selection by a ring and bold text, a hidden legend entry by a strike-through. Give each kind its own `shape`, and explain a dashed node in its `description`.\n- **Motion.** With the `static` layout, the layout is worked out before anything is drawn, so nothing moves while the reader looks at it. With `force`, nodes move only while the reader drags one. New nodes fade in; with reduced motion, or motion turned off, they are simply there. Link animations stop under reduced motion.\n- **Pointer.** Drag pans (or moves a node, when nodes are draggable), the wheel and a pinch zoom. Moving a node is never the only way to reach information: every node stays reachable from the keyboard. While the pointer is over the graph the wheel zooms it instead of scrolling the page, so do not make the graph taller than the screen.",
+        "Accessibility": "- **Name the graph.** `label` is required and names both the graph and its tables. Say what the nodes and links are: \"Funding and map sharing between chapters in the Waikato region\", not \"Graph\".\n- **Every node is a button** named with its label, its kind, its `description` and how many connections it has (\"Waikato Chapter, Chapter, 5 connections\"). `aria-pressed` says whether it is selected.\n- **Keyboard.** The graph is one tab stop. Inside it:\n\n  | Key | Does |\n  | --- | --- |\n  | Arrow keys | Move to the connected node that lies most nearly in that direction. Nothing happens when no linked node lies that way. |\n  | Page Down, Page Up | Move to the next or previous node in the order of `nodes`, so nodes with no links can be reached |\n  | Home, End | Move to the first or last node |\n  | Enter, Space | Select the focused node, or clear it if it is already selected |\n  | Escape | Clear the selection |\n  | P | Pin or unpin the focused node, when pinning is on |\n  | C | Start a link from the focused node, when `onConnect` is given. Move to another node and press Enter to end it there, or Escape to drop it. |\n\n  Selectable links are a second tab stop, before the nodes: arrow keys go from link to link, and Enter selects one. Each is named with its label and its two ends.\n\n  A focused node shows its links' labels and lights the `hoverHighlight` structure, and the view pans to keep it in sight. A pinned node's name ends in \"pinned\". Zoom in, Zoom out and Fit to view are buttons after the drawing.\n- **The same data as tables.** Screen readers get two visually hidden tables after the drawing: the nodes (name, kind, description, what each connects to) and the links (from, to, relationship). They list what is on show, so a hidden kind is left out of them too.\n- **Not colour alone.** Kinds differ by shape, dashed nodes and links by their line, the selection by a ring and bold text, a hidden legend entry by a strike-through. Give each kind its own `shape`, and explain a dashed node in its `description`.\n- **Motion.** With the `static` layout, the layout is worked out before anything is drawn, so nothing moves while the reader looks at it. With `force`, nodes move only while the reader drags one. New nodes fade in; with reduced motion, or motion turned off, they are simply there. Link animations stop under reduced motion.\n- **Pointer.** Drag pans (or moves a node, when nodes are draggable), the wheel and a pinch zoom. Moving a node is never the only way to reach information: every node stays reachable from the keyboard. While the pointer is over the graph the wheel zooms it instead of scrolling the page, so do not make the graph taller than the screen.",
         "Common pitfalls": "- **Using a graph as a lookup.** If people come to find one chapter and read its details, give them a searchable Table, and at most a small graph of that chapter's neighbourhood.\n- **Too many nodes.** Hundreds of nodes make a hairball that shows nothing. Filter before you draw: one neighbourhood, one kind, one time period.\n- **Colour as the only difference between kinds.** Set a `shape` for each kind. About one in twelve men cannot tell some of the palette's colours apart.\n- **A status tone for a category.** `tone=\"error\"` on a kind called \"Chapter\" tells the reader something is wrong. Keep tones for statuses and let categories take the palette.\n- **Unstable ids.** If a node's `id` changes between updates (an array index, a new random id), the graph treats it as a new node and it moves. Use the record's own key.\n- **No height.** The graph fills its container. In a container with no height it falls back to 160px, which is too small for more than a handful of nodes.\n- **A row of flex items with no width.** The graph takes the width it is given and has no width of its own, so in a row (`HStack`) give it or its wrapper a width.\n- **Meaning in position.** The layout only keeps linked things close. Left, right, up and down mean nothing, and a node near the middle is not more important. If order or rank matters, use a Table or a list.\n- **Motion everywhere.** Animate the links that carry something now, not every link. A graph where everything moves draws the eye nowhere.\n- **Meaning only in motion, weight or size.** Reduced motion stops the animation, and widths and sizes are hard to compare. Put the number or the state in the label or `description` too.\n- **Every link labelled.** Label the links that carry a detail. A link with no `label` shows its kind's name, which is usually enough."
       },
       "stories": [
@@ -4756,6 +4782,11 @@
           "export": "Default",
           "id": "functional-network-graph--default",
           "url": "?path=/story/functional-network-graph--default"
+        },
+        {
+          "export": "EditableModel",
+          "id": "functional-network-graph--editable-model",
+          "url": "?path=/story/functional-network-graph--editable-model"
         },
         {
           "export": "Empty",

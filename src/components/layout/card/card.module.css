@@ -47,6 +47,14 @@
     border-color: var(--tone-wash-border);
   }
 
+  /* A card that waits for the person: a still, heavier edge in the attention
+     colour, standing off the card's own edge. An outline, so the card keeps
+     its size and its shadow. */
+  .root[data-attention] {
+    outline: var(--squonk-roles-border-attention-width) solid var(--squonk-roles-color-attention);
+    outline-offset: var(--squonk-roles-border-attention-offset);
+  }
+
   /* Keep a card on one page where it fits. */
   @media print {
     .root { break-inside: avoid; }

@@ -3,6 +3,7 @@
 import { clsx } from "clsx";
 import React from "react";
 import { Link as AriaLink } from "react-aria-components";
+import { toneProps } from "../../../theme/tone";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { Motion } from "../../animation/motion/motion";
 import type { IconProps } from "../../functional-primitive/icon/icon";
@@ -17,8 +18,34 @@ export interface NavListItem {
   href: string;
   /** An icon before the label, such as `<HomeIcon />`. Decorative: the label names the link. */
   icon?: React.ReactElement<IconProps>;
+  /**
+   * Something before the label in place of `icon`, such as an `Avatar`: for a
+   * list of people, assistants or rooms. Decorative like the icon, so it is
+   * hidden from assistive technology: the label names the link.
+   */
+  start?: React.ReactNode;
   /** Something short after the label, such as a count or a `Badge`. */
   end?: React.ReactNode;
+  /**
+   * The item's own colour: a built-in tone, or the key of a colour the theme
+   * added. The row takes a tint of it at rest and its full wash when pointed
+   * at or current, and the current-page mark is drawn in it. For items that
+   * each have a colour, such as one per assistant; leave it out otherwise.
+   */
+  tone?: string;
+  /**
+   * What is going on behind the item, drawn round the row and never written
+   * on it. `working`: a light travels round it (`Motion.Orbit`), in the item's
+   * tone when it has one. `attention`: a still, heavier edge in the theme's
+   * attention colour, for something that waits for the person; put the count
+   * in `end`. Say it in words with `statusLabel`.
+   */
+  status?: NavListItemStatus;
+  /**
+   * `status` in words, such as "working" or "needs your input". Not shown:
+   * assistive technology reads it after the label.
+   */
+  statusLabel?: string;
   /**
    * A page that exists but can't be opened yet, such as one coming soon.
    * It shows dimmed, isn't a link and can't be focused, and assistive
@@ -28,6 +55,8 @@ export interface NavListItem {
   /** A tooltip for the item, such as why it's disabled ("Coming later"). */
   title?: string;
 }
+
+export type NavListItemStatus = "working" | "attention";
 
 export type NavListOrientation = "vertical" | "horizontal";
 
@@ -82,30 +111,39 @@ export function NavList({
         <ul className={styles.list}>
           {items.map((item) => {
             const isCurrent = item.id === current;
+            const toned = item.tone ? toneProps(item.tone, []) : undefined;
             // The fill stands off the item's edge by the ring and its gap,
             // so a ring drawn on the item reads as a border with a gap.
-            const content = (
-              <Motion.Feedback>
-                <span className={styles.fill}>
-                  {item.icon ? (
-                    <span className={styles.icon} aria-hidden="true">
-                      {React.cloneElement(item.icon, {
-                        size: item.icon.props.size ?? "inherit",
-                      })}
-                    </span>
-                  ) : null}
-                  <span className={styles.label}>{item.label}</span>
-                  {item.end != null ? (
-                    <span className={styles.end}>{item.end}</span>
+            const fill = (
+              <span className={styles.fill}>
+                {item.start != null ? (
+                  <span className={styles.start} aria-hidden="true">{item.start}</span>
+                ) : item.icon ? (
+                  <span className={styles.icon} aria-hidden="true">
+                    {React.cloneElement(item.icon, {
+                      size: item.icon.props.size ?? "inherit",
+                    })}
+                  </span>
+                ) : null}
+                <span className={styles.label}>
+                  {item.label}
+                  {item.status && item.statusLabel ? (
+                    <span className={styles.spoken}>, {item.statusLabel}</span>
                   ) : null}
                 </span>
-              </Motion.Feedback>
+                {item.end != null ? (
+                  <span className={styles.end}>{item.end}</span>
+                ) : null}
+              </span>
             );
             const shared = {
               className: styles.item,
+              style: toned?.style,
               title: item.title,
               "aria-current": isCurrent ? ("page" as const) : undefined,
               "data-current": isCurrent || undefined,
+              "data-tone": toned ? "" : undefined,
+              "data-status": item.status,
             };
             if (item.disabled) {
               // Not a link: nothing to follow or focus. role="link" with
@@ -113,46 +151,45 @@ export function NavList({
               return (
                 <li key={item.id} className={styles.entry}>
                   <span {...shared} role="link" aria-disabled="true" data-disabled="">
-                    <span className={styles.fill}>
-                      {item.icon ? (
-                        <span className={styles.icon} aria-hidden="true">
-                          {React.cloneElement(item.icon, { size: item.icon.props.size ?? "inherit" })}
-                        </span>
-                      ) : null}
-                      <span className={styles.label}>{item.label}</span>
-                      {item.end != null ? <span className={styles.end}>{item.end}</span> : null}
-                    </span>
+                    {fill}
                   </span>
                 </li>
               );
             }
+            const content = <Motion.Feedback>{fill}</Motion.Feedback>;
+            // Work under way behind the item: a light round the whole row.
+            const working = item.status === "working";
             if (linkAs) {
               const Component = linkAs;
               return (
                 <li key={item.id} className={styles.entry}>
-                  <Motion.Feedback>
-                    <Component
-                      {...shared}
-                      href={item.href}
-                      onClick={() => onNavigate?.(item.id)}
-                    >
-                      {content}
-                    </Component>
-                  </Motion.Feedback>
+                  <Motion.Orbit active={working}>
+                    <Motion.Feedback>
+                      <Component
+                        {...shared}
+                        href={item.href}
+                        onClick={() => onNavigate?.(item.id)}
+                      >
+                        {content}
+                      </Component>
+                    </Motion.Feedback>
+                  </Motion.Orbit>
                 </li>
               );
             }
             return (
               <li key={item.id} className={styles.entry}>
-                <Motion.Feedback>
-                  <AriaLink
-                    {...shared}
-                    href={item.href}
-                    onPress={() => onNavigate?.(item.id)}
-                  >
-                    {content}
-                  </AriaLink>
-                </Motion.Feedback>
+                <Motion.Orbit active={working}>
+                  <Motion.Feedback>
+                    <AriaLink
+                      {...shared}
+                      href={item.href}
+                      onPress={() => onNavigate?.(item.id)}
+                    >
+                      {content}
+                    </AriaLink>
+                  </Motion.Feedback>
+                </Motion.Orbit>
               </li>
             );
           })}

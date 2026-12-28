@@ -92,6 +92,18 @@ export const Dot: Story = {
   ),
 };
 
+/** A count: a small solid round mark that holds a number. One digit makes a circle; more widen it. */
+export const Count: Story = {
+  render: () => (
+    <HStack gap="sm" align="center">
+      <Badge tone="warning" variant="count" aria-label="Needs your input on 1 thing">1</Badge>
+      <Badge tone="warning" variant="count" aria-label="Needs your input on 3 things">3</Badge>
+      <Badge tone="error" variant="count" aria-label="12 failed">12</Badge>
+      <Badge tone="neutral" variant="count" aria-label="More than 99 unread">99+</Badge>
+    </HStack>
+  ),
+};
+
 /** A colour the theme added (`addedColorPrimitives`) used as a tone, in every variant. */
 export const AddedTone: Story = {
   render: () => (

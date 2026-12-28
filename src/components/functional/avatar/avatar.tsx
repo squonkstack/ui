@@ -28,6 +28,13 @@ export interface AvatarProps {
    *  colour the theme added, so the avatar matches other things shown in
    *  that tone. Without it the colour is worked out from `name`. */
   tone?: string;
+  /** Something small on its top corner, such as `<Badge variant="count">`
+   *  with how many things wait for this person or assistant. It stands
+   *  outside the picture, so assistive technology reads it after the name:
+   *  give it words of its own (an `aria-label`) when a number alone would
+   *  not say enough. For the default size or larger: beside a compact
+   *  avatar, put the count at the end of the row instead. */
+  mark?: React.ReactNode;
   /** Added to the avatar's own class: lets a `Motion` component wrap it. */
   className?: string;
   /** Merged into the avatar's own style. */
@@ -82,7 +89,7 @@ function AvatarImage({ src, onLoaded }: { src: string; onLoaded: (loaded: boolea
  * new `src` retries. React Aria has no avatar, and this needs no behaviour
  * beyond tracking the image's load state.
  */
-export function Avatar({ src, name, shape = "circle", initials, icon, tone, className, style }: AvatarProps) {
+export function Avatar({ src, name, shape = "circle", initials, icon, tone, mark, className, style }: AvatarProps) {
   const text = initials ?? computeInitials(name);
   const register = usePresentation();
   const themeVars = useThemeCssVars();
@@ -100,7 +107,7 @@ export function Avatar({ src, name, shape = "circle", initials, icon, tone, clas
         "--avatar-fg": themeHelpers.getMinContrastTextColor(background, theme.contrast.lightTextBalance, theme.contrast.textOnFillStrength),
       };
 
-  return (
+  const avatar = (
     <span
       className={clsx(styles.root, className)}
       style={{ ...themeVars.style, ...colors, ...style }}
@@ -112,6 +119,15 @@ export function Avatar({ src, name, shape = "circle", initials, icon, tone, clas
     >
       <span className={clsx(styles.fallback, icon ? styles.icon : undefined)} hidden={imageShown}>{icon ?? text}</span>
       {src ? <AvatarImage key={src} src={src} onLoaded={setImageShown} /> : null}
+    </span>
+  );
+  if (mark == null || mark === false) return avatar;
+  // The mark sits outside the picture's clipped box, so it can overhang the
+  // corner; the wrapper takes the theme's variables for it.
+  return (
+    <span className={styles.marked} style={themeVars.style}>
+      {avatar}
+      <span className={styles.mark}>{themeVars.provide(mark)}</span>
     </span>
   );
 }

@@ -22,6 +22,10 @@ export type InteractiveCardProps<E extends React.ElementType = "section"> =
       /** Same as `Card`: washes the card in a tone's colour, a built-in
        *  tone or the key of a colour the theme added. */
       tone?: CardTone | (string & {});
+      /** Same as `Card`: a still, heavier edge in the attention colour,
+       *  for a card that waits for the person. Keyboard focus draws its
+       *  own ring in its place while the card has focus. */
+      attention?: boolean;
       /** Card content. For a card that also holds its own links or buttons, leave out `onClick` and put a `CardAction` in its heading. */
       children?: React.ReactNode;
     }
@@ -46,6 +50,7 @@ export function InteractiveCard<E extends React.ElementType = "section">({
   children,
   variant = "outlined",
   tone,
+  attention = false,
   onClick,
   onKeyDown,
   onKeyUp,
@@ -73,6 +78,7 @@ export function InteractiveCard<E extends React.ElementType = "section">({
     style: { ...themeVars.style, "--card-padding": `var(--squonk-presentation-card-padding-${register})`, ...toned.style, ...style },
     "data-variant": variant,
     "data-tone": toned["data-tone"],
+    "data-attention": attention || undefined,
   };
   const content = themeVars.provide(<SemanticSurface background={background}>{children}</SemanticSurface>);
 

@@ -404,6 +404,7 @@
     --squonk-roles-color-on-text-selection: #A3160D;
     --squonk-roles-color-divider: #e0d2bc;
     --squonk-roles-color-focus-ring: #d0362a;
+    --squonk-roles-color-attention: #9E650B;
     --squonk-roles-color-backdrop: rgba(31, 24, 20, 0.5);
     --squonk-roles-color-inverse-surface: #1f1f1f;
     --squonk-roles-color-on-inverse-surface: #f0e6d6;
@@ -423,6 +424,8 @@
     --squonk-roles-border-rule-width: 2px;
     --squonk-roles-border-focus-width: 2px;
     --squonk-roles-border-focus-offset: 2px;
+    --squonk-roles-border-attention-width: 2px;
+    --squonk-roles-border-attention-offset: 2px;
     --squonk-roles-radius-pill: 9999px;
     --squonk-roles-radius-mark: 3px;
     --squonk-roles-elevation-lift: 0 14px 40px rgba(0, 0, 0, 0.2);
@@ -535,6 +538,7 @@
     --squonk-components-bottom-nav-height: 56px;
     --squonk-components-bottom-nav-icon-size: 20px;
     --squonk-components-bottom-nav-mark-inset: 16px;
+    --squonk-components-nav-list-tone-rest: 50%;
     --squonk-components-card-featured-elevation: 0 14px 40px rgba(0, 0, 0, 0.2);
     --squonk-components-card-hover-elevation: 0 8px 30px rgba(0, 0, 0, 0.07);
     --squonk-components-card-hover-border: #bfae94;
@@ -650,6 +654,8 @@
     --squonk-components-badge-font-size-hero: 16px;
     --squonk-components-badge-caps-font-size: 12px;
     --squonk-components-badge-radius: 3px;
+    --squonk-components-badge-count-size: 1.5em;
+    --squonk-components-badge-count-inset: 0.3em;
     --squonk-components-alert-text-size: 14px;
     --squonk-components-alert-dismiss-size: 20px;
     --squonk-components-tabs-padding-inline: 16px;
@@ -711,6 +717,8 @@
     --squonk-components-qr-code-gap: 8px;
     --squonk-components-qr-code-padding: 16px;
     --squonk-components-avatar-rounded-radius: 6px;
+    --squonk-components-avatar-mark-overhang: 4px;
+    --squonk-components-avatar-mark-ring: 2px;
     --squonk-components-textarea-padding-block-compact: 4px;
     --squonk-components-textarea-padding-block-default: 8px;
     --squonk-components-textarea-padding-block-large: 8px;

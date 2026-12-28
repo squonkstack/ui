@@ -104,6 +104,30 @@
   }
   .root[data-variant="dot"] .pulse { background: var(--tone-solid); }
 
+  /* Count: a solid round mark that holds a number, such as how many things
+     wait. Sized in ems, so it follows the register's text size; one digit
+     makes a circle and more digits widen it. After the registers so none of
+     them adds the padding back. */
+  .root[data-variant="count"] {
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--squonk-components-badge-count-size);
+    block-size: var(--squonk-components-badge-count-size);
+    padding: 0 var(--squonk-components-badge-count-inset);
+    border: none;
+    border-radius: var(--squonk-roles-radius-pill);
+    background-color: var(--tone-solid);
+    color: var(--tone-contrast);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Forced colours drop the fill: an edge keeps the mark a mark. */
+  @media (forced-colors: active) {
+    .root[data-variant="count"] {
+      border: var(--squonk-roles-border-width) solid CanvasText;
+    }
+  }
+
   /* Eyebrow treatment; wins over the register font size. */
   .root.caps {
     font-size: var(--squonk-components-badge-caps-font-size);

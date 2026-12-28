@@ -59,6 +59,24 @@ For something that is not a person (an assistant, a team, a room), pass a librar
 
 While the thing an avatar stands for is working, wrap it in `Motion.Orbit`.
 
+## A mark on the corner
+
+`mark` puts something small on the avatar's top corner, such as `<Badge variant="count">` with how many things wait for that person or assistant. It overhangs the corner, with a ring in the surface colour between it and the picture. It never moves: use it for "this waits for you", and `Motion.Orbit` for "this is working".
+
+Use it at the default size or larger. On a compact avatar the mark would cover the picture: in a dense row, put the count at the end of the row instead (a `NavList` item's `end`).
+
+<Canvas of={AvatarStories.WithMark} />
+
+```tsx
+<Avatar
+  name="Kitchen"
+  icon={<AiIcon />}
+  tone="info"
+  shape="rounded"
+  mark={<Badge tone="warning" variant="count" aria-label="Needs your input on 2 things">2</Badge>}
+/>
+```
+
 ## Sizing via Presentation
 
 Wrap an Avatar (or a stack of them) in a `Presentation` register to scale the whole group. The component reads from context — there is no `size` prop.
@@ -103,6 +121,7 @@ A row of avatars reads as a list of collaborators. Keep the gap small so they re
 - The inner `<img>` uses empty `alt=""` to prevent screen readers from announcing the same name twice.
 - The deterministic background color always meets contrast with the computed text color via `getMinContrastTextColor` — pastel hashes don't break legibility.
 - A native `title` attribute provides a hover tooltip for sighted users.
+- A `mark` sits outside the `role="img"` wrapper, so it is read after the name. Give it an `aria-label` that says what it counts.
 
 ## Common pitfalls
 

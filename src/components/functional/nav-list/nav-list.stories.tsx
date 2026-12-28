@@ -11,7 +11,10 @@ import {
   PaymentIcon,
   SettingsIcon,
 } from "../../functional-primitive/icon/icon";
+import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
+import { Presentation } from "../../style/presentation/presentation";
+import { AiIcon } from "../../functional-primitive/icon/icon";
 import { Text } from "../../functional-primitive/text/text";
 import { NavList, type NavListItem } from "./nav-list";
 import styles from "./nav-list-stories.module.css";
@@ -67,6 +70,38 @@ export const DisabledItems: Story = {
     ],
   },
   decorators: [(Story) => <div className={styles.wide}><Story /></div>],
+};
+
+const face = (name: string, tone: string) => (
+  <Presentation register="compact">
+    <Avatar name={name} icon={<AiIcon />} tone={tone} shape="rounded" />
+  </Presentation>
+);
+
+const ASSISTANTS: NavListItem[] = [
+  { id: "ann", label: "Ann's assistant", href: "#ann", tone: "violet", start: face("Ann's assistant", "violet") },
+  { id: "coding", label: "Coding", href: "#coding", tone: "info", start: face("Coding", "info"), status: "working", statusLabel: "working" },
+  { id: "house", label: "House maintenance", href: "#house", tone: "success", start: face("House maintenance", "success") },
+  {
+    id: "kitchen", label: "Kitchen", href: "#kitchen", tone: "orange", start: face("Kitchen", "orange"),
+    status: "attention", statusLabel: "needs your input on 1 thing",
+    end: <Badge tone="warning" variant="count" aria-hidden="true">1</Badge>,
+  },
+];
+
+/**
+ * Items that each have a colour and a picture, such as one per assistant. A
+ * light travels round the one that is working; the one that waits for the
+ * person has a still edge and a count. Neither is written on the row:
+ * `statusLabel` says it to assistive technology.
+ */
+export const TonedItemsWithStatus: Story = {
+  decorators: sideFrame,
+  render: (args) => (
+    <SquonkThemeProvider addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" }, orange: { light: "#c2410c", dark: "#fb923c" } }}>
+      <NavList {...args} label="Chats" items={ASSISTANTS} current="ann" />
+    </SquonkThemeProvider>
+  ),
 };
 
 /**

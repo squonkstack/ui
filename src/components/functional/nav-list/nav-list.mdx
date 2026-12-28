@@ -42,6 +42,39 @@ import { NavList } from "@squonkstack/ui/nav-list";
 
 <Canvas of={Stories.WithIconsAndCounts} />
 
+## Items with a colour, a picture and a status
+
+For a list of things that each have an identity (one item per assistant,
+person or room), give each item a `tone` and a picture in `start`, such as an
+`Avatar`. A toned item takes a tint of its colour at rest and its full wash
+when pointed at or current, and the theme's current-page mark is drawn in the
+tone. `start` is decorative, like `icon`: the label names the link.
+
+`status` draws what is going on behind an item round its row, and writes
+nothing on it. `working` sends a light round the row (`Motion.Orbit`).
+`attention` holds a still, heavier edge in the theme's attention colour
+(`roles.color.attention`): it is the person's turn. Put the count in `end`
+as `<Badge variant="count">`. The two differ in shape as well as colour, and
+neither needs motion to be read. Say the status in words with `statusLabel`.
+
+<Canvas of={Stories.TonedItemsWithStatus} />
+
+```tsx
+<NavList
+  label="Chats"
+  current="ann"
+  items={[
+    { id: "ann", label: "Ann's assistant", href: "/chats/ann", tone: "violet", start: <Avatar name="Ann's assistant" tone="violet" /> },
+    { id: "coding", label: "Coding", href: "/chats/coding", tone: "info", start: <Avatar name="Coding" tone="info" />, status: "working", statusLabel: "working" },
+    {
+      id: "kitchen", label: "Kitchen", href: "/chats/kitchen", tone: "orange", start: <Avatar name="Kitchen" tone="orange" />,
+      status: "attention", statusLabel: "needs your input on 1 thing",
+      end: <Badge tone="warning" variant="count" aria-hidden="true">1</Badge>,
+    },
+  ]}
+/>
+```
+
 ## Horizontal
 
 `orientation="horizontal"` lays the items in a row that wraps.
@@ -98,6 +131,12 @@ instead, pass it as `linkAs`. `onNavigate` is called with the chosen item's
   focus ring, separate from the current-page mark.
 - The current page is marked by more than colour: its label is stronger, and
   the bar, underline or ring is a shape.
+- A `status` is drawn, not written, so `statusLabel` carries it in words: it
+  is read after the label ("Kitchen, needs your input on 1 thing"). When
+  `statusLabel` already gives the count, hide the count badge in `end` with
+  `aria-hidden`, so it is not read twice.
+- `working` stands still as an even ring for people who ask for less motion,
+  and `attention` never moves.
 
 ## Common pitfalls
 

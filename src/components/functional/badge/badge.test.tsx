@@ -1,5 +1,6 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
+import Color from "color";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
 import { Badge } from "./badge";
 
@@ -92,3 +93,28 @@ test("A pulsing dot Badge has one dot, which rests with reduced motion", async (
   await expect(component.locator("[aria-hidden=true]")).toHaveCount(1);
   await expect(component.locator("[aria-hidden=true]")).toHaveCSS("animation-play-state", "paused");
 });
+
+for (const mode of ["light", "dark"] as const) {
+  test(`A count badge is a solid round mark whose number reads on it (${mode})`, async ({ mount }) => {
+    const component = await mount(
+      <SquonkThemeProvider mode={mode}>
+        <Badge tone="warning" variant="count" aria-label="Needs your input on 1 thing" data-testid="one">1</Badge>
+        <Badge tone="warning" variant="count" aria-label="12 waiting" data-testid="many">12</Badge>
+      </SquonkThemeProvider>,
+    );
+    const box = async (testId: string) => (await component.getByTestId(testId).boundingBox())!;
+    const one = await box("one");
+    const many = await box("many");
+    // One digit makes a circle; more digits widen it and keep its height.
+    expect(one.width).toBeCloseTo(one.height, 1);
+    expect(many.height).toBeCloseTo(one.height, 1);
+    expect(many.width).toBeGreaterThan(one.width);
+    const style = await component.getByTestId("one").evaluate((node) => {
+      const s = getComputedStyle(node);
+      return { background: s.backgroundColor, color: s.color, radius: parseFloat(s.borderTopLeftRadius), height: node.getBoundingClientRect().height };
+    });
+    expect(style.radius).toBeGreaterThanOrEqual(style.height / 2);
+    expect(Color(style.color).contrast(Color(style.background))).toBeGreaterThanOrEqual(4.5);
+    await expect(component.getByLabel("Needs your input on 1 thing")).toHaveText("1");
+  });
+}
