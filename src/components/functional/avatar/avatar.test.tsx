@@ -1,6 +1,10 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
+import Color from "color";
 import { Avatar } from "./avatar";
+import { AiIcon } from "../../functional-primitive/icon/icon";
+import { Motion } from "../../animation/motion/motion";
+import { SquonkThemeProvider } from "../../../theme/theme-provider";
 
 test("Default render of the Avatar component", { tag: "@visual" }, async ({ mount }) => {
   const component = await mount(<Avatar name="Ada Lovelace" />);
@@ -17,4 +21,33 @@ test("Avatar recovers from a failed source when a new image is supplied", async 
   await expect(component.locator("img")).toHaveJSProperty("complete", true);
   await expect(component.getByText("AD")).toBeHidden();
   await expect(component).toHaveAccessibleName("Ada");
+});
+
+for (const mode of ["light", "dark"] as const) {
+  test(`Avatar shows an icon in place of initials, in a tone the theme added (${mode})`, async ({ mount }) => {
+    const component = await mount(
+      <SquonkThemeProvider mode={mode} addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}>
+        <Avatar name="Assistant" icon={<AiIcon />} tone="violet" shape="rounded" />
+        <Avatar name="Assistant" />
+      </SquonkThemeProvider>,
+    );
+    const toned = component.getByRole("img", { name: "Assistant" }).first();
+    await expect(toned.locator("svg")).toBeVisible();
+    await expect(toned).not.toContainText("AS");
+    const colors = (index: number) =>
+      component.getByRole("img", { name: "Assistant" }).nth(index).evaluate((node) => {
+        const s = getComputedStyle(node);
+        return { background: s.backgroundColor, color: s.color };
+      });
+    const own = await colors(0);
+    // The tone's fill, not the colour worked out from the name, with an icon that stands out on it.
+    expect(own.background).not.toBe((await colors(1)).background);
+    expect(Color(own.color).contrast(Color(own.background))).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test("Avatar takes a Motion component's class, so a light can orbit it", async ({ mount }) => {
+  const component = await mount(<Motion.Orbit><Avatar name="Assistant" icon={<AiIcon />} /></Motion.Orbit>);
+  await expect(component).toHaveClass(/orbit/);
+  await expect(component).toHaveAccessibleName("Assistant");
 });

@@ -113,3 +113,28 @@ for (const mode of ["light", "dark"] as const) {
     expect(elevated).not.toContain("0px 6px 20px");
   });
 }
+
+for (const mode of ["light", "dark"] as const) {
+  test(`A toned ${mode} card is washed in its colour and keeps its text readable`, async ({ mount }) => {
+    const component = await mount(
+      <SquonkThemeProvider mode={mode} addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}>
+        <Card data-testid="plain">Plain</Card>
+        <Card tone="violet" data-testid="added"><Text data-testid="added-text">Words</Text><Text tone="muted" data-testid="added-muted">Quiet words</Text></Card>
+        <Card tone="info" data-testid="built-in"><Text data-testid="built-in-text">Words</Text></Card>
+        <Card tone="violet" variant="featured" data-testid="featured">Featured</Card>
+      </SquonkThemeProvider>,
+    );
+    const color = (testId: string, property: "backgroundColor" | "color") =>
+      component.getByTestId(testId).evaluate((node, name) => getComputedStyle(node)[name], property);
+    const plain = await color("plain", "backgroundColor");
+    for (const card of ["added", "built-in"]) {
+      const wash = await color(card, "backgroundColor");
+      expect(wash).not.toBe(plain);
+      expect(Color(await color(`${card}-text`, "color")).contrast(Color(wash))).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(Color(await color("added-muted", "color")).contrast(Color(await color("added", "backgroundColor")))).toBeGreaterThanOrEqual(4.5);
+    // The two tones are different colours, and a featured card keeps its own surface.
+    expect(await color("added", "backgroundColor")).not.toBe(await color("built-in", "backgroundColor"));
+    expect(await color("featured", "backgroundColor")).not.toBe(await color("added", "backgroundColor"));
+  });
+}
