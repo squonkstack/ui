@@ -11,6 +11,58 @@ const config: StorybookConfig = {
     "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
 
+  // The sidebar's order. Storybook reads this from main, not preview.
+  storySorts: [
+    {
+      order: [
+        "Get started",
+        ["Introduction", "Getting started", "Working with your agent"],
+        "Foundations",
+        ["Overview", "Colour", "Typography", "Space and layout", "Shape and elevation", "Motion", "Icons", "Accessibility", "Accessibility report", "Theme", "Purpose tokens", "*"],
+        "Patterns",
+        [
+          "Overview",
+          "Choosing components",
+          "Page layouts and app shells",
+          "Writing for the interface",
+          "Density and registers",
+          "Forms",
+          ["Overview", "The basics", "Validation", "Server errors", "Conditional and repeating fields", "Multi-step forms", "Custom fields", "Examples"],
+          "Labels, help and validation",
+          "Switches, checkboxes and saving",
+          "Choosing a selection control",
+          "Settings and preferences",
+          "Labels: Badge or Tag",
+          "Cards and landing sections",
+          "Illustrations, icons and images",
+          "Toasts, alerts and dialogs",
+          "Loading and progress",
+          "Empty and error states",
+          "Onboarding and first run",
+          "Destructive actions",
+          "Overlays and disclosures",
+          "Menus and commands",
+          "Focus management",
+          "App navigation",
+          "QR handoff",
+          "Printing",
+          "Pages without React",
+          "Lists, tables and cards",
+          "Search, filtering and sorting",
+          "Tables and grids",
+          "Dashboards and summaries",
+          "Data visualization",
+          "*",
+        ],
+        "Components",
+        ["Overview", "Actions", "Inputs", "Feedback", "Overlays", "Navigation", "Data display", "Text and icons", "Layout", ["Page structure", "Surfaces", "Stacks and grids"], "Theme and motion", "*"],
+        "Examples",
+        "Contributing",
+        ["Developing the library", "Change log", "*"],
+      ],
+    },
+  ],
+
   addons: [
     {
       // MDX3 needs remark-gfm or markdown tables render as literal pipe-text.
