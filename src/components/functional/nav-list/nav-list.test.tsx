@@ -188,7 +188,7 @@ test("Rows are closer together in a compact Presentation, and a long second line
   const roomy = await height("Firewood");
   expect(await height("Hut")).toBe(await height("Trip"));
   await component.update(<ConversationNavListHarness register="compact" />);
-  expect(await height("Firewood")).toBeLessThan(roomy);
+  await expect.poll(() => height("Firewood")).toBeLessThan(roomy);
 });
 
 test("An item's editor takes its row's place", async ({ mount, page }) => {
