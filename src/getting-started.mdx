@@ -75,6 +75,9 @@ export function Root({ children }: { children: React.ReactNode }) {
 - `mode="dark"` makes the whole app dark. To change the look, see
   [Theme](?path=/docs/foundations-theme--docs).
 
+A page with no React on it, such as one a server writes, takes a stylesheet of
+its own: see [Pages without React](?path=/docs/patterns-pages-without-react--docs).
+
 The styles are static CSS, so server rendering needs no extra setup. Pages
 and layouts can stay Server Components; forms (`useAppForm`) and table columns
 with a `render` function go in a `"use client"` file of your own, because they

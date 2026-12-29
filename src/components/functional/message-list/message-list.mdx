@@ -1,0 +1,91 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./message-list.stories.tsx";
+import meta from "./message-list.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# MessageList
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="block" defaultHeight={480} />
+
+`MessageList` holds the messages of a conversation in a box that scrolls. It
+opens at the newest and stays there as more arrive, unless the reader has gone
+up to read. Then nothing moves under them, whatever loads above or below, and a
+button says how many are new and leads back.
+
+```tsx
+import { MessageGroup, MessageList } from "@squonkstack/ui/message-list";
+
+<MessageList label="Conversation with Aroha">
+  <MessageGroup label="Today">
+    {messages.map((m) => <Message key={m.id} author={m.author}>{m.text}</Message>)}
+  </MessageGroup>
+</MessageList>
+```
+
+It fills the space it's given: put it in a column with a height, over a
+`MessageComposer`.
+
+<Controls />
+
+## A whole conversation
+
+Scroll up here, then get a reply.
+
+<Canvas of={Stories.Conversation} />
+
+After sending, go to the end with `actionsRef`. Someone who has just written
+wants to see it land, wherever they were.
+
+```tsx
+const list = React.useRef<MessageListActions>(null);
+
+const send = () => {
+  post(text);
+  list.current?.scrollToEnd({ smooth: true });
+};
+```
+
+## Earlier messages
+
+Give it the newest page first. `onLoadEarlier` is called as the reader nears
+the top, and from a button there; leave it out once there are none. Set
+`loadingEarlier` while they are on their way. They appear above without moving
+what is being read. Every message needs a stable `key` for that.
+
+<Canvas of={Stories.LoadingEarlier} />
+
+## Groups
+
+`MessageGroup` puts messages under a heading that stays at the top while they
+pass, such as the day they were sent. Other things can sit between messages: an
+`ActivityLine`, a `Divider`, an `Alert`.
+
+## Before anything is said
+
+`empty` shows in the middle while there are no messages.
+
+<Canvas of={Stories.Empty} />
+
+## Accessibility
+
+- It's a `log`: assistive technology announces new messages politely, and not
+  earlier ones being loaded.
+- The box is in the tab order, so arrow keys and `PageUp` scroll it.
+- A group is a region named by its `label`.
+- `scrollToEnd({ smooth: true })` jumps for people who ask for less motion.
+
+## Common pitfalls
+
+- **No height.** In a parent that grows with it, the page scrolls instead, and
+  the list can't keep anyone's place.
+- **Index keys.** Loading earlier messages changes every index, so React
+  rebuilds the messages and the reader's place is lost.
+- **Text that arrives letter by letter.** Each change may be announced. Show
+  the work with an `ActivityLine` and add the message when it's whole, or in
+  whole paragraphs.
+- **Thousands of messages at once.** It draws all it's given. Load pages.

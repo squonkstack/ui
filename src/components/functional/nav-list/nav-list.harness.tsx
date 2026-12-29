@@ -5,6 +5,8 @@ import type { IndicatorStyle } from "../../../theme/switches";
 import { AiIcon, DocumentIcon, HomeIcon } from "../../functional-primitive/icon/icon";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
+import { DropdownMenu } from "../dropdown-menu/dropdown-menu";
+import { Presentation, type Register } from "../../style/presentation/presentation";
 import { NavList } from "./nav-list";
 
 const ITEMS = [
@@ -59,6 +61,31 @@ export function TonedNavListHarness({ mode = "light", current = "ann" }: { mode?
     <SquonkThemeProvider mode={mode} addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" } }}>
       <Frame>
         <NavList label="Chats" items={TONED} current={current} />
+      </Frame>
+    </SquonkThemeProvider>
+  );
+}
+
+const menu = (name: string) => (
+  <DropdownMenu triggerVariant="icon" triggerLabel={`More for ${name}`} align="end" items={[{ key: "rename", label: `Rename ${name}` }]} />
+);
+
+/** Conversations: a second line, a time, and a menu at the end of the row. */
+export function ConversationNavListHarness({ mode = "light", register = "compact", editing = false }: { mode?: "light" | "dark"; register?: Register; editing?: boolean }) {
+  return (
+    <SquonkThemeProvider mode={mode}>
+      <Frame>
+        <Presentation register={register}>
+          <NavList
+            label="Conversations"
+            current="trip"
+            items={[
+              { id: "trip", label: "Trip", href: "#trip", description: "We leave at eight", end: "2m", action: menu("Trip") },
+              { id: "hut", label: "Hut", href: "#hut", description: "It's ours from Friday, and the key is behind the door", end: "1h", action: menu("Hut") },
+              { id: "wood", label: "Firewood", href: "#wood", end: "3d", editor: editing ? <input aria-label="Name" defaultValue="Firewood" /> : undefined },
+            ]}
+          />
+        </Presentation>
       </Frame>
     </SquonkThemeProvider>
   );

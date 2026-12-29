@@ -70,6 +70,9 @@ export function Root({ children }: { children: React.ReactNode }) {
   unstyled.
 - `mode="dark"` gives a dark app. `primitives` customises the base theme (spacing,
   font size, colours); prefer it over overriding individual components.
+- A page with no React on it (a server's sign-in or error page, a wall display)
+  takes `plainCss({ primitives })` from `@squonkstack/ui/plain-css`: a stylesheet
+  for plain HTML from the same theme. Don't load it in an app.
 - Surfaces are flat by default. For subtly raised controls and recessed fields,
   set the `reliefDepth` and `reliefSheen` primitives (0–1; keep them low) and
   optionally `reliefProfile` (`soft`, `bevel`, `glass`, `pillow`, `print`).
@@ -143,10 +146,35 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   drawn round the row, never written on it: `working` is a light travelling
   round it, `attention` a still edge for something that waits for the person,
   with the count as `<Badge variant="count">` in `end` and the words in
-  `statusLabel` for assistive technology). On phones, `BottomNav`
+  `statusLabel` for assistive technology. For conversations or documents an
+  item takes a second line in `description` and a button of its own in
+  `action`; put the list in `<Presentation register="compact">` to bring the
+  rows together). On phones, `BottomNav`
   (`@squonkstack/ui/bottom-nav`) holds the three to five busiest pages along the
   bottom: `items` as for `NavList` with a required `icon`, and a button item
   (`onPress`, `opens`, `expanded`) such as More for the rest.
+- Menus and small actions: `DropdownMenu` for a menu on a trigger
+  (`triggerVariant="icon"` for the "…" beside a row; entries take a `hint`,
+  and an entry with a `row` holds small choices such as quick reactions);
+  `ContextMenu` (`@squonkstack/ui/context-menu`) opens the same `items` where
+  something is pressed, by right-click, long press or menu key. Wrap a whole
+  list once and pass `items` as a function of the pressed element
+  (`coverLinks` when the rows are links), and always keep a visible menu too.
+  `CopyButton` copies text and says so. A `Button` or `IconButton` that stays
+  on or off takes `pressed`.
+- Conversations, with people or an assistant: `MessageList` and `MessageGroup`
+  (`@squonkstack/ui/message-list`; it scrolls, stays at the newest and keeps
+  the reader's place, so give it a height and every message a stable `key`),
+  `Message` (`from`, `author`, `actions`, `menu`, `reactions`, `attachments`),
+  `MessageComposer` (the box: it grows, sends on Enter, takes files, `blocked`,
+  `onStop`), `Attachment` and `AttachmentGroup`, `ActivityLine` and
+  `ActivityList` (what an agent is doing or did, on one line that opens), and
+  `FileDropArea` to take files dropped anywhere on it. Don't build bubbles
+  from `Card`s. Read `patterns-conversations` first.
+- Rendered Markdown or other plain HTML elements: wrap it in `Prose`
+  (`@squonkstack/ui/prose`; `density="message"` inside a message, comment or
+  card) and map fenced code to `CodeBlock`. Don't write your own CSS for `p`,
+  `ul` or `table`.
 - Money: `CurrencyField` (`@squonkstack/ui/currency-field`) to enter an amount and
   `Currency` (`@squonkstack/ui/currency`) to show one. Both take `currency` (ISO
   4217, default `"NZD"`) and `locale`; set `locale` in a single-country app.
@@ -281,7 +309,7 @@ The library has four kinds of component, and they divide the work:
 | --- | --- | --- |
 | Layout primitives | `HStack`, `VStack`, `Grid`, `Block`, `Container`, `Spacer`, `Divider` | Layout props: `gap`, `justify`, `align`, `padding`, `columns`, `width` |
 | Layouts | `Card`, `Split`, `Cluster`, `Section`, `SectionHeading`, `Page`, `Header`, `Sidebar`, `Footer`, `EmptyState`, `ResizablePanels` | Intent props such as `variant` and `tone` |
-| Functional primitives | `Text`, `Heading`, `Code`, `Kbd`, `Currency` | Meaning: `tone`, `weight`, `level` |
+| Functional primitives | `Text`, `Heading`, `Prose`, `Code`, `Kbd`, `Currency` | Meaning: `tone`, `weight`, `level` |
 | Functional | `Button`, `Link`, `TextField`, `CurrencyField`, `NumberField`, `Slider`, `DatePicker`, `FileDropZone`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Alert`, `Modal`, `Table`, `ToastProvider`, `Badge`, `LineChart`, `BarChart`, `Stat` | Variants and state |
 
 A clickable card is an `InteractiveCard`: `as="a"` with `href`, or `onClick`. If it

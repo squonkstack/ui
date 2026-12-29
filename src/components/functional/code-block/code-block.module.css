@@ -1,0 +1,38 @@
+@layer dt.components {
+  .root {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .code { margin: 0; }
+
+  .code:focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+
+  .code.wrap {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--squonk-roles-space-grouped);
+    inset-inline-end: var(--squonk-roles-space-grouped);
+    display: inline-flex;
+    opacity: 0;
+  }
+
+  .root:hover > .copy,
+  .copy:focus-within { opacity: 1; }
+
+  @media (hover: none) {
+    .copy { opacity: 1; }
+  }
+
+  @media print {
+    .copy { display: none; }
+  }
+}

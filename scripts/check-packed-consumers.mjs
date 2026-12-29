@@ -52,6 +52,8 @@ try {
   assert.ok(Array.isArray(pkg.sideEffects) && pkg.sideEffects.includes("**/*.css"), "CSS must be retained by consumer tree shaking");
   assert.ok((await readFile(path.join(packageDir, "dist/styles.css"), "utf8")).trim(), "packed stylesheet must not be empty");
   assert.match(await readFile(path.join(packageDir, "dist/fonts.css"), "utf8"), /@fontsource-variable\/inter/, "packed font stylesheet must load Inter");
+  // A page without React needs nothing but the file, and a server can write its own without a DOM.
+  assert.match(await readFile(path.join(packageDir, "dist/plain.css"), "utf8"), /:root\[data-mode="dark"\]/, "packed plain stylesheet must have both modes");
   // The shipped agent skill and catalog must describe this exact package: every
   // catalog entry and every import in the skill must resolve to a real export.
   const catalog = JSON.parse(await readFile(path.join(packageDir, pkg.exports["./catalog.json"]), "utf8"));

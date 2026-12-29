@@ -102,6 +102,77 @@
       ]
     },
     {
+      "id": "activity-line",
+      "kind": "component",
+      "title": "ActivityLine",
+      "source": "src/components/functional/activity-line/activity-line.tsx",
+      "documentation": "src/components/functional/activity-line/activity-line.mdx",
+      "storySource": "src/components/functional/activity-line/activity-line.stories.tsx",
+      "hashes": {
+        "source": "51df12f263ce2afb2e065f3d1ee50ce58846536a7f9dc0bcf582ac21856568f2",
+        "documentation": "e369855ecf55cfae6f82ba6834f18ab8fbc6b8e61792f32bdc9485a5b20098af",
+        "stories": "7459e7575a5571618eeb69111254a44a10450f434eb9ef040843a9f5976b2a73"
+      },
+      "docsUrl": "?path=/docs/components-conversation-activity-line--docs",
+      "purpose": "`ActivityLine` is one quiet line of work: what an agent, a job or a person is doing or did. On its own it's a line of text. With `children` it opens to show more, and with `onSelect` it leads to where the work is.",
+      "tests": [
+        {
+          "path": "src/components/functional/activity-line/activity-line.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "77bf858143256ca843567efc665561d7b8265e438b96edc3be85bbb563d614c3"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Opening",
+        "Leading somewhere",
+        "A whole piece of work",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- A line that opens is a button with `aria-expanded`. One that leads somewhere\n  is a button. A plain one is only text.\n- `ActivityList` is an ordered list named by `label`.\n- Icons in `start` are decorative, so the label must say what happened. A\n  `Spinner` there has its own name.\n- A `detail` that doesn't fit is cut short. Put the whole of it in `children`.",
+        "Common pitfalls": "- **Actions in `end`.** The whole line is one button. Put a button of its own\n  beside the line or inside it.\n- **Long labels.** The label is what happened in a few words; the rest is\n  `detail`.\n- **Using it for help or settings.** `Accordion` is for sections of a page."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-conversation-activity-line--default",
+          "url": "?path=/story/components-conversation-activity-line--default"
+        },
+        {
+          "export": "Leads",
+          "id": "components-conversation-activity-line--leads",
+          "url": "?path=/story/components-conversation-activity-line--leads"
+        },
+        {
+          "export": "Opens",
+          "id": "components-conversation-activity-line--opens",
+          "url": "?path=/story/components-conversation-activity-line--opens"
+        },
+        {
+          "export": "Steps",
+          "id": "components-conversation-activity-line--steps",
+          "url": "?path=/story/components-conversation-activity-line--steps"
+        }
+      ],
+      "importPath": "@squonkstack/ui/activity-line",
+      "category": "functional",
+      "exports": [
+        "ActivityLine",
+        "ActivityList"
+      ],
+      "types": [
+        "ActivityLineProps",
+        "ActivityListProps"
+      ]
+    },
+    {
       "id": "alert",
       "kind": "component",
       "title": "Alert",
@@ -381,6 +452,88 @@
       ],
       "types": [
         "AspectRatioProps"
+      ]
+    },
+    {
+      "id": "attachment",
+      "kind": "component",
+      "title": "Attachment",
+      "source": "src/components/functional/attachment/attachment.tsx",
+      "documentation": "src/components/functional/attachment/attachment.mdx",
+      "storySource": "src/components/functional/attachment/attachment.stories.tsx",
+      "hashes": {
+        "source": "2662bd778afc30db1f6e1776ede57409fe830b1b0b6b92953137f5408d94a20c",
+        "documentation": "b64d442830728fb95cd14745d8bfc8483248bf6c34836408883691ae4f7aae89",
+        "stories": "c1eb25b94ef2ad419767923dff060d427fc58790c74cc28c9a8e9bc07cdeb7ee"
+      },
+      "docsUrl": "?path=/docs/components-conversation-attachment--docs",
+      "purpose": "`Attachment` is a file that goes with something: sent in a message, listed on a record, or waiting in a message box while it uploads. It shows what the file is and how it's doing. Choosing, sending and storing files is up to you.",
+      "tests": [
+        {
+          "path": "src/components/functional/attachment/attachment.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "26e99eb43c2da5e7813ceea8b432dc5d7329b7cc962aea2684b3f253af8817a2"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Variants",
+        "Uploading",
+        "Several files",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- With `onOpen` the file is a button, with `href` a link, and with neither only\n  words. The remove and try-again buttons sit beside it, never inside it, and\n  name the file: \"Remove Trip notes.pdf\".\n- Progress is a `progressbar` named \"Adding …\", and an `error` is announced.\n- The group is a list, so assistive technology says how many there are.",
+        "Common pitfalls": "- **A `picture` without a `preview`.** There's nothing to show, so it falls\n  back to a line.\n- **`progress={1}` left in place.** The full bar stays. Drop the prop when the\n  file is in.\n- **Colour alone for a failure.** Give `error` in words, and say what would\n  fix it: \"Larger than 20 MB\"."
+      },
+      "stories": [
+        {
+          "export": "CardVariant",
+          "id": "components-conversation-attachment--card-variant",
+          "url": "?path=/story/components-conversation-attachment--card-variant"
+        },
+        {
+          "export": "Failed",
+          "id": "components-conversation-attachment--failed",
+          "url": "?path=/story/components-conversation-attachment--failed"
+        },
+        {
+          "export": "Group",
+          "id": "components-conversation-attachment--group",
+          "url": "?path=/story/components-conversation-attachment--group"
+        },
+        {
+          "export": "Line",
+          "id": "components-conversation-attachment--line",
+          "url": "?path=/story/components-conversation-attachment--line"
+        },
+        {
+          "export": "Picture",
+          "id": "components-conversation-attachment--picture",
+          "url": "?path=/story/components-conversation-attachment--picture"
+        },
+        {
+          "export": "Uploading",
+          "id": "components-conversation-attachment--uploading",
+          "url": "?path=/story/components-conversation-attachment--uploading"
+        }
+      ],
+      "importPath": "@squonkstack/ui/attachment",
+      "category": "functional",
+      "exports": [
+        "Attachment",
+        "AttachmentGroup"
+      ],
+      "types": [
+        "AttachmentGroupProps",
+        "AttachmentProps",
+        "AttachmentVariant"
       ]
     },
     {
@@ -922,9 +1075,9 @@
       "documentation": "src/components/functional/button/button.mdx",
       "storySource": "src/components/functional/button/button.stories.tsx",
       "hashes": {
-        "source": "c3afedd16c101339956f20851f46ac542f4212fac99deff4058cd78858e3316f",
-        "documentation": "99b8b51019fcba3627591f43d5688967caaecd7db2f760aad978760ac09ff75f",
-        "stories": "ca167e12eab3620ab46fe94521aed1ec2c35b3e1e0bf79caa2f3aaea1966d42f"
+        "source": "78f03c597708ebf58df8ae495f738113a9af2d5c3c782403c19bb0d0d59638fb",
+        "documentation": "45431fc73df7e2557173d359bc6e4fd2ce9a8282a6fd5a743c9a6b848fc852b0",
+        "stories": "0f88fda71147433580e6fc1be0f0bd291a9f0e6c3d7de4fec78f5ffb016bc157"
       },
       "docsUrl": "?path=/docs/functional-button--docs",
       "purpose": "`Button` is the canonical action element — every click that mutates state, confirms a flow, or navigates the user should be a `Button` (or a `Button` with `as=\"a\"` for navigation). For lower-emphasis text actions, drop to `variant=\"ghost\"`; for destructive flows, `variant=\"danger\"`.",
@@ -932,7 +1085,7 @@
         {
           "path": "src/components/functional/button/button.test.tsx",
           "kind": "Playwright component",
-          "sha256": "6c4a1d166f78e0737eec72e6cd7ce842e8218c2ebc4556c1ae51b57c5ef0174c"
+          "sha256": "d3e049358c2839075be68f4de2cf7551d656a7499e330cecc0e3b6174a858de6"
         }
       ],
       "patterns": [
@@ -969,6 +1122,7 @@
         "Variants",
         "Shape",
         "States",
+        "On or off",
         "Full width",
         "Lift",
         "As another element",
@@ -1011,6 +1165,11 @@
           "export": "Pill",
           "id": "functional-button--pill",
           "url": "?path=/story/functional-button--pill"
+        },
+        {
+          "export": "Pressed",
+          "id": "functional-button--pressed",
+          "url": "?path=/story/functional-button--pressed"
         },
         {
           "export": "Primary",
@@ -1560,6 +1719,78 @@
       ]
     },
     {
+      "id": "code-block",
+      "kind": "component",
+      "title": "CodeBlock",
+      "source": "src/components/functional/code-block/code-block.tsx",
+      "documentation": "src/components/functional/code-block/code-block.mdx",
+      "storySource": "src/components/functional/code-block/code-block.stories.tsx",
+      "hashes": {
+        "source": "62e0d27a0b5e576142117fe7f20c29edc653d2778ee976401126c068756096ad",
+        "documentation": "99b5c8664f79e5f18888c963c46ee0ffeed7cae0778a8dc6264f452dbfa88d85",
+        "stories": "0b2441a7d54072c9620f49c1b9aaaf7aeacdf4f218013cf9043083bd196dc8c5"
+      },
+      "docsUrl": "?path=/docs/components-text-and-icons-code-block--docs",
+      "purpose": "`CodeBlock` shows a block of code to read and take away: `Code` with a copy button in its corner. The button waits for the pointer or the keyboard, and always shows on a touch screen. For code in a sentence use `Code`.",
+      "tests": [
+        {
+          "path": "src/components/functional/code-block/code-block.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "99d98a3c84b668a095b84f7d650ad27c9a1e267333bf7dd38e9cb9ded68f5a39"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "typography",
+          "url": "?path=/docs/foundations-typography--docs"
+        },
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Long lines",
+        "In writing",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- The block is a named region: \"JSON code\", or \"Code\" without a `language`.\n- It is in the tab order, so someone without a mouse can scroll it.\n- The copy button is reachable by keyboard and shows when it has focus.",
+        "Common pitfalls": "- **Passing highlighted elements.** `code` is text, which is what the button\n  copies. The block doesn't colour syntax.\n- **Leaving `copy` on for a word or two.** Turn it off for something nobody\n  takes away."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-text-and-icons-code-block--default",
+          "url": "?path=/story/components-text-and-icons-code-block--default"
+        },
+        {
+          "export": "LongLines",
+          "id": "components-text-and-icons-code-block--long-lines",
+          "url": "?path=/story/components-text-and-icons-code-block--long-lines"
+        },
+        {
+          "export": "WithoutCopy",
+          "id": "components-text-and-icons-code-block--without-copy",
+          "url": "?path=/story/components-text-and-icons-code-block--without-copy"
+        },
+        {
+          "export": "Wrapped",
+          "id": "components-text-and-icons-code-block--wrapped",
+          "url": "?path=/story/components-text-and-icons-code-block--wrapped"
+        }
+      ],
+      "importPath": "@squonkstack/ui/code-block",
+      "category": "functional",
+      "exports": [
+        "CodeBlock"
+      ],
+      "types": [
+        "CodeBlockProps"
+      ]
+    },
+    {
       "id": "container",
       "kind": "component",
       "title": "Container",
@@ -1633,6 +1864,142 @@
       "types": [
         "ContainerProps",
         "ContainerSize"
+      ]
+    },
+    {
+      "id": "context-menu",
+      "kind": "component",
+      "title": "ContextMenu",
+      "source": "src/components/functional/context-menu/context-menu.tsx",
+      "documentation": "src/components/functional/context-menu/context-menu.mdx",
+      "storySource": "src/components/functional/context-menu/context-menu.stories.tsx",
+      "hashes": {
+        "source": "fe367c0cdaf136502a0b969ed1bd6124859024d2a0f1b5682aee28bb05d5aed0",
+        "documentation": "3f4c65223dde06bb74b0c0e5129cd9856f5400bb71e9e6e9034c5823f10c2ada",
+        "stories": "f850223ff31e2ff556a8e2c9c5dedee6de0dd38f1815591b0ae6a57fad163107"
+      },
+      "docsUrl": "?path=/docs/components-actions-context-menu--docs",
+      "purpose": "`ContextMenu` gives something a menu that opens where it's pressed: a right-click, a long press on a touch screen, or the menu key (`Shift+F10`) on what has focus. It wraps the thing the actions belong to and changes nothing about how it looks. The menu is `DropdownMenu`'s, with the same entries.",
+      "tests": [
+        {
+          "path": "src/components/functional/context-menu/context-menu.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "8a4c3f01eb647f1a0f491f71eb9f30e3f53a94fbe226513af85742aaf23974e6"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "command-menus",
+          "url": "?path=/docs/patterns-menus-and-commands--docs"
+        },
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Entries from what was pressed",
+        "A row of small choices",
+        "In a list",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- The menu is `role=\"menu\"`, named by `label`. Say what it acts on: \"Note from\n  Aroha\", not \"Menu\".\n- Opened from the keyboard, it sits beside what has focus and focus starts on\n  the first entry. `Escape` closes it, and focus goes back to where it was.\n- Something focusable must be inside for the keyboard to reach the menu. If\n  nothing is, the visible way in is the only one, so never leave it out.\n- On a touch screen the words inside can't be selected, because a long press\n  opens the menu. Offer \"Copy\" in it.\n- Fields, links (without `coverLinks`) and anything marked `data-own-menu` keep the browser's own menu.",
+        "Common pitfalls": "- **The only way to an action.** Many people never find it. Repeat the actions\n  in a visible menu.\n- **Wrapping the whole page.** People expect the browser's menu there. Wrap the\n  things that have actions.\n- **Nesting without need.** The innermost menu wins. One wrapper with a\n  function is simpler than one per row."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-actions-context-menu--default",
+          "url": "?path=/story/components-actions-context-menu--default"
+        },
+        {
+          "export": "FromWhatWasPressed",
+          "id": "components-actions-context-menu--from-what-was-pressed",
+          "url": "?path=/story/components-actions-context-menu--from-what-was-pressed"
+        },
+        {
+          "export": "OverAList",
+          "id": "components-actions-context-menu--over-a-list",
+          "url": "?path=/story/components-actions-context-menu--over-a-list"
+        },
+        {
+          "export": "WithARow",
+          "id": "components-actions-context-menu--with-a-row",
+          "url": "?path=/story/components-actions-context-menu--with-a-row"
+        }
+      ],
+      "importPath": "@squonkstack/ui/context-menu",
+      "category": "functional",
+      "exports": [
+        "ContextMenu"
+      ],
+      "types": [
+        "ContextMenuProps"
+      ]
+    },
+    {
+      "id": "copy-button",
+      "kind": "component",
+      "title": "CopyButton",
+      "source": "src/components/functional/copy-button/copy-button.tsx",
+      "documentation": "src/components/functional/copy-button/copy-button.mdx",
+      "storySource": "src/components/functional/copy-button/copy-button.stories.tsx",
+      "hashes": {
+        "source": "298f2c768d9c1d190fbb4454bd3b826fcd513d10136be7b2dc31338d81b7cda8",
+        "documentation": "e83c255737e4d497d399cd824b9852ff6054615ef3a5c6e96beb8bb7ae2365b8",
+        "stories": "9b9ee51aa1b3fc9ac87d2631d29c5ac2ec0bab766026d32d5c4c9f2848bbc8b6"
+      },
+      "docsUrl": "?path=/docs/components-actions-copy-button--docs",
+      "purpose": "`CopyButton` is an `IconButton` that puts text on the clipboard and says so. Its icon turns to a tick for a moment. If the browser refuses, nothing is claimed.",
+      "tests": [
+        {
+          "path": "src/components/functional/copy-button/copy-button.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "fe1fca4ad944c1e2a9a721ba363fe9ef4d7fed4d9216bbef235e7d27a972ca97"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "command-menus",
+          "url": "?path=/docs/patterns-menus-and-commands--docs"
+        }
+      ],
+      "documentationSections": [
+        "Text worked out when pressed",
+        "Beside a value",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- `label` names the button and is its tooltip. Say what is copied when there is\n  more than one on the page: \"Copy link\", \"Copy code\".\n- For a moment after copying its name is `copiedLabel`, which assistive\n  technology announces.",
+        "Common pitfalls": "- **A toast as well.** The tick already says it. Keep toasts for things that\n  happen out of sight.\n- **Copying on a page without https.** Browsers offer the clipboard only on\n  secure pages and `localhost`; elsewhere the button does nothing."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-actions-copy-button--default",
+          "url": "?path=/story/components-actions-copy-button--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-actions-copy-button--disabled",
+          "url": "?path=/story/components-actions-copy-button--disabled"
+        },
+        {
+          "export": "Secondary",
+          "id": "components-actions-copy-button--secondary",
+          "url": "?path=/story/components-actions-copy-button--secondary"
+        }
+      ],
+      "importPath": "@squonkstack/ui/copy-button",
+      "category": "functional",
+      "exports": [
+        "CopyButton"
+      ],
+      "types": [
+        "CopyButtonProps"
       ]
     },
     {
@@ -2010,9 +2377,9 @@
       "documentation": "src/components/layout-primitive/divider/divider.mdx",
       "storySource": "src/components/layout-primitive/divider/divider.stories.tsx",
       "hashes": {
-        "source": "885d4b6c2b147a7f24ae5e3afc551cb39b22d3ec4cebaa34d5b77cc833023082",
-        "documentation": "8b391a4f859f3fea9a5108e0b6ad43236cc4ed12d3753a3b2f5b1c6822f4b7e7",
-        "stories": "0c33341b26a48c500675f01891a77989370eb6be0c7eada6fe67ed50a08fcff2"
+        "source": "e8527edc87e1464b3cd580495ff04c2a97c359bab6f38bb2e2d2fd6cc82741c7",
+        "documentation": "290a7b3a51cc23f1e57e54a6460a5cffb459925d10487ef3136f2d84a10dd767",
+        "stories": "a4bb5e39394c186f3b1ebade576f61639c760c1dd26dc51eb0624f509820c474"
       },
       "docsUrl": "?path=/docs/layout-primitives-divider--docs",
       "purpose": "A semantic separator between sibling content. `Divider` renders a native `<hr>` for horizontal lines (the accessible default) and switches to a `<div>` with `role=\"separator\"` and `aria-orientation=\"vertical\"` for vertical ones — `<hr>` has no vertical mode.",
@@ -2020,7 +2387,7 @@
         {
           "path": "src/components/layout-primitive/divider/divider.test.tsx",
           "kind": "Playwright component",
-          "sha256": "44cedcd1981dffb61503e5d85e4f392d26e3323a0bd51d10ca7217a8a8bce2eb"
+          "sha256": "546df98104f55888e0555e5456992c65b548b432a1a0a6672a730655011d9c76"
         }
       ],
       "patterns": [
@@ -2036,12 +2403,13 @@
       "documentationSections": [
         "Horizontal",
         "Vertical",
+        "With a label",
         "In a card",
         "Accessibility",
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- The horizontal variant uses `<hr>`, which assistive tech already announces as a separator — no ARIA needed.\n- The vertical variant adds `role=\"separator\"` and `aria-orientation=\"vertical\"` so it remains announced after the element change.\n- The divider color uses `theme.colors.border.default` — verified to meet WCAG AA contrast against both light and dark backgrounds without being visually loud.",
+        "Accessibility": "- The horizontal variant uses `<hr>`, which assistive tech already announces as a separator — no ARIA needed.\n- The vertical variant adds `role=\"separator\"` and `aria-orientation=\"vertical\"` so it remains announced after the element change.\n- The divider color uses `theme.colors.border.default` — verified to meet WCAG AA contrast against both light and dark backgrounds without being visually loud.\n\n- With a `label` the words are read as text and the lines either side are only drawn. A separator's own contents are hidden from assistive tech.",
         "Common pitfalls": "- **Don't use Divider for decoration.** If the line isn't meaningfully separating content, it's just visual noise — drop it.\n- **Vertical dividers need a sized flex parent.** Without one (e.g. `align=\"stretch\"` on an `HStack`), there's no height for the line to take.\n- **Don't put a divider above the page footer.** `Footer` already has its own top border; adding a divider creates a double line.\n- **Don't pile up dividers between every list item.** That's a `<ul>` with row gaps and (optionally) hover states — not a stack of Dividers."
       },
       "stories": [
@@ -2054,6 +2422,11 @@
           "export": "Vertical",
           "id": "layout-primitives-divider--vertical",
           "url": "?path=/story/layout-primitives-divider--vertical"
+        },
+        {
+          "export": "WithALabel",
+          "id": "layout-primitives-divider--with-a-label",
+          "url": "?path=/story/layout-primitives-divider--with-a-label"
         }
       ],
       "importPath": "@squonkstack/ui/divider",
@@ -2248,9 +2621,9 @@
       "documentation": "src/components/functional/dropdown-menu/dropdown-menu.mdx",
       "storySource": "src/components/functional/dropdown-menu/dropdown-menu.stories.tsx",
       "hashes": {
-        "source": "4943a721f6569cfe278afac2285257e2f8fd546fc6c707045cd8c83290aa2cc4",
-        "documentation": "7537bee81c8672ebbd75b34447d60f4e8183d5e53c1b2dffcad9e6ed957d3644",
-        "stories": "1349bc8c44a00cea1b5e1782cf5b8679c8f11696c5eecba56c3a9eb42391793c"
+        "source": "f80b90628c404a3de887089be4124fd873f4afd3a6d544dd05f553bb783dc409",
+        "documentation": "31802223c62ccb7b3593a8cefc9318c1bbd726e01a6744116d7ec690c25f7112",
+        "stories": "02f550a911f53b876ff59cbd5db62c03a902915dbcc6999e017f3de45129d157"
       },
       "docsUrl": "?path=/docs/functional-dropdown-menu--docs",
       "purpose": "`DropdownMenu` is a trigger button with an attached menu of actions — the primitive behind user menus, row-action menus, and \"…\" overflow menus. It owns the open/close behaviour (click, outside-press, `Escape`) unless you control it via `open` / `onOpenChange`, and implements the WAI-ARIA menu-button keyboard pattern.",
@@ -2258,7 +2631,7 @@
         {
           "path": "src/components/functional/dropdown-menu/dropdown-menu.test.tsx",
           "kind": "Playwright component",
-          "sha256": "2dab8e904cad68b1fcf7bbd7b8e656f2536242ff14e3e1fa99ae6be367ef2aa2"
+          "sha256": "584e441760f438f145291af9658297bb0d817768cce32ec6cd7ea276a198f75f"
         }
       ],
       "patterns": [
@@ -2273,6 +2646,8 @@
       ],
       "documentationSections": [
         "Entries",
+        "A row of small choices",
+        "Beside a row or a message",
         "Alignment",
         "Avatar trigger — a user menu",
         "Controlled open state",
@@ -2308,9 +2683,19 @@
           "url": "?path=/story/functional-dropdown-menu--disabled-trigger"
         },
         {
+          "export": "IconTrigger",
+          "id": "functional-dropdown-menu--icon-trigger",
+          "url": "?path=/story/functional-dropdown-menu--icon-trigger"
+        },
+        {
           "export": "Open",
           "id": "functional-dropdown-menu--open",
           "url": "?path=/story/functional-dropdown-menu--open"
+        },
+        {
+          "export": "RowsAndHints",
+          "id": "functional-dropdown-menu--rows-and-hints",
+          "url": "?path=/story/functional-dropdown-menu--rows-and-hints"
         },
         {
           "export": "WithDisabledItem",
@@ -2324,9 +2709,11 @@
         "DropdownMenu"
       ],
       "types": [
+        "DropdownMenuChoice",
         "DropdownMenuEntry",
         "DropdownMenuItem",
-        "DropdownMenuProps"
+        "DropdownMenuProps",
+        "DropdownMenuRow"
       ]
     },
     {
@@ -2483,6 +2870,63 @@
       ],
       "types": [
         "FieldsetProps"
+      ]
+    },
+    {
+      "id": "file-drop-area",
+      "kind": "component",
+      "title": "FileDropArea",
+      "source": "src/components/functional/file-drop-area/file-drop-area.tsx",
+      "documentation": "src/components/functional/file-drop-area/file-drop-area.mdx",
+      "storySource": "src/components/functional/file-drop-area/file-drop-area.stories.tsx",
+      "hashes": {
+        "source": "9d08ecc5c1adeeb19bbdbb7e4f2d47b1c7e12bf592c2b9ff6442e864b4a1e56e",
+        "documentation": "79a5d218b8b122ac716abfd87bdb24e50ae0aa8a1d89a6f150130b81590a1a06",
+        "stories": "ad212bb39a025588d412f39f3efab7b4ddddc1f06329a558a860d30e66314e68"
+      },
+      "docsUrl": "?path=/docs/components-inputs-file-drop-area--docs",
+      "purpose": "`FileDropArea` lets files be dropped anywhere on a part of the page, such as a whole conversation or a record. It looks as its content always does until files are dragged over it. For an area whose whole purpose is taking files, use `FileDropZone`.",
+      "tests": [
+        {
+          "path": "src/components/functional/file-drop-area/file-drop-area.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "4ab76e65807363822150d7d1d9f53c0feb068c932aff6f77689032cd258c0a84"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "forms-validation",
+          "url": "?path=/docs/patterns-forms-overview--docs"
+        },
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "What it hands over",
+        "With a message box",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- Dropping needs a mouse. Always give another way to add the same files, such\n  as `MessageComposer`'s attach button or a `FileDropZone`.\n- What shows while files are over it is for the person dragging, and isn't\n  announced.",
+        "Common pitfalls": "- **Two areas inside each other.** Both would take the file. Use one.\n- **Saying nothing about it.** It can't be seen until files are dragged, so\n  don't let it be the only way."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-inputs-file-drop-area--default",
+          "url": "?path=/story/components-inputs-file-drop-area--default"
+        }
+      ],
+      "importPath": "@squonkstack/ui/file-drop-area",
+      "category": "functional",
+      "exports": [
+        "FileDropArea"
+      ],
+      "types": [
+        "FileDropAreaProps"
       ]
     },
     {
@@ -3038,7 +3482,7 @@
       "documentation": "src/components/functional-primitive/icon/icon.mdx",
       "storySource": "src/components/functional-primitive/icon/icon.stories.tsx",
       "hashes": {
-        "source": "26f3df887171f56330a092be29c406904424ae4e4555f24bf3fc15f146724c78",
+        "source": "d52faf9e138fec6b893b55601e8dafbedc5d0bedb56cdb4b95ae5e589aa91a43",
         "documentation": "269475dda67bec01b4d022627edb8d1295245f84e1d2bb9824451b64f33d7101",
         "stories": "91f9e8f589945111b2f1d95203791e72fdcd127c9513728b4366a7f8003b7e64"
       },
@@ -3202,6 +3646,7 @@
         "FlagIcon",
         "FolderIcon",
         "FolderOpenIcon",
+        "ForkIcon",
         "ForwardIcon",
         "FullscreenIcon",
         "GiftIcon",
@@ -3301,6 +3746,7 @@
         "SignIcon",
         "SkipBackIcon",
         "SkipForwardIcon",
+        "SmileIcon",
         "SortAscendingIcon",
         "SortDescendingIcon",
         "SortIcon",
@@ -4142,6 +4588,258 @@
       ]
     },
     {
+      "id": "message",
+      "kind": "component",
+      "title": "Message",
+      "source": "src/components/functional/message/message.tsx",
+      "documentation": "src/components/functional/message/message.mdx",
+      "storySource": "src/components/functional/message/message.stories.tsx",
+      "hashes": {
+        "source": "9a2f866a107b13bdb23481355a965841bde7f538d3b5345ba64af0eefe12e22b",
+        "documentation": "1bca1c47515cd9133141f576138b66348313b191cd3308df56db49125c3511a0",
+        "stories": "0c8ac1595493dccb1c49122b87ec70dbcf29fd9b54651a0b0257273cd5cd7f4f"
+      },
+      "docsUrl": "?path=/docs/components-conversation-message--docs",
+      "purpose": "`Message` is one message in a conversation, with a person or an assistant: who wrote it, when, what they wrote and what can be done with it. Put messages in a `MessageList`, over a `MessageComposer`.",
+      "tests": [
+        {
+          "path": "src/components/functional/message/message.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "b142975e63037ade7f80b70635b603c82ee175a840cc22a681a00e5153cbd245"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Whose it is",
+        "Actions and the menu",
+        "Files and reactions",
+        "Long messages",
+        "On its way",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- Each message is an `article` named for its author, so a screen reader can\n  move from one to the next. Give the reader's own a name too: \"You\".\n- The bar is a toolbar: one stop in the tab order, then arrow keys.\n- Reactions are toggle buttons that say who gave them.\n- The avatar is decorative, because the name is beside it.",
+        "Common pitfalls": "- **Actions nobody can find.** The menu alone is out of sight. Put the two or\n  three things done most in `actions`.\n- **Colour to tell people apart.** Side, shape and name already do.\n- **A click handler on the message.** It holds links, buttons and words people\n  select. Use `actions`."
+      },
+      "stories": [
+        {
+          "export": "Folded",
+          "id": "components-conversation-message--folded",
+          "url": "?path=/story/components-conversation-message--folded"
+        },
+        {
+          "export": "Other",
+          "id": "components-conversation-message--other",
+          "url": "?path=/story/components-conversation-message--other"
+        },
+        {
+          "export": "Pending",
+          "id": "components-conversation-message--pending",
+          "url": "?path=/story/components-conversation-message--pending"
+        },
+        {
+          "export": "Rich",
+          "id": "components-conversation-message--rich",
+          "url": "?path=/story/components-conversation-message--rich"
+        },
+        {
+          "export": "Self",
+          "id": "components-conversation-message--self",
+          "url": "?path=/story/components-conversation-message--self"
+        },
+        {
+          "export": "WithFilesAndReactions",
+          "id": "components-conversation-message--with-files-and-reactions",
+          "url": "?path=/story/components-conversation-message--with-files-and-reactions"
+        }
+      ],
+      "importPath": "@squonkstack/ui/message",
+      "category": "functional",
+      "exports": [
+        "Message"
+      ],
+      "types": [
+        "MessageAction",
+        "MessageProps",
+        "MessageReaction"
+      ]
+    },
+    {
+      "id": "message-composer",
+      "kind": "component",
+      "title": "MessageComposer",
+      "source": "src/components/functional/message-composer/message-composer.tsx",
+      "documentation": "src/components/functional/message-composer/message-composer.mdx",
+      "storySource": "src/components/functional/message-composer/message-composer.stories.tsx",
+      "hashes": {
+        "source": "0cbf5abf28075a9f4cd769d4313068b9389bb4d8050360fcf068b1dd9a90d4ed",
+        "documentation": "4be4034b9944678a8e0b8ca6f1ea7e2039719eed0389c35238ae88abbea4f7b3",
+        "stories": "c615bd8b100e8b5506ef0b1840dccc993f1e2861e562fe9fb489222dfc2878de"
+      },
+      "docsUrl": "?path=/docs/components-conversation-message-composer--docs",
+      "purpose": "`MessageComposer` is where a message is written: one box with its files, the words and the buttons. It grows with the words up to a limit, then scrolls. You hold the words and the files; it decides when they may go.",
+      "tests": [
+        {
+          "path": "src/components/functional/message-composer/message-composer.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "3de4ceb1591b2c5310716b2374b70b5073ea7cc36e883f6034ed79d6edd01307"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Sending",
+        "Files",
+        "Talking to something that works",
+        "More in the box",
+        "Limits",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- `label` names the box and is its placeholder unless you give one.\n- What `Enter` does is in the box's description, so it isn't a surprise.\n- An `error` is announced at once, and the reason in `blocked` politely when\n  someone tries to send.\n- The text is at least 16px on a touch screen, so phones don't zoom in.",
+        "Common pitfalls": "- **Disabling it while something works.** People think of the next thing to\n  say. Leave it open and use `sending` or `blocked`.\n- **Using it for a form field.** A long answer in a form is a `Textarea`, with\n  a visible label.\n- **Clearing before it went.** Keep the words until you know."
+      },
+      "stories": [
+        {
+          "export": "Default",
+          "id": "components-conversation-message-composer--default",
+          "url": "?path=/story/components-conversation-message-composer--default"
+        },
+        {
+          "export": "Disabled",
+          "id": "components-conversation-message-composer--disabled",
+          "url": "?path=/story/components-conversation-message-composer--disabled"
+        },
+        {
+          "export": "NearTheLimit",
+          "id": "components-conversation-message-composer--near-the-limit",
+          "url": "?path=/story/components-conversation-message-composer--near-the-limit"
+        },
+        {
+          "export": "Sending",
+          "id": "components-conversation-message-composer--sending",
+          "url": "?path=/story/components-conversation-message-composer--sending"
+        },
+        {
+          "export": "WithError",
+          "id": "components-conversation-message-composer--with-error",
+          "url": "?path=/story/components-conversation-message-composer--with-error"
+        },
+        {
+          "export": "WithFiles",
+          "id": "components-conversation-message-composer--with-files",
+          "url": "?path=/story/components-conversation-message-composer--with-files"
+        },
+        {
+          "export": "WithHeader",
+          "id": "components-conversation-message-composer--with-header",
+          "url": "?path=/story/components-conversation-message-composer--with-header"
+        },
+        {
+          "export": "WithIdleAction",
+          "id": "components-conversation-message-composer--with-idle-action",
+          "url": "?path=/story/components-conversation-message-composer--with-idle-action"
+        },
+        {
+          "export": "WithStop",
+          "id": "components-conversation-message-composer--with-stop",
+          "url": "?path=/story/components-conversation-message-composer--with-stop"
+        }
+      ],
+      "importPath": "@squonkstack/ui/message-composer",
+      "category": "functional",
+      "exports": [
+        "MessageComposer"
+      ],
+      "types": [
+        "MessageComposerProps"
+      ]
+    },
+    {
+      "id": "message-list",
+      "kind": "component",
+      "title": "MessageList",
+      "source": "src/components/functional/message-list/message-list.tsx",
+      "documentation": "src/components/functional/message-list/message-list.mdx",
+      "storySource": "src/components/functional/message-list/message-list.stories.tsx",
+      "hashes": {
+        "source": "8dff67ee91dcef91662913c50f35813b72c57281c23607ca7801c25fa6f14fe9",
+        "documentation": "b2175f18c6c9b5a0ef713edb688adc7e74d108db5ba2a275a9c7d8f839e5d86c",
+        "stories": "b9fa2f6093d4308db83dd8f7da0c6026dfe931efcd85642670dcd226106fb80a"
+      },
+      "docsUrl": "?path=/docs/components-conversation-message-list--docs",
+      "purpose": "`MessageList` holds the messages of a conversation in a box that scrolls. It opens at the newest and stays there as more arrive, unless the reader has gone up to read. Then nothing moves under them, whatever loads above or below, and a button says how many are new and leads back.",
+      "tests": [
+        {
+          "path": "src/components/functional/message-list/message-list.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "90ec78c3c72d62b9eb9a5d351d8fbd21a5639c4f45d72f0a7ca1ff49bbf40e42"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "A whole conversation",
+        "Earlier messages",
+        "Groups",
+        "Before anything is said",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- It's a `log`: assistive technology announces new messages politely, and not\n  earlier ones being loaded.\n- The box is in the tab order, so arrow keys and `PageUp` scroll it.\n- A group is a region named by its `label`.\n- `scrollToEnd({ smooth: true })` jumps for people who ask for less motion.",
+        "Common pitfalls": "- **No height.** In a parent that grows with it, the page scrolls instead, and\n  the list can't keep anyone's place.\n- **Index keys.** Loading earlier messages changes every index, so React\n  rebuilds the messages and the reader's place is lost.\n- **Text that arrives letter by letter.** Each change may be announced. Show\n  the work with an `ActivityLine` and add the message when it's whole, or in\n  whole paragraphs.\n- **Thousands of messages at once.** It draws all it's given. Load pages."
+      },
+      "stories": [
+        {
+          "export": "Conversation",
+          "id": "components-conversation-message-list--conversation",
+          "url": "?path=/story/components-conversation-message-list--conversation"
+        },
+        {
+          "export": "Default",
+          "id": "components-conversation-message-list--default",
+          "url": "?path=/story/components-conversation-message-list--default"
+        },
+        {
+          "export": "Empty",
+          "id": "components-conversation-message-list--empty",
+          "url": "?path=/story/components-conversation-message-list--empty"
+        },
+        {
+          "export": "LoadingEarlier",
+          "id": "components-conversation-message-list--loading-earlier",
+          "url": "?path=/story/components-conversation-message-list--loading-earlier"
+        }
+      ],
+      "importPath": "@squonkstack/ui/message-list",
+      "category": "functional",
+      "exports": [
+        "MessageGroup",
+        "MessageList"
+      ],
+      "types": [
+        "MessageGroupProps",
+        "MessageListActions",
+        "MessageListProps"
+      ]
+    },
+    {
       "id": "meter",
       "kind": "component",
       "title": "Meter",
@@ -4587,9 +5285,9 @@
       "documentation": "src/components/functional/nav-list/nav-list.mdx",
       "storySource": "src/components/functional/nav-list/nav-list.stories.tsx",
       "hashes": {
-        "source": "5f2ec47b469aeb25daaa269bff83aee483e965694db87e3eb263f3f05ca98d6a",
-        "documentation": "87d39114d4d5284e84cc1dceb50c03990387505d9de42cb0bda73ce7f542d3c1",
-        "stories": "46396ea04437b7569946d036ea2c110b3e40eab33655e60e883f8d7cd8673acd"
+        "source": "765caa8d867fcc63322818ab971cf19b26bcf6d6937d829ab11fb5362e4420d6",
+        "documentation": "7456f145a492e168a3d5ec06ce4bd3dedaf3cca06c43dce860398573276e6420",
+        "stories": "4ecec294c908132963b2d7bd845787c191bce7ad23bbf6d7c80ab088d93bd876"
       },
       "docsUrl": "?path=/docs/components-navigation-navlist--docs",
       "purpose": "Navigation between the pages of an app, marking the one you're on. Use it in a `Sidebar` for an app's main navigation, or across the top of a section for its sub-pages.",
@@ -4597,7 +5295,7 @@
         {
           "path": "src/components/functional/nav-list/nav-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "4432be4d47b1cb43cb76ec85242d0e30f2e3d61826ccfd6d5803e68c455b2b11"
+          "sha256": "74270a26a7e026b7de20f4a4aa98a14b3b88fab6b62b57748ff18f48c79adcd2"
         }
       ],
       "patterns": [
@@ -4612,12 +5310,18 @@
         {
           "id": "page-layouts",
           "url": "?path=/docs/patterns-page-layouts-and-app-shells--docs"
+        },
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
         }
       ],
       "documentationSections": [
         "When to use it",
         "Icons, counts and badges",
         "Items with a colour, a picture and a status",
+        "A second line, and an action",
+        "Changing an item where it stands",
         "Horizontal",
         "How the current page is marked",
         "Routing",
@@ -4640,6 +5344,11 @@
           "url": "?path=/story/components-navigation-navlist--default"
         },
         {
+          "export": "DescriptionsAndActions",
+          "id": "components-navigation-navlist--descriptions-and-actions",
+          "url": "?path=/story/components-navigation-navlist--descriptions-and-actions"
+        },
+        {
           "export": "DisabledItems",
           "id": "components-navigation-navlist--disabled-items",
           "url": "?path=/story/components-navigation-navlist--disabled-items"
@@ -4653,6 +5362,11 @@
           "export": "IndicatorStyles",
           "id": "components-navigation-navlist--indicator-styles",
           "url": "?path=/story/components-navigation-navlist--indicator-styles"
+        },
+        {
+          "export": "RenamingInPlace",
+          "id": "components-navigation-navlist--renaming-in-place",
+          "url": "?path=/story/components-navigation-navlist--renaming-in-place"
         },
         {
           "export": "TonedItemsWithStatus",
@@ -5182,9 +5896,9 @@
       "documentation": "src/components/functional/popover/popover.mdx",
       "storySource": "src/components/functional/popover/popover.stories.tsx",
       "hashes": {
-        "source": "82d3b95ce0629c0b7ae81825bb8270ef844437b09307c6992bc6d982698e8c07",
-        "documentation": "6fadc85741e4c9bcb3af0cac00d403584709bbbb7e54e7890c508acffc39c92f",
-        "stories": "ac1da529fa1aa4730854a7e4499c90a214ff169e2d90f34917d2c9f7d5558c89"
+        "source": "8fe43344ea5ff6274863bb6e68de75d0279c42c3705e64b8ffc6a984f36fb7ae",
+        "documentation": "1073df3e1d09323f44deb14b58aa1192da1627428d19b5741c2e3c4d6f34b733",
+        "stories": "2e4c84c88fb0d15a54afb1d927bfa20007ed327cf3023c410516bb592c736e7a"
       },
       "docsUrl": "?path=/docs/functional-popover--docs",
       "purpose": "`Popover` shows a small panel next to the control that opened it: an explanation with a link, a few filters, a person's contact details. Unlike a `Tooltip`, it opens on a click and can hold links, buttons and form fields. Unlike a `Modal`, the page behind stays usable and it closes when people click elsewhere.",
@@ -5192,7 +5906,7 @@
         {
           "path": "src/components/functional/popover/popover.test.tsx",
           "kind": "Playwright component",
-          "sha256": "02998b80c08fe8f651a242b9e443e81693637d02555deffbee435acc94da547e"
+          "sha256": "c9d619e336889bef7f33f061f7664ab46138e26855bb58e6357d7a7d09547e92"
         }
       ],
       "patterns": [
@@ -5219,15 +5933,21 @@
         "A small form",
         "Explaining a figure",
         "Details on demand",
+        "Opened from somewhere else",
         "Accessibility",
         "Common pitfalls",
         "UX guidance"
       ],
       "guidance": {
-        "Accessibility": "- The panel is a non-modal `dialog`, named by `title` and described by\n  `description`. Without a title, give it an `aria-label`.\n- Opening moves focus into the panel; Escape, the close button or a click outside\n  closes it and returns focus to the trigger.\n- The panel is portalled so it is never clipped. While it is open, `Tab` stays\n  within the panel and the rest of the page is hidden from assistive\n  technology, so close it to move on.",
+        "Accessibility": "- The panel is a non-modal `dialog`, named by `title` and described by\n  `description`. Without a title it takes its trigger's name, and one with\n  neither needs a `label`.\n- Opening moves focus into the panel; Escape, the close button or a click outside\n  closes it and returns focus to the trigger.\n- The panel is portalled so it is never clipped. While it is open, `Tab` stays\n  within the panel and the rest of the page is hidden from assistive\n  technology, so close it to move on.",
         "Common pitfalls": "- **Don't use a Popover for essential steps.** It closes when people click away.\n- **Don't open a Popover on hover.** Use a `Tooltip` for hover hints.\n- **Don't put a long form in a Popover.** It scrolls in a small box; use a `Drawer`."
       },
       "stories": [
+        {
+          "export": "BesideSomethingElse",
+          "id": "functional-popover--beside-something-else",
+          "url": "?path=/story/functional-popover--beside-something-else"
+        },
         {
           "export": "ContactCard",
           "id": "functional-popover--contact-card",
@@ -5483,6 +6203,69 @@
       "types": [
         "ProgressBarProps",
         "ProgressBarTone"
+      ]
+    },
+    {
+      "id": "prose",
+      "kind": "component",
+      "title": "Prose",
+      "source": "src/components/functional-primitive/prose/prose.tsx",
+      "documentation": "src/components/functional-primitive/prose/prose.mdx",
+      "storySource": "src/components/functional-primitive/prose/prose.stories.tsx",
+      "hashes": {
+        "source": "7338bdc38fccf59200f84d73113e4a4e2af50600404de6245e14324991646823",
+        "documentation": "f05207ed5293a92d372559f30b387025ff9b782ba1b0742d6ae36d5e5e082bac",
+        "stories": "300803e798cff24589e4c647c60f43aaf266afea11f2fd4bbcfa20f163aa469b"
+      },
+      "docsUrl": "?path=/docs/components-text-and-icons-prose--docs",
+      "purpose": "`Prose` styles writing that arrives as plain HTML elements, such as rendered Markdown: headings, lists, quotes, code, tables and links, spaced to read well together. Use it where you don't choose the elements yourself. To build an interface, `Heading`, `Text` and `Link` are still the way.",
+      "tests": [
+        {
+          "path": "src/components/functional-primitive/prose/prose.test.tsx",
+          "kind": "Playwright component",
+          "sha256": "fe04e2af089553d2e48be09c11130e91ba123c2890d06a6ec0c51321e141d8f2"
+        }
+      ],
+      "patterns": [
+        {
+          "id": "typography",
+          "url": "?path=/docs/foundations-typography--docs"
+        },
+        {
+          "id": "conversations",
+          "url": "?path=/docs/patterns-conversations--docs"
+        }
+      ],
+      "documentationSections": [
+        "Density",
+        "With library components",
+        "Restyling an element",
+        "Accessibility",
+        "Common pitfalls"
+      ],
+      "guidance": {
+        "Accessibility": "- Headings keep the levels they came with. Turn them down in your renderer when\n  the writing sits under a heading of the page.\n- Links in the writing are underlined, so they don't rely on colour.\n- A wide table scrolls inside itself and not the page.",
+        "Common pitfalls": "- **HTML you don't trust.** `Prose` doesn't clean anything. Render Markdown to\n  elements, or clean the HTML first.\n- **Laying out an interface in it.** Its spacing is for reading. Use `VStack`\n  and `Grid`.\n- **Limiting the width here.** It fills what it's given. Put it in a\n  `Container` or a `Section` for a comfortable line."
+      },
+      "stories": [
+        {
+          "export": "Article",
+          "id": "components-text-and-icons-prose--article",
+          "url": "?path=/story/components-text-and-icons-prose--article"
+        },
+        {
+          "export": "InAMessage",
+          "id": "components-text-and-icons-prose--in-a-message",
+          "url": "?path=/story/components-text-and-icons-prose--in-a-message"
+        }
+      ],
+      "importPath": "@squonkstack/ui/prose",
+      "category": "functional-primitive",
+      "exports": [
+        "Prose"
+      ],
+      "types": [
+        "ProseProps"
       ]
     },
     {

@@ -1,0 +1,68 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./prose.stories.tsx";
+import meta from "./prose.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# Prose
+
+<ResizableCanvas of={Stories.Article} defaultRecipe="block" />
+
+`Prose` styles writing that arrives as plain HTML elements, such as rendered
+Markdown: headings, lists, quotes, code, tables and links, spaced to read well
+together. Use it where you don't choose the elements yourself. To build an
+interface, `Heading`, `Text` and `Link` are still the way.
+
+```tsx
+import { Prose } from "@squonkstack/ui/prose";
+
+<Prose>
+  <Markdown>{article}</Markdown>
+</Prose>
+```
+
+It styles what you render and never parses anything.
+
+<Controls />
+
+## Density
+
+`article` (default) is for a page of reading: roomy, with real heading sizes.
+`message` is for writing inside something else, such as a chat message, a
+comment or a card. It's tighter, and its headings hardly stand above the text.
+
+<Canvas of={Stories.InAMessage} />
+
+## With library components
+
+Library components among the writing keep their own look, so a renderer can
+swap some elements for them:
+
+```tsx
+<Markdown components={{ pre: ({ code, language }) => <CodeBlock code={code} language={language} /> }}>
+```
+
+## Restyling an element
+
+Each element is styled at the weight of one class, so one class in your app
+wins. The distances and heading sizes are `components.prose.*` tokens.
+
+## Accessibility
+
+- Headings keep the levels they came with. Turn them down in your renderer when
+  the writing sits under a heading of the page.
+- Links in the writing are underlined, so they don't rely on colour.
+- A wide table scrolls inside itself and not the page.
+
+## Common pitfalls
+
+- **HTML you don't trust.** `Prose` doesn't clean anything. Render Markdown to
+  elements, or clean the HTML first.
+- **Laying out an interface in it.** Its spacing is for reading. Use `VStack`
+  and `Grid`.
+- **Limiting the width here.** It fills what it's given. Put it in a
+  `Container` or a `Section` for a comfortable line.

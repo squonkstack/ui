@@ -1,0 +1,73 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./attachment.stories.tsx";
+import meta from "./attachment.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# Attachment
+
+<ResizableCanvas of={Stories.Line} defaultRecipe="centered" defaultHeight={160} />
+
+`Attachment` is a file that goes with something: sent in a message, listed on a
+record, or waiting in a message box while it uploads. It shows what the file is
+and how it's doing. Choosing, sending and storing files is up to you.
+
+```tsx
+import { Attachment, AttachmentGroup } from "@squonkstack/ui/attachment";
+
+<Attachment name="Trip notes.pdf" detail="840 KB" onOpen={open} />
+```
+
+<Controls />
+
+## Variants
+
+`line` (default) is one line, for a file that was sent.
+
+`card` has a small picture and two lines, for a file being added.
+
+<Canvas of={Stories.CardVariant} />
+
+`picture` shows the image itself, at its own shape. It needs `preview`, and
+`name` is its text for assistive technology.
+
+<Canvas of={Stories.Picture} />
+
+## Uploading
+
+`progress` runs from 0 to 1 and draws a bar. Leave it out once the file is in.
+With `error` the file says why it didn't go in, and `onRetry` offers another
+try.
+
+<Canvas of={Stories.Uploading} />
+
+<Canvas of={Stories.Failed} />
+
+## Several files
+
+`AttachmentGroup` sets them side by side, wrapping as they need, and makes
+pictures smaller when there are more than one. `align="end"` lines them up with
+the end edge, as in the reader's own messages.
+
+<Canvas of={Stories.Group} />
+
+## Accessibility
+
+- With `onOpen` the file is a button, with `href` a link, and with neither only
+  words. The remove and try-again buttons sit beside it, never inside it, and
+  name the file: "Remove Trip notes.pdf".
+- Progress is a `progressbar` named "Adding …", and an `error` is announced.
+- The group is a list, so assistive technology says how many there are.
+
+## Common pitfalls
+
+- **A `picture` without a `preview`.** There's nothing to show, so it falls
+  back to a line.
+- **`progress={1}` left in place.** The full bar stays. Drop the prop when the
+  file is in.
+- **Colour alone for a failure.** Give `error` in words, and say what would
+  fix it: "Larger than 20 MB".

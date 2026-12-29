@@ -1,0 +1,62 @@
+import { Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./copy-button.stories.tsx";
+import meta from "./copy-button.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# CopyButton
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="centered" defaultHeight={140} />
+
+`CopyButton` is an `IconButton` that puts text on the clipboard and says so.
+Its icon turns to a tick for a moment. If the browser refuses, nothing is
+claimed.
+
+```tsx
+import { CopyButton } from "@squonkstack/ui/copy-button";
+
+<CopyButton text={invite.url} label="Copy link" />
+```
+
+<Controls />
+
+## Text worked out when pressed
+
+Pass a function when the text is long or changes, so it's only made when
+someone wants it.
+
+```tsx
+<CopyButton text={() => messages.map((m) => m.text).join("\n\n")} label="Copy the conversation" />
+```
+
+## Beside a value
+
+Put it next to what it copies. It takes the variants of `IconButton` and the
+size of the `Presentation` around it.
+
+```tsx
+<HStack gap="sm" align="center">
+  <Code>7Q2K-9XWL</Code>
+  <CopyButton text="7Q2K-9XWL" label="Copy code" />
+</HStack>
+```
+
+For a block of code, `CodeBlock` has one built in.
+
+## Accessibility
+
+- `label` names the button and is its tooltip. Say what is copied when there is
+  more than one on the page: "Copy link", "Copy code".
+- For a moment after copying its name is `copiedLabel`, which assistive
+  technology announces.
+
+## Common pitfalls
+
+- **A toast as well.** The tick already says it. Keep toasts for things that
+  happen out of sight.
+- **Copying on a page without https.** Browsers offer the clipboard only on
+  secure pages and `localhost`; elsewhere the button does nothing.

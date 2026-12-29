@@ -199,6 +199,9 @@
     border-radius: var(--squonk-roles-radius-item);
   }
 
+  /* Tabs that only switch what the page shows elsewhere have nothing to hold off. */
+  .content:empty { padding-top: 0; }
+
   .content[data-focus-visible] {
     outline: var(--squonk-roles-border-focus-width) solid
       var(--squonk-roles-color-focus-ring);

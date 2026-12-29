@@ -1,0 +1,54 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../documentation-imports/index.ts";
+import { Example } from "./pattern-blocks.tsx";
+import { ConversationExample } from "./conversation-examples.tsx";
+
+<Meta title="Patterns/Conversations" />
+
+<HideSbBar />
+
+# Conversations
+
+A conversation is messages in order, a box to write the next one, and, with an
+assistant, the work it does in between. It's the same whether the other side is
+a person or a machine.
+
+<Example caption="Write something, press Stop while it works, right-click a message, or drop a file anywhere on it.">
+  <ConversationExample />
+</Example>
+
+## The parts
+
+| The part | Use |
+| --- | --- |
+| The messages, and staying in the right place as they arrive | [MessageList](?path=/docs/components-conversation-message-list--docs) with a `MessageGroup` for each day |
+| One message | [Message](?path=/docs/components-conversation-message--docs) |
+| Rendered Markdown in it | [Prose](?path=/docs/components-text-and-icons-prose--docs) `density="message"`, with [CodeBlock](?path=/docs/components-text-and-icons-code-block--docs) for code |
+| Files, sent or waiting | [Attachment](?path=/docs/components-conversation-attachment--docs) |
+| What an assistant is doing or did | [ActivityLine](?path=/docs/components-conversation-activity-line--docs) |
+| Writing the next one | [MessageComposer](?path=/docs/components-conversation-message-composer--docs) |
+| Dropping files anywhere on it | [FileDropArea](?path=/docs/components-inputs-file-drop-area--docs) around the whole |
+| The list of conversations | [NavList](?path=/docs/components-navigation-navlist--docs) in a compact `Presentation`, with a `description` and an `action` |
+
+## The rules
+
+- **Never move what someone is reading.** Let `MessageList` keep their place,
+  and give every message a stable `key`.
+- **Say that something is happening.** From the moment a message is sent until
+  the answer is there, show it: `pending` on the message, then an
+  `ActivityLine`.
+- **Keep the box open.** People think of the next thing while they wait. Use
+  `blocked` for what must happen first, and `onStop` to let them change their
+  mind.
+- **Keep their words.** If a message doesn't go, put it back in the box with an
+  `error`.
+- **Put work on one line.** Steps belong inside it, for whoever wants them.
+  The answer is what most people came for.
+- **Offer each action twice.** The few that are used most go in `actions`, and
+  everything goes in `menu`, which opens where they press and from "More".
+
+## What your app owns
+
+Sending, storing and loading messages; rendering Markdown to elements; what a
+file may be; what the menu's actions do. The components hold no messages of
+their own.

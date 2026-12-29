@@ -5,6 +5,7 @@ import React from "react";
 import { Link as AriaLink } from "react-aria-components";
 import { toneProps } from "../../../theme/tone";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
+import { Presentation, usePresentation } from "../../style/presentation/presentation";
 import { Motion } from "../../animation/motion/motion";
 import type { IconProps } from "../../functional-primitive/icon/icon";
 import styles from "./nav-list.module.css";
@@ -16,6 +17,8 @@ export interface NavListItem {
   label: string;
   /** Where it goes. */
   href: string;
+  /** A quieter line under the label, such as what someone last said. Cut short to one line. */
+  description?: React.ReactNode;
   /** An icon before the label, such as `<HomeIcon />`. Decorative: the label names the link. */
   icon?: React.ReactElement<IconProps>;
   /**
@@ -26,6 +29,14 @@ export interface NavListItem {
   start?: React.ReactNode;
   /** Something short after the label, such as a count or a `Badge`. */
   end?: React.ReactNode;
+  /**
+   * Something to press at the end of the row that isn't the link, such as a
+   * `DropdownMenu` with `triggerVariant="icon"`. It takes the place of `end`
+   * while the row is pointed at or has focus, and always shows on a touch
+   * screen. For the same menu on a right-click, wrap the list in a
+   * `ContextMenu`: each row carries its `id` as `data-item`.
+   */
+  action?: React.ReactNode;
   /**
    * The item's own colour: a built-in tone, or the key of a colour the theme
    * added. The row takes a tint of it at rest and its full wash when pointed
@@ -54,6 +65,9 @@ export interface NavListItem {
   disabled?: boolean;
   /** A tooltip for the item, such as why it's disabled ("Coming later"). */
   title?: string;
+  /** Shown in place of the row while it's being changed, such as a
+   *  `TextField` to rename it where it stands. */
+  editor?: React.ReactNode;
 }
 
 export type NavListItemStatus = "working" | "attention";
@@ -98,6 +112,7 @@ export function NavList({
   ...otherProps
 }: NavListProps) {
   const themeVars = useThemeCssVars();
+  const register = usePresentation();
 
   return (
     <nav
@@ -105,11 +120,13 @@ export function NavList({
       className={clsx(styles.root, className)}
       style={{ ...themeVars.style, ...style }}
       data-orientation={orientation}
+      data-register={register}
       {...otherProps}
     >
       {themeVars.provide(
         <ul className={styles.list}>
           {items.map((item) => {
+            if (item.editor != null) return <li key={item.id} className={styles.entry} data-item={item.id}>{item.editor}</li>;
             const isCurrent = item.id === current;
             const toned = item.tone ? toneProps(item.tone, []) : undefined;
             // The fill stands off the item's edge by the ring and its gap,
@@ -125,11 +142,14 @@ export function NavList({
                     })}
                   </span>
                 ) : null}
-                <span className={styles.label}>
-                  {item.label}
-                  {item.status && item.statusLabel ? (
-                    <span className={styles.spoken}>, {item.statusLabel}</span>
-                  ) : null}
+                <span className={styles.words}>
+                  <span className={styles.label}>
+                    {item.label}
+                    {item.status && item.statusLabel ? (
+                      <span className={styles.spoken}>, {item.statusLabel}</span>
+                    ) : null}
+                  </span>
+                  {item.description != null ? <span className={styles.description}>{item.description}</span> : null}
                 </span>
                 {item.end != null ? (
                   <span className={styles.end}>{item.end}</span>
@@ -156,13 +176,17 @@ export function NavList({
                 </li>
               );
             }
+            const action = item.action != null ? (
+              <Presentation register="compact"><span className={styles.action}>{item.action}</span></Presentation>
+            ) : null;
+            const entry = { className: styles.entry, "data-item": item.id, "data-action": action ? "" : undefined };
             const content = <Motion.Feedback>{fill}</Motion.Feedback>;
             // Work under way behind the item: a light round the whole row.
             const working = item.status === "working";
             if (linkAs) {
               const Component = linkAs;
               return (
-                <li key={item.id} className={styles.entry}>
+                <li key={item.id} {...entry}>
                   <Motion.Orbit active={working}>
                     <Motion.Feedback>
                       <Component
@@ -174,11 +198,12 @@ export function NavList({
                       </Component>
                     </Motion.Feedback>
                   </Motion.Orbit>
+                  {action}
                 </li>
               );
             }
             return (
-              <li key={item.id} className={styles.entry}>
+              <li key={item.id} {...entry}>
                 <Motion.Orbit active={working}>
                   <Motion.Feedback>
                     <AriaLink
@@ -190,6 +215,7 @@ export function NavList({
                     </AriaLink>
                   </Motion.Feedback>
                 </Motion.Orbit>
+                {action}
               </li>
             );
           })}

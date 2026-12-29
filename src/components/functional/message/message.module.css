@@ -1,0 +1,226 @@
+@layer dt.components {
+  .root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-related);
+    min-width: 0;
+    font-family: var(--squonk-roles-type-font);
+    font-size: var(--squonk-roles-type-body);
+    line-height: var(--squonk-roles-type-body-line-height);
+    color: var(--squonk-roles-color-text);
+  }
+
+  .root[data-from="self"] {
+    align-items: flex-end;
+    align-self: flex-end;
+    max-width: min(var(--squonk-components-message-bubble-width), 90%);
+  }
+
+  /* Only the words fade: what says they are on their way stays easy to read. */
+  .root[data-pending] :is(.words, .bubble) { opacity: 0.7; }
+
+  .by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--squonk-roles-space-adjoining) var(--squonk-roles-space-item-gap);
+    min-width: 0;
+    font-size: var(--squonk-roles-type-meta);
+    line-height: var(--squonk-roles-type-tight-line-height);
+  }
+
+  .avatar { display: inline-flex; }
+  .author { font-weight: var(--squonk-roles-type-strong); }
+
+  .detail {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--squonk-roles-space-adjoining) var(--squonk-roles-space-item-gap);
+    min-width: 0;
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  .time {
+    font-size: var(--squonk-roles-type-supporting);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  .words,
+  .bubble {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .plain {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .line {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--squonk-roles-space-item-gap);
+    max-width: 100%;
+  }
+
+  /* When the reader's own was sent, for when they look. */
+  .line > .time {
+    padding-block-end: var(--squonk-roles-space-grouped);
+    opacity: 0;
+  }
+  .root:is(:hover, :focus-within) > .line > .time { opacity: 1; }
+
+  /* The corner by the writer's side is the sharp one. */
+  .bubble {
+    padding: var(--squonk-components-message-bubble-inset-block) var(--squonk-components-message-bubble-inset-inline);
+    color: var(--squonk-roles-color-on-well);
+    background-color: var(--squonk-components-message-bubble-background);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-components-message-bubble-radius);
+    border-end-end-radius: min(var(--squonk-components-message-bubble-radius), var(--squonk-roles-radius-item));
+  }
+
+  .fold { --message-fold: 224px; }
+  .fold[data-folded] {
+    max-height: var(--message-fold);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  /* Its words line up with the message's. */
+  .more {
+    margin-block-start: var(--squonk-roles-space-related);
+    margin-inline-start: calc(-1 * var(--squonk-components-button-padding-inline-compact));
+  }
+
+  .reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--squonk-roles-space-related);
+  }
+
+  .reaction {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-icon-gap);
+    margin: 0;
+    padding: 0 var(--squonk-roles-space-grouped);
+    --reaction-size: var(--squonk-components-message-reaction-height);
+    height: var(--reaction-size);
+    min-width: calc(var(--reaction-size) * 1.25);
+    justify-content: center;
+    box-sizing: border-box;
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-roles-radius-pill);
+    background-color: var(--squonk-roles-color-surface);
+    color: var(--squonk-roles-color-on-surface);
+    font: inherit;
+    font-size: var(--squonk-roles-type-meta);
+    line-height: 1;
+    cursor: pointer;
+    outline: none;
+  }
+  .reaction[data-hovered] { border-color: var(--squonk-roles-color-edge-strong); }
+  .reaction[data-selected] {
+    background-color: var(--squonk-roles-color-selected);
+    color: var(--squonk-roles-color-on-selected);
+    border-color: currentColor;
+  }
+  .reaction[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+  @media (forced-colors: active) {
+    .reaction[data-selected] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+  .count { font-variant-numeric: tabular-nums; }
+
+  .pending {
+    font-size: var(--squonk-roles-type-supporting);
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  /* The bar floats at the message's top corner, so it takes no room. It
+     stands on the message by its edge, so a file or a link there can still
+     be pressed, and the pointer can cross to it. */
+  .tools {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% - var(--squonk-roles-space-grouped));
+    inset-inline-end: 0;
+    display: flex;
+    padding: var(--squonk-roles-space-segment-gap);
+    color: var(--squonk-roles-color-on-surface);
+    background-color: var(--squonk-roles-color-surface);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-floating-border);
+    border-radius: calc(var(--squonk-roles-radius-control) + var(--squonk-roles-space-segment-gap));
+    box-shadow: var(--squonk-roles-elevation-raised);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .root:hover > .tools,
+  .tools:focus-within,
+  .tools:has([aria-expanded="true"]),
+  .tools[data-lasting] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* No hover to bring the bar up: under the message, always there. The
+     reader's own messages keep to the menu, a long press away, and the bar
+     comes only for the keyboard or a screen reader. */
+  @media (pointer: coarse) {
+    .line > .time { opacity: 1; }
+    .root[data-from="other"] > .tools {
+      position: static;
+      align-self: flex-start;
+      margin-inline-start: calc(-1 * var(--squonk-roles-space-grouped));
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .root[data-from="self"]:hover > .tools:not(:focus-within, [data-lasting]) {
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* It stays small beside the words; the space a finger has reaches past it. */
+    .reaction {
+      --reaction-size: max(var(--squonk-components-message-reaction-height), 36px);
+      position: relative;
+    }
+    .reaction::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block: min(0px, calc((var(--reaction-size) - var(--squonk-roles-size-touch-target)) / 2 - var(--squonk-roles-border-width)));
+    }
+    .time,
+    .pending { font-size: max(var(--squonk-roles-type-supporting), var(--squonk-roles-type-touch-fine)); }
+  }
+
+  @media print {
+    .tools { display: none; }
+    .line > .time { opacity: 1; }
+  }
+
+  .spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

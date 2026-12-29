@@ -31,7 +31,9 @@ one-of-many *values* in a form, use `Select` instead.
 
 Each entry is a `DropdownMenuItem` — `key`, `label`, `onSelect`, plus optional
 `icon`, `disabled`, and `tone: "danger"` for destructive actions. The literal
-string `"separator"` draws a divider between groups.
+string `"separator"` draws a divider between groups. `hint` puts a few quiet
+words at the end of an entry: what it does to something else, or its keyboard
+shortcut.
 
 <InlineCodeExample>
   <DropdownMenu
@@ -44,6 +46,28 @@ string `"separator"` draws a divider between groups.
     ]}
   />
 </InlineCodeExample>
+
+## A row of small choices
+
+An entry with a `row` holds pictures side by side, such as quick reactions or
+colours. Each has a `label` in words, which is its accessible name and tooltip.
+Give `selected` to ones that stay on or off. Left and right move along the row,
+and up and down pass it as one line. Up to eight fit on a phone.
+
+<ResizableCanvas of={DropdownMenuStories.RowsAndHints} />
+
+## Beside a row or a message
+
+`triggerVariant="icon"` makes the trigger an `IconButton`, so its size, hover,
+focus and tooltip match the icon buttons next to it. It shows "…" unless you
+pass another icon as `trigger`. Name what it acts on with `triggerLabel`.
+
+```tsx
+<DropdownMenu triggerVariant="icon" triggerLabel="More for statement 1042" align="end" items={items} />
+```
+
+For the same menu on a right-click or a long press, give the same `items` to a
+`ContextMenu`.
 
 ## Alignment
 

@@ -48,6 +48,8 @@
     --nav-off-end: max(var(--nav-stand-off), var(--nav-underline));
     /* The bar sits on the start edge, so it flips in right-to-left text. */
     --nav-bar-side: 1;
+    --nav-inset-block: var(--squonk-roles-space-list-item-inset-block);
+    --nav-inset-inline: var(--squonk-roles-space-list-item-inset-inline);
     display: flex;
     flex: 1;
     min-inline-size: 0;
@@ -78,26 +80,26 @@
     padding-block: max(
         0px,
         calc(
-          var(--squonk-roles-space-list-item-inset-block) - var(--nav-stand-off)
+          var(--nav-inset-block) - var(--nav-stand-off)
         )
       )
       max(
         0px,
         calc(
-          var(--squonk-roles-space-list-item-inset-block) - var(--nav-off-end)
+          var(--nav-inset-block) - var(--nav-off-end)
         )
       );
     padding-inline: max(
         0px,
         calc(
-          var(--squonk-roles-space-list-item-inset-inline) -
+          var(--nav-inset-inline) -
             var(--nav-off-start)
         )
       )
       max(
         0px,
         calc(
-          var(--squonk-roles-space-list-item-inset-inline) -
+          var(--nav-inset-inline) -
             var(--nav-stand-off)
         )
       );
@@ -129,6 +131,16 @@
     --nav-gap: var(--squonk-roles-indicator-current-gap);
     font-weight: var(--squonk-roles-indicator-current-weight);
   }
+
+  /* The light of work under way runs over the current item's fill, so it's the
+     colour that shows on that, and wide enough to be seen inside the edge. */
+  .item[data-current]:not([data-tone]) {
+    --motion-orbit-color: var(--nav-text);
+    --motion-orbit-width: calc(var(--squonk-roles-border-width) * 3);
+  }
+
+  /* Quieter words are told apart by size there: the fill may be any colour. */
+  .item[data-current] :is(.end, .description) { color: inherit; }
 
   /* An item with its own colour (nav-list.tsx points --tone-* at the tone's
      palette): a tint of it at rest, its full wash when pointed at or
@@ -196,16 +208,60 @@
     white-space: nowrap;
   }
 
-  .label {
+  .words {
+    display: flex;
     flex: 1;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-text-gap);
+    min-inline-size: 0;
+  }
+
+  .label {
     min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .root[data-orientation="horizontal"] .label {
+  .description {
+    overflow: hidden;
+    font-size: var(--squonk-roles-type-supporting);
+    font-weight: var(--squonk-roles-type-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  .root[data-orientation="horizontal"] .words {
     flex: none;
+  }
+
+  /* Something to press beside the link, over the end of its row. The row
+     keeps the room for it, so nothing moves as it shows. */
+  .entry[data-action] { position: relative; }
+  .action {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--squonk-roles-space-related);
+    display: inline-flex;
+    align-items: center;
+    opacity: 0;
+  }
+  .entry:is(:hover, :focus-within) > .action,
+  .action:has([aria-expanded="true"]) { opacity: 1; }
+  .entry[data-action]:is(:hover, :focus-within) .end,
+  .entry:has([aria-expanded="true"]) .end { visibility: hidden; }
+  .entry[data-action] .fill { padding-inline-end: calc(var(--squonk-roles-space-related) + var(--squonk-roles-space-grouped)); }
+  .entry[data-action] .end {
+    min-inline-size: calc(var(--squonk-presentation-control-height-compact) - var(--squonk-roles-space-grouped));
+    text-align: end;
+  }
+
+  /* Dense lists, such as the threads beside a conversation. */
+  .root[data-register="compact"] { font-size: var(--squonk-roles-type-list-item); }
+  .root[data-register="compact"] .item {
+    --nav-inset-block: calc(var(--squonk-roles-space-list-item-inset-block) * 0.75);
+    --nav-inset-inline: calc(var(--squonk-roles-space-list-item-inset-inline) / 2);
   }
 
   .end {
@@ -232,6 +288,13 @@
 @layer dt.components {
   /* Touch: a finger needs a bigger target than a mouse does. */
   @media (pointer: coarse) {
+    .entry > .action { opacity: 1; }
+    /* No hover to swap them, so there is room for both. */
+    .entry[data-action] .fill { padding-inline-end: calc(var(--squonk-roles-size-touch-target) + var(--squonk-roles-space-related)); }
+    .entry[data-action] .end {
+      visibility: visible;
+      min-inline-size: 0;
+    }
     .item {
       min-height: var(--squonk-roles-size-touch-row);
     }

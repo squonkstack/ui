@@ -418,6 +418,15 @@ export const componentPurposes = {
     insetInline: t("spacing.xs", "Side padding of inline code."),
     blockSize: t("roles.type.small", "Text size of a code block."),
   },
+  prose: {
+    gap: t("roles.space.separated", "Between the paragraphs, lists and other blocks of an article."),
+    headingGap: t("spacing.xl", "Above a heading in an article, so it belongs to what follows it."),
+    headingSize1: t("typography.sizes.xxl", "A first heading in writing. Smaller than a page's own title, which is a Heading."),
+    headingSize2: t("typography.sizes.xl", "A second heading in writing."),
+    headingSize3: t("typography.sizes.lg", "A third heading in writing."),
+    headingSize4: t("typography.sizes.base", "A fourth heading in writing: as big as the text, and strong."),
+    quoteRule: t("3px", "The rule down the side of a quotation."),
+  },
   button: {
     paddingInline: r("spacing.md", "spacing.lg", "spacing.xl", "spacing.xxl", "Side padding of a button, per register."),
     fontSize: r("typography.sizes.sm", "typography.sizes.base", "typography.sizes.base", "typography.sizes.lg", "Label size of a button, per register."),
@@ -572,6 +581,33 @@ export const componentPurposes = {
     roundedRadius: t("borders.radius.base", "Corners of a rounded (not circular) avatar."),
     markOverhang: t("spacing.xs", "How far a mark on an avatar's corner, such as a count, stands out past its edge."),
     markRing: t("borders.focusWidth", "The ring in the surface colour round a mark on an avatar, which parts it from the picture."),
+  },
+  dropdownMenu: {
+    choiceSize: t("32px", "Height and least width of a small choice in a row across a menu, such as a quick reaction."),
+  },
+  attachment: {
+    cardWidth: t("220px", "Width of a file being added, so a row of them lines up whatever their names."),
+    markSize: t("36px", "The small picture or icon of a file being added."),
+    pictureHeight: t("208px", "Height of a picture sent on its own. Fixed, so the page doesn't move as it arrives."),
+    pictureHeightMany: t("128px", "Height of each picture when several are sent together."),
+    progressHeight: t("2px", "The line along the bottom of a file that shows how far its upload has got."),
+  },
+  message: {
+    bubbleWidth: t("608px", "The widest the reader's own message grows, so its lines stay short enough to read."),
+    bubbleBackground: t("roles.color.well", "Behind the reader's own message, which tells it from the replies."),
+    bubbleRadius: t("borders.radius.xl", "Corners of the reader's own message. The one by its writer's side is sharp."),
+    bubbleInsetBlock: t("spacing.sm", "Top and bottom padding of the reader's own message."),
+    bubbleInsetInline: t("spacing.md", "Side padding of the reader's own message."),
+    reactionHeight: t("26px", "Height of a reaction under a message."),
+  },
+  messageList: {
+    measure: t("768px", "The widest a conversation runs, so its lines stay short enough to read."),
+    gap: t("roles.space.separated", "Between one message and the next."),
+    gutter: t("spacing.md", "Between a conversation and the sides of the space it fills."),
+  },
+  messageComposer: {
+    border: t("roles.color.edgeStrong", "The border of the box a message is written in, firmer than a field's: it stands alone on the page."),
+    maxHeight: t("min(40vh, 320px)", "How tall the box a message is written in grows before it scrolls."),
   },
   textarea: {
     paddingBlock: r("spacing.xs", "spacing.sm", "spacing.sm", "spacing.md", "Top and bottom padding of a textarea, per register."),

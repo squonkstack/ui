@@ -67,6 +67,15 @@ For a single marketing call to action that should stand out as a pill, pass
   </HStack>
 </InlineCodeExample>
 
+## On or off
+
+`pressed` makes a button that stays on or off, such as Bold or Mute. `true`
+draws it as on, `false` as off, and assistive technology hears which. Keep the
+label the same either way: "Mute, on" is clear, "Unmute, on" isn't. An
+`IconButton` takes it too. For a setting that saves, use a `Switch`.
+
+<ResizableCanvas of={ButtonStories.Pressed} defaultRecipe="centered" defaultHeight={140} />
+
 ## Full width
 
 By default the button shrinks to fit its label. Set `fullWidth` when the button is the sole control in a form column or modal footer.

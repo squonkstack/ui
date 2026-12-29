@@ -41,6 +41,12 @@ const controls: [name: string, find: (page: Page) => Locator][] = [
   ["Alert's dismiss button", (page) => page.getByRole("button", { name: /dismiss|close/i })],
   ["DropdownMenu's trigger", (page) => page.getByRole("button", { name: "Row actions" })],
   ["NavList", (page) => page.getByRole("link", { name: "Payments" })],
+  ["ActivityLine", (page) => page.getByRole("button", { name: "Three steps" })],
+  ["Message's action", (page) => page.getByRole("button", { name: "Copy" })],
+  ["Message's reaction", (page) => page.getByRole("button", { name: "Thumbs up" })],
+  ["MessageComposer's attach button", (page) => page.getByRole("button", { name: "Attach files" })],
+  ["MessageComposer's send button", (page) => page.getByRole("button", { name: "Send" })],
+  ["Attachment's remove button", (page) => page.getByRole("button", { name: "Remove hut.pdf" })],
 ];
 
 for (const register of ["default", "compact"] as const) {
@@ -61,6 +67,7 @@ test("Text typed on a touch screen is at least 16px, so iOS doesn't zoom, and he
   test.skip(!(await isTouch(page)), "needs a touch screen");
   await mount(<TouchTargetsHarness register="compact" />);
   await expect(page.getByRole("textbox", { name: "Email" })).toHaveCSS("font-size", "16px");
+  await expect(page.getByRole("textbox", { name: "Message Aroha" })).toHaveCSS("font-size", "16px");
   await expect(page.getByText("Where we write to you.")).toHaveCSS("font-size", "13px");
 });
 

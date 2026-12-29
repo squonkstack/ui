@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./code-block.stories.tsx";
+import meta from "./code-block.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# CodeBlock
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="block" />
+
+`CodeBlock` shows a block of code to read and take away: `Code` with a copy
+button in its corner. The button waits for the pointer or the keyboard, and
+always shows on a touch screen. For code in a sentence use `Code`.
+
+```tsx
+import { CodeBlock } from "@squonkstack/ui/code-block";
+
+<CodeBlock language="JSON" code={JSON.stringify(settings, null, 2)} />
+```
+
+<Controls />
+
+## Long lines
+
+Long lines scroll sideways, so code keeps its shape.
+
+<Canvas of={Stories.LongLines} />
+
+`wrap` folds them instead. Use it for logs and messages, where the shape
+carries no meaning.
+
+<Canvas of={Stories.Wrapped} />
+
+## In writing
+
+Among rendered Markdown, map fenced code to it and let `Prose` space it:
+
+```tsx
+<Prose density="message">
+  <p>Paste this into the settings:</p>
+  <CodeBlock language="JSON" code={code} />
+</Prose>
+```
+
+## Accessibility
+
+- The block is a named region: "JSON code", or "Code" without a `language`.
+- It is in the tab order, so someone without a mouse can scroll it.
+- The copy button is reachable by keyboard and shows when it has focus.
+
+## Common pitfalls
+
+- **Passing highlighted elements.** `code` is text, which is what the button
+  copies. The block doesn't colour syntax.
+- **Leaving `copy` on for a word or two.** Turn it off for something nobody
+  takes away.

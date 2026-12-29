@@ -1,6 +1,8 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
+import { Button } from "./functional/button/button";
 import { Calendar } from "./functional/date-picker/date-picker";
+import { MessageHarness } from "./functional/message/message.harness";
 import { Meter } from "./functional/meter/meter";
 import { NavListHarness } from "./functional/nav-list/nav-list.harness";
 import { Pagination } from "./functional/pagination/pagination";
@@ -125,3 +127,20 @@ test(
     );
   }
 );
+
+test("In forced colours a button that is on and a reaction you gave differ from the others", async ({ mount, page }) => {
+  const component = await mount(
+    <div>
+      <Button pressed>On</Button>
+      <Button pressed={false}>Off</Button>
+      <MessageHarness />
+    </div>
+  );
+  const look = (name: string) => component.getByRole("button", { name, exact: true }).evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.backgroundColor, style.color, style.borderTopColor].join();
+  });
+  expect(await look("On")).not.toBe(await look("Off"));
+  await page.mouse.move(1, 1);
+  expect(await look("Thumbs up, from you and Priya, 2")).not.toBe(await look("Heart, from Priya"));
+});

@@ -4,6 +4,7 @@ import { Presentation } from "../../style/presentation/presentation";
 import { TextField } from "../text-field/text-field";
 import { Select } from "../select/select";
 import { Button } from "./button";
+import { SquonkThemeProvider } from "../../../theme/theme-provider";
 import { ThemeModifier } from "../../style/theme-modifier/theme-modifier";
 import { Card } from "../../layout/card/card";
 import { Text } from "../../functional-primitive/text/text";
@@ -96,4 +97,28 @@ test("Hover and press respond instantly, and the return to rest fades", async ({
   await expect.poll(duration).toBe("0s");
   await page.mouse.move(0, 0);
   await expect.poll(duration).toBe("0.165s");
+});
+
+for (const mode of ["light", "dark"] as const) {
+  test(`Renders buttons that are on beside ones that are off (${mode})`, { tag: "@visual" }, async ({ mount }) => {
+    const component = await mount(
+      <SquonkThemeProvider mode={mode}>
+        <div>
+          {(["secondary", "ghost", "primary"] as const).map((variant) => (
+            <span key={variant}>
+              <Button variant={variant} pressed>On</Button> <Button variant={variant} pressed={false}>Off</Button>{" "}
+            </span>
+          ))}
+        </div>
+      </SquonkThemeProvider>
+    );
+    await expect(await component.screenshot()).toMatchSnapshot();
+  });
+}
+
+test("A button says whether it is on only when it can be", async ({ mount }) => {
+  const component = await mount(<div><Button pressed>Bold</Button><Button pressed={false}>Italic</Button><Button>Save</Button></div>);
+  await expect(component.getByRole("button", { name: "Bold" })).toHaveAttribute("aria-pressed", "true");
+  await expect(component.getByRole("button", { name: "Italic" })).toHaveAttribute("aria-pressed", "false");
+  await expect(component.getByRole("button", { name: "Save" })).not.toHaveAttribute("aria-pressed");
 });

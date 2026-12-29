@@ -123,3 +123,38 @@ test("Arrow keys and typeahead move focus; Enter selects and returns focus", asy
   await expect.poll(() => selected).toBe("delete");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
+
+test("An icon trigger is an icon button named by its label", async ({ mount, page }) => {
+  let selected = "";
+  await mount(<DropdownMenu triggerVariant="icon" triggerLabel="More for row 1" items={[{ key: "edit", label: "Edit", onSelect: () => { selected = "edit"; } }]} />);
+  const trigger = page.getByRole("button", { name: "More for row 1" });
+  await expect(trigger).toHaveAttribute("aria-haspopup", "true");
+  await trigger.click();
+  await page.getByRole("menuitem", { name: "Edit" }).click();
+  await expect.poll(() => selected).toBe("edit");
+  await expect(trigger).toBeFocused();
+});
+
+test("A row of choices sits on one line, and hints follow their entries", async ({ mount, page }) => {
+  let selected = "";
+  await mount(<DropdownMenu trigger="Message" items={[
+    { key: "react", label: "React", row: [
+      { key: "up", label: "Thumbs up", icon: "+1", selected: true, onSelect: () => { selected = "up"; } },
+      { key: "heart", label: "Heart", icon: "<3", selected: false, onSelect: () => { selected = "heart"; } },
+    ] },
+    "separator",
+    { key: "copy", label: "Copy", hint: "Ctrl C" },
+  ]} />);
+  await page.getByRole("button", { name: "Message" }).click();
+  const up = page.getByRole("menuitemcheckbox", { name: "Thumbs up" });
+  const heart = page.getByRole("menuitemcheckbox", { name: "Heart" });
+  await expect(up).toHaveAttribute("aria-checked", "true");
+  await expect(heart).toHaveAttribute("aria-checked", "false");
+  await settleAnimations(page);
+  const [a, b] = await Promise.all([up.boundingBox(), heart.boundingBox()]);
+  expect(a!.y).toBe(b!.y);
+  await expect(page).toHaveScreenshot("dropdown-menu-row.png", { animations: "disabled" });
+  await heart.click();
+  await expect.poll(() => selected).toBe("heart");
+  await expect(page.getByRole("menu")).toBeHidden();
+});

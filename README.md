@@ -115,6 +115,10 @@ import "@squonkstack/ui/fonts.css";
 `withGlobalStyles` is opt-in: it sets the body margin, background, text colour
 and font family. It is not a CSS reset; omit it when your app owns those styles.
 
+**Pages without React.** `plainCss` from `@squonkstack/ui/plain-css` writes a
+stylesheet for plain HTML from the same theme, and `@squonkstack/ui/plain.css` is
+the default one.
+
 **Per-component imports** keep dependencies explicit. The root export
 (`@squonkstack/ui`) is also supported.
 

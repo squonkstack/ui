@@ -38,6 +38,11 @@
     transform-origin: var(--trigger-anchor-point);
   }
 
+  .frame {
+    display: flex;
+    min-height: 0;
+  }
+
   /* 180px minimum: tuned for item legibility, not the spacing scale. */
   .content {
     min-width: max(var(--trigger-width, 0px), 180px);
@@ -103,6 +108,57 @@
     opacity: var(--squonk-roles-state-disabled-opacity);
   }
 
+  /* Opened at a point: as wide as its words, not as what was pressed. */
+  .popover[data-at-point] .content { min-width: 180px; }
+
+  /* With a hint beside it, the label takes the room that is left. */
+  .label { flex: 1; }
+
+  .hint {
+    font-size: var(--squonk-roles-type-supporting);
+    color: var(--squonk-roles-color-on-surface-supporting);
+  }
+
+  .item[data-focused] .hint { color: var(--squonk-roles-color-on-hover-supporting); }
+
+  /* A row of small choices, each a square as tall as an item. */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--squonk-roles-space-list-gap);
+  }
+
+  .choice {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    min-width: var(--squonk-components-dropdown-menu-choice-size);
+    height: var(--squonk-components-dropdown-menu-choice-size);
+    border-radius: var(--squonk-roles-radius-list-item);
+    font-size: var(--squonk-roles-type-title);
+    line-height: 1;
+    color: var(--squonk-roles-color-on-surface);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .choice[data-selected] {
+    background-color: var(--squonk-roles-color-selected);
+    color: var(--squonk-roles-color-on-selected);
+    box-shadow: inset 0 0 0 var(--squonk-roles-border-width) currentColor;
+  }
+
+  .choice[data-focused] {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover);
+  }
+
+  .choice[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: calc(var(--squonk-roles-border-focus-offset) * -1);
+  }
+
   .separator {
     height: 0;
     border: none;
@@ -115,7 +171,8 @@
 @layer dt.components {
   /* Windows high contrast and other forced-colour modes. */
   @media (forced-colors: active) {
-    .item[data-focused] {
+    .item[data-focused],
+    .choice[data-focused] {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
@@ -133,6 +190,10 @@
     }
     .item {
       min-height: var(--squonk-roles-size-touch-row);
+    }
+    /* Eight across still fit a phone, so only the height reaches the full size. */
+    .choice {
+      height: max(var(--squonk-components-dropdown-menu-choice-size), var(--squonk-roles-size-touch-target));
     }
   }
 }

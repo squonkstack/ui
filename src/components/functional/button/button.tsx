@@ -40,6 +40,11 @@ export type ButtonProps<E extends React.ElementType = "button"> =
        *  place in the tab order and announces it is busy, but ignores
        *  presses until the action settles. `aria-busy` does the same. */
       pending?: boolean;
+      /** Makes this a button that stays on or off, such as Bold or Mute:
+       *  `true` draws it as on, `false` as off, and assistive technology
+       *  hears which (`aria-pressed`). Keep the label the same either way.
+       *  Leave it out for a button that does something once. */
+      pressed?: boolean;
       /** @deprecated Use `variant="primary"` instead. */
       primary?: boolean;
       /** The button's label. Give an icon-only button an `aria-label`, or
@@ -62,6 +67,7 @@ export function Button<E extends React.ElementType = "button">({
   lift,
   primary = false,
   pending,
+  pressed,
   className,
   style,
   ...otherProps
@@ -83,6 +89,8 @@ export function Button<E extends React.ElementType = "button">({
     "data-variant": resolvedVariant,
     "data-shape": shape === "pill" ? "pill" : undefined,
     "data-register": register,
+    "data-on": pressed ? "" : undefined,
+    ...(pressed === undefined ? undefined : { "aria-pressed": pressed }),
   };
 
   // Another element (an anchor, or a span inside a trigger) keeps the

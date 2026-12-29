@@ -56,6 +56,14 @@ Drop into an inline `HStack` to break up a row of items — breadcrumbs, metadat
   </HStack>
 </InlineCodeExample>
 
+## With a label
+
+`label` puts a few words, or a link, in the middle of a horizontal line to say
+what changes there: "or" between two ways to sign in, or where a conversation
+came from.
+
+<ResizableCanvas of={DividerStories.WithALabel} defaultRecipe="centered" defaultHeight={80} />
+
 ## In a card
 
 A horizontal divider works well between card sections — title vs body, body vs footer.
@@ -77,6 +85,8 @@ A horizontal divider works well between card sections — title vs body, body vs
 - The horizontal variant uses `<hr>`, which assistive tech already announces as a separator — no ARIA needed.
 - The vertical variant adds `role="separator"` and `aria-orientation="vertical"` so it remains announced after the element change.
 - The divider color uses `theme.colors.border.default` — verified to meet WCAG AA contrast against both light and dark backgrounds without being visually loud.
+
+- With a `label` the words are read as text and the lines either side are only drawn. A separator's own contents are hidden from assistive tech.
 
 ## Common pitfalls
 
