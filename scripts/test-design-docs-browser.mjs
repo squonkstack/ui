@@ -142,6 +142,27 @@ async function checkLandingNavigation(browser) {
   return { id: 'landing-navigation', pass: true };
 }
 
+// A browser that can't read Storybook's scripts gets an explanation instead of
+// a blank page; one that can never sees it. Serving a script that doesn't
+// parse stands in for the old browser.
+async function checkUnsupportedBrowserNotice(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(30000);
+  const notice = page.locator('#squonk-unsupported-browser');
+  await page.goto(origin);
+  await page.waitForFunction(() => globalThis.document.querySelector('#root')?.firstElementChild);
+  await page.waitForTimeout(4000);
+  assert.equal(await notice.count(), 0, 'a working browser never sees the notice');
+
+  await page.route('**/sb-manager/runtime.js', route => route.fulfill({ contentType: 'text/javascript', body: 'class {' }));
+  await page.goto(origin);
+  await notice.getByRole('heading', { name: 'This site needs a newer browser' }).waitFor();
+  assert.equal(await notice.getByRole('link').count(), 2, 'the notice links to GitHub and npm');
+  await page.screenshot({ path: resolve(output, 'unsupported-browser.png') });
+  await page.close();
+  return { id: 'unsupported-browser-notice', pass: true };
+}
+
 // Every docs page renders without an uncaught error. MDX compiles `{name}` in
 // prose as a JSX expression, so a stray brace (such as `${iso}` outside a code
 // span) builds fine and only throws when the page renders.
@@ -238,6 +259,7 @@ try {
   evidence.push(await checkThemePanel(browser));
   evidence.push(await checkThemeValues(browser));
   evidence.push(await checkLandingNavigation(browser));
+  evidence.push(await checkUnsupportedBrowserNotice(browser));
   await writeFile(resolve(output, 'evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
   console.log(`Design docs browser checks passed: ${output}`);
 } finally { await browser?.close(); await new Promise(done => server.close(done)); }
