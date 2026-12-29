@@ -38,11 +38,11 @@ export interface ListItemRadiusParts {
 }
 
 const px = (value: string): number | undefined => {
-  const match = /^(-?\d*\.?\d+)px$/.exec(value.trim());
+  const match = /^(-?(?:\d+(?:\.\d+)?|\.\d+))px$/.exec(value.trim());
   return match ? Number(match[1]) : undefined;
 };
 
-const plain = (value: string): number | undefined => (/^\d*\.?\d+$/.test(value.trim()) ? Number(value) : undefined);
+const plain = (value: string): number | undefined => (/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value.trim()) ? Number(value) : undefined);
 
 const toPx = (value: number) => `${Math.round(value * 1000) / 1000}px`;
 
