@@ -32,6 +32,8 @@ const BUCKETS = [
 const EXTRAS = [
   // Theme-side modules that ship as importable subpaths.
   { subpath: "theme", srcPath: "src/theme/index.ts" },
+  // On its own, so a server that writes pages needn't load the components.
+  { subpath: "plain-css", srcPath: "src/theme/plain-css.ts" },
   { subpath: "theme-provider", srcPath: "src/theme/theme-provider.tsx" },
 ];
 

@@ -506,6 +506,7 @@ const preview: Preview = {
             "App navigation",
             "QR handoff",
             "Printing",
+            "Pages without React",
             "Lists, tables and cards",
             "Search, filtering and sorting",
             "Tables and grids",

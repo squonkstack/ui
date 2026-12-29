@@ -1,0 +1,82 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../documentation-imports/index.ts";
+import { PlainPageExample } from "./plain-page-example.tsx";
+
+<Meta title="Patterns/Pages without React" />
+
+<HideSbBar />
+
+# Pages without React
+
+Some pages have no app on them: the sign-in page a server writes, a privacy
+page, an error page, a page on a wall display. The plain stylesheet gives them
+your theme, light and dark, with ordinary HTML and no script.
+
+<Unstyled>
+  <PlainPageExample />
+</Unstyled>
+
+## Use your own theme
+
+`plainCss` takes what you give `SquonkThemeProvider` and returns the
+stylesheet as text. Write it to a file when you build, or put it in a
+`<style>` on the page. It runs on a server and loads no components.
+
+```ts
+import { writeFile } from "node:fs/promises";
+import { plainCss } from "@squonkstack/ui/plain-css";
+import { theme } from "./theme";
+
+await writeFile("public/plain.css", plainCss({ primitives: theme }));
+```
+
+With the library's own look, link the file that's already made:
+`@squonkstack/ui/plain.css`.
+
+## What it styles
+
+- **Elements, by name.** Headings, paragraphs, lists, tables, quotes, code,
+  links, buttons, labels and fields need no class.
+- **A few pieces with no element of their own.**
+
+| Class | What it's for |
+| --- | --- |
+| `squonk-page` | A readable column in the middle of the page |
+| `squonk-button` | A link that looks like a button |
+| `squonk-card` | A surface that groups things, such as a form |
+| `squonk-notice` | A line that says what just happened |
+| `squonk-field` | A label over its field |
+| `squonk-actions` | Buttons in a row that wraps |
+| `squonk-eyebrow` | A small line over the title |
+| `squonk-supporting` | Quieter words |
+
+Add `data-variant="secondary"` to a button that isn't the main one.
+
+## Light and dark
+
+The page follows the device. Set `data-mode="light"` or `data-mode="dark"` on
+`<html>` when the page has its own setting. Pass `mode: "light"` or
+`mode: "dark"` for a page that only ever has one.
+
+## A page that lays itself out
+
+A wall display sizes everything from the screen, so it wants the colours and
+type but not the element styles. `plainCss({ elements: false })` writes only
+the variables, and your styles read them. They're the theme's colours, spaces,
+corners, borders and type:
+
+```css
+.clock { color: var(--squonk-roles-color-text); }
+```
+
+## Good to know
+
+- **Older browsers are fine.** It keeps to what browsers have understood since
+  2018, for a tablet on a wall that no longer updates. One too old to know the
+  device's dark setting shows the light page unless you set `data-mode`.
+- **It loads no font.** Without `@squonkstack/ui/fonts.css` the text falls
+  back to the device's own.
+- **Don't use it in an app.** The components have their own styles, and these
+  rules reach every plain element on the page.
+- **A page that needs menus, windows or live updates is an app.** Use the
+  components.

@@ -70,6 +70,9 @@ export function Root({ children }: { children: React.ReactNode }) {
   unstyled.
 - `mode="dark"` gives a dark app. `primitives` customises the base theme (spacing,
   font size, colours); prefer it over overriding individual components.
+- A page with no React on it (a server's sign-in or error page, a wall display)
+  takes `plainCss({ primitives })` from `@squonkstack/ui/plain-css`: a stylesheet
+  for plain HTML from the same theme. Don't load it in an app.
 - Surfaces are flat by default. For subtly raised controls and recessed fields,
   set the `reliefDepth` and `reliefSheen` primitives (0–1; keep them low) and
   optionally `reliefProfile` (`soft`, `bevel`, `glass`, `pillow`, `print`).

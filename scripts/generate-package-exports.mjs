@@ -37,6 +37,8 @@ const exportsMap = {
   "./styles.css": "./dist/styles.css",
   "./docs.css": "./dist/docs.css",
   "./fonts.css": "./dist/fonts.css",
+  // The default theme for a page without React; plain-css writes an app's own.
+  "./plain.css": "./dist/plain.css",
   // Agent guidance and the component catalog, versioned with the code.
   "./skill": "./skills/use-squonk-ui/SKILL.md",
   "./catalog.json": "./dist/design-catalog.json",

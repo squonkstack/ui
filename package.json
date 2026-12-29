@@ -53,6 +53,7 @@
     "./styles.css": "./dist/styles.css",
     "./docs.css": "./dist/docs.css",
     "./fonts.css": "./dist/fonts.css",
+    "./plain.css": "./dist/plain.css",
     "./skill": "./skills/use-squonk-ui/SKILL.md",
     "./catalog.json": "./dist/design-catalog.json",
     "./guides.json": "./dist/design-guides.json",
@@ -366,6 +367,11 @@
       "import": "./dist/components/functional/pagination/pagination.mjs",
       "require": "./dist/components/functional/pagination/pagination.cjs"
     },
+    "./plain-css": {
+      "types": "./dist/theme/plain-css.d.ts",
+      "import": "./dist/theme/plain-css.mjs",
+      "require": "./dist/theme/plain-css.cjs"
+    },
     "./popover": {
       "types": "./dist/components/functional/popover/popover.d.ts",
       "import": "./dist/components/functional/popover/popover.mjs",
@@ -554,7 +560,7 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && rollup -c && node scripts/finalize-declarations.mjs && cp src/fonts.css dist/fonts.css && cp public/design-catalog.json dist/design-catalog.json && cp public/design-guides.json dist/design-guides.json && node scripts/build-stories.mjs",
+    "build": "tsc -p tsconfig.build.json && rollup -c && node scripts/finalize-declarations.mjs && cp src/fonts.css dist/fonts.css && node scripts/generate-plain-css.mjs && cp public/design-catalog.json dist/design-catalog.json && cp public/design-guides.json dist/design-guides.json && node scripts/build-stories.mjs",
     "prebuild": "rm -rf dist && node scripts/generate-package-exports.mjs && node scripts/generate-tokens-css.mjs --check",
     "lint": "eslint . && node scripts/check-purpose-tokens.mjs",
     "dev": "storybook dev -p 6006",
