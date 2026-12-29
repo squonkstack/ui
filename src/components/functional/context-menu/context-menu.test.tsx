@@ -100,9 +100,11 @@ test.describe("On a touch screen", () => {
     const note = page.getByText(NOTE);
     const touch = (type: string, dx = 0) => note.evaluate((el, [kind, shift]) => {
       const box = el.getBoundingClientRect();
-      const point = new Touch({ identifier: 1, target: el, clientX: box.x + 20 + (shift as number), clientY: box.y + 8 });
+      const point = { identifier: 1, target: el, clientX: box.x + 20 + (shift as number), clientY: box.y + 8 };
       const list = kind === "touchend" ? [] : [point];
-      el.dispatchEvent(new TouchEvent(kind as string, { bubbles: true, cancelable: true, touches: list, targetTouches: list, changedTouches: [point] }));
+      // WebKit won't let a script make a Touch, so put the points on a plain event.
+      const event = new Event(kind as string, { bubbles: true, cancelable: true });
+      el.dispatchEvent(Object.assign(event, { touches: list, targetTouches: list, changedTouches: [point] }));
     }, [type, dx] as const);
     const menu = page.getByRole("menu");
 

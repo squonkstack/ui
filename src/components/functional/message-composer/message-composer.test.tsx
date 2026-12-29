@@ -78,7 +78,10 @@ test("Files can be chosen or pasted, sent without words, and taken out", async (
   await box(page).evaluate((el) => {
     const data = new DataTransfer();
     data.items.add(new File(["x"], "pasted.png", { type: "image/png" }));
-    el.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data }));
+    // Firefox drops the data given to a script-made ClipboardEvent, so put it on the event itself.
+    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: data });
+    el.dispatchEvent(event);
   });
   await expect(page.getByRole("listitem")).toHaveCount(2);
   await page.getByRole("button", { name: "Remove note.txt" }).click();
@@ -91,7 +94,9 @@ test("Pasted words that also carry a picture stay words", async ({ mount, page }
     const data = new DataTransfer();
     data.setData("text/plain", "a cell");
     data.items.add(new File(["x"], "cells.png", { type: "image/png" }));
-    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: data });
+    // Firefox drops the data given to a script-made ClipboardEvent, so put it on the event itself.
+    const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(event, "clipboardData", { value: data });
     el.dispatchEvent(event);
     return event.defaultPrevented;
   });

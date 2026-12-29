@@ -26,13 +26,15 @@ test("A line with something inside opens and closes from the keyboard", async ({
   await mount(<ActivityLine label="Searched" onOpenChange={(open) => { changes.push(open); }}>Two results</ActivityLine>);
   const line = page.getByRole("button", { name: "Searched" });
   await expect(line).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByText("Two results")).toBeHidden();
+  // Closed, the panel is hidden="until-found", which Playwright takes for visible in WebKit, so ask the browser.
+  const seen = () => page.getByText("Two results").evaluate((el) => el.checkVisibility());
+  await expect.poll(seen).toBe(false);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(line).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("Two results")).toBeVisible();
+  await expect.poll(seen).toBe(true);
   await page.keyboard.press("Space");
-  await expect(page.getByText("Two results")).toBeHidden();
+  await expect.poll(seen).toBe(false);
   await expect.poll(() => changes).toEqual([true, false]);
 });
 
