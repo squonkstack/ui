@@ -184,3 +184,47 @@
   data-website-id="f050dd3d-2491-4bb1-82d7-10d5b2f4d011"
   data-domains="ui.squonkstack.io"
 ></script>
+<!--
+  A browser too old to read Storybook's scripts would otherwise show a blank
+  page. If nothing has appeared a few seconds after the page has loaded, say
+  why and where else to look. It judges by the result rather than by browser
+  version, so it never bothers a browser that works, and it goes away if the
+  site turns up late. Keep this script to syntax that very old browsers read.
+-->
+<script>
+  (function () {
+    var notice;
+
+    function started() {
+      var root = document.getElementById("root");
+      return !!(root && root.firstElementChild);
+    }
+
+    function show() {
+      notice = document.createElement("div");
+      notice.id = "squonk-unsupported-browser";
+      notice.setAttribute("role", "alert");
+      notice.style.cssText =
+        "box-sizing:border-box;max-width:560px;margin:0 auto;padding:64px 24px;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif";
+      notice.innerHTML =
+        '<h1 style="margin:0 0 16px;font-size:28px;line-height:1.25">This site needs a newer browser</h1>' +
+        "<p>The SquonkUI docs couldn't start here. Update your browser, or open this page in a recent version of Chrome, Edge, Firefox or Safari.</p>" +
+        "<p>Already up to date? Check your connection and reload the page.</p>" +
+        '<p>You can also read about SquonkUI on <a style="color:inherit" href="https://github.com/squonkstack/ui#readme">GitHub</a> or <a style="color:inherit" href="https://www.npmjs.com/package/@squonkstack/ui">npm</a>.</p>';
+      document.body.appendChild(notice);
+    }
+
+    function check() {
+      if (started()) {
+        if (notice) document.body.removeChild(notice);
+        return;
+      }
+      if (!notice) show();
+      setTimeout(check, 500);
+    }
+
+    window.addEventListener("load", function () {
+      setTimeout(check, 3000);
+    });
+  })();
+</script>
