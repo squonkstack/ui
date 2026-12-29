@@ -119,7 +119,7 @@
         {
           "path": "src/components/functional/activity-line/activity-line.test.tsx",
           "kind": "Playwright component",
-          "sha256": "d4704359467b8181154dda5c95dfc4233bbda37ab52893578312234e0065b190"
+          "sha256": "77bf858143256ca843567efc665561d7b8265e438b96edc3be85bbb563d614c3"
         }
       ],
       "patterns": [
@@ -1884,7 +1884,7 @@
         {
           "path": "src/components/functional/context-menu/context-menu.test.tsx",
           "kind": "Playwright component",
-          "sha256": "5cb1aa6550e3b0227990fecf135d4dffd83e726fa771769e797026692928bc68"
+          "sha256": "8a4c3f01eb647f1a0f491f71eb9f30e3f53a94fbe226513af85742aaf23974e6"
         }
       ],
       "patterns": [
@@ -4688,7 +4688,7 @@
         {
           "path": "src/components/functional/message-composer/message-composer.test.tsx",
           "kind": "Playwright component",
-          "sha256": "722d334b650655a0e8b98a318d38079b7e2fadc5a6500baf3fcdcbe8c8dc49ab"
+          "sha256": "3de4ceb1591b2c5310716b2374b70b5073ea7cc36e883f6034ed79d6edd01307"
         }
       ],
       "patterns": [
