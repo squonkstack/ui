@@ -166,6 +166,18 @@
     color: var(--squonk-components-button-danger-pressed-text);
   }
 
+  /* On: a button that stays pressed (`pressed`). The same colours as a chosen
+     option, whatever the variant, so on never reads as merely pointed at. */
+  .root[data-on][data-variant],
+  .root[data-on][data-variant]:is([data-hovered], :not([data-rac]):hover):not([data-disabled]) {
+    background-color: var(--squonk-roles-color-selected);
+    background-image: none;
+    color: var(--squonk-roles-color-on-selected);
+    border-color: currentColor;
+    --button-relief-edge: 0 0 #0000;
+    --button-shadow: 0 0 #0000;
+  }
+
   /* Lift: rise on hover; secondary also gains the pop shadow. */
   .lift:is([data-hovered], :not([data-rac]):hover):not([data-disabled]) {
     transform: translateY(var(--squonk-roles-interaction-hover-lift));
@@ -180,6 +192,17 @@
   /* Buttons act; paper can't. Leave them off the printout (IconButton too). */
   @media print {
     .root { display: none; }
+  }
+}
+
+@layer dt.components {
+  /* Windows high contrast: colour alone says which buttons are on. */
+  @media (forced-colors: active) {
+    .root[data-on][data-variant] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 }
 

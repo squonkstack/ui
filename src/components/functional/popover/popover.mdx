@@ -63,10 +63,19 @@ Popover rather than a Tooltip whenever the explanation has a link.
 
 <ResizableCanvas of={PopoverStories.ContactCard} defaultHeight={260} />
 
+## Opened from somewhere else
+
+A popover can open from a menu item or a shortcut, with no trigger of its own.
+Leave out `trigger`, pass the element it's about as `anchor`, control it with
+`open`, and name it with `title` or `label`.
+
+<ResizableCanvas of={PopoverStories.BesideSomethingElse} defaultHeight={260} />
+
 ## Accessibility
 
 - The panel is a non-modal `dialog`, named by `title` and described by
-  `description`. Without a title, give it an `aria-label`.
+  `description`. Without a title it takes its trigger's name, and one with
+  neither needs a `label`.
 - Opening moves focus into the panel; Escape, the close button or a click outside
   closes it and returns focus to the trigger.
 - The panel is portalled so it is never clipped. While it is open, `Tab` stays

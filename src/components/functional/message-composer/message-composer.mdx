@@ -1,0 +1,90 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./message-composer.stories.tsx";
+import meta from "./message-composer.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# MessageComposer
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="block" defaultHeight={180} />
+
+`MessageComposer` is where a message is written: one box with its files, the
+words and the buttons. It grows with the words up to a limit, then scrolls. You
+hold the words and the files; it decides when they may go.
+
+```tsx
+import { MessageComposer } from "@squonkstack/ui/message-composer";
+
+const [text, setText] = React.useState("");
+
+<MessageComposer label="Message Aroha" value={text} onChange={setText} onSend={() => { post(text); setText(""); }} />
+```
+
+<Controls />
+
+## Sending
+
+`Enter` sends and `Shift+Enter` starts a new line. On a touch keyboard `Enter`
+is a new line and the button sends; `sendOnEnter` changes that. An empty box
+can't be sent, and `Enter` that picks a word in Japanese or Chinese doesn't
+send.
+
+Set `sending` while it's on its way. The words stay yours: clear them when you
+know it went, or put them back with an `error` if it didn't.
+
+<Canvas of={Stories.WithError} />
+
+## Files
+
+`onFiles` shows the attach button and takes pasted files. Show them with
+`Attachment` cards, and wrap the conversation in a `FileDropArea` to take
+dropped ones. With files a message needs no words.
+
+While something stands in the way, say what in `blocked`. The button can still
+be pressed, and then it says why.
+
+<Canvas of={Stories.WithFiles} />
+
+## Talking to something that works
+
+`onStop` shows a stop button while an assistant works. Writing the next message
+stays possible, and `stopping` says it has been asked.
+
+<Canvas of={Stories.WithStop} />
+
+## More in the box
+
+`header` sits over the words, for who it goes to or what it's about. `start`
+goes beside the attach button and `end` before the send button. `idleAction`
+takes the send button's place while there's nothing to send, such as a
+microphone.
+
+<Canvas of={Stories.WithHeader} />
+
+<Canvas of={Stories.WithIdleAction} />
+
+## Limits
+
+With `maxLength` the number left shows as it runs out.
+
+<Canvas of={Stories.NearTheLimit} />
+
+## Accessibility
+
+- `label` names the box and is its placeholder unless you give one.
+- What `Enter` does is in the box's description, so it isn't a surprise.
+- An `error` is announced at once, and the reason in `blocked` politely when
+  someone tries to send.
+- The text is at least 16px on a touch screen, so phones don't zoom in.
+
+## Common pitfalls
+
+- **Disabling it while something works.** People think of the next thing to
+  say. Leave it open and use `sending` or `blocked`.
+- **Using it for a form field.** A long answer in a form is a `Textarea`, with
+  a visible label.
+- **Clearing before it went.** Keep the words until you know.

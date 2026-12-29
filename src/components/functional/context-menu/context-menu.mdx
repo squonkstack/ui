@@ -1,0 +1,105 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./context-menu.stories.tsx";
+import meta from "./context-menu.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# ContextMenu
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="centered" defaultHeight={200} />
+
+`ContextMenu` gives something a menu that opens where it's pressed: a
+right-click, a long press on a touch screen, or the menu key (`Shift+F10`) on
+what has focus. It wraps the thing the actions belong to and changes nothing
+about how it looks. The menu is `DropdownMenu`'s, with the same entries.
+
+```tsx
+import { ContextMenu } from "@squonkstack/ui/context-menu";
+
+<ContextMenu
+  label="Note from Aroha"
+  items={[
+    { key: "edit", label: "Edit", icon: <EditIcon />, onSelect: edit },
+    { key: "copy", label: "Copy", icon: <CopyIcon />, onSelect: copy },
+    "separator",
+    { key: "delete", label: "Delete", icon: <DeleteIcon />, tone: "danger", onSelect: remove },
+  ]}
+>
+  <Card>The gate sticks after rain.</Card>
+</ContextMenu>
+```
+
+Nobody can see that the menu is there. Give the same actions a visible way in
+as well, such as a `DropdownMenu` with `triggerVariant="icon"` built from the
+same `items`.
+
+<Controls />
+
+## Entries from what was pressed
+
+Pass a function as `items` to build the menu as it opens. It gets the element
+that was pressed, so one wrapper serves a whole list, and a file inside a
+message can add "Download". Mark what you look for with a `data-*` attribute.
+
+```tsx
+<ContextMenu
+  label="Message from Aroha"
+  items={(target) => {
+    const file = target.closest<HTMLElement>("[data-file]")?.dataset.file;
+    return [...(file ? [{ key: "download", label: "Download", onSelect: () => download(file) }] : []), ...actions];
+  }}
+>
+```
+
+<Canvas of={Stories.FromWhatWasPressed} />
+
+An empty list opens nothing and leaves the browser's own menu alone.
+
+## A row of small choices
+
+A row holds a few pictures side by side, such as quick reactions or colours.
+See [DropdownMenu](?path=/docs/functional-dropdown-menu--docs).
+
+<Canvas of={Stories.WithARow} />
+
+## In a list
+
+Wrap the list once, not each row. `NavList` puts each item's `id` on its row
+as `data-item`:
+
+```tsx
+<ContextMenu label="Thread" coverLinks items={(target) => menuFor(target.closest<HTMLElement>("[data-item]")?.dataset.item)}>
+  <NavList label="Threads" items={threads} current={open} />
+</ContextMenu>
+```
+
+<Canvas of={Stories.OverAList} />
+
+A link normally keeps the browser's own menu, which can open it in a new tab.
+`coverLinks` opens yours there instead. Use it where the link is the very thing
+the menu is about, as here, and add "Open in a new tab" if people want it.
+
+## Accessibility
+
+- The menu is `role="menu"`, named by `label`. Say what it acts on: "Note from
+  Aroha", not "Menu".
+- Opened from the keyboard, it sits beside what has focus and focus starts on
+  the first entry. `Escape` closes it, and focus goes back to where it was.
+- Something focusable must be inside for the keyboard to reach the menu. If
+  nothing is, the visible way in is the only one, so never leave it out.
+- On a touch screen the words inside can't be selected, because a long press
+  opens the menu. Offer "Copy" in it.
+- Fields, links (without `coverLinks`) and anything marked `data-own-menu` keep the browser's own menu.
+
+## Common pitfalls
+
+- **The only way to an action.** Many people never find it. Repeat the actions
+  in a visible menu.
+- **Wrapping the whole page.** People expect the browser's menu there. Wrap the
+  things that have actions.
+- **Nesting without need.** The innermost menu wins. One wrapper with a
+  function is simpler than one per row.

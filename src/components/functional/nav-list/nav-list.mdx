@@ -75,6 +75,28 @@ neither needs motion to be read. Say the status in words with `statusLabel`.
 />
 ```
 
+## A second line, and an action
+
+For a list of conversations or documents, `description` puts a quieter line
+under the label, cut short to one line. `action` is something to press that
+isn't the link, such as a `DropdownMenu` with `triggerVariant="icon"`. It takes
+the place of `end` while the row is pointed at or has focus, and always shows
+on a touch screen. Inside a compact `Presentation` the rows are closer
+together.
+
+<Canvas of={Stories.DescriptionsAndActions} />
+
+For the same menu on a right-click, wrap the list in a `ContextMenu` with
+`coverLinks`. Each row carries its item's `id` as `data-item`.
+
+## Changing an item where it stands
+
+Give an item an `editor`, such as a `TextField` with its name in it, and it
+takes the row's place until you take it away again. The other items stay as
+they are.
+
+<Canvas of={Stories.RenamingInPlace} />
+
 ## Horizontal
 
 `orientation="horizontal"` lays the items in a row that wraps.

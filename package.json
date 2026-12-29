@@ -66,6 +66,11 @@
       "import": "./dist/components/functional/accordion/accordion.mjs",
       "require": "./dist/components/functional/accordion/accordion.cjs"
     },
+    "./activity-line": {
+      "types": "./dist/components/functional/activity-line/activity-line.d.ts",
+      "import": "./dist/components/functional/activity-line/activity-line.mjs",
+      "require": "./dist/components/functional/activity-line/activity-line.cjs"
+    },
     "./alert": {
       "types": "./dist/components/functional/alert/alert.d.ts",
       "import": "./dist/components/functional/alert/alert.mjs",
@@ -80,6 +85,11 @@
       "types": "./dist/components/layout-primitive/aspect-ratio/aspect-ratio.d.ts",
       "import": "./dist/components/layout-primitive/aspect-ratio/aspect-ratio.mjs",
       "require": "./dist/components/layout-primitive/aspect-ratio/aspect-ratio.cjs"
+    },
+    "./attachment": {
+      "types": "./dist/components/functional/attachment/attachment.d.ts",
+      "import": "./dist/components/functional/attachment/attachment.mjs",
+      "require": "./dist/components/functional/attachment/attachment.cjs"
     },
     "./avatar": {
       "types": "./dist/components/functional/avatar/avatar.d.ts",
@@ -146,10 +156,25 @@
       "import": "./dist/components/functional-primitive/code/code.mjs",
       "require": "./dist/components/functional-primitive/code/code.cjs"
     },
+    "./code-block": {
+      "types": "./dist/components/functional/code-block/code-block.d.ts",
+      "import": "./dist/components/functional/code-block/code-block.mjs",
+      "require": "./dist/components/functional/code-block/code-block.cjs"
+    },
     "./container": {
       "types": "./dist/components/layout-primitive/container/container.d.ts",
       "import": "./dist/components/layout-primitive/container/container.mjs",
       "require": "./dist/components/layout-primitive/container/container.cjs"
+    },
+    "./context-menu": {
+      "types": "./dist/components/functional/context-menu/context-menu.d.ts",
+      "import": "./dist/components/functional/context-menu/context-menu.mjs",
+      "require": "./dist/components/functional/context-menu/context-menu.cjs"
+    },
+    "./copy-button": {
+      "types": "./dist/components/functional/copy-button/copy-button.d.ts",
+      "import": "./dist/components/functional/copy-button/copy-button.mjs",
+      "require": "./dist/components/functional/copy-button/copy-button.cjs"
     },
     "./currency": {
       "types": "./dist/components/functional-primitive/currency/currency.d.ts",
@@ -195,6 +220,11 @@
       "types": "./dist/components/functional/fieldset/fieldset.d.ts",
       "import": "./dist/components/functional/fieldset/fieldset.mjs",
       "require": "./dist/components/functional/fieldset/fieldset.cjs"
+    },
+    "./file-drop-area": {
+      "types": "./dist/components/functional/file-drop-area/file-drop-area.d.ts",
+      "import": "./dist/components/functional/file-drop-area/file-drop-area.mjs",
+      "require": "./dist/components/functional/file-drop-area/file-drop-area.cjs"
     },
     "./file-drop-zone": {
       "types": "./dist/components/functional/file-drop-zone/file-drop-zone.d.ts",
@@ -281,6 +311,21 @@
       "import": "./dist/components/layout/media-object/media-object.mjs",
       "require": "./dist/components/layout/media-object/media-object.cjs"
     },
+    "./message": {
+      "types": "./dist/components/functional/message/message.d.ts",
+      "import": "./dist/components/functional/message/message.mjs",
+      "require": "./dist/components/functional/message/message.cjs"
+    },
+    "./message-composer": {
+      "types": "./dist/components/functional/message-composer/message-composer.d.ts",
+      "import": "./dist/components/functional/message-composer/message-composer.mjs",
+      "require": "./dist/components/functional/message-composer/message-composer.cjs"
+    },
+    "./message-list": {
+      "types": "./dist/components/functional/message-list/message-list.d.ts",
+      "import": "./dist/components/functional/message-list/message-list.mjs",
+      "require": "./dist/components/functional/message-list/message-list.cjs"
+    },
     "./meter": {
       "types": "./dist/components/functional/meter/meter.d.ts",
       "import": "./dist/components/functional/meter/meter.mjs",
@@ -340,6 +385,11 @@
       "types": "./dist/components/functional/progress-bar/progress-bar.d.ts",
       "import": "./dist/components/functional/progress-bar/progress-bar.mjs",
       "require": "./dist/components/functional/progress-bar/progress-bar.cjs"
+    },
+    "./prose": {
+      "types": "./dist/components/functional-primitive/prose/prose.d.ts",
+      "import": "./dist/components/functional-primitive/prose/prose.mjs",
+      "require": "./dist/components/functional-primitive/prose/prose.cjs"
     },
     "./qr-code": {
       "types": "./dist/components/functional/qr-code/qr-code.d.ts",

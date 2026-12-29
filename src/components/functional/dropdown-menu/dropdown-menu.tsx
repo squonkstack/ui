@@ -2,45 +2,25 @@
 
 import { clsx } from "clsx";
 import React from "react";
-import {
-  Button as AriaButton,
-  Menu,
-  MenuItem,
-  MenuTrigger,
-  Popover as AriaPopover,
-  Separator,
-} from "react-aria-components";
-import { SemanticSurface } from "../../../theme/semantic-surface";
-import { purposeValue, useThemeCssVars } from "../../../theme/use-theme-css-vars";
+import { Button as AriaButton, MenuTrigger } from "react-aria-components";
+import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
+import { MoreIcon, type IconProps } from "../../functional-primitive/icon/icon";
+import { IconButton } from "../icon-button/icon-button";
+import { MenuPanel, type DropdownMenuEntry } from "./menu-panel";
 import styles from "./dropdown-menu.module.css";
-import type { SquonkTheme } from "../../../theme/theme-context";
-import { Motion } from "../../animation/motion/motion";
 
-const contentBackground = (theme: SquonkTheme) => purposeValue(theme, "roles.color.surface");
-
-/** A selectable entry in the menu. */
-export interface DropdownMenuItem {
-  /** Stable identity for the entry. */
-  key: string;
-  /** Entry content — usually a short label. */
-  label: React.ReactNode;
-  /** Called when the entry is activated (click or Enter/Space). */
-  onSelect?: () => void;
-  /** Optional leading adornment (icon, avatar…). */
-  icon?: React.ReactNode;
-  /** Grey out and ignore activation. */
-  disabled?: boolean;
-  /** Semantic color. `danger` marks destructive entries. */
-  tone?: "default" | "danger";
-}
-
-/** Menu content: items, with `"separator"` drawing a divider between groups. */
-export type DropdownMenuEntry = DropdownMenuItem | "separator";
+export type { DropdownMenuChoice, DropdownMenuEntry, DropdownMenuItem, DropdownMenuRow } from "./menu-panel";
 
 export interface DropdownMenuProps
   extends Omit<React.ComponentProps<"div">, "children"> {
-  /** Content of the trigger button (text, an `<Avatar>`, …). */
-  trigger: React.ReactNode;
+  /** Content of the trigger button (text, an `<Avatar>`, …). With
+   *  `triggerVariant="icon"` it is the icon, and may be left out for "…". */
+  trigger?: React.ReactNode;
+  /** How the trigger looks. `plain` (default) draws only what you pass in
+   *  `trigger`; `icon` makes it an `IconButton`, for the "…" beside a row or
+   *  a message: its size, hover, focus and tooltip match the icon buttons
+   *  next to it. */
+  triggerVariant?: "plain" | "icon";
   /** Menu entries, top to bottom. */
   items: DropdownMenuEntry[];
   /** Which edge of the trigger the menu aligns to. Defaults to `"start"`. */
@@ -70,6 +50,7 @@ export interface DropdownMenuProps
  */
 export function DropdownMenu({
   trigger,
+  triggerVariant = "plain",
   items,
   align = "start",
   open,
@@ -82,55 +63,22 @@ export function DropdownMenu({
   ...otherProps
 }: DropdownMenuProps) {
   const themeVars = useThemeCssVars();
-  const portalVars = useThemeCssVars({ portal: true });
-  const disabledKeys = items.flatMap((entry) => (entry !== "separator" && entry.disabled ? [entry.key] : []));
 
   return (
     <div className={clsx(styles.root, className)} style={{ ...themeVars.style, ...style }} {...otherProps}>
       <MenuTrigger isOpen={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-        <AriaButton className={styles.trigger} isDisabled={disabled} aria-label={triggerLabel}>
-          {trigger}
-        </AriaButton>
-        <Motion.Pop>
-          <AriaPopover
-            className={styles.popover}
-            style={portalVars.style}
-            placement={align === "end" ? "bottom end" : "bottom start"}
-            offset={4}
-            containerPadding={8}
-          >
-            {portalVars.provide(
-              <SemanticSurface background={contentBackground}>
-                <Menu
-                  className={styles.content}
-                  aria-label={triggerLabel}
-                  disabledKeys={disabledKeys}
-                  onAction={(key) => {
-                    const item = items.find((entry) => entry !== "separator" && entry.key === key);
-                    if (item && item !== "separator") item.onSelect?.();
-                  }}
-                >
-                  {items.map((entry, i) =>
-                    entry === "separator" ? (
-                      <Separator key={`separator-${i}`} className={styles.separator} />
-                    ) : (
-                      <MenuItem
-                        key={entry.key}
-                        id={entry.key}
-                        textValue={typeof entry.label === "string" ? entry.label : undefined}
-                        className={styles.item}
-                        data-tone={entry.tone ?? "default"}
-                      >
-                        {entry.icon ?? null}
-                        {entry.label}
-                      </MenuItem>
-                    )
-                  )}
-                </Menu>
-              </SemanticSurface>
-            )}
-          </AriaPopover>
-        </Motion.Pop>
+        {triggerVariant === "icon" ? (
+          <IconButton
+            icon={React.isValidElement(trigger) ? trigger as React.ReactElement<IconProps> : <MoreIcon />}
+            label={triggerLabel ?? "More"}
+            disabled={disabled}
+          />
+        ) : (
+          <AriaButton className={styles.trigger} isDisabled={disabled} aria-label={triggerLabel}>
+            {trigger}
+          </AriaButton>
+        )}
+        <MenuPanel label={triggerLabel} items={items} placement={align === "end" ? "bottom end" : "bottom start"} offset={4} />
       </MenuTrigger>
     </div>
   );

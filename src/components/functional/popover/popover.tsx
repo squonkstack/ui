@@ -32,7 +32,13 @@ export interface PopoverProps
   extends Omit<React.ComponentProps<"div">, "children" | "title"> {
   /** The element that opens the popover: one focusable element that accepts
    *  a `ref`, usually a `Button` or `IconButton`. */
-  trigger: React.ReactElement;
+  trigger?: React.ReactElement;
+  /** Open beside this element instead of a `trigger`, for something opened
+   *  another way, such as from a menu. Control it with `open`, and name it
+   *  with `title` or `label`. */
+  anchor?: Element | null;
+  /** Names the popover when it has no `title` and no `trigger` to name it. */
+  label?: string;
   /** Heading; also names the popover. */
   title?: React.ReactNode;
   /** A line under the title; also describes the popover. */
@@ -67,6 +73,8 @@ export interface PopoverProps
  */
 export function Popover({
   trigger,
+  anchor,
+  label,
   title,
   description,
   children,
@@ -85,53 +93,60 @@ export function Popover({
   const themeVars = useThemeCssVars({ portal: true });
   const withClose = showCloseButton ?? Boolean(title);
   const descriptionId = React.useId();
+  const beside = React.useMemo(() => ({ current: anchor ?? null }), [anchor]);
+  const standalone = trigger ? undefined : { triggerRef: beside, isOpen: Boolean(open && anchor), onOpenChange };
 
+  const panel = (
+    <Motion.Pop>
+      <AriaPopover
+        {...(otherProps as object)}
+        {...standalone}
+        className={clsx(styles.content, className)}
+        style={{ ...themeVars.style, ...style }}
+        data-size={size}
+        placement={placement.replace("-", " ") as AriaPlacement}
+        // The gap to the trigger is measured to the arrow tip.
+        offset={arrow ? 15 : 6}
+        containerPadding={8}
+      >
+        {arrow ? (
+          <OverlayArrow className={styles.arrow}>
+            <span className={styles.arrowTip} />
+          </OverlayArrow>
+        ) : null}
+        {/* Without a title, DialogTrigger names the dialog after its trigger. */}
+        <Dialog className={styles.dialog} aria-label={title ? undefined : label} aria-describedby={description ? descriptionId : undefined}>
+          {themeVars.provide(
+            <SemanticSurface background={contentBackground}>
+              {title || withClose ? (
+                <div className={styles.header}>
+                  <div className={styles.titles}>
+                    {title ? <Heading slot="title" className={styles.title}>{title}</Heading> : null}
+                    {description ? (
+                      <Text id={descriptionId} slot="description" elementType="p" className={styles.description}>{description}</Text>
+                    ) : null}
+                  </div>
+                  {withClose ? (
+                    <AriaButton slot="close" className={styles.close} aria-label="Close">
+                      <CloseIcon />
+                    </AriaButton>
+                  ) : null}
+                </div>
+              ) : null}
+              {children ? <div className={styles.body}>{children}</div> : null}
+              {footer ? <div className={styles.footer}>{footer}</div> : null}
+            </SemanticSurface>
+          )}
+        </Dialog>
+      </AriaPopover>
+    </Motion.Pop>
+  );
+  if (!trigger) return panel;
   return (
     <DialogTrigger isOpen={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {/* Typed for DOM elements; any trigger that forwards its ref works. */}
       <Pressable>{trigger as React.ComponentProps<typeof Pressable>["children"]}</Pressable>
-      <Motion.Pop>
-        <AriaPopover
-          {...(otherProps as object)}
-          className={clsx(styles.content, className)}
-          style={{ ...themeVars.style, ...style }}
-          data-size={size}
-          placement={placement.replace("-", " ") as AriaPlacement}
-          // The gap to the trigger is measured to the arrow tip.
-          offset={arrow ? 15 : 6}
-          containerPadding={8}
-        >
-          {arrow ? (
-            <OverlayArrow className={styles.arrow}>
-              <span className={styles.arrowTip} />
-            </OverlayArrow>
-          ) : null}
-          {/* Without a title, DialogTrigger names the dialog after its trigger. */}
-          <Dialog className={styles.dialog} aria-describedby={description ? descriptionId : undefined}>
-            {themeVars.provide(
-              <SemanticSurface background={contentBackground}>
-                {title || withClose ? (
-                  <div className={styles.header}>
-                    <div className={styles.titles}>
-                      {title ? <Heading slot="title" className={styles.title}>{title}</Heading> : null}
-                      {description ? (
-                        <Text id={descriptionId} slot="description" elementType="p" className={styles.description}>{description}</Text>
-                      ) : null}
-                    </div>
-                    {withClose ? (
-                      <AriaButton slot="close" className={styles.close} aria-label="Close">
-                        <CloseIcon />
-                      </AriaButton>
-                    ) : null}
-                  </div>
-                ) : null}
-                {children ? <div className={styles.body}>{children}</div> : null}
-                {footer ? <div className={styles.footer}>{footer}</div> : null}
-              </SemanticSurface>
-            )}
-          </Dialog>
-        </AriaPopover>
-      </Motion.Pop>
+      {panel}
     </DialogTrigger>
   );
 }

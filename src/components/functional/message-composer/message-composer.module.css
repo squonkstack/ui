@@ -1,0 +1,139 @@
+@layer dt.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-field-gap);
+    min-width: 0;
+    font-family: var(--squonk-roles-type-font);
+    color: var(--squonk-roles-color-text);
+  }
+
+  /* A field like any other, tall enough to hold its buttons. */
+  .box {
+    --composer-control: var(--squonk-presentation-control-height-default);
+    --composer-inset: var(--squonk-roles-space-related);
+    box-sizing: border-box;
+    padding: var(--composer-inset);
+    color: var(--squonk-roles-color-field-text);
+    background-color: var(--squonk-roles-color-field-background);
+    border: var(--squonk-roles-border-width) solid var(--squonk-components-message-composer-border);
+    border-radius: min(
+      calc(var(--squonk-roles-radius-control) + var(--composer-inset)),
+      calc(var(--composer-control) / 2 + var(--composer-inset))
+    );
+    box-shadow: var(--squonk-roles-elevation-field);
+    cursor: text;
+  }
+  .box[data-register="compact"] { --composer-control: var(--squonk-presentation-control-height-compact); }
+  .box[data-register="large"] { --composer-control: var(--squonk-presentation-control-height-large); }
+  .box[data-register="hero"] { --composer-control: var(--squonk-presentation-control-height-hero); }
+
+  .box:hover:not([data-disabled]) { border-color: var(--squonk-roles-color-field-border-hover); }
+  .box:has(.input:focus):not([data-disabled]) {
+    border-color: var(--squonk-roles-color-field-border-focus);
+    box-shadow:
+      0 0 0 var(--squonk-roles-interaction-field-focus-halo) color-mix(in srgb, var(--squonk-roles-color-field-border-focus) var(--squonk-roles-interaction-field-focus-strength), transparent),
+      var(--squonk-roles-elevation-field);
+  }
+  .box[data-disabled] {
+    background-color: var(--squonk-roles-color-field-background-disabled);
+    cursor: not-allowed;
+  }
+
+  .header { padding: 0 var(--squonk-roles-space-related) var(--squonk-roles-space-related); }
+
+  .files {
+    max-height: 9.5rem;
+    padding-block-end: var(--squonk-roles-space-grouped);
+    overflow-y: auto;
+    cursor: default;
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--squonk-roles-space-adjoining);
+  }
+
+  /* One line stands as tall as the buttons beside it. */
+  .input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: var(--composer-control);
+    max-height: var(--squonk-components-message-composer-max-height);
+    margin: 0;
+    padding: calc((var(--composer-control) - 1lh) / 2) var(--squonk-roles-space-grouped);
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--squonk-roles-type-body);
+    line-height: var(--squonk-roles-type-body-line-height);
+    resize: none;
+    overflow-y: auto;
+    outline: none;
+  }
+  .input:disabled { cursor: not-allowed; }
+  /* One line, cut short if need be: a long name must not wrap on a phone. */
+  .input::placeholder {
+    color: var(--squonk-roles-color-placeholder);
+    opacity: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .left {
+    align-self: center;
+    font-size: var(--squonk-roles-type-hint);
+    font-variant-numeric: tabular-nums;
+    color: var(--squonk-roles-color-hint);
+  }
+
+  .stop svg { fill: currentColor; }
+
+  /* Set into the box, so it casts no shadow on it. */
+  .row [data-variant="primary"] { box-shadow: none; }
+
+  /* Nothing to send yet: the button waits in the background, not faded red. */
+  .send[data-variant]:is([data-disabled], [data-blocked]) {
+    background-color: var(--squonk-roles-color-well);
+    background-image: none;
+    color: var(--squonk-roles-color-on-well-supporting);
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .error,
+  .why {
+    margin: 0;
+    font-size: var(--squonk-roles-type-hint);
+  }
+  .error { color: var(--squonk-roles-color-invalid-text); }
+  .why { color: var(--squonk-roles-color-hint); }
+
+  .spoken {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media print {
+    .root { display: none; }
+  }
+}
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .box { --composer-control: max(var(--squonk-presentation-control-height-default), var(--squonk-roles-size-touch-target)); }
+    .box[data-register="compact"] { --composer-control: max(var(--squonk-presentation-control-height-compact), var(--squonk-roles-size-touch-target)); }
+    .input { font-size: max(var(--squonk-roles-type-body), var(--squonk-roles-type-touch-field)); }
+    .error,
+    .why { font-size: max(var(--squonk-roles-type-hint), var(--squonk-roles-type-touch-fine)); }
+  }
+}

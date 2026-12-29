@@ -1,0 +1,15 @@
+@layer dt.components {
+  .root {
+    min-width: 0;
+  }
+
+  /* A long press opens the menu, so it must not also pick out words or raise
+     the phone's own callout. */
+  @media (pointer: coarse) {
+    .root[data-context-menu] {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+}

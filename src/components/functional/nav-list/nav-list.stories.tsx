@@ -16,6 +16,8 @@ import { Badge } from "../badge/badge";
 import { Presentation } from "../../style/presentation/presentation";
 import { AiIcon } from "../../functional-primitive/icon/icon";
 import { Text } from "../../functional-primitive/text/text";
+import { DropdownMenu } from "../dropdown-menu/dropdown-menu";
+import { TextField } from "../text-field/text-field";
 import { NavList, type NavListItem } from "./nav-list";
 import styles from "./nav-list-stories.module.css";
 
@@ -101,6 +103,57 @@ export const TonedItemsWithStatus: Story = {
     <SquonkThemeProvider addedColorPrimitives={{ violet: { light: "#7c3aed", dark: "#a78bfa" }, orange: { light: "#c2410c", dark: "#fb923c" } }}>
       <NavList {...args} label="Chats" items={ASSISTANTS} current="ann" />
     </SquonkThemeProvider>
+  ),
+};
+
+const more = (name: string) => (
+  <DropdownMenu
+    triggerVariant="icon"
+    triggerLabel={`More for ${name}`}
+    align="end"
+    items={[{ key: "rename", label: "Rename" }, { key: "archive", label: "Archive" }]}
+  />
+);
+
+/**
+ * A list of conversations: a quieter line under each label, and a menu at the
+ * end of the row that takes the time's place when you point at it. Inside a
+ * compact `Presentation` the rows are closer together.
+ */
+export const DescriptionsAndActions: Story = {
+  decorators: sideFrame,
+  render: (args) => (
+    <Presentation register="compact">
+      <NavList
+        {...args}
+        label="Conversations"
+        current="trip"
+        items={[
+          { id: "trip", label: "The trip to Napier", href: "#trip", description: "We leave at eight", end: "2m", action: more("The trip to Napier") },
+          { id: "hut", label: "Hut booking", href: "#hut", description: "It's ours from Friday, and the key is behind the door", end: "1h", action: more("Hut booking") },
+          { id: "firewood", label: "Firewood", href: "#firewood", end: "3d", action: more("Firewood") },
+        ]}
+      />
+    </Presentation>
+  ),
+};
+
+/** An item's `editor` takes the row's place while it's being changed, here to rename it. */
+export const RenamingInPlace: Story = {
+  decorators: sideFrame,
+  render: (args) => (
+    <Presentation register="compact">
+      <NavList
+        {...args}
+        label="Conversations"
+        current="trip"
+        items={[
+          { id: "trip", label: "The trip to Napier", href: "#trip", end: "2m" },
+          { id: "hut", label: "Hut booking", href: "#hut", editor: <TextField aria-label="Name" defaultValue="Hut booking" /> },
+          { id: "firewood", label: "Firewood", href: "#firewood", end: "3d" },
+        ]}
+      />
+    </Presentation>
   ),
 };
 

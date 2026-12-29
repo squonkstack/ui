@@ -1,0 +1,140 @@
+/* Elements are styled by name inside the root, each in :where(), so a rule
+   here weighs the same as one class: a library component among the writing
+   keeps its own look, and an app can restyle an element with one class. */
+@layer dt.components {
+  .root {
+    --prose-gap: var(--squonk-components-prose-gap);
+    --prose-heading-gap: var(--squonk-components-prose-heading-gap);
+    min-width: 0;
+    font-family: var(--squonk-roles-type-font);
+    font-size: var(--squonk-roles-type-body);
+    line-height: var(--squonk-roles-type-body-line-height);
+    color: var(--squonk-roles-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .root[data-density="message"] {
+    --prose-gap: var(--squonk-roles-space-grouped);
+    --prose-heading-gap: var(--squonk-roles-space-grouped);
+  }
+
+  .root > :where(*),
+  .root :where(li, blockquote) > :where(*) { margin-block: 0; }
+  .root > :where(* + *),
+  .root :where(blockquote) > :where(* + *) { margin-block-start: var(--prose-gap); }
+  .root > :where(* + :is(h1, h2, h3, h4)) { margin-block-start: var(--prose-heading-gap); }
+  .root > :where(:is(h1, h2, h3, h4) + *) { margin-block-start: var(--squonk-roles-space-grouped); }
+
+  .root :where(h1, h2, h3, h4) {
+    font-family: var(--squonk-roles-type-heading-font);
+    font-weight: var(--squonk-roles-type-strong);
+    line-height: var(--squonk-roles-type-tight-line-height);
+    color: var(--squonk-roles-color-heading);
+    text-wrap: balance;
+  }
+  .root :where(h1) { font-size: var(--squonk-components-prose-heading-size1); }
+  .root :where(h2) { font-size: var(--squonk-components-prose-heading-size2); }
+  .root :where(h3) { font-size: var(--squonk-components-prose-heading-size3); }
+  .root :where(h4) { font-size: var(--squonk-components-prose-heading-size4); }
+
+  /* In a message a heading is a strong line, not a page title. */
+  .root[data-density="message"] :where(h1, h2, h3, h4) {
+    font-family: var(--squonk-roles-type-font);
+    font-size: 1.05em;
+    text-wrap: auto;
+  }
+  .root[data-density="message"] :where(h1, h2) { font-size: 1.15em; }
+
+  .root :where(strong, b) { font-weight: var(--squonk-roles-type-strong); }
+  .root :where(small) { font-size: var(--squonk-roles-type-small); }
+
+  .root :where(a:not([data-rac], [class])) {
+    color: var(--squonk-roles-color-link);
+    text-decoration-line: underline;
+    text-underline-offset: 0.15em;
+    border-radius: var(--squonk-roles-radius-mark);
+  }
+  .root :where(a:not([data-rac], [class])):focus-visible {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: var(--squonk-roles-border-focus-offset);
+  }
+
+  .root :where(ul, ol) { padding-inline-start: 1.5em; }
+  .root :where(li + li) { margin-block-start: var(--squonk-roles-space-related); }
+  .root :where(li > :is(ul, ol, p, pre, blockquote, table)) { margin-block-start: var(--squonk-roles-space-related); }
+  .root :where(li > p:first-child) { margin-block-start: 0; }
+
+  /* A checklist: the box stands where the bullet would. */
+  .root :where(li:has(> input[type="checkbox"])) {
+    list-style: none;
+    margin-inline-start: -1.5em;
+    padding-inline-start: 1.5em;
+  }
+  .root :where(li > input[type="checkbox"]) {
+    width: 1em;
+    height: 1em;
+    margin: 0 0.5em 0 -1.5em;
+    vertical-align: -0.125em;
+    accent-color: var(--squonk-roles-color-accent);
+  }
+
+  .root :where(blockquote) {
+    margin-inline: 0;
+    padding-inline-start: var(--squonk-roles-space-separated);
+    border-inline-start: var(--squonk-components-prose-quote-rule) solid var(--squonk-roles-color-edge-strong);
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  .root :where(hr) {
+    border: 0;
+    border-block-start: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+  }
+
+  .root :where(img, video) {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--squonk-roles-radius-surface);
+  }
+
+  .root :where(:not(pre) > code:not([class])) {
+    padding: 0 0.3em;
+    font-family: var(--squonk-roles-type-code-font);
+    font-size: 0.875em;
+    color: var(--squonk-roles-color-on-well);
+    background-color: var(--squonk-roles-color-well);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-roles-radius-mark);
+  }
+
+  .root :where(pre:not([class])) {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: var(--squonk-roles-space-surface-inset);
+    overflow-x: auto;
+    font-family: var(--squonk-roles-type-code-font);
+    font-size: var(--squonk-components-code-block-size);
+    color: var(--squonk-roles-color-on-well);
+    background-color: var(--squonk-roles-color-well);
+    border: var(--squonk-roles-border-width) solid var(--squonk-roles-color-outline);
+    border-radius: var(--squonk-roles-radius-control);
+  }
+
+  /* Wrap a wide table in an element that scrolls (ScrollBox); the table fills it. */
+  .root :where(table:not([class])) {
+    min-width: 100%;
+    border-collapse: collapse;
+    font-size: var(--squonk-roles-type-meta);
+  }
+  .root :where(table:not([class]) :is(th, td)) {
+    padding: var(--squonk-roles-space-related) var(--squonk-roles-space-grouped);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: normal;
+    border-block-end: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+  }
+  .root :where(table:not([class]) th) {
+    font-weight: var(--squonk-roles-type-strong);
+    white-space: nowrap;
+  }
+  .root :where(table:not([class]) tbody tr:last-child > *) { border-block-end: 0; }
+}

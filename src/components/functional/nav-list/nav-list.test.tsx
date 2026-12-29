@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/experimental-ct-react";
 import Color from "color";
-import { NavListHarness, TonedNavListHarness } from "./nav-list.harness";
+import { ConversationNavListHarness, NavListHarness, TonedNavListHarness } from "./nav-list.harness";
 
 for (const mode of ["light", "dark"] as const) {
   test(`NavList marks the current page (${mode})`, async ({ mount }) => {
@@ -147,4 +147,54 @@ test("Keyboard focus shows the focus ring on an item that waits for the person",
   const focused = await waiting.evaluate((el) => ({ color: getComputedStyle(el).outlineColor, offset: parseFloat(getComputedStyle(el).outlineOffset) }));
   expect(focused.color).not.toBe(resting);
   expect(focused.offset).toBeGreaterThanOrEqual(0);
+});
+
+for (const mode of ["light", "dark"] as const) {
+  test(`Items with a second line and a menu, one pointed at (${mode})`, async ({ mount, page }) => {
+    const component = await mount(<ConversationNavListHarness mode={mode} />);
+    await page.getByRole("link", { name: "Hut" }).hover();
+    await expect(component).toHaveScreenshot(`nav-list-conversations-${mode}.png`, { animations: "disabled" });
+  });
+}
+
+test("An item's action sits beside the link, opens its own menu and doesn't follow the link", async ({ mount, page }) => {
+  await mount(<ConversationNavListHarness />);
+  const url = page.url();
+  await page.getByRole("link", { name: "Hut" }).hover();
+  await page.getByRole("button", { name: "More for Hut" }).click();
+  await expect(page.getByRole("menuitem", { name: "Rename Hut" })).toBeVisible();
+  expect(page.url()).toBe(url);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "More for Hut" })).toBeFocused();
+  // Every row carries its id, for a menu over the whole list.
+  await expect(page.locator("[data-item]")).toHaveCount(3);
+});
+
+test("The end of a row makes way for its action and comes back", async ({ mount, page }) => {
+  test.skip(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), "a touch screen shows the action all the time");
+  await mount(<ConversationNavListHarness />);
+  const row = page.locator('[data-item="hut"]');
+  const seen = (text: string) => row.getByText(text, { exact: true }).evaluate((el) => { let shown = 1; for (let at: Element | null = el; at; at = at.parentElement) shown *= Number(getComputedStyle(at).opacity) * (getComputedStyle(at).visibility === "hidden" ? 0 : 1); return shown; });
+  await page.mouse.move(1, 1);
+  expect(await seen("1h")).toBe(1);
+  await page.getByRole("link", { name: "Hut" }).hover();
+  await expect.poll(() => seen("1h")).toBe(0);
+});
+
+test("Rows are closer together in a compact Presentation, and a long second line stays on one line", async ({ mount, page }) => {
+  test.skip(await page.evaluate(() => matchMedia("(pointer: coarse)").matches), "touch rows keep a finger's height");
+  const component = await mount(<ConversationNavListHarness register="default" />);
+  const height = (name: string) => page.getByRole("link", { name }).evaluate((el) => el.getBoundingClientRect().height);
+  const roomy = await height("Firewood");
+  expect(await height("Hut")).toBe(await height("Trip"));
+  await component.update(<ConversationNavListHarness register="compact" />);
+  expect(await height("Firewood")).toBeLessThan(roomy);
+});
+
+test("An item's editor takes its row's place", async ({ mount, page }) => {
+  await mount(<ConversationNavListHarness editing />);
+  const nav = page.getByRole("navigation", { name: "Conversations" });
+  await expect(nav.getByRole("listitem")).toHaveCount(3);
+  await expect(nav.getByRole("link")).toHaveCount(2);
+  await expect(nav.getByRole("textbox", { name: "Name" })).toHaveValue("Firewood");
 });

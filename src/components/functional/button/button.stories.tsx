@@ -40,6 +40,10 @@ const meta: Meta<typeof Button> = {
     disabled: {
       control: "boolean",
     },
+    pressed: {
+      control: "boolean",
+      description: "On or off, for a button that stays that way.",
+    },
     primary: { table: { disable: true } },
     ref: {
       description: "Ref to the DOM element",
@@ -126,4 +130,16 @@ export const PrimaryGradient: Story = {
 /** A request in flight: still focusable, announced as busy, and presses are ignored. */
 export const Pending: Story = {
   args: { variant: "primary", pending: true, children: "Submitting…" },
+};
+
+/** Buttons that stay on or off: the first of each pair is on. */
+export const Pressed: Story = {
+  render: () => (
+    <HStack gap="sm" wrap>
+      <Button variant="secondary" pressed>Bold</Button>
+      <Button variant="secondary" pressed={false}>Italic</Button>
+      <Button variant="ghost" pressed>Mute</Button>
+      <Button variant="ghost" pressed={false}>Captions</Button>
+    </HStack>
+  ),
 };

@@ -1,0 +1,99 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./message.stories.tsx";
+import meta from "./message.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# Message
+
+<ResizableCanvas of={Stories.Other} defaultRecipe="block" defaultHeight={260} />
+
+`Message` is one message in a conversation, with a person or an assistant: who
+wrote it, when, what they wrote and what can be done with it. Put messages in a
+`MessageList`, over a `MessageComposer`.
+
+```tsx
+import { Message } from "@squonkstack/ui/message";
+
+<Message author="Aroha" avatar={<Avatar name="Aroha" />} time={<time>9:14 am</time>}>
+  The hut is ours from Friday. Can you bring firewood?
+</Message>
+```
+
+<Controls />
+
+## Whose it is
+
+`from="other"` (default) runs across the page under its author's name, which
+leaves room for tables and code. `from="self"` is the reader's own: a bubble at
+the end edge, with its time on hover.
+
+<Canvas of={Stories.Self} />
+
+Plain text keeps its line breaks. Wrap rendered Markdown in
+`<Prose density="message">`.
+
+<Canvas of={Stories.Rich} />
+
+## Actions and the menu
+
+`actions` are icon buttons for the few things done most, in a bar over the
+message that shows on hover and focus. `menu` is everything that can be done.
+It opens where the message is pressed (right-click, long press, menu key) and
+from a "More" button at the end of the bar, so it needs building only once.
+
+```tsx
+<Message
+  author="Aroha"
+  actions={[{ key: "copy", label: "Copy", icon: <CopyIcon />, onSelect: copy }]}
+  menu={(target) => [
+    ...(target.closest("[data-file]") ? [{ key: "save", label: "Download", onSelect: save }] : []),
+    { key: "quote", label: "Quote in reply", icon: <QuoteIcon />, onSelect: quote },
+  ]}
+>
+```
+
+On a touch screen the bar stands under the message, and the reader's own
+messages have only the menu, a long press away. An action that lasts, such as
+reading aloud, takes `pressed`; while one is on, the bar stays in sight.
+
+## Files and reactions
+
+<Canvas of={Stories.WithFilesAndReactions} />
+
+A reaction's `label` says what it is and who gave it. `onReact` is called with
+its `key`, to give it or take it back. For choosing a new one, put a row in the
+`menu`.
+
+## Long messages
+
+`fold` hides the rest of a long message behind "Show all". It's meant for text
+people paste in; answers someone is waiting to read are better whole.
+
+<Canvas of={Stories.Folded} />
+
+## On its way
+
+`pending` fades the message and says so, and there's nothing to do with it yet.
+
+<Canvas of={Stories.Pending} />
+
+## Accessibility
+
+- Each message is an `article` named for its author, so a screen reader can
+  move from one to the next. Give the reader's own a name too: "You".
+- The bar is a toolbar: one stop in the tab order, then arrow keys.
+- Reactions are toggle buttons that say who gave them.
+- The avatar is decorative, because the name is beside it.
+
+## Common pitfalls
+
+- **Actions nobody can find.** The menu alone is out of sight. Put the two or
+  three things done most in `actions`.
+- **Colour to tell people apart.** Side, shape and name already do.
+- **A click handler on the message.** It holds links, buttons and words people
+  select. Use `actions`.

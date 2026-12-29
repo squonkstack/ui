@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Popover } from "./popover";
 import { Button } from "../button/button";
 import { IconButton } from "../icon-button/icon-button";
+import { DropdownMenu } from "../dropdown-menu/dropdown-menu";
+import { TextField } from "../text-field/text-field";
 import { CheckboxGroup } from "../checkbox-group/checkbox-group";
 import { Link } from "../link/link";
 import { Avatar } from "../avatar/avatar";
@@ -119,4 +121,26 @@ export const ContactCard: Story = {
       <Link href="mailto:aroha@example.govt.nz">aroha@example.govt.nz</Link>
     </Popover>
   ),
+};
+
+/** Opened from somewhere other than its own trigger, here a menu, and shown beside what it's about. */
+export const BesideSomethingElse: Story = {
+  parameters: { controls: { disable: true } },
+  render: function BesideSomethingElseStory() {
+    const row = React.useRef<HTMLDivElement>(null);
+    const [beside, setBeside] = React.useState<Element | null>(null);
+    return (
+      <div ref={row} style={{ display: "inline-flex", gap: 12, alignItems: "center" }}>
+        <Text>The heron by the east dyke</Text>
+        <DropdownMenu
+          triggerVariant="icon"
+          triggerLabel="More for this sighting"
+          items={[{ key: "note", label: "Add a note", onSelect: () => setBeside(row.current) }]}
+        />
+        <Popover size="sm" label="Add a note" anchor={beside} open={beside !== null} onOpenChange={(open) => { if (!open) setBeside(null); }}>
+          <TextField label="Note" />
+        </Popover>
+      </div>
+    );
+  },
 };

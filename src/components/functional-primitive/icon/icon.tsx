@@ -16,7 +16,7 @@ import {
   LuContact, LuCookingPot, LuCopy, LuCopyPlus, LuCreditCard, LuDatabase, LuDownload, LuEllipsis, LuEllipsisVertical,
   LuExternalLink, LuEye, LuEyeOff, LuFile, LuFileArchive, LuFileCode, LuFileInput, LuFileOutput,
   LuFileSpreadsheet, LuFileText, LuFilter, LuFingerprint, LuFlag, LuFolder, LuFolderOpen, LuFolderPlus,
-  LuForward, LuGift, LuGlobe, LuGrip, LuHeading, LuHeart, LuHistory, LuHourglass, LuHouse, LuIdCard, LuImage,
+  LuForward, LuGift, LuGitFork, LuGlobe, LuGrip, LuHeading, LuHeart, LuHistory, LuHourglass, LuHouse, LuIdCard, LuImage,
   LuInbox, LuInfo, LuItalic, LuKeyRound, LuKeyboard, LuLandmark, LuLanguages, LuLaptop, LuLayers,
   LuLayoutDashboard, LuLayoutGrid, LuLayoutList, LuLifeBuoy, LuLightbulb, LuLink, LuList, LuListChecks,
   LuListOrdered, LuLoaderCircle, LuLock, LuLockOpen, LuLogIn, LuLogOut, LuMail, LuMap, LuMapPin, LuMaximize,
@@ -27,7 +27,7 @@ import {
   LuPuzzle, LuQrCode, LuQuote, LuReceipt, LuReceiptText, LuRedo2, LuRefreshCcw, LuRefreshCw,
   LuRemoveFormatting, LuRepeat, LuReply, LuReplyAll, LuRocket, LuSave, LuScanLine, LuScissors, LuSearch,
   LuSend, LuServer, LuSettings, LuShare2, LuShield, LuShieldCheck, LuShoppingCart, LuSignature, LuSkipBack,
-  LuSkipForward, LuSlidersHorizontal, LuSmartphone, LuSparkles, LuSquare, LuSquareTerminal, LuStar, LuStore,
+  LuSkipForward, LuSlidersHorizontal, LuSmartphone, LuSmile, LuSparkles, LuSquare, LuSquareTerminal, LuStar, LuStore,
   LuStrikethrough, LuSun, LuTable, LuTablet, LuTag, LuTarget, LuThumbsDown, LuThumbsUp, LuTimer, LuTrash2,
   LuTrendingDown, LuTrendingUp, LuTriangleAlert, LuTrophy, LuTruck, LuUnderline, LuUndo2, LuUnlink, LuUnplug,
   LuUpload, LuUser, LuUserCheck, LuUserCog, LuUserMinus, LuUserPlus, LuUsers, LuVideo, LuVolume2, LuVolumeX,
@@ -225,6 +225,8 @@ export const StrikethroughIcon = /* @__PURE__ */ createIcon(LuStrikethrough, "st
 export const HeadingIcon = /* @__PURE__ */ createIcon(LuHeading, "heading");
 export const BulletListIcon = /* @__PURE__ */ createIcon(LuList, "bulletList");
 export const NumberedListIcon = /* @__PURE__ */ createIcon(LuListOrdered, "numberedList");
+export const SmileIcon = /* @__PURE__ */ createIcon(LuSmile, "smile");
+export const ForkIcon = /* @__PURE__ */ createIcon(LuGitFork, "fork");
 export const QuoteIcon = /* @__PURE__ */ createIcon(LuQuote, "quote");
 export const CodeIcon = /* @__PURE__ */ createIcon(LuCode, "code");
 export const AlignLeftIcon = /* @__PURE__ */ createIcon(LuAlignLeft, "alignLeft");

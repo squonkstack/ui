@@ -1,0 +1,63 @@
+import { Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./file-drop-area.stories.tsx";
+import meta from "./file-drop-area.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# FileDropArea
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="block" defaultHeight={240} />
+
+`FileDropArea` lets files be dropped anywhere on a part of the page, such as a
+whole conversation or a record. It looks as its content always does until files
+are dragged over it. For an area whose whole purpose is taking files, use
+`FileDropZone`.
+
+```tsx
+import { FileDropArea } from "@squonkstack/ui/file-drop-area";
+
+<FileDropArea onFiles={addFiles}>
+  <Conversation />
+</FileDropArea>
+```
+
+It fills nothing by itself: give it a height with `style` or `className` when
+the area should be taller than what's in it.
+
+<Controls />
+
+## What it hands over
+
+`onFiles` gets every file dropped, of any kind and size; folders are left out.
+Check what you accept, and say what's wrong with the rest beside the file, with
+`Attachment`'s `error`.
+
+While it's on the page, a file dropped beside it does nothing, instead of
+taking the browser away from the page. Other drops, such as words into a
+field, are left alone.
+
+## With a message box
+
+```tsx
+<FileDropArea onFiles={add} label="Drop to send to Aroha">
+  <MessageList label="Conversation with Aroha">{messages}</MessageList>
+  <MessageComposer label="Message Aroha" onFiles={add} {...composer} />
+</FileDropArea>
+```
+
+## Accessibility
+
+- Dropping needs a mouse. Always give another way to add the same files, such
+  as `MessageComposer`'s attach button or a `FileDropZone`.
+- What shows while files are over it is for the person dragging, and isn't
+  announced.
+
+## Common pitfalls
+
+- **Two areas inside each other.** Both would take the file. Use one.
+- **Saying nothing about it.** It can't be seen until files are dragged, so
+  don't let it be the only way.

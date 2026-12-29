@@ -16,4 +16,22 @@
     align-self: stretch;
     min-height: 1em;
   }
+
+  .labelled {
+    display: flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-grouped);
+    min-width: 0;
+    font-family: var(--squonk-roles-type-font);
+    font-size: var(--squonk-roles-type-supporting);
+    color: var(--squonk-roles-color-text-supporting);
+  }
+  .labelled::before,
+  .labelled::after {
+    content: "";
+    flex: 1;
+    min-width: var(--squonk-roles-space-separated);
+    border-block-start: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+  }
+  .label { min-width: 0; overflow-wrap: anywhere; }
 }

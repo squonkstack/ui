@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { HideSbBar } from "../../../documentation-imports/index.ts";
+import { ResizableCanvas } from "../../../utils/resizable-canvas.tsx";
+import * as Stories from "./activity-line.stories.tsx";
+import meta from "./activity-line.stories.tsx";
+
+<Meta of={meta} />
+
+<HideSbBar />
+
+# ActivityLine
+
+<ResizableCanvas of={Stories.Default} defaultRecipe="centered" defaultHeight={140} />
+
+`ActivityLine` is one quiet line of work: what an agent, a job or a person is
+doing or did. On its own it's a line of text. With `children` it opens to show
+more, and with `onSelect` it leads to where the work is.
+
+```tsx
+import { ActivityLine, ActivityList } from "@squonkstack/ui/activity-line";
+
+<ActivityLine start={<SearchIcon />} label="Searched the timetable" detail="Wellington to Napier" end="9:14 am" />
+```
+
+<Controls />
+
+## Opening
+
+Anything in `children` waits behind the line. Control it with `open` and
+`onOpenChange`, or start it open with `defaultOpen`.
+
+<Canvas of={Stories.Opens} />
+
+## Leading somewhere
+
+`onSelect` makes the line a button, for work that has a page of its own.
+
+<Canvas of={Stories.Leads} />
+
+## A whole piece of work
+
+Lines nest. One can stand for the work and hold its steps in an
+`ActivityList`. While it runs, a `Spinner` in `start` says so; when it's done,
+swap it for an icon and close it.
+
+<Canvas of={Stories.Steps} />
+
+## Accessibility
+
+- A line that opens is a button with `aria-expanded`. One that leads somewhere
+  is a button. A plain one is only text.
+- `ActivityList` is an ordered list named by `label`.
+- Icons in `start` are decorative, so the label must say what happened. A
+  `Spinner` there has its own name.
+- A `detail` that doesn't fit is cut short. Put the whole of it in `children`.
+
+## Common pitfalls
+
+- **Actions in `end`.** The whole line is one button. Put a button of its own
+  beside the line or inside it.
+- **Long labels.** The label is what happened in a few words; the rest is
+  `detail`.
+- **Using it for help or settings.** `Accordion` is for sections of a page.

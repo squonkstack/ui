@@ -1,0 +1,37 @@
+@layer dt.components {
+  .root {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Drops still land on what is underneath. */
+  .over {
+    position: absolute;
+    inset: var(--squonk-roles-space-related);
+    z-index: var(--squonk-roles-layer-sticky);
+    display: grid;
+    place-items: center;
+    border: var(--squonk-roles-border-focus-width) dashed var(--squonk-roles-color-focus-ring);
+    border-radius: var(--squonk-roles-radius-surface);
+    background-color: color-mix(in srgb, var(--squonk-roles-color-surface) 80%, transparent);
+    pointer-events: none;
+  }
+
+  .over > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-item-gap);
+    padding: var(--squonk-roles-space-grouped) var(--squonk-roles-space-separated);
+    font-family: var(--squonk-roles-type-font);
+    font-size: var(--squonk-roles-type-body);
+    font-weight: var(--squonk-roles-type-strong);
+    color: var(--squonk-roles-color-on-surface);
+    background-color: var(--squonk-roles-color-surface);
+    border-radius: var(--squonk-roles-radius-pill);
+    box-shadow: var(--squonk-roles-elevation-floating);
+  }
+}

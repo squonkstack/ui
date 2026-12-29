@@ -40,15 +40,16 @@ const patternPages = {
   imagery: 'patterns-illustrations-icons-and-images',
   microcopy: 'patterns-writing-for-the-interface',
   'density-registers': 'patterns-density-and-registers',
+  conversations: 'patterns-conversations',
 };
 const patternUrl = (name) => `?path=/docs/${patternPages[name]}--docs`;
 const groups = {
-  typography: ['code', 'heading', 'kbd', 'text', 'section-heading', 'currency'],
+  typography: ['code', 'code-block', 'prose', 'heading', 'kbd', 'text', 'section-heading', 'currency'],
   'responsive-layout': ['aspect-ratio', 'block', 'centered', 'container', 'divider', 'grid', 'hstack', 'inline', 'scroll-box', 'spacer', 'vstack', 'cluster', 'media-object', 'page', 'split', 'card', 'section', 'resizable-panels'],
   'app-navigation': ['header', 'footer', 'sidebar', 'link', 'icon', 'breadcrumb', 'tabs', 'drawer', 'nav-list', 'bottom-nav'],
-  'forms-validation': ['button', 'text-field', 'currency-field', 'number-field', 'date-picker', 'file-drop-zone', 'slider', 'checkbox', 'select', 'tooltip', 'icon-button', 'textarea', 'fieldset', 'checkbox-group', 'accordion', 'form'],
+  'forms-validation': ['button', 'text-field', 'currency-field', 'number-field', 'date-picker', 'file-drop-zone', 'file-drop-area', 'slider', 'checkbox', 'select', 'tooltip', 'icon-button', 'textarea', 'fieldset', 'checkbox-group', 'accordion', 'form'],
   'choices-preferences': ['radio', 'switch', 'checkbox', 'select', 'checkbox-group', 'slider'],
-  'command-menus': ['dropdown-menu', 'kbd', 'icon', 'tooltip', 'icon-button', 'popover'],
+  'command-menus': ['dropdown-menu', 'context-menu', 'copy-button', 'kbd', 'icon', 'tooltip', 'icon-button', 'popover'],
   'modal-confirmation': ['modal', 'button', 'drawer'],
   'async-feedback': ['alert', 'toast', 'spinner', 'skeleton', 'progress-bar', 'infinite-list'],
   'empty-error-recovery': ['empty-state', 'alert', 'accordion', 'illustration'],
@@ -72,6 +73,7 @@ const groups = {
   imagery: ['icon', 'illustration', 'avatar', 'aspect-ratio', 'icon-button'],
   microcopy: ['button', 'link', 'text-field', 'alert', 'toast', 'empty-state', 'badge'],
   'density-registers': ['presentation', 'section', 'header', 'theme-style-block', 'theme-modifier'],
+  conversations: ['message-list', 'message', 'message-composer', 'activity-line', 'attachment', 'file-drop-area', 'prose', 'code-block', 'context-menu', 'nav-list'],
 };
 // Demos are full-page stories without MDX guides, so their purpose lives here.
 const recipeMetadata = {

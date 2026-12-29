@@ -26,6 +26,7 @@ fits, compose existing components before asking for a new one.
 | [Navigate](#navigate) | NavList, BottomNav, Breadcrumb, Tabs, Link, Pagination |
 | [Show a collection](#show-a-collection) | Table, a list, Card grid, InfiniteList |
 | [Show figures and trends](#show-figures-and-trends) | Stat, Sparkline, charts, Meter |
+| [Hold a conversation](#hold-a-conversation) | MessageList, Message, MessageComposer, ActivityLine |
 | [Lay out a page](#lay-out-a-page) | Page, Header, Sidebar, Section, Container, Grid, Split, ResizablePanels |
 | [Set the size and voice of a region](#set-the-size-and-voice-of-a-region) | Presentation, Section `register`, ThemeStyleBlock |
 | [Words, pictures and icons](#words-pictures-and-icons) | Heading, Text, Icon, Illustration |
@@ -39,6 +40,8 @@ fits, compose existing components before asking for a new one.
 | An action shown only as an icon (toolbars, table rows) | [IconButton](?path=/docs/functional-iconbutton--docs); its label shows as a tooltip | A bare icon with an `onClick` |
 | Going to another page | [Link](?path=/docs/functional-link--docs), or Button `as="a"` when it must look like an action | A button that changes the URL in code |
 | Several actions on one item | [DropdownMenu](?path=/docs/functional-dropdown-menu--docs) behind an IconButton | A menu for navigation, or for choosing a value |
+| The same actions where the item is pressed (right-click, long press) | [ContextMenu](?path=/docs/components-actions-context-menu--docs), beside a visible menu | The only way to an action |
+| Copying something | [CopyButton](?path=/docs/components-actions-copy-button--docs) | A Button and a toast |
 | An action that destroys or can't be undone | Button `danger` and a [ConfirmModal](?path=/docs/functional-modal--docs) | Confirming everything; offer undo where you can |
 
 Details: [Menus and commands](?path=/docs/patterns-menus-and-commands--docs),
@@ -178,6 +181,18 @@ Details: [Lists, tables and cards](?path=/docs/patterns-lists-tables-and-cards--
 
 Details: [Data visualization](?path=/docs/patterns-data-visualization--docs),
 [Dashboards and summaries](?path=/docs/patterns-dashboards-and-summaries--docs).
+
+## Hold a conversation
+
+| You need | Use | Not |
+| --- | --- | --- |
+| Messages between people, or with an assistant | [MessageList](?path=/docs/components-conversation-message-list--docs) of [Message](?path=/docs/components-conversation-message--docs) | A scrolling box of Cards |
+| The box to write in | [MessageComposer](?path=/docs/components-conversation-message-composer--docs) | A Textarea and a Button |
+| What an assistant is doing or did | [ActivityLine](?path=/docs/components-conversation-activity-line--docs) | A message that says "Working…" |
+| Files sent or waiting to go | [Attachment](?path=/docs/components-conversation-attachment--docs) | A Tag with the file's name |
+| Writing that arrives as Markdown | [Prose](?path=/docs/components-text-and-icons-prose--docs) around what you render | Your own CSS for `p`, `ul` and `table` |
+
+Details: [Conversations](?path=/docs/patterns-conversations--docs).
 
 ## Lay out a page
 

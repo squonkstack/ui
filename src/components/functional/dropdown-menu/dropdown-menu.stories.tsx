@@ -10,6 +10,7 @@ const meta: Meta<typeof DropdownMenu> = {
   component: DropdownMenu,
   argTypes: {
     align: { control: "radio", options: ["start", "end"] },
+    triggerVariant: { control: "radio", options: ["plain", "icon"] },
     disabled: { control: "boolean" },
     triggerLabel: { control: "text" },
     trigger: { control: false },
@@ -93,5 +94,28 @@ export const DisabledTrigger: Story = {
     trigger: <Button as="span">Account ▾</Button>,
     items: accountItems,
     disabled: true,
+  },
+};
+
+/** The "…" beside a row: an `IconButton`, so it matches the ones next to it. */
+export const IconTrigger: Story = {
+  args: { triggerVariant: "icon", triggerLabel: "More for statement 1042", items: accountItems },
+};
+
+/** Small choices side by side, and a few quiet words at the end of an entry. */
+export const RowsAndHints: Story = {
+  args: {
+    trigger: <Button as="span">Message ▾</Button>,
+    defaultOpen: true,
+    items: [
+      { key: "react", label: "React", row: [
+        { key: "up", label: "Thumbs up", icon: "👍", selected: true },
+        { key: "heart", label: "Heart", icon: "❤️", selected: false },
+        { key: "party", label: "Party", icon: "🎉", selected: false },
+      ] },
+      "separator",
+      { key: "copy", label: "Copy", hint: "Ctrl C" },
+      { key: "branch", label: "Start a thread", hint: "Keeps this one" },
+    ],
   },
 };

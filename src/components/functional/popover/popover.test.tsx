@@ -1,6 +1,7 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { Popover } from "./popover";
+import { AnchoredPopoverHarness } from "./popover.harness";
 import { Button } from "../button/button";
 import { settleAnimations } from "../../../../test-setup/animations";
 
@@ -80,4 +81,18 @@ test("The close button and an outside click close it", async ({ mount, page }) =
   await page.mouse.click(5, 300);
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect.poll(() => changes).toEqual([true, false, true, false]);
+});
+
+test("Opens beside an anchor without a trigger, named by its label", async ({ mount, page }) => {
+  await mount(<AnchoredPopoverHarness />);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Open the note" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add a note" });
+  await expect(dialog).toBeVisible();
+  await settleAnimations(page);
+  const [subject, panel] = [await page.getByTestId("subject").boundingBox(), await dialog.boundingBox()];
+  expect(panel!.y).toBeGreaterThanOrEqual(subject!.y + subject!.height);
+  expect(panel!.y - (subject!.y + subject!.height)).toBeLessThan(24);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
 });

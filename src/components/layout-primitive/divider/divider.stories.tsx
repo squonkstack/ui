@@ -14,6 +14,7 @@ const meta: Meta<typeof Divider> = {
       options: ["horizontal", "vertical"],
       description: "Line direction.",
     },
+    label: { control: "text" },
     ref: {
       description: "Ref to the DOM element",
       control: false,
@@ -57,6 +58,16 @@ export const Vertical: Story = {
       <span>Middle</span>
       <Divider {...args} />
       <span>Right</span>
+    </div>
+  ),
+};
+
+/** Words in the middle say what changes at the line. */
+export const WithALabel: Story = {
+  args: { label: "Forked from The trip to Napier" },
+  render: (args) => (
+    <div style={{ width: 420, maxWidth: "100%" }}>
+      <Divider {...args} />
     </div>
   ),
 };

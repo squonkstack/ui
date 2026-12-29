@@ -1,0 +1,123 @@
+@layer dt.components {
+  .root {
+    min-width: 0;
+    font-family: var(--squonk-roles-type-font);
+    font-size: var(--squonk-roles-type-meta);
+    line-height: var(--squonk-roles-type-tight-line-height);
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  /* The words line up with the text above and below; the fill reaches out before them. */
+  .line {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: var(--squonk-roles-space-item-gap);
+    width: fit-content;
+    max-width: calc(100% + var(--squonk-roles-space-related));
+    min-height: var(--squonk-presentation-control-height-compact);
+    box-sizing: border-box;
+    margin: 0;
+    margin-inline-start: calc(-1 * var(--squonk-roles-space-related));
+    padding: var(--squonk-roles-space-adjoining) var(--squonk-roles-space-related);
+    border: 0;
+    border-radius: var(--squonk-roles-radius-item);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    outline: none;
+  }
+
+  .line[data-rac] { cursor: pointer; }
+  .line[data-hovered] {
+    background-color: var(--squonk-roles-color-hover);
+    color: var(--squonk-roles-color-on-hover-supporting);
+  }
+  .line[data-focus-visible] {
+    outline: var(--squonk-roles-border-focus-width) solid var(--squonk-roles-color-focus-ring);
+    outline-offset: 0;
+  }
+
+  .start {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .words {
+    display: flex;
+    align-items: baseline;
+    gap: var(--squonk-roles-space-item-gap);
+    min-width: 0;
+  }
+
+  .label {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Beside a detail, the label is the part that stands out and keeps its room. */
+  .label:has(+ .detail) {
+    flex: none;
+    max-width: 60%;
+    color: var(--squonk-roles-color-text);
+  }
+
+  .detail {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Opened, the whole detail is below. */
+  .root[data-expanded] > .line .detail { visibility: hidden; }
+
+  .end {
+    flex: none;
+    font-size: var(--squonk-roles-type-supporting);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chevron {
+    --motion-property: transform;
+    display: inline-flex;
+    flex: none;
+  }
+  .root[data-expanded] > .line .chevron { transform: rotate(90deg); }
+  .chevron:dir(rtl) { transform: scaleX(-1); }
+
+  .panel { min-width: 0; }
+
+  .body {
+    padding-block: var(--squonk-roles-space-related);
+    overflow-wrap: anywhere;
+  }
+  .body[data-guide] {
+    margin-inline-start: var(--squonk-roles-space-related);
+    padding-inline-start: var(--squonk-roles-space-separated);
+    border-inline-start: var(--squonk-roles-border-width) solid var(--squonk-roles-color-divider);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .entry { min-width: 0; }
+}
+
+@layer dt.components {
+  /* Touch: a finger needs a bigger target than a mouse does. */
+  @media (pointer: coarse) {
+    .line[data-rac] { min-height: var(--squonk-roles-size-touch-target); }
+    .end { font-size: max(var(--squonk-roles-type-supporting), var(--squonk-roles-type-touch-fine)); }
+  }
+}
