@@ -36,6 +36,8 @@ export interface MessageListProps extends Omit<React.ComponentProps<"div">, "chi
 
 /** How near the end still counts as there: the reader sees the last line. */
 const NEAR_END = 80;
+/** How long after the last movement a scroll counts as finished. */
+const SCROLL_REST_MS = 200;
 /** How far above the top the next earlier messages are asked for. */
 const LOAD_AHEAD = "300px 0px 0px";
 
@@ -66,6 +68,10 @@ export function MessageList({
   const column = React.useRef<HTMLDivElement>(null);
   const top = React.useRef<HTMLDivElement>(null);
   const pinned = React.useRef(true);
+  /** Where the box was scrolled to when last looked at, to tell which way the reader goes. */
+  const lastTop = React.useRef(0);
+  /** The reader is on the way up, though still near the end: until this rests, nothing pulls them back. */
+  const rising = React.useRef<{ timer: number; missed: boolean } | null>(null);
   /** The last message the reader has had in front of them. */
   const seen = React.useRef<Element | null>(null);
   /** The message at the top of the box and where it sits, to put it back there. */
@@ -93,13 +99,43 @@ export function MessageList({
     anchor.current = element ? { element, at: element.getBoundingClientRect().top - edge } : null;
   };
 
+  const gap = (box: HTMLElement) => box.scrollHeight - box.scrollTop - box.clientHeight;
+
+  /**
+   * Notices the reader starting up from the end. A scroll begins with small
+   * steps, and going to the end during one would cancel it. Content that
+   * shrinks also lowers `scrollTop`, but leaves the box at its end.
+   */
+  const watchRise = (box: HTMLElement) => {
+    const up = box.scrollTop < lastTop.current && gap(box) >= 1;
+    lastTop.current = box.scrollTop;
+    if (!up) return;
+    const missed = rising.current?.missed ?? false;
+    window.clearTimeout(rising.current?.timer);
+    rising.current = {
+      missed,
+      timer: window.setTimeout(() => {
+        const late = rising.current?.missed;
+        rising.current = null;
+        if (late) settle();
+      }, SCROLL_REST_MS),
+    };
+  };
+  React.useEffect(() => () => window.clearTimeout(rising.current?.timer), []);
+
   /** After anything changes size: stay at the end, or leave what is being read where it is. */
   const settle = () => {
     const box = scroller.current;
     if (!box) return;
     const all = messages();
     if (pinned.current) {
+      watchRise(box);
+      if (rising.current) {
+        rising.current.missed = true;
+        return;
+      }
       box.scrollTop = box.scrollHeight;
+      lastTop.current = box.scrollTop;
       seen.current = all[all.length - 1] ?? null;
       return;
     }
@@ -121,13 +157,17 @@ export function MessageList({
     const box = scroller.current;
     if (!box) return;
     pinned.current = true;
+    window.clearTimeout(rising.current?.timer);
+    rising.current = null;
+    lastTop.current = box.scrollTop;
     box.scrollTo({ top: box.scrollHeight, behavior: smooth && !motionTiming(box, "--squonk-roles-motion-panel").reduced ? "smooth" : "auto" });
   };
   React.useImperativeHandle(actionsRef, () => ({ scrollToEnd }));
 
   const onScroll = () => {
     const box = scroller.current!;
-    const near = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END;
+    watchRise(box);
+    const near = gap(box) < NEAR_END;
     if (near !== pinned.current || near === away) {
       setAway(!near);
       if (near === away) onAtEndChange?.(near);

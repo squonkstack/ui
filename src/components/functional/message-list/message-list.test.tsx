@@ -86,3 +86,30 @@ test("The list can be reached and scrolled from the keyboard", async ({ mount, p
   await page.keyboard.press("PageUp");
   await expect.poll(() => fromEnd(page)).toBeGreaterThan(80);
 });
+
+test("Going up isn't undone by an answer that keeps growing", async ({ mount, page }) => {
+  await mount(<MessageListHarness />);
+  // A scroll starts with small steps, and the answer grows between every two of them.
+  await log(page).evaluate(async (el) => {
+    const answer = [...el.querySelectorAll("[data-message]")].at(-1)!.appendChild(document.createElement("div"));
+    const frame = () => new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); });
+    for (let i = 1; i <= 12; i++) {
+      el.scrollTop -= 15;
+      await frame();
+      answer.style.height = `${i}px`;
+      await frame();
+    }
+  });
+  expect(await fromEnd(page)).toBeGreaterThan(150);
+  await expect(page.getByRole("button", { name: "Latest" })).toBeVisible();
+});
+
+test("Near the end the list follows again once the reader stops", async ({ mount, page }) => {
+  await mount(<MessageListHarness />);
+  await log(page).evaluate(async (el) => {
+    el.scrollTop -= 20;
+    await new Promise((done) => { requestAnimationFrame(() => setTimeout(done)); });
+    ([...el.querySelectorAll("[data-message]")].at(-1) as HTMLElement).style.paddingBlockEnd = "30px";
+  });
+  await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+});

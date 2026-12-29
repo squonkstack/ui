@@ -4774,7 +4774,7 @@
       "documentation": "src/components/functional/message-list/message-list.mdx",
       "storySource": "src/components/functional/message-list/message-list.stories.tsx",
       "hashes": {
-        "source": "1ff95a715e8f9a1f58f4dbf9d853b365b3b265453792dec0f26535bc2bf73ea3",
+        "source": "ae6f79d631dceef11c8e399f896c69f0b3eb6bef24be40dcc11e92490a2b179a",
         "documentation": "b2175f18c6c9b5a0ef713edb688adc7e74d108db5ba2a275a9c7d8f839e5d86c",
         "stories": "b9fa2f6093d4308db83dd8f7da0c6026dfe931efcd85642670dcd226106fb80a"
       },
@@ -4784,7 +4784,7 @@
         {
           "path": "src/components/functional/message-list/message-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "9f3216fd4ef9891c7d2d85a15965b9684ba628c71d99ce931d7557f31cf1fb14"
+          "sha256": "988cf608ab942e8d6962ebda101cf8dfd5e366260362b3859beb944e222412e1"
         }
       ],
       "patterns": [
@@ -5295,7 +5295,7 @@
         {
           "path": "src/components/functional/nav-list/nav-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "176500187c2d33d3bf8a148e4145166f1a5039497aae3e6a0f23b47e0d7888f8"
+          "sha256": "74270a26a7e026b7de20f4a4aa98a14b3b88fab6b62b57748ff18f48c79adcd2"
         }
       ],
       "patterns": [
