@@ -246,6 +246,42 @@
       "mitigation": "Development tooling only, not in the published runtime graph. The advisories concern extracting crafted archives; here tar packs this repository's own files for publishing, in protected CI on reviewed main, and runs the repository's own generator through yo. Production and critical-development audits still block delivery."
     },
     {
+      "package": "tar",
+      "url": "https://github.com/advisories/GHSA-hjrx-998g-jwmr",
+      "versions": ["7.5.22"],
+      "expires": "2027-01-24T00:00:00Z",
+      "owner": "UI maintainers",
+      "reason": "The fix needs tar 8, and nothing that uses tar here has moved to it: the copy bundled inside npm (12.2.2 and the latest, 12.2.3), which @semantic-release/npm runs to publish, and the root copy that npm's pacote and node-gyp pull in under @semantic-release/npm and yo. Overriding to tar 8 would force a major version under packages that ask for ^7, and cannot reach npm's bundled files. node-gyp 13.2 has moved to tar 8, but pacote (22.0.2, the latest) still asks for ^7 and npm 12.2.3 still bundles tar 7.5.22 (re-checked 2026-12-29). Drop these entries when npm and pacote release on tar 8.",
+      "mitigation": "Development tooling only, not in the published runtime graph. The advisories concern extracting crafted archives; here tar packs this repository's own files for publishing, in protected CI on reviewed main, and runs the repository's own generator through yo. Production and critical-development audits still block delivery."
+    },
+    {
+      "package": "tar",
+      "url": "https://github.com/advisories/GHSA-9pfw-68pj-348w",
+      "versions": ["7.5.22"],
+      "expires": "2027-01-24T00:00:00Z",
+      "owner": "UI maintainers",
+      "reason": "The fix needs tar 8, and nothing that uses tar here has moved to it: the copy bundled inside npm (12.2.2 and the latest, 12.2.3), which @semantic-release/npm runs to publish, and the root copy that npm's pacote and node-gyp pull in under @semantic-release/npm and yo. Overriding to tar 8 would force a major version under packages that ask for ^7, and cannot reach npm's bundled files. node-gyp 13.2 has moved to tar 8, but pacote (22.0.2, the latest) still asks for ^7 and npm 12.2.3 still bundles tar 7.5.22 (re-checked 2026-12-29). Drop these entries when npm and pacote release on tar 8.",
+      "mitigation": "Development tooling only, not in the published runtime graph. The advisories concern extracting crafted archives; here tar packs this repository's own files for publishing, in protected CI on reviewed main, and runs the repository's own generator through yo. Production and critical-development audits still block delivery."
+    },
+    {
+      "package": "tar",
+      "url": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
+      "versions": ["7.5.22"],
+      "expires": "2027-01-24T00:00:00Z",
+      "owner": "UI maintainers",
+      "reason": "The fix needs tar 8, and nothing that uses tar here has moved to it: the copy bundled inside npm (12.2.2 and the latest, 12.2.3), which @semantic-release/npm runs to publish, and the root copy that npm's pacote and node-gyp pull in under @semantic-release/npm and yo. Overriding to tar 8 would force a major version under packages that ask for ^7, and cannot reach npm's bundled files. node-gyp 13.2 has moved to tar 8, but pacote (22.0.2, the latest) still asks for ^7 and npm 12.2.3 still bundles tar 7.5.22 (re-checked 2026-12-29). Drop these entries when npm and pacote release on tar 8.",
+      "mitigation": "Development tooling only, not in the published runtime graph. The advisories concern extracting crafted archives; here tar packs this repository's own files for publishing, in protected CI on reviewed main, and runs the repository's own generator through yo. Production and critical-development audits still block delivery."
+    },
+    {
+      "package": "tar",
+      "url": "https://github.com/advisories/GHSA-5vw7-xqq4-x9hg",
+      "versions": ["7.5.22"],
+      "expires": "2027-01-24T00:00:00Z",
+      "owner": "UI maintainers",
+      "reason": "The fix needs tar 8, and nothing that uses tar here has moved to it: the copy bundled inside npm (12.2.2 and the latest, 12.2.3), which @semantic-release/npm runs to publish, and the root copy that npm's pacote and node-gyp pull in under @semantic-release/npm and yo. Overriding to tar 8 would force a major version under packages that ask for ^7, and cannot reach npm's bundled files. node-gyp 13.2 has moved to tar 8, but pacote (22.0.2, the latest) still asks for ^7 and npm 12.2.3 still bundles tar 7.5.22 (re-checked 2026-12-29). Drop these entries when npm and pacote release on tar 8.",
+      "mitigation": "Development tooling only, not in the published runtime graph. The advisories concern extracting crafted archives; here tar packs this repository's own files for publishing, in protected CI on reviewed main, and runs the repository's own generator through yo. Production and critical-development audits still block delivery."
+    },
+    {
       "package": "glob",
       "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
       "versions": ["13.0.6"],
