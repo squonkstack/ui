@@ -15,7 +15,7 @@ import { mountMobileMenuButton } from "./mobile-menu-button";
 import { watchPagesSession } from "./pages-session";
 import { darkManagerTheme, lightManagerTheme } from "./theme";
 
-// Use Storybook 10 native navigation; the removed experimental sidebar slot
+// Use Storybook's native navigation; the removed experimental sidebar slot
 // cannot safely host the previous replacement tree.
 
 const SQUONK_BRAND = "#ef4237";
@@ -173,42 +173,12 @@ style.innerHTML = `
     row-gap: 4px;
   }
 
-  /* The sidebar's top (logo, settings, version, repo and mode) stays in
-     view as the menu scrolls: a frosted strip in the sidebar's colour, with
-     a hairline and soft shadow that fade in only once the menu has scrolled
-     under it. Its unstyled wrapper steps aside (display: contents) so the
-     header sticks against the whole menu, not just its first few items. */
+  /* Storybook 11 lays the sidebar out as a fixed-height column in which only
+     the tree scrolls, so the header and search stay in view by themselves.
+     The header must not shrink in that column: once its row of version, repo
+     and mode wraps, the search box would sit on top of it. */
   #storybook-sidebar-region div:has(> .sidebar-header) {
-    display: contents;
-  }
-  /* Scoped by id to outweigh Storybook's own header class. */
-  #storybook-sidebar-region .sidebar-header {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin-inline: calc(-1 * var(--squonk-sidebar-gutter, 12px));
-    padding: 14px var(--squonk-sidebar-gutter, 12px) 8px;
-    background: color-mix(in srgb, var(--sb-bg) 86%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
-    box-shadow: 0 1px 0 transparent, 0 8px 16px -12px transparent;
-  }
-  @supports (animation-timeline: scroll()) {
-    #storybook-sidebar-region .sidebar-header {
-      animation: squonk-sidebar-header-lift linear both;
-      animation-timeline: scroll(nearest block);
-      animation-range: 0 48px;
-    }
-  }
-  @keyframes squonk-sidebar-header-lift {
-    to {
-      box-shadow:
-        0 1px 0 var(--sb-border),
-        0 8px 16px -12px rgb(0 0 0 / 0.35);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #storybook-sidebar-region .sidebar-header { animation: none; box-shadow: 0 1px 0 var(--sb-border); }
+    flex: none;
   }
   .sidebar-header > div:has(> a > img) {
     flex: 1 0 auto;

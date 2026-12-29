@@ -16,7 +16,7 @@ const MOBILE_QUERY = "(max-width: 599.98px)";
 const TOOLBAR = '[data-testid="sb-preview-toolbar"]';
 /** Storybook's mobile navigation drawer. */
 const MENU = "#storybook-mobile-menu";
-/** The toolbar's height in Storybook 10. */
+/** The toolbar's height in Storybook 11. */
 const TOOLBAR_HEIGHT = "40px";
 
 const MENU_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`;
@@ -111,15 +111,9 @@ const CSS = `
     ${MENU} a[href="#storybook-preview-wrapper"] {
       display: none;
     }
-    /* The header is opaque and in the menu's colour here, and starts at the
-       very top: the frosted strip let the page's glow show through, and the
-       list's top padding left a band above it. */
-    ${MENU} #storybook-sidebar-region .sidebar-header {
-      margin-top: -16px;
-      padding-top: max(14px, env(safe-area-inset-top));
-      background: var(--sb-bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+    /* Clear of the phone's status bar and camera cutout. */
+    ${MENU} .sidebar-header {
+      padding-top: env(safe-area-inset-top);
     }
   }
 `;
