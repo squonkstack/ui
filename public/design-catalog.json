@@ -4774,7 +4774,7 @@
       "documentation": "src/components/functional/message-list/message-list.mdx",
       "storySource": "src/components/functional/message-list/message-list.stories.tsx",
       "hashes": {
-        "source": "f6f43829a0b03f731c9c01c96cc6b4226f9943ae7fd072ce82675c2aab7d0def",
+        "source": "8dff67ee91dcef91662913c50f35813b72c57281c23607ca7801c25fa6f14fe9",
         "documentation": "b2175f18c6c9b5a0ef713edb688adc7e74d108db5ba2a275a9c7d8f839e5d86c",
         "stories": "b9fa2f6093d4308db83dd8f7da0c6026dfe931efcd85642670dcd226106fb80a"
       },
@@ -4784,7 +4784,7 @@
         {
           "path": "src/components/functional/message-list/message-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "193de9593deafc7695b09482e3533c7b0ee85e5582e94d9b8da075aaa4975fc9"
+          "sha256": "90ec78c3c72d62b9eb9a5d351d8fbd21a5639c4f45d72f0a7ca1ff49bbf40e42"
         }
       ],
       "patterns": [

@@ -207,7 +207,7 @@ export function MessageList({
     }, { root: scroller.current, rootMargin: LOAD_AHEAD });
     watch.observe(top.current);
     return () => watch.disconnect();
-  }, [more, loadingEarlier]);
+  }, [more, loadingEarlier, showsEmpty]);
 
   // Earlier messages are additions too, but not news: hold the announcements until they are in.
   const [quiet, setQuiet] = React.useState(loadingEarlier);

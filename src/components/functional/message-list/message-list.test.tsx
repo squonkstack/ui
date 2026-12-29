@@ -122,3 +122,10 @@ test("A list that began empty still follows a message that grows", async ({ moun
   await expect.poll(() => log(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(400);
   await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
 });
+
+test("A list that began empty still asks for earlier messages", async ({ mount, page }) => {
+  await mount(<MessageListHarness count={0} earlier={1} />);
+  await page.getByRole("button", { name: "Receive" }).click();
+  await expect(page.getByLabel("Asked")).toHaveText("1");
+  await expect(page.getByText("Message -1", { exact: true })).toBeVisible();
+});
