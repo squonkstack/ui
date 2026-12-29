@@ -79,6 +79,7 @@ export function MessageList({
   const [away, setAway] = React.useState(false);
   const [missed, setMissed] = React.useState(0);
   const isEmpty = React.Children.toArray(children).length === 0;
+  const showsEmpty = isEmpty && empty != null;
 
   const messages = () => column.current?.querySelectorAll("[data-message]") ?? ([] as unknown as NodeListOf<Element>);
 
@@ -189,7 +190,8 @@ export function MessageList({
     if (column.current) watch.observe(column.current);
     if (scroller.current) watch.observe(scroller.current);
     return () => watch.disconnect();
-  }, []);
+    // The column isn't there while the list shows that it's empty.
+  }, [showsEmpty]);
 
   // Ask for earlier messages as the top comes near. If an answer brings none, wait for the button.
   const asked = React.useRef<Element | null>(null);
@@ -231,7 +233,7 @@ export function MessageList({
             tabIndex={0}
             onScroll={onScroll}
           >
-            {isEmpty && empty != null ? <div className={styles.empty}>{empty}</div> : (
+            {showsEmpty ? <div className={styles.empty}>{empty}</div> : (
               <div ref={column} className={styles.column}>
                 {more ? (
                   <Presentation register="compact">

@@ -113,3 +113,12 @@ test("Near the end the list follows again once the reader stops", async ({ mount
   });
   await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
 });
+
+test("A list that began empty still follows a message that grows", async ({ mount, page }) => {
+  await mount(<MessageListHarness count={0} />);
+  await page.getByRole("button", { name: "Receive" }).click();
+  // As a picture does when it loads: nothing is drawn again, only the size changes.
+  await page.getByText("Message 0", { exact: true }).evaluate((el) => { el.style.minBlockSize = "900px"; });
+  await expect.poll(() => log(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(400);
+  await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+});
