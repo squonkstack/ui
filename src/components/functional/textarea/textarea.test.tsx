@@ -60,6 +60,11 @@ test("autoResize fits again when the width changes, and when it is first shown",
   const fits = () => notes.evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
   await column.evaluate((el) => { el.style.display = "block"; });
   await expect.poll(fits).toBe(true);
+  // The theme's font is here, and the box has been fitted to it.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); });
+  });
   const wide = await height();
   await column.evaluate((el) => { el.style.width = "220px"; });
   await expect.poll(height).toBeGreaterThan(wide + 40);

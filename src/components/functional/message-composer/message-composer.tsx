@@ -8,7 +8,7 @@ import { ArrowUpIcon, AttachIcon, StopIcon } from "../../functional-primitive/ic
 import { Motion } from "../../animation/motion/motion";
 import { usePresentation } from "../../style/presentation/presentation";
 import { IconButton } from "../icon-button/icon-button";
-import { fitHeight, useRefitOnWidth } from "../textarea/fit-height";
+import { fitHeight, useRefitOnWrap } from "../textarea/fit-height";
 import styles from "./message-composer.module.css";
 
 export interface MessageComposerProps extends Omit<React.ComponentProps<"form">, "children" | "onChange" | "onSubmit"> {
@@ -111,7 +111,7 @@ export function MessageComposer({
   React.useLayoutEffect(() => {
     if (box.current) fitHeight(box.current);
   }, [value, register]);
-  useRefitOnWidth(box);
+  useRefitOnWrap(box);
 
   const send = () => {
     if (empty || sending || disabled) return;
