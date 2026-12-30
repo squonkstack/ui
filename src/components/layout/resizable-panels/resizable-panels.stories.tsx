@@ -265,6 +265,37 @@ export const PersistedLayout: Story = {
   render: () => <PersistedLayoutDemo />,
 };
 
+function JoiningPanelDemo() {
+  const [open, setOpen] = React.useState(true);
+  return (
+    <ResizablePanels>
+      <ResizablePanel id="joining-list" defaultSize="180px" minSize="140px">
+        <Pane title="Huts" background="subtle" />
+      </ResizablePanel>
+      <ResizableHandle label="Resize huts" />
+      <ResizablePanel id="joining-main" minSize="200px">
+        <Pane title="Bookings">
+          <Text tone="muted">Resize the notes, close them and open them again: they come back at that size.</Text>
+          <Button onClick={() => setOpen((now) => !now)}>{open ? "Close notes" : "Open notes"}</Button>
+        </Pane>
+      </ResizablePanel>
+      {open && (
+        <>
+          <ResizableHandle label="Resize notes" />
+          <ResizablePanel id="joining-notes" defaultSize="220px" minSize="140px">
+            <Pane title="Notes" background="subtle" />
+          </ResizablePanel>
+        </>
+      )}
+    </ResizablePanels>
+  );
+}
+
+/** A panel that comes and goes: the one without a `defaultSize` makes the room. */
+export const JoiningPanel: Story = {
+  render: () => <JoiningPanelDemo />,
+};
+
 /** Re-point the handle's tokens: a thick accent bar that glows while pointed at or dragged. */
 export const ThemedHandle: Story = {
   render: () => (

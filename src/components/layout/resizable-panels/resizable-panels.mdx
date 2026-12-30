@@ -54,7 +54,7 @@ the window narrows.
 
 | Prop | On | Meaning |
 | --- | --- | --- |
-| `defaultSize` | `ResizablePanel` | Starting size. Panels without one share what the others leave. |
+| `defaultSize` | `ResizablePanel` | Starting size, also when the panel joins later. Panels without one share what the others leave. |
 | `minSize` / `maxSize` | `ResizablePanel` | The smallest and largest the panel can be. Defaults 0 and 100. |
 | `collapsible`, `collapsedSize` | `ResizablePanel` | Let the panel snap to a smaller size (0 hides it, `"56px"` leaves a rail). |
 | `defaultLayout` | `ResizablePanels` | Starting sizes for every panel, in order: a saved layout. |
@@ -77,6 +77,19 @@ Put a group inside a panel for a layout like an editor: files beside an editor
 over a terminal. Each group lays out its own panels.
 
 <ResizableCanvas of={Stories.Nested} defaultHeight={360} />
+
+## Panels that come and go
+
+Render a panel and its handle only while they're needed, such as a detail
+beside a list. A panel that joins takes its `defaultSize`, or, when it has an
+`id` and was here before, the size it had then. The panels without a
+`defaultSize` make the room and take it back when it leaves, so the panels
+people sized stay as they were. Leave `defaultSize` off the main panel, and
+give it a `minSize` so it can't be squeezed away. The sized panels only give
+way when the main one has nothing left to give, or when every panel has a
+default.
+
+<ResizableCanvas of={Stories.JoiningPanel} defaultHeight={360} />
 
 ## Collapsible panels
 
@@ -110,7 +123,7 @@ moved, and its bar or grip fades.
 The library doesn't store anything. Save the sizes `onLayout` gives you and pass
 them back as `defaultLayout` (read once, on first layout). Wrap storage access in
 `try`/`catch`: it can be unavailable in a private window. Give panels an `id`
-when they can come and go, so each keeps its size.
+when they can come and go, so each comes back at its size.
 
 <ResizableCanvas of={Stories.PersistedLayout} defaultHeight={360} />
 

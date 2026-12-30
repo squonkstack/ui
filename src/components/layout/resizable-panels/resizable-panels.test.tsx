@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/experimental-ct-react";
 import type { Page } from "playwright";
-import { AppearancesHarness, CollapsibleHarness, NestedHarness, SidebarHarness } from "./resizable-panels.harness";
+import { AppearancesHarness, CollapsibleHarness, JoiningHarness, NestedHarness, SidebarHarness } from "./resizable-panels.harness";
 
 const widthOf = async (page: Page, id: string) => Math.round((await page.locator(`#${id}`).boundingBox())!.width);
 const heightOf = async (page: Page, id: string) => Math.round((await page.locator(`#${id}`).boundingBox())!.height);
@@ -174,4 +174,39 @@ test("Keyboard focus ring on a handle", { tag: "@visual" }, async ({ mount, page
   await mount(<SidebarHarness />);
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("frame")).toHaveScreenshot("resizable-panels-focus.png");
+});
+
+/** Panels are laid out to a fraction of a pixel, so compare within one. */
+const expectWidths = async (page: Page, widths: Record<string, number>) => {
+  for (const [id, width] of Object.entries(widths)) {
+    await expect.poll(async () => Math.abs((await widthOf(page, id)) - width), `width of ${id}`).toBeLessThanOrEqual(1);
+  }
+};
+
+test("A panel that joins takes its default size from the panel without one", async ({ mount, page }) => {
+  await mount(<JoiningHarness />);
+  await expectWidths(page, { list: 240, main: 761 });
+  await page.getByRole("button", { name: "Toggle thread" }).click();
+  await expectWidths(page, { list: 240, main: 460, thread: 300 });
+});
+
+test("A panel that comes back takes the size it had, and the others keep theirs", async ({ mount, page }) => {
+  await mount(<JoiningHarness />);
+  const toggle = page.getByRole("button", { name: "Toggle thread" });
+  await toggle.click();
+  await drag(page, "Resize thread", -60, 0);
+  await drag(page, "Resize list", 30, 0);
+  await expectWidths(page, { list: 270, main: 370, thread: 360 });
+  await toggle.click();
+  await expect(page.locator("#thread")).toHaveCount(0);
+  await expectWidths(page, { list: 270, main: 731 });
+  await toggle.click();
+  await expectWidths(page, { list: 270, main: 370, thread: 360 });
+});
+
+test("The sized panels give way only for what the main one can't spare", async ({ mount, page }) => {
+  await mount(<JoiningHarness mainMin="600px" />);
+  await page.getByRole("button", { name: "Toggle thread" }).click();
+  // 400px is left for 240px and 300px, which shrink in proportion.
+  await expectWidths(page, { list: 178, main: 600, thread: 222 });
 });

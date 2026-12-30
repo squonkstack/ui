@@ -104,6 +104,64 @@ export function initialLayout(resolved: readonly ResolvedConstraints[], defaultL
   return fitLayout(resolved.map((r) => r.default ?? share), resolved);
 }
 
+/**
+ * Spread `diff` over the panels `among`, in proportion to their sizes and
+ * within their limits. Returns what they had no room for.
+ */
+function spread(out: number[], diff: number, among: readonly number[], resolved: readonly ResolvedConstraints[]): number {
+  let rest = diff;
+  for (let pass = 0; pass <= among.length && Math.abs(rest) > EPSILON; pass++) {
+    const open = among.filter((i) => (rest > 0 ? out[i] < resolved[i].max - EPSILON : out[i] > resolved[i].min + EPSILON));
+    if (!open.length) break;
+    const total = open.reduce((sum, i) => sum + out[i], 0);
+    const start = rest;
+    for (const i of open) {
+      const share = total > EPSILON ? out[i] / total : 1 / open.length;
+      const next = clamp(out[i] + start * share, resolved[i].min, resolved[i].max);
+      rest -= next - out[i];
+      out[i] = next;
+    }
+  }
+  return rest;
+}
+
+/**
+ * Sizes after panels join or leave. `sizes` holds the panels that were
+ * already here, with `undefined` for each one that joins; `remembered` the
+ * size a joining panel had when it was last here. A joining panel takes its
+ * remembered size, else its default, else an equal share of what the sized
+ * panels leave. Panels without a default make the room, or take up what a
+ * leaving panel frees; the others only move when those can't.
+ */
+export function changeLayout(
+  sizes: readonly (number | undefined)[],
+  resolved: readonly ResolvedConstraints[],
+  remembered: readonly (number | undefined)[] = [],
+): number[] {
+  const all = resolved.map((_, i) => i);
+  const here = all.filter((i) => sizes[i] !== undefined);
+  const shut = (i: number) => sizes[i] !== undefined && isCollapsed(sizes[i], resolved[i]);
+  const flexible = here.filter((i) => resolved[i].default === undefined && !shut(i));
+
+  // With no flexible panel here, the sized ones were stretched to fill the
+  // group, so their defaults say better what they leave.
+  const taken = all
+    .filter((i) => resolved[i].default !== undefined)
+    .reduce((sum, i) => sum + ((flexible.length ? sizes[i] : undefined) ?? resolved[i].default!), 0);
+  const share = Math.max(0, 100 - taken) / Math.max(1, resolved.filter((r) => r.default === undefined).length);
+
+  const out = all.map((i) => {
+    const r = resolved[i];
+    const size = sizes[i] ?? remembered[i] ?? r.default ?? share;
+    return isCollapsed(size, r) ? r.collapsed : clamp(size, r.min, r.max);
+  });
+  const open = (i: number) => !isCollapsed(out[i], resolved[i]);
+  let diff = 100 - out.reduce((sum, size) => sum + size, 0);
+  diff = spread(out, diff, (flexible.length ? flexible : here).filter(open), resolved);
+  spread(out, diff, all.filter(open), resolved);
+  return fitLayout(out, resolved);
+}
+
 /** The range the panel before a handle can take, given both panels' limits. */
 export function pairRange(sizes: readonly number[], a: number, b: number, resolved: readonly ResolvedConstraints[]) {
   const total = sizes[a] + sizes[b];
