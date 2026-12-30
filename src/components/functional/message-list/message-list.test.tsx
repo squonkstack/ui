@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/experimental-ct-react";
 import { SquonkThemeProvider } from "../../../theme/theme-provider";
-import { MessageListHarness } from "./message-list.harness";
+import { ConversationHarness, MessageListHarness } from "./message-list.harness";
 
 type Page = import("playwright").Page;
 const log = (page: Page) => page.getByRole("log", { name: "Conversation with Aroha" });
@@ -128,4 +128,48 @@ test("A list that began empty still asks for earlier messages", async ({ mount, 
   await page.getByRole("button", { name: "Receive" }).click();
   await expect(page.getByLabel("Asked")).toHaveText("1");
   await expect(page.getByText("Message -1", { exact: true })).toBeVisible();
+});
+
+/** Notes, after each frame is drawn, how far the list is from its end. Returns the furthest it got. */
+async function furthestFromEnd(page: Page, act: () => Promise<void>) {
+  await log(page).evaluate((el) => {
+    const seen: number[] = [];
+    (window as unknown as { seen: number[] | null }).seen = seen;
+    const look = () => {
+      if ((window as unknown as { seen: number[] | null }).seen !== seen) return;
+      requestAnimationFrame(() => setTimeout(() => {
+        seen.push(el.scrollHeight - el.scrollTop - el.clientHeight);
+        look();
+      }));
+    };
+    look();
+  });
+  await act();
+  // Long enough to see a late return to the end as well.
+  await page.waitForTimeout(300);
+  return page.evaluate(() => {
+    const { seen } = window as unknown as { seen: number[] };
+    (window as unknown as { seen: number[] | null }).seen = null;
+    return seen.length > 5 ? Math.max(...seen) : NaN;
+  });
+}
+
+test("The conversation holds still while a message of several lines is typed", async ({ mount, page }) => {
+  await mount(<ConversationHarness draft={"one\ntwo\nthree\nfour "} />);
+  await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+  const box = page.getByRole("textbox", { name: "Message Aroha" });
+  await box.focus();
+  await page.keyboard.press("ControlOrMeta+End");
+  const furthest = await furthestFromEnd(page, () => page.keyboard.type("twenty letters typed", { delay: 25 }));
+  expect(await box.inputValue()).toContain("twenty letters typed");
+  expect(furthest).toBeLessThanOrEqual(1);
+});
+
+test("A message of several lines is at the end as soon as it is sent", async ({ mount, page }) => {
+  await mount(<ConversationHarness draft={"one\ntwo\nthree\nfour"} />);
+  await expect.poll(() => fromEnd(page)).toBeLessThanOrEqual(1);
+  await page.getByRole("textbox", { name: "Message Aroha" }).focus();
+  const furthest = await furthestFromEnd(page, () => page.keyboard.press("Enter"));
+  await expect(log(page).getByText("four")).toBeInViewport();
+  expect(furthest).toBeLessThanOrEqual(1);
 });

@@ -4784,7 +4784,7 @@
         {
           "path": "src/components/functional/message-list/message-list.test.tsx",
           "kind": "Playwright component",
-          "sha256": "90ec78c3c72d62b9eb9a5d351d8fbd21a5639c4f45d72f0a7ca1ff49bbf40e42"
+          "sha256": "cc4d8f5372d554ef03d99a7cb35070f2417b3e45cbde8e593e30e9fc2ab5bc77"
         }
       ],
       "patterns": [

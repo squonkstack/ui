@@ -1,5 +1,6 @@
 import React from "react";
 import { Message } from "../message/message";
+import { MessageComposer } from "../message-composer/message-composer";
 import { MessageGroup, MessageList, type MessageListActions } from "./message-list";
 
 interface Said { id: number; from: "self" | "other" }
@@ -44,6 +45,28 @@ export function MessageListHarness({ count = 30, earlier = 0, onAtEndChange }: {
         <button type="button" onClick={() => { add("self"); actions.current?.scrollToEnd(); }}>Send</button>
         <output aria-label="Asked">{asked}</output>
       </div>
+    </div>
+  );
+}
+
+/** A conversation with the box it is written in below it. */
+export function ConversationHarness({ draft = "" }: { draft?: string }) {
+  const [all, setAll] = React.useState(() => said(0, 30).map((m) => ({ ...m, text: `Message ${m.id}` })));
+  const [text, setText] = React.useState(draft);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", blockSize: 520, inlineSize: 380, maxInlineSize: "100%" }}>
+      <MessageList label="Conversation with Aroha">
+        <MessageGroup label="Today">
+          {all.map((m) => <Message key={m.id} from={m.from} author={m.from === "self" ? "You" : "Aroha"}>{m.text}</Message>)}
+        </MessageGroup>
+      </MessageList>
+      <MessageComposer
+        label="Message Aroha"
+        sendOnEnter="always"
+        value={text}
+        onChange={setText}
+        onSend={() => { setAll((now) => [...now, { id: now.length, from: "self", text }]); setText(""); }}
+      />
     </div>
   );
 }
