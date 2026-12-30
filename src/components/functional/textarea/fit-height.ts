@@ -9,9 +9,15 @@ const waiting = new WeakSet<HTMLTextAreaElement>();
  * words may wrap differently in it.
  */
 export function fitHeight(el: HTMLTextAreaElement) {
+  // Measuring collapses the box for a moment. Hold what is around it at its
+  // height meanwhile, or whatever scrolls there grows, is cut and jumps.
+  const around = el.parentElement;
+  const held = around?.style.minHeight ?? "";
+  if (around) around.style.minHeight = getComputedStyle(around).height;
   el.style.height = "auto";
   const { borderTopWidth, borderBottomWidth } = getComputedStyle(el);
   el.style.height = `${el.scrollHeight + parseFloat(borderTopWidth) + parseFloat(borderBottomWidth)}px`;
+  if (around) around.style.minHeight = held;
 
   // Measuring is what starts a font loading, so ask afterwards. `ready` rather
   // than the `loadingdone` event, which Safari doesn't always send.
