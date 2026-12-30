@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/experimental-ct-react";
 import type { Page } from "playwright";
-import { AppearancesHarness, CollapsibleHarness, JoiningHarness, NestedHarness, SidebarHarness } from "./resizable-panels.harness";
+import { AppearancesHarness, CollapsibleHarness, JoiningHarness, NestedHarness, NestedSavedHarness, SidebarHarness } from "./resizable-panels.harness";
 
 const widthOf = async (page: Page, id: string) => Math.round((await page.locator(`#${id}`).boundingBox())!.width);
 const heightOf = async (page: Page, id: string) => Math.round((await page.locator(`#${id}`).boundingBox())!.height);
@@ -209,4 +209,21 @@ test("The sized panels give way only for what the main one can't spare", async (
   await page.getByRole("button", { name: "Toggle thread" }).click();
   // 400px is left for 240px and 300px, which shrink in proportion.
   await expectWidths(page, { list: 178, main: 600, thread: 222 });
+});
+
+for (const [saved, side] of [[60, 599], ["500px", 500]] as const) {
+  test(`A nested panel starts at its default of ${saved}, though its group was narrower at first`, async ({ mount, page }) => {
+    await mount(<NestedSavedHarness saved={saved} />);
+    await expectWidths(page, { "outer-list": 200, "inner-main": 999 - side, "inner-side": side });
+  });
+}
+
+test("A panel its limits cut in a narrow group gets its size back when there is room again", async ({ mount, page }) => {
+  await mount(<NestedSavedHarness saved={60} />);
+  await expectWidths(page, { "inner-side": 599 });
+  const width = (px: number) => page.getByTestId("frame").evaluate((el, to) => { el.style.width = `${to}px`; }, px);
+  await width(701);
+  await expectWidths(page, { "inner-main": 320 });
+  await width(1201);
+  await expectWidths(page, { "inner-side": 599 });
 });

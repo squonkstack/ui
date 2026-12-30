@@ -129,6 +129,36 @@ export function JoiningHarness({ mainMin = "200px" }: { mainMin?: `${number}px` 
   );
 }
 
+/**
+ * A group inside another's main panel, which is only half as wide until the
+ * outer group has laid out. `saved` is the inner side panel's default.
+ */
+export function NestedSavedHarness({ saved, width = 1201 }: { saved: number | `${number}px`; width?: number }) {
+  return (
+    <SquonkThemeProvider>
+      <Frame width={width} height={200}>
+        <ResizablePanels>
+          <ResizablePanel id="outer-list" defaultSize="200px">
+            <div style={fill}>List</div>
+          </ResizablePanel>
+          <ResizableHandle label="Resize list" />
+          <ResizablePanel id="outer-main">
+            <ResizablePanels>
+              <ResizablePanel id="inner-main" minSize="320px">
+                <div style={fill}>Main</div>
+              </ResizablePanel>
+              <ResizableHandle label="Resize side" />
+              <ResizablePanel id="inner-side" defaultSize={saved} minSize="200px">
+                <div style={fill}>Side</div>
+              </ResizablePanel>
+            </ResizablePanels>
+          </ResizablePanel>
+        </ResizablePanels>
+      </Frame>
+    </SquonkThemeProvider>
+  );
+}
+
 /** Every appearance, plus a disabled handle, in one mode. */
 export function AppearancesHarness({ mode = "light" }: { mode?: "light" | "dark" }) {
   const appearances: ResizableHandleAppearance[] = ["line", "bar", "grip"];
