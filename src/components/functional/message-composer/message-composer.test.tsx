@@ -168,9 +168,10 @@ test("The box fits again when its font arrives late", async ({ mount, page }) =>
   const held = new Promise<void>((resolve) => { release = resolve; });
   await page.route(/\.woff2/, async (route) => { await held; await route.continue(); });
   await mount(<MessageComposerHarness />);
-  // A much wider stand-in, so the words take more lines until the font is here.
+  // Narrow letters take over twice the room in any monospaced stand-in, so the
+  // words need more lines until the font is here, whichever one the machine has.
   await page.addStyleTag({ content: 'textarea { font-family: "Inter Variable", monospace !important; }' });
-  await box(page).fill("Bring the long rope and the small stove. ".repeat(3));
+  await box(page).fill("ill will till ".repeat(10));
   const tall = () => box(page).evaluate((el) => el.getBoundingClientRect().height);
   const before = await tall();
   release();

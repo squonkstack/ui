@@ -4688,7 +4688,7 @@
         {
           "path": "src/components/functional/message-composer/message-composer.test.tsx",
           "kind": "Playwright component",
-          "sha256": "7073420993e04a4b3d7d6302db15cf3789b1350feabd5bd627a74c4218ab87c7"
+          "sha256": "b15d1e0b410b85e59b5abee1f82bcc1d84b812de80a6e8b26f970f1408ac8f02"
         }
       ],
       "patterns": [
