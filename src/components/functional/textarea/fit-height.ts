@@ -1,37 +1,50 @@
 import React from "react";
 
-/** Fits a textarea's border box to its content; `rows` sets the floor. */
+/** Textareas waiting for a font to fit again. */
+const waiting = new WeakSet<HTMLTextAreaElement>();
+
+/**
+ * Fits a textarea's border box to its content; `rows` sets the floor. A fit
+ * made while a font is loading is made again once it's here, because the
+ * words may wrap differently in it.
+ */
 export function fitHeight(el: HTMLTextAreaElement) {
   el.style.height = "auto";
   const { borderTopWidth, borderBottomWidth } = getComputedStyle(el);
   el.style.height = `${el.scrollHeight + parseFloat(borderTopWidth) + parseFloat(borderBottomWidth)}px`;
+
+  // Measuring is what starts a font loading, so ask afterwards. `ready` rather
+  // than the `loadingdone` event, which Safari doesn't always send.
+  const fonts = el.ownerDocument.fonts as FontFaceSet | undefined;
+  if (fonts?.status !== "loading" || waiting.has(el)) return;
+  waiting.add(el);
+  void fonts.ready.then(() => requestAnimationFrame(() => {
+    waiting.delete(el);
+    // While hidden there is nothing to measure.
+    if (el.offsetWidth) fitHeight(el);
+  }));
 }
 
-/** Fits the textarea again when its width changes or a font arrives, because its words wrap differently then. */
-export function useRefitOnWrap(ref: React.RefObject<HTMLTextAreaElement | null>, enabled = true) {
+/** Fits the textarea again whenever its width changes, because its words wrap differently then. */
+export function useRefitOnWidth(ref: React.RefObject<HTMLTextAreaElement | null>, enabled = true) {
   React.useEffect(() => {
     const el = ref.current;
     if (!enabled || !el || typeof ResizeObserver === "undefined") return;
     let width: number | undefined;
     let frame = 0;
-    // Resizing what is being observed from inside the observer would be a ResizeObserver loop error.
-    const refit = () => {
-      cancelAnimationFrame(frame);
-      // While hidden there is nothing to measure; showing it changes the width again.
-      if (width) frame = requestAnimationFrame(() => fitHeight(el));
-    };
     const watch = new ResizeObserver(([entry]) => {
       const next = entry.borderBoxSize[0].inlineSize;
       if (next === width) return; // Only the height changed, which is our own doing.
       width = next;
-      refit();
+      cancelAnimationFrame(frame);
+      // While hidden there is nothing to measure; showing it changes the width again.
+      if (!next) return;
+      // Resizing what is being observed from in here would be a ResizeObserver loop error.
+      frame = requestAnimationFrame(() => fitHeight(el));
     });
     watch.observe(el);
-    const { fonts } = el.ownerDocument;
-    fonts.addEventListener("loadingdone", refit);
     return () => {
       watch.disconnect();
-      fonts.removeEventListener("loadingdone", refit);
       cancelAnimationFrame(frame);
     };
   }, [ref, enabled]);

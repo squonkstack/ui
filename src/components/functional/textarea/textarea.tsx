@@ -5,7 +5,7 @@ import React from "react";
 import { Label, Text, TextArea as AriaTextArea, TextField } from "react-aria-components";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { usePresentation } from "../../style/presentation/presentation";
-import { fitHeight, useRefitOnWrap } from "./fit-height";
+import { fitHeight, useRefitOnWidth } from "./fit-height";
 import styles from "./textarea.module.css";
 import { Motion } from "../../animation/motion/motion";
 
@@ -73,7 +73,7 @@ export function Textarea({
   React.useLayoutEffect(() => {
     if (autoResize && innerRef.current) fitHeight(innerRef.current);
   }, [autoResize, value]);
-  useRefitOnWrap(innerRef, autoResize);
+  useRefitOnWidth(innerRef, autoResize);
 
   return (
     <TextField

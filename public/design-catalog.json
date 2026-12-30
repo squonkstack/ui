@@ -4678,7 +4678,7 @@
       "documentation": "src/components/functional/message-composer/message-composer.mdx",
       "storySource": "src/components/functional/message-composer/message-composer.stories.tsx",
       "hashes": {
-        "source": "e28958a8069f0c5efa1b17c02121fcde46848d207a4aa02f274d5179410e9767",
+        "source": "310981cfeb2486bf917d722adb2a4006f804968bdce21fb95016c4debacdba79",
         "documentation": "46de70c7f2650663eaa9dfa3c7ba011618df1dc80d104e9d82bf93b83aed214a",
         "stories": "c615bd8b100e8b5506ef0b1840dccc993f1e2861e562fe9fb489222dfc2878de"
       },
@@ -8387,7 +8387,7 @@
       "documentation": "src/components/functional/textarea/textarea.mdx",
       "storySource": "src/components/functional/textarea/textarea.stories.tsx",
       "hashes": {
-        "source": "9ae473ac54edc360bafe6ca407a42f61e4740811dc61578b4a951fe370cb039a",
+        "source": "e6ab963a725ceb0901b13b05a8625e48e24f91b0baa70b0de3439d1ad0c5b757",
         "documentation": "a0ae1f728387371c821be35c3bedb95cc9cc0570b91408057afc4f70664d754d",
         "stories": "bc40835d110d415624b9f3a0cfead1432ca7d17ffd02309d5984d4ba2f90f17d"
       },
