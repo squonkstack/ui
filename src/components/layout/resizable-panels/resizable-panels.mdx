@@ -50,7 +50,8 @@ A number is a percentage of the group; a string with `px` is pixels, converted
 with the group's measured size. Mix them: `minSize="200px" maxSize={40}` keeps a
 sidebar readable on a small screen without letting it take over a wide one.
 Pixel limits are recalculated whenever the group changes size, so they hold as
-the window narrows.
+the window narrows. A panel they cut gets its size back when there is room
+again.
 
 | Prop | On | Meaning |
 | --- | --- | --- |

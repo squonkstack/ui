@@ -6512,8 +6512,8 @@
       "documentation": "src/components/layout/resizable-panels/resizable-panels.mdx",
       "storySource": "src/components/layout/resizable-panels/resizable-panels.stories.tsx",
       "hashes": {
-        "source": "83f74986ab3646970a811c165ca22b88cddd0796f7f6491f1578f10bbab1fac3",
-        "documentation": "6982a8cbfe43c675b45c4e2ec585c3bcf24c602e81362500bf303571a48354c0",
+        "source": "aed0e2abc9bc8a79e5af86f1ff46253bdbe0d602ea3cc7352f72c4f2d4d9a94b",
+        "documentation": "f093b6a609dc493f299a32480b71452176380c40b069c729b8e8ee1fe7107d6a",
         "stories": "43cde9f2c06668272d263a6e62d254dc37d23df35f20f252751ac2f8af925832"
       },
       "docsUrl": "?path=/docs/components-layout-page-structure-resizable-panels--docs",
@@ -6527,7 +6527,7 @@
         {
           "path": "src/components/layout/resizable-panels/resizable-panels.test.tsx",
           "kind": "Playwright component",
-          "sha256": "becafcc7fd66b1770d753d41ea21c6fe38497237236e08772913f771a05235cd"
+          "sha256": "1c6f3aaa239a8dc2d9431b7f2fedcfa5e6036b0e5e4d8d183e4566ce43dd9e73"
         }
       ],
       "patterns": [

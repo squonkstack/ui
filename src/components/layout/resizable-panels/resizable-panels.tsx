@@ -53,6 +53,8 @@ interface PanelInfo {
 interface Layout {
   ids: string[];
   sizes: number[];
+  /** The sizes before the limits cut them, to return to when the group has room for them again. */
+  wanted: number[];
   /** Computed before the group was measured: pixel sizes aren't known yet. */
   provisional: boolean;
 }
@@ -73,6 +75,12 @@ interface GroupContextValue {
 }
 
 const GroupContext = createContext<GroupContextValue | null>(null);
+
+/**
+ * Whether the panel around has its size yet. A group nested in one waits for
+ * it: measured before, its pixel sizes would be read against the wrong length.
+ */
+const PanelReadyContext = createContext(true);
 
 function useGroup(component: string): GroupContextValue {
   const group = useContext(GroupContext);
@@ -146,6 +154,7 @@ export function ResizablePanels({
   const [groupPx, setGroupPx] = useState(0);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [dragging, setDragging] = useState(false);
+  const ready = useContext(PanelReadyContext);
 
   const registerPanel = useCallback((id: string, info: PanelInfo) => {
     setPanels((prev) => ({ ...prev, [id]: info }));
@@ -196,7 +205,7 @@ export function ResizablePanels({
   // The length the panels share: the group's, less its handles.
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !ready) return;
     const horizontal = orientation === "horizontal";
     const measure = () => {
       let total = 0;
@@ -214,7 +223,7 @@ export function ResizablePanels({
     observer.observe(root);
     for (const handleRef of Object.values(handles)) if (handleRef.current) observer.observe(handleRef.current);
     return () => observer.disconnect();
-  }, [orientation, panels, handles]);
+  }, [orientation, panels, handles, ready]);
 
   const resolved = useMemo(
     () => structure.order.map((id) => resolveConstraints(panels[id]?.constraints ?? {}, groupPx)),
@@ -242,18 +251,23 @@ export function ResizablePanels({
     const measured = groupPx > 0;
     setLayout((prev) => {
       let sizes: number[];
+      let wanted: number[] | undefined;
       if (!prev || (prev.provisional && measured)) {
         sizes = initialLayout(resolved, current.current.defaultLayout);
       } else if (sameIds(prev.ids, order)) {
-        sizes = fitLayout(prev.sizes, resolved);
+        const fitted = (sizes = fitLayout(prev.wanted, resolved));
+        // A collapsed panel stays so, however much room there is later.
+        wanted = prev.wanted.map((size, i) => (isCollapsed(fitted[i], resolved[i]) ? fitted[i] : size));
       } else {
         const known = new Map(prev.ids.map((id, i) => [id, prev.sizes[i]]));
         sizes = changeLayout(order.map((id) => known.get(id)), resolved, order.map((id) => remembered.current[id]));
       }
+      wanted ??= sizes;
       const provisional = !measured && (prev?.provisional ?? true);
-      return prev && prev.provisional === provisional && sameIds(prev.ids, order) && sameNumbers(prev.sizes, sizes)
+      return prev && prev.provisional === provisional && sameIds(prev.ids, order) &&
+        sameNumbers(prev.sizes, sizes) && sameNumbers(prev.wanted, wanted)
         ? prev
-        : { ids: order, sizes, provisional };
+        : { ids: order, sizes, wanted, provisional };
     });
   }, [structure.order, resolved, groupPx]);
 
@@ -290,7 +304,7 @@ export function ResizablePanels({
   }, [layout]);
 
   const commit = useCallback((sizes: number[]) => {
-    setLayout((prev) => (prev && !sameNumbers(prev.sizes, sizes) ? { ...prev, sizes, provisional: false } : prev));
+    setLayout((prev) => (prev && !sameNumbers(prev.sizes, sizes) ? { ...prev, sizes, wanted: sizes, provisional: false } : prev));
   }, []);
 
   const value = useMemo<GroupContextValue>(
@@ -408,7 +422,7 @@ export function ResizablePanel({
       data-collapsed={collapsed || undefined}
       {...otherProps}
     >
-      {themeVars.provide(children)}
+      <PanelReadyContext.Provider value={index >= 0 && !group.layout!.provisional}>{themeVars.provide(children)}</PanelReadyContext.Provider>
     </div>
   );
 }
