@@ -13,8 +13,9 @@ import meta from "./message-composer.stories.tsx";
 <ResizableCanvas of={Stories.Default} defaultRecipe="block" defaultHeight={180} />
 
 `MessageComposer` is where a message is written: one box with its files, the
-words and the buttons. It grows with the words up to a limit, then scrolls. You
-hold the words and the files; it decides when they may go.
+words and the buttons. It grows with the words up to a limit, then scrolls,
+and fits again when its width changes. You hold the words and the files; it
+decides when they may go.
 
 ```tsx
 import { MessageComposer } from "@squonkstack/ui/message-composer";

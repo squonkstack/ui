@@ -5,6 +5,7 @@ import React from "react";
 import { Label, Text, TextArea as AriaTextArea, TextField } from "react-aria-components";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { usePresentation } from "../../style/presentation/presentation";
+import { fitHeight, useRefitOnWidth } from "./fit-height";
 import styles from "./textarea.module.css";
 import { Motion } from "../../animation/motion/motion";
 
@@ -15,7 +16,7 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   helperText?: string;
   /** Error message. When set, the textarea takes the error styling and `aria-invalid`. */
   error?: string;
-  /** Grow with the content instead of scrolling. `rows` stays the minimum. */
+  /** Fit the height to the content instead of scrolling, also when the width changes. `rows` stays the minimum. */
   autoResize?: boolean;
   /** Show a character count. Shows "n / max" when `maxLength` is set. */
   showCount?: boolean;
@@ -23,13 +24,6 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   fullWidth?: boolean;
   /** Ref to the native textarea. */
   ref?: React.Ref<HTMLTextAreaElement>;
-}
-
-/** Fits the textarea's border box to its content; `rows` sets the floor. */
-function fitHeight(el: HTMLTextAreaElement) {
-  el.style.height = "auto";
-  const { borderTopWidth, borderBottomWidth } = getComputedStyle(el);
-  el.style.height = `${el.scrollHeight + parseFloat(borderTopWidth) + parseFloat(borderBottomWidth)}px`;
 }
 
 /**
@@ -79,6 +73,7 @@ export function Textarea({
   React.useLayoutEffect(() => {
     if (autoResize && innerRef.current) fitHeight(innerRef.current);
   }, [autoResize, value]);
+  useRefitOnWidth(innerRef, autoResize);
 
   return (
     <TextField

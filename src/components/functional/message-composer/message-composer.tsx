@@ -8,6 +8,7 @@ import { ArrowUpIcon, AttachIcon, StopIcon } from "../../functional-primitive/ic
 import { Motion } from "../../animation/motion/motion";
 import { usePresentation } from "../../style/presentation/presentation";
 import { IconButton } from "../icon-button/icon-button";
+import { fitHeight, useRefitOnWidth } from "../textarea/fit-height";
 import styles from "./message-composer.module.css";
 
 export interface MessageComposerProps extends Omit<React.ComponentProps<"form">, "children" | "onChange" | "onSubmit"> {
@@ -108,11 +109,9 @@ export function MessageComposer({
   const showLeft = left !== undefined && left <= Math.min(500, maxLength! / 10);
 
   React.useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${el.scrollHeight}px`;
+    if (box.current) fitHeight(box.current);
   }, [value, register]);
+  useRefitOnWidth(box);
 
   const send = () => {
     if (empty || sending || disabled) return;

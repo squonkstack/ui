@@ -46,3 +46,25 @@ test("Controlled value stays put and reports each change", async ({ mount, page 
   await expect.poll(() => changes).toBe(1);
   await expect(notes).toHaveValue("");
 });
+
+test("autoResize fits again when the width changes, and when it is first shown", async ({ mount, page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const words = "A long note that wraps over more lines in a narrow column. ".repeat(4);
+  await mount(
+    <div data-testid="column" style={{ width: 600, display: "none" }}><Textarea aria-label="Notes" autoResize rows={1} defaultValue={words} /></div>
+  );
+  const notes = page.getByRole("textbox", { name: "Notes" });
+  const column = page.getByTestId("column");
+  const height = async () => (await notes.boundingBox())!.height;
+  const fits = () => notes.evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
+  await column.evaluate((el) => { el.style.display = "block"; });
+  await expect.poll(fits).toBe(true);
+  const wide = await height();
+  await column.evaluate((el) => { el.style.width = "220px"; });
+  await expect.poll(height).toBeGreaterThan(wide + 40);
+  await expect.poll(fits).toBe(true);
+  await column.evaluate((el) => { el.style.width = "600px"; });
+  await expect.poll(height).toBe(wide);
+  expect(errors).toEqual([]);
+});

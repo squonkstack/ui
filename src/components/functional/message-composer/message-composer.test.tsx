@@ -142,3 +142,17 @@ test("An error is announced, and the last characters are counted", async ({ moun
   await expect(page.getByText("5", { exact: true })).toBeVisible();
   await expect(box(page)).toHaveAccessibleDescription(/5 characters left/);
 });
+
+test("The box fits again when its width changes", async ({ mount, page }) => {
+  const words = "Bring the long rope and the small stove. ".repeat(4);
+  const component = await mount(<MessageComposerHarness initial={words} />);
+  const tall = () => box(page).evaluate((el) => el.getBoundingClientRect().height);
+  const fits = () => box(page).evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
+  const width = (to: string) => component.evaluate((el, value) => { (el as HTMLElement).style.inlineSize = value; }, to);
+  const wide = await tall();
+  await width("260px");
+  await expect.poll(tall).toBeGreaterThan(wide);
+  await expect.poll(fits).toBe(true);
+  await width("420px");
+  await expect.poll(tall).toBe(wide);
+});
