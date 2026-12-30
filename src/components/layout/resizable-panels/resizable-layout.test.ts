@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitLayout, initialLayout, isCollapsed, movePair, pairRange, resolveConstraints, toPercent } from "./resizable-layout";
+import { changeLayout, fitLayout, initialLayout, isCollapsed, movePair, pairRange, resolveConstraints, toPercent } from "./resizable-layout";
 
 const sum = (sizes: number[]) => sizes.reduce((total, size) => total + size, 0);
 
@@ -83,5 +83,50 @@ describe("movePair", () => {
   it("collapses the panel after the handle when it is the collapsible one", () => {
     const limits = [resolveConstraints({}, 1000), resolveConstraints({ minSize: 20, collapsible: true, collapsedSize: "50px" }, 1000)];
     expect(movePair([70, 30], 0, 1, 97, limits)).toEqual([95, 5]);
+  });
+});
+
+describe("changeLayout", () => {
+  const sized = (defaultSize: number, limits = {}) => resolveConstraints({ defaultSize, ...limits }, 1000);
+  const flexible = (limits = {}) => resolveConstraints(limits, 1000);
+  const expectSizes = (sizes: number[], expected: number[]) => {
+    expect(sum(sizes)).toBeCloseTo(100);
+    expected.forEach((size, i) => expect(sizes[i]).toBeCloseTo(size));
+  };
+
+  it("takes a joining panel's default from the panels without one", () => {
+    expectSizes(changeLayout([25, 75, undefined], [sized(20), flexible(), sized(30)]), [25, 45, 30]);
+  });
+
+  it("prefers the size a joining panel had before", () => {
+    expectSizes(changeLayout([25, 75, undefined], [sized(20), flexible(), sized(30)], [25, 45, 40]), [25, 35, 40]);
+  });
+
+  it("gives a joining panel without a default an equal share of what the sized ones leave", () => {
+    expectSizes(changeLayout([20, 80, undefined], [sized(20), flexible(), flexible()]), [20, 40, 40]);
+  });
+
+  it("takes from the panels without a default in proportion to their sizes", () => {
+    expectSizes(changeLayout([60, 20, undefined], [flexible(), flexible(), sized(40)]), [45, 15, 40]);
+  });
+
+  it("hands what a leaving panel frees to the panels without a default", () => {
+    expectSizes(changeLayout([25, 45], [sized(20), flexible()]), [25, 75]);
+  });
+
+  it("shares among the sized panels when they are all there are, and gives it back", () => {
+    const stretched = changeLayout([20, 30], [sized(20), sized(30)]);
+    expectSizes(stretched, [40, 60]);
+    expectSizes(changeLayout([...stretched, undefined], [sized(20), sized(30), flexible()]), [20, 30, 50]);
+  });
+
+  it("makes the sized panels give way once the flexible one is at its minimum", () => {
+    expectSizes(changeLayout([20, 80, undefined], [sized(20), flexible({ minSize: 60 }), sized(30)]), [16, 60, 24]);
+  });
+
+  it("leaves a collapsed panel collapsed", () => {
+    const rail = sized(20, { minSize: 15, collapsible: true, collapsedSize: 5 });
+    expectSizes(changeLayout([5, 95, undefined], [rail, flexible(), sized(30)]), [5, 65, 30]);
+    expectSizes(changeLayout([5, 65], [rail, flexible()]), [5, 95]);
   });
 });

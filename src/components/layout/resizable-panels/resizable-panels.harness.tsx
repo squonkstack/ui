@@ -100,6 +100,35 @@ export function NestedHarness() {
   );
 }
 
+/** A list and a main panel, with a thread that comes and goes. */
+export function JoiningHarness({ mainMin = "200px" }: { mainMin?: `${number}px` }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <SquonkThemeProvider>
+      <Frame width={1002} height={200}>
+        <ResizablePanels>
+          <ResizablePanel id="list" defaultSize="240px" minSize="100px">
+            <div style={fill}>List</div>
+          </ResizablePanel>
+          <ResizableHandle label="Resize list" />
+          <ResizablePanel id="main" minSize={mainMin}>
+            <div style={fill}>Main</div>
+          </ResizablePanel>
+          {open && (
+            <>
+              <ResizableHandle label="Resize thread" />
+              <ResizablePanel id="thread" defaultSize="300px" minSize="100px">
+                <div style={fill}>Thread</div>
+              </ResizablePanel>
+            </>
+          )}
+        </ResizablePanels>
+      </Frame>
+      <button onClick={() => setOpen((now) => !now)}>Toggle thread</button>
+    </SquonkThemeProvider>
+  );
+}
+
 /** Every appearance, plus a disabled handle, in one mode. */
 export function AppearancesHarness({ mode = "light" }: { mode?: "light" | "dark" }) {
   const appearances: ResizableHandleAppearance[] = ["line", "bar", "grip"];

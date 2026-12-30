@@ -142,3 +142,38 @@ test("An error is announced, and the last characters are counted", async ({ moun
   await expect(page.getByText("5", { exact: true })).toBeVisible();
   await expect(box(page)).toHaveAccessibleDescription(/5 characters left/);
 });
+
+test("The box fits again when its width changes", async ({ mount, page }) => {
+  // Short enough to stay under the box's height limit on a phone.
+  const component = await mount(<MessageComposerHarness initial="Bring the long rope and the small stove, and the map of the hut." />);
+  // The theme's font is here, and the box has been fitted to it.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); });
+  });
+  const tall = () => box(page).evaluate((el) => el.getBoundingClientRect().height);
+  const fits = () => box(page).evaluate((el) => el.scrollHeight <= el.clientHeight + 1);
+  const width = (to: string) => component.evaluate((el, value) => { (el as HTMLElement).style.inlineSize = value; }, to);
+  await expect.poll(fits).toBe(true);
+  const wide = await tall();
+  await width("240px");
+  await expect.poll(tall).toBeGreaterThan(wide);
+  await expect.poll(fits).toBe(true);
+  await width("420px");
+  await expect.poll(tall).toBe(wide);
+});
+
+test("The box fits again when its font arrives late", async ({ mount, page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\.woff2/, async (route) => { await held; await route.continue(); });
+  await mount(<MessageComposerHarness />);
+  // Narrow letters take over twice the room in any monospaced stand-in, so the
+  // words need more lines until the font is here, whichever one the machine has.
+  await page.addStyleTag({ content: 'textarea { font-family: "Inter Variable", monospace !important; }' });
+  await box(page).fill("ill will till ".repeat(10));
+  const tall = () => box(page).evaluate((el) => el.getBoundingClientRect().height);
+  const before = await tall();
+  release();
+  await expect.poll(tall).toBeLessThan(before);
+});

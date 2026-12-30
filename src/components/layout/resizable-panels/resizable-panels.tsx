@@ -16,6 +16,7 @@ import { mergeProps, mergeRefs, useFocusRing, useHover, useMove } from "react-ar
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { Motion } from "../../animation/motion/motion";
 import {
+  changeLayout,
   fitLayout,
   initialLayout,
   isCollapsed,
@@ -199,8 +200,10 @@ export function ResizablePanels({
     const horizontal = orientation === "horizontal";
     const measure = () => {
       let total = 0;
-      for (const id of structure.order) {
-        const rect = panels[id]?.elRef.current?.getBoundingClientRect();
+      // Every panel, not only those in `structure.order`: one that has just
+      // joined already takes up room, and its pixel sizes need the true length.
+      for (const { elRef } of Object.values(panels)) {
+        const rect = elRef.current?.getBoundingClientRect();
         if (rect) total += horizontal ? rect.width : rect.height;
       }
       setGroupPx((prev) => (Math.abs(prev - total) < 0.5 ? prev : total));
@@ -211,7 +214,7 @@ export function ResizablePanels({
     observer.observe(root);
     for (const handleRef of Object.values(handles)) if (handleRef.current) observer.observe(handleRef.current);
     return () => observer.disconnect();
-  }, [orientation, structure.order, panels, handles]);
+  }, [orientation, panels, handles]);
 
   const resolved = useMemo(
     () => structure.order.map((id) => resolveConstraints(panels[id]?.constraints ?? {}, groupPx)),
@@ -228,6 +231,9 @@ export function ResizablePanels({
     current.current = { layout, resolved, groupPx, defaultLayout: current.current.defaultLayout ?? defaultLayout };
   });
 
+  /** Each panel's latest size, kept after it leaves so it can come back to it. */
+  const remembered = useRef<Record<string, number>>({});
+
   // Lay out the panels, and keep them within their limits as the group, the
   // panels or their limits change.
   useLayoutEffect(() => {
@@ -242,7 +248,7 @@ export function ResizablePanels({
         sizes = fitLayout(prev.sizes, resolved);
       } else {
         const known = new Map(prev.ids.map((id, i) => [id, prev.sizes[i]]));
-        sizes = fitLayout(order.map((id, i) => known.get(id) ?? resolved[i].default ?? 100 / order.length), resolved);
+        sizes = changeLayout(order.map((id) => known.get(id)), resolved, order.map((id) => remembered.current[id]));
       }
       const provisional = !measured && (prev?.provisional ?? true);
       return prev && prev.provisional === provisional && sameIds(prev.ids, order) && sameNumbers(prev.sizes, sizes)
@@ -277,6 +283,7 @@ export function ResizablePanels({
       }
     });
     reported.current = seen;
+    Object.assign(remembered.current, seen);
     onLayoutRef.current?.([...layout.sizes]);
     // Only a new layout should report; `panels` is read for its callbacks.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -321,13 +328,14 @@ export function ResizablePanels({
 export interface ResizablePanelProps extends Omit<React.ComponentPropsWithRef<"div">, "children"> {
   /**
    * The panel's id, which its handle's `aria-controls` points at. Generated
-   * when left out; set it when the layout's panels come and go, so each
-   * keeps its size.
+   * when left out; set it when the layout's panels come and go, so a panel
+   * that comes back takes the size it had.
    */
   id?: string;
   /**
    * Starting size: a number is a percentage of the group, a string such as
-   * `"240px"` is pixels. Panels without one share what the others leave.
+   * `"240px"` is pixels. Panels without one share what the others leave, and
+   * make the room when a panel joins later: give the main panel none.
    */
   defaultSize?: PanelSize;
   /** The smallest the panel can be: a percentage, or pixels as `"200px"`. Defaults to 0. */

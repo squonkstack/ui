@@ -328,10 +328,11 @@ Rules that keep screens consistent:
 - Regions the user resizes (a sidebar they widen, an editor over a terminal)
   are `ResizablePanels` with `ResizablePanel`s and a `ResizableHandle` between
   each pair. Sizes are percentages, or pixels as `"240px"`
-  (`minSize="200px" maxSize={40}`); `collapsible` panels snap to a rail. Name
-  each handle (`label="Resize sidebar"`), give the group's container a height,
-  and save the layout yourself with `onLayout` and `defaultLayout`. Theme the
-  handle with the `components.resizable.*` tokens.
+  (`minSize="200px" maxSize={40}`); `collapsible` panels snap to a rail. For a
+  panel that comes and goes, give it an `id` and a `defaultSize`, and leave
+  `defaultSize` off the main panel, which makes the room. Name each
+  handle (`label="Resize sidebar"`), give the group's container a height, and
+  save the layout yourself with `onLayout` and `defaultLayout`. Theme the handle with the `components.resizable.*` tokens.
 - Do not wrap library components in your own styled versions to change colours,
   sizes or spacing. Use the props, the register, or a theme scope (below).
 - A theme's own colours are tones. Add them once on `SquonkThemeProvider`
