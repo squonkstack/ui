@@ -154,8 +154,11 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   bottom: `items` as for `NavList` with a required `icon`, and a button item
   (`onPress`, `opens`, `expanded`) such as More for the rest.
 - Menus and small actions: `DropdownMenu` for a menu on a trigger
-  (`triggerVariant="icon"` for the "…" beside a row; entries take a `hint`,
-  and an entry with a `row` holds small choices such as quick reactions);
+  (entries take a `hint`, and an entry with a `row` holds small choices such as
+  quick reactions). For the actions that don't fit, end the row with a "…", not
+  the word More: `triggerVariant="icon"` beside a row or a message, plus
+  `iconVariant="secondary"` beside buttons, with a `triggerLabel` naming the
+  item. Text or an icon alone in `trigger` is drawn without a button;
   `ContextMenu` (`@squonkstack/ui/context-menu`) opens the same `items` where
   something is pressed, by right-click, long press or menu key. Wrap a whole
   list once and pass `items` as a function of the pressed element
@@ -538,7 +541,8 @@ CSS of your own for these jobs; the theme's `printBackgrounds` and
   version.
 - Run the linter. `@squonkstack/ui/eslint` (`...squonkUi.configs.recommended` in
   `eslint.config.js`) flags native controls the library replaces, imports from
-  internals and colour literals in inline styles.
+  internals, colour literals in inline styles and `DropdownMenu` triggers that
+  don't look like a button.
 - Look at the screen in the running app, in light and dark mode and at a narrow
   (mobile) width, with the browser access you have: a Playwright or browser MCP
   server, your built-in browser, or the user opening the dev server's URL.

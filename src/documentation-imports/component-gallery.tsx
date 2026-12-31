@@ -66,7 +66,7 @@ import {
   VStack,
   useToast,
 } from "../components";
-import { HelpIcon, MoreIcon, SearchIcon, SettingsIcon, StarIcon } from "../components/functional-primitive/icon/icon";
+import { HelpIcon, SearchIcon, SettingsIcon, StarIcon } from "../components/functional-primitive/icon/icon";
 import { useAppForm } from "../components/functional/form/form";
 import styles from "./component-gallery.module.css";
 
@@ -161,7 +161,7 @@ const groups: Group[] = [
         example: (
           <DropdownMenu
             triggerLabel="More actions"
-            trigger={<MoreIcon size="control" />}
+            triggerVariant="icon"
             items={[{ key: "edit", label: "Edit" }, { key: "copy", label: "Duplicate" }, "separator", { key: "delete", label: "Delete", tone: "danger" }]}
           />
         ),

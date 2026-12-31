@@ -13,7 +13,8 @@ export type { DropdownMenuChoice, DropdownMenuEntry, DropdownMenuItem, DropdownM
 
 export interface DropdownMenuProps
   extends Omit<React.ComponentProps<"div">, "children"> {
-  /** Content of the trigger button (text, an `<Avatar>`, …). With
+  /** Content of the trigger button: a `<Button as="span">`, an `<Avatar>`, ….
+   *  Text on its own is drawn as plain words, not as a button. With
    *  `triggerVariant="icon"` it is the icon, and may be left out for "…". */
   trigger?: React.ReactNode;
   /** How the trigger looks. `plain` (default) draws only what you pass in
@@ -21,6 +22,10 @@ export interface DropdownMenuProps
    *  a message: its size, hover, focus and tooltip match the icon buttons
    *  next to it. */
   triggerVariant?: "plain" | "icon";
+  /** How the button of `triggerVariant="icon"` is drawn. `ghost` (default) is
+   *  quiet, for rows, messages and toolbars; `secondary` has the outline of a
+   *  secondary `Button`, for a "…" that ends a row of buttons. */
+  iconVariant?: "ghost" | "secondary";
   /** Menu entries, top to bottom. */
   items: DropdownMenuEntry[];
   /** Which edge of the trigger the menu aligns to. Defaults to `"start"`. */
@@ -51,6 +56,7 @@ export interface DropdownMenuProps
 export function DropdownMenu({
   trigger,
   triggerVariant = "plain",
+  iconVariant = "ghost",
   items,
   align = "start",
   open,
@@ -71,6 +77,7 @@ export function DropdownMenu({
           <IconButton
             icon={React.isValidElement(trigger) ? trigger as React.ReactElement<IconProps> : <MoreIcon />}
             label={triggerLabel ?? "More"}
+            variant={iconVariant}
             disabled={disabled}
           />
         ) : (
