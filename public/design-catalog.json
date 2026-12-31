@@ -2246,7 +2246,7 @@
       "storySource": "src/components/functional/date-picker/date-picker.stories.tsx",
       "hashes": {
         "source": "1502a00fa797a17ad12a2a5f8b29ef489162792449b7e558174cdc522435a1a0",
-        "documentation": "d23db1a8373023414136a1d433fca951362ffb994d61fe757cfe3a78fde3e3ee",
+        "documentation": "af46eca0b142e7fd7038da455245c8ae98bdf06be0a501518d8c58381764e95c",
         "stories": "a9d008697aa060a5c3483e089ec5834a8e9f116494a3948b556e0ae691f9edd4"
       },
       "docsUrl": "?path=/docs/components-inputs-date-picker--docs",
@@ -2281,7 +2281,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- The label names the whole date; each part is a spin button announced as\n  \"day, Walk date\", \"month, Walk date\" and so on, with its value. Up and Down\n  change a part; typing fills it and moves on; Backspace clears it.\n- `helperText`, then `error`, describe the field; an error is announced politely\n  and marks each part invalid.\n- The calendar button is named \"Calendar\". Alt+Down opens the calendar from\n  the field, focus moves to the selected (or today's) day, arrow keys move by\n  day and week, Page Up and Page Down by month, Enter picks and Escape closes,\n  returning focus to the field.\n- Every day is announced in full (\"Friday, 18 December 2026\"); today has a ring,\n  the picked day is filled, and unavailable days are struck through, so none of\n  these rely on colour.",
+        "Accessibility": "- The label names the whole date; each part is a spin button announced as\n  \"day, Walk date\", \"month, Walk date\" and so on, with its value. Up and Down\n  change a part; typing fills it and moves on; Backspace clears it.\n- `helperText`, then `error`, describe the field; an error is announced politely\n  and marks each part invalid.\n- The calendar button is named \"Calendar\". Alt+Down opens the calendar from\n  the field, focus moves to the selected (or today's) day, arrow keys move by\n  day and week, Page Up and Page Down by month, Enter picks and Escape closes,\n  returning focus to the field.\n- On a touch screen the field is wider: the day, month and year are each a 44px\n  target. In a tight column they narrow together, to 24px at the least, so give\n  the field a column that can shrink, such as `minmax(0, max-content)`.\n- Every day is announced in full (\"Friday, 18 December 2026\"); today has a ring,\n  the picked day is filled, and unavailable days are struck through, so none of\n  these rely on colour.",
         "Common pitfalls": "- **Don't turn the value into a `Date` at midnight.** `new Date(\"2026-12-13\")` is\n  midnight UTC, which is 12 December west of Greenwich. Keep the string, or read it at noon.\n- **Don't use a date picker for a birthday decades back** without typing in mind:\n  the parts are quicker than paging the calendar. They're always available.\n- **Don't hide why a day is unavailable.** Say the rule in `helperText`.\n- **Don't use `TextField type=\"date\"` beside it.** Mixed date inputs look and behave differently.\n- **Don't leave `locale` to chance in a single-country app.** An en-US browser\n  shows a New Zealand audience month-first dates."
       },
       "stories": [

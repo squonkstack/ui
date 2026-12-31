@@ -5,6 +5,7 @@ import { Alert } from "./functional/alert/alert";
 import { Attachment } from "./functional/attachment/attachment";
 import { Button } from "./functional/button/button";
 import { Checkbox } from "./functional/checkbox/checkbox";
+import { DatePicker, DateRangePicker } from "./functional/date-picker/date-picker";
 import { DropdownMenu } from "./functional/dropdown-menu/dropdown-menu";
 import { IconButton } from "./functional/icon-button/icon-button";
 import { Message } from "./functional/message/message";
@@ -20,10 +21,12 @@ import { CopyIcon, MoreIcon, SettingsIcon } from "./functional-primitive/icon/ic
 import { VStack } from "./layout-primitive/vstack/vstack";
 import { Presentation, type Register } from "./style/presentation/presentation";
 
+const touchOff = { "roles.size.touchTarget": "0px", "roles.size.touchRow": "0px", "roles.type.touchFine": "0px", "roles.type.touchField": "0px" };
+
 /** One of each control people press, in one register. `off` turns the theme's touch sizes off. */
 export function TouchTargetsHarness({ register = "default", off = false }: { register?: Register; off?: boolean }) {
   return (
-    <SquonkThemeProvider roleBindings={off ? { "roles.size.touchTarget": "0px", "roles.size.touchRow": "0px", "roles.type.touchFine": "0px", "roles.type.touchField": "0px" } : undefined}>
+    <SquonkThemeProvider roleBindings={off ? touchOff : undefined}>
       <div style={{ width: 340, padding: 24 }}>
         <Presentation register={register}>
           <VStack gap="lg">
@@ -53,6 +56,23 @@ export function TouchTargetsHarness({ register = "default", off = false }: { reg
               label="Message Aroha" value="Hello" onChange={() => {}} onSend={() => {}} onFiles={() => {}}
               attachments={<Attachment variant="card" name="hut.pdf" onRemove={() => {}} />}
             />
+          </VStack>
+        </Presentation>
+      </div>
+    </SquonkThemeProvider>
+  );
+}
+
+/** Date fields in a column `width` wide. `off` turns the theme's touch sizes off. */
+export function TouchDatesHarness({ register = "default", width, off = false }: { register?: Register; width: number; off?: boolean }) {
+  return (
+    <SquonkThemeProvider roleBindings={off ? touchOff : undefined}>
+      <div style={{ width }}>
+        <Presentation register={register}>
+          <VStack gap="lg">
+            <DatePicker label="Walk date" locale="en-NZ" defaultValue="2026-12-13" />
+            <DateRangePicker label="Stay" locale="en-NZ" defaultValue={{ start: "2026-12-18", end: "2026-12-22" }} />
+            <DateRangePicker label="Empty stay" locale="en-NZ" />
           </VStack>
         </Presentation>
       </div>
