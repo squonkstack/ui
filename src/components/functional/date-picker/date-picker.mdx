@@ -157,6 +157,9 @@ const form = useAppForm({
   the field, focus moves to the selected (or today's) day, arrow keys move by
   day and week, Page Up and Page Down by month, Enter picks and Escape closes,
   returning focus to the field.
+- On a touch screen the field is wider: the day, month and year are each a 44px
+  target. In a tight column they narrow together, to 24px at the least, so give
+  the field a column that can shrink, such as `minmax(0, max-content)`.
 - Every day is announced in full ("Friday, 18 December 2026"); today has a ring,
   the picked day is filled, and unavailable days are struck through, so none of
   these rely on colour.

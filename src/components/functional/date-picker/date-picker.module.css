@@ -415,6 +415,49 @@
     .group[data-register="compact"] {
       font-size: max(var(--squonk-roles-control-font-size-compact), var(--squonk-roles-type-touch-field));
     }
+    /* Each part of the date fills the field's height and is a target wide. The
+       parts sit straight in the field, so where they don't all fit they narrow
+       together and nothing overlaps. They bring their own room: no gaps. */
+    .group {
+      gap: 0;
+    }
+    .input {
+      display: contents;
+    }
+    .segment:not([data-type="literal"]) {
+      position: relative;
+      isolation: isolate;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      padding: 0;
+      width: var(--squonk-roles-size-touch-target);
+      /* Never under its text; React Aria sets a narrower min-width inline. */
+      min-width: min-content !important;
+    }
+    .segment:not([data-type="literal"])::after {
+      content: "";
+      width: min(var(--squonk-components-date-picker-segment-min-width), var(--squonk-roles-size-touch-target));
+    }
+    /* A year has two more digits, so it gets their width too. */
+    .segment:not([data-type="literal"])[data-type="year"] {
+      width: calc(var(--squonk-roles-size-touch-target) + 2ch);
+    }
+    /* The highlight stays inside the field, clear of its border. */
+    .segment[data-focused] {
+      background-color: transparent;
+    }
+    .segment[data-focused]::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: var(--squonk-components-date-picker-button-inset) 0;
+      border-radius: var(--squonk-roles-radius-mark);
+      background-color: var(--squonk-roles-color-selected);
+    }
     .action {
       align-self: stretch;
       height: auto;

@@ -639,6 +639,7 @@ export const componentPurposes = {
   },
   datePicker: {
     buttonInset: t("spacing.xs", "Distance of a DatePicker's calendar button from the field's end."),
+    segmentMinWidth: t("24px", "On a touch screen, the narrowest a day, month or year goes when a field is too tight for the full touch target. The least WCAG 2.2 accepts."),
   },
   calendar: {
     cellSize: r("28px", "36px", "44px", "52px", "Width and height of a day in a Calendar, per register. 36px keeps a 24px target with room between days."),
