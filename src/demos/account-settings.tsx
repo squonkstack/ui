@@ -34,6 +34,7 @@ import {
   GlobeIcon,
   HelpIcon,
   LockIcon,
+  MoreIcon,
   PhoneIcon,
 } from "../components/functional-primitive/icon/icon";
 import { MEMBER } from "./fixtures";
@@ -328,7 +329,7 @@ function Sessions() {
                     <DropdownMenu
                       align="end"
                       triggerLabel={`Actions for ${session.device}`}
-                      triggerVariant="icon"
+                      trigger={<MoreIcon size="control" />}
                       items={[
                         { key: "details", label: "See sign-in history" },
                         "separator",

@@ -28,7 +28,7 @@ import {
 } from "../components";
 import type { TableColumn } from "../components";
 import { useAppForm } from "../components/functional/form/form";
-import { InfoIcon, PrintIcon } from "../components/functional-primitive/icon/icon";
+import { InfoIcon, MoreIcon, PrintIcon } from "../components/functional-primitive/icon/icon";
 import { ACCOUNTS, activity, money, nz, SIGHTINGS, shortDate, STATUS_LABEL, STATUS_TONE, type Activity, type MembershipAccount, type SightingReport } from "./fixtures";
 import { Stat, SocietyAppShell } from "./demo-shell";
 import styles from "./demos.module.css";
@@ -103,7 +103,7 @@ function AccountsTable({ onPay }: { onPay: (account: string) => void }) {
         <DropdownMenu
           align="end"
           triggerLabel={`Actions for ${a.fee}`}
-          triggerVariant="icon"
+          trigger={<MoreIcon size="control" />}
           items={[
             { key: "pay", label: "Make a payment", disabled: a.balance <= 0, onSelect: () => onPay(a.id) },
             { key: "statement", label: "View statement" },
