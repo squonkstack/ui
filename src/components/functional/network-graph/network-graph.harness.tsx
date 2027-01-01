@@ -290,7 +290,7 @@ export function HeldFullscreenHarness({ open = false }: { /** Starts in full scr
   return (
     <div>
       <button type="button" onClick={() => setFullscreen(true)}>Full view</button>
-      <div style={frame}>
+      <div style={{ ...frame, maxWidth: "100%" }}>
         <NetworkGraph
           label="Chapter links in the Waikato region"
           nodes={nodes}
