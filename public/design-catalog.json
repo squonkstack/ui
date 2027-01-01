@@ -5424,7 +5424,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",
           "kind": "Playwright component",
-          "sha256": "6bfd83a200c09022b70c26332dc339818a3fda1c69e29d227fb550414faab539"
+          "sha256": "179d8fa6b887c722f042b9409c5f0f442d40edb8e6ce109cd239bd53a705eb20"
         }
       ],
       "patterns": [

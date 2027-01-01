@@ -568,11 +568,10 @@ test("NetworkGraph drops a link let go beside its own node without asking for an
   await expect(page.getByText("Joined: nothing")).toBeVisible();
 });
 
-test("NetworkGraph goes full screen when the page says so, clear of a card on each side, and gives focus back", async ({ mount, page }) => {
+test("NetworkGraph in full screen fits clear of a card on each side @desktop", async ({ mount, page }) => {
   await mount(<HeldFullscreenHarness />);
   await page.getByRole("button", { name: "Full view" }).click();
-  const graph = page.locator("[data-fullscreen]");
-  await expect(graph).toBeVisible();
+  await expect(page.locator("[data-fullscreen]")).toBeVisible();
   const start = (await page.getByText("Who").boundingBox())!;
   const end = (await page.getByText("Details").boundingBox())!;
   await expect
@@ -581,6 +580,13 @@ test("NetworkGraph goes full screen when the page says so, clear of a card on ea
       return boxes.every((box) => box!.x > start.x + start.width && box!.x < end.x);
     })
     .toBe(true);
+});
+
+test("NetworkGraph goes full screen when the page says so, stays while the page holds it, and gives focus back", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const graph = page.locator("[data-fullscreen]");
+  await expect(graph).toBeVisible();
   // The page may keep the reader there.
   await page.getByRole("checkbox", { name: "Stay" }).check();
   await page.getByRole("button", { name: "Exit full screen" }).click();
