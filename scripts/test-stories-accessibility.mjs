@@ -156,6 +156,23 @@ async function auditStory(page, origin, story, axeSource) {
       };
     await page.waitForLoadState("networkidle").catch(() => {});
     await page.evaluate(() => globalThis.document.fonts.ready);
+    // Text that is still fading in has too little contrast until it is done.
+    // An animation that never ends, such as a spinner, is not waited for.
+    await page.evaluate(() =>
+      Promise.race([
+        Promise.allSettled(
+          globalThis.document
+            .getAnimations()
+            .filter(
+              (one) =>
+                one.playState === "running" &&
+                Number.isFinite(one.effect?.getComputedTiming().endTime)
+            )
+            .map((one) => one.finished)
+        ),
+        new Promise((done) => globalThis.setTimeout(done, 2000)),
+      ])
+    );
     await page.evaluate(axeSource);
     const result = await page.evaluate(
       ({ tags, off }) =>
