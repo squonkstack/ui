@@ -173,6 +173,11 @@
     stroke-dasharray: 5 4;
   }
 
+  /* Keeps its size when zoomed out, as the labels do, so it stays big enough to press. */
+  .steady {
+    transform: scale(var(--network-graph-label-scale, 1));
+  }
+
   /* The handle a link is drawn from: a plus beside the node. */
   .handle {
     cursor: crosshair;
@@ -491,6 +496,7 @@
   }
 
   button.legendItem {
+    min-height: var(--squonk-components-network-graph-legend-target);
     cursor: pointer;
   }
 

@@ -704,6 +704,7 @@
     --squonk-components-network-graph-overlay-gap: 16px;
     --squonk-components-network-graph-controls-room: 48px;
     --squonk-components-network-graph-aside-width: 22rem;
+    --squonk-components-network-graph-legend-target: 24px;
     --squonk-components-network-graph-legend-column: 11rem;
     --squonk-components-stat-value-size-compact: 24px;
     --squonk-components-stat-value-size-default: 32px;

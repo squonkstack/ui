@@ -622,3 +622,38 @@ test("NetworkGraphLegend hides and shows a whole group from its heading", async 
   // A kind in no group stays, and keeps its own key.
   await expect(page.getByRole("button", { name: /^Household/ })).toBeVisible();
 });
+
+test("NetworkGraph that starts in full screen fits clear of its cards, and its legend entries are big enough to press", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 860, height: 620 });
+  await mount(<HeldFullscreenHarness open />);
+  const start = (await page.getByText("Who").boundingBox())!;
+  const end = (await page.getByText("Details").boundingBox())!;
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id]").all()).map((one) => one.boundingBox()));
+      return boxes.every((box) => box!.x + box!.width / 2 > start.x + start.width && box!.x + box!.width / 2 < end.x);
+    })
+    .toBe(true);
+  expect((await page.getByRole("button", { name: /^Member/ }).boundingBox())!.height).toBeGreaterThanOrEqual(24);
+});
+
+test("NetworkGraph keeps the handle a link is drawn from big enough to press, and under the pointer, when zoomed out @desktop", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const avery = page.locator('[data-node-id="avery"]');
+  const handle = avery.locator("[data-connect-handle]");
+  const point = async () => {
+    const box = (await avery.boundingBox())!;
+    // Near the top of the node, which has its label below it.
+    await page.mouse.move(box.x + box.width / 2, box.y + 6);
+  };
+  await point();
+  const before = (await handle.boundingBox())!;
+  for (let step = 0; step < 4; step++) await page.getByRole("button", { name: "Zoom out" }).click();
+  // A short link's label stays under the node, so it doesn't take the pointer from it.
+  await expect(async () => {
+    await point();
+    await page.waitForTimeout(200);
+    await expect(handle).toHaveCount(1);
+    expect(Math.abs((await handle.boundingBox())!.width - before.width)).toBeLessThan(1);
+  }).toPass({ timeout: 6000 });
+});

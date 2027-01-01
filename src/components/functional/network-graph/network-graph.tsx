@@ -744,8 +744,10 @@ export function NetworkGraph({
   const hasToolbar = Boolean(fullscreenToolbar);
   const hasAside = Boolean(fullscreenAside);
   const hasStart = Boolean(fullscreenStart);
+  // The cards are drawn once the box has a size, which is later when the graph starts in full screen.
+  const measured = size !== null;
   React.useEffect(() => {
-    if (!fullscreen || typeof ResizeObserver === "undefined") return;
+    if (!fullscreen || !measured || typeof ResizeObserver === "undefined") return;
     // The observer reports each element as soon as it starts watching it, and on every change after.
     const observer = new ResizeObserver(() => {
       const toolbar = toolbarRef.current?.getBoundingClientRect();
@@ -755,7 +757,7 @@ export function NetworkGraph({
     });
     for (const element of [toolbarRef.current, asideRef.current, startRef.current]) if (element) observer.observe(element);
     return () => observer.disconnect();
-  }, [fullscreen, hasToolbar, hasAside, hasStart]);
+  }, [fullscreen, measured, hasToolbar, hasAside, hasStart]);
   // An aside that goes away stops being observed, so its room is read again here.
   const overlayKey = fullscreen ? `${overlaySize}\u0003${hasToolbar}\u0003${hasAside}\u0003${hasStart}` : "";
 
@@ -1483,6 +1485,25 @@ export function NetworkGraph({
                     ) : null,
                   )}
                 </g>
+                {/* Under the nodes: on a short link the label would otherwise lie over a node and take its pointer. */}
+                <g aria-hidden="true">
+                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed, selectable, selected }) =>
+                    geometry && labelled && text && drawnLabels.has(linkLabelId(index)) ? (
+                      <text
+                        key={`${link.source}\u0001${link.target}\u0001${index}`}
+                        className={styles.linkLabel}
+                        data-dimmed={dimmed || undefined}
+                        data-selected={selected || undefined}
+                        data-link-id={selectable ? link.id : undefined}
+                        onPointerEnter={selectable ? () => setHoveredLink(index) : undefined}
+                        onPointerLeave={selectable ? () => setHoveredLink((current) => (current === index ? null : current)) : undefined}
+                        style={labelAt(geometry.labelX, geometry.labelY)}
+                      >
+                        {truncateLabel(text, 32)}
+                      </text>
+                    ) : null,
+                  )}
+                </g>
                 <g>
                   {shown.nodes.map((node) => {
                     const point = drawnAt[node.id];
@@ -1590,12 +1611,16 @@ export function NetworkGraph({
                           <g
                             className={styles.handle}
                             data-connect-handle=""
-                            transform={`translate(${radius + HANDLE_GAP} 0)`}
+                            transform={`translate(${radius} 0)`}
                             aria-hidden="true"
                           >
-                            <circle className={styles.handleHit} r={HANDLE_RADIUS + 5} />
-                            <circle className={styles.handleDot} r={HANDLE_RADIUS} />
-                            <path className={styles.handleCross} d="M-3,0H3M0,-3V3" />
+                            <g className={styles.steady}>
+                              <g transform={`translate(${HANDLE_GAP} 0)`}>
+                                <circle className={styles.handleHit} r={HANDLE_RADIUS + 5} />
+                                <circle className={styles.handleDot} r={HANDLE_RADIUS} />
+                                <path className={styles.handleCross} d="M-3,0H3M0,-3V3" />
+                              </g>
+                            </g>
                           </g>
                         ) : null}
                         {drawnLabels.has(node.id) ? (
@@ -1619,28 +1644,12 @@ export function NetworkGraph({
                 ) : null}
                 {onCreate && connectingFrom !== null && connecting?.at && nodeAt(connecting.at) === null && isAway(connectingFrom, connecting.at) ? (
                   <g className={styles.ghost} transform={`translate(${connecting.at.x} ${connecting.at.y})`} data-create-ghost="" aria-hidden="true">
-                    <circle className={styles.ghostShape} r={NODE_RADIUS} />
-                    <path className={styles.handleCross} d="M-5,0H5M0,-5V5" />
+                    <g className={styles.steady}>
+                      <circle className={styles.ghostShape} r={NODE_RADIUS} />
+                      <path className={styles.handleCross} d="M-5,0H5M0,-5V5" />
+                    </g>
                   </g>
                 ) : null}
-                <g aria-hidden="true">
-                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed, selectable, selected }) =>
-                    geometry && labelled && text && drawnLabels.has(linkLabelId(index)) ? (
-                      <text
-                        key={`${link.source}\u0001${link.target}\u0001${index}`}
-                        className={styles.linkLabel}
-                        data-dimmed={dimmed || undefined}
-                        data-selected={selected || undefined}
-                        data-link-id={selectable ? link.id : undefined}
-                        onPointerEnter={selectable ? () => setHoveredLink(index) : undefined}
-                        onPointerLeave={selectable ? () => setHoveredLink((current) => (current === index ? null : current)) : undefined}
-                        style={labelAt(geometry.labelX, geometry.labelY)}
-                      >
-                        {truncateLabel(text, 32)}
-                      </text>
-                    ) : null,
-                  )}
-                </g>
               </g>
             ) : null}
           </svg>

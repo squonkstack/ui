@@ -5404,8 +5404,8 @@
       "documentation": "src/components/functional/network-graph/network-graph.mdx",
       "storySource": "src/components/functional/network-graph/network-graph.stories.tsx",
       "hashes": {
-        "source": "99f97d65374d2e20bd6111849fab838929169b42fd78fef8423c7961a4f6b259",
-        "documentation": "4630ff0818a72bcc2be83b2c046f87e3bcffd8ad3ffe4bd32a9254dcbe0c4bd1",
+        "source": "b68a20141500ee557ddf032f606325473b1364fe22abeafb55178e72bb0ee801",
+        "documentation": "af26005b4f5f5a2a6afd8bd65898a9efcf7666dabcc358ff095ef4bc0f9f4466",
         "stories": "ac169a2354534d4ff8b7b5f71db5b407ac1d741462b375ae48c40a366424a9eb"
       },
       "docsUrl": "?path=/docs/functional-network-graph--docs",
@@ -5424,7 +5424,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",
           "kind": "Playwright component",
-          "sha256": "cb36db878aa52309b9bc59002230738ae0c82e75fdbdab7337b3c0d1fcd23cee"
+          "sha256": "6bfd83a200c09022b70c26332dc339818a3fda1c69e29d227fb550414faab539"
         }
       ],
       "patterns": [

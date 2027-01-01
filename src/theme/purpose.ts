@@ -546,6 +546,7 @@ export const componentPurposes = {
     overlayGap: t("roles.space.separated", "In full screen, between the toolbar or aside and the nodes a fit places, and between the toolbar and the aside."),
     controlsRoom: t("48px", "In full screen, the height kept clear above the bottom edge for the zoom controls, so the aside never covers them."),
     asideWidth: t("22rem", "In full screen, the most width the aside card takes at the inline end."),
+    legendTarget: t("24px", "The least height of a legend entry that hides or shows its kind. 24px meets the WCAG 2.5.8 target size."),
     legendColumn: t("11rem", "The least width of one group in a grouped legend, before the groups stack."),
   },
   stat: {

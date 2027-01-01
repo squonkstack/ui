@@ -272,8 +272,8 @@ export function EditHarness() {
 }
 
 /** A graph the page opens in full screen with its own button, with a grouped legend at the start, and that can refuse to leave. */
-export function HeldFullscreenHarness() {
-  const [fullscreen, setFullscreen] = React.useState(false);
+export function HeldFullscreenHarness({ open = false }: { /** Starts in full screen, as an address can. */ open?: boolean }) {
+  const [fullscreen, setFullscreen] = React.useState(open);
   const [stay, setStay] = React.useState(false);
   const [hiddenKinds, setHiddenKinds] = React.useState<NetworkGraphHiddenKinds>({ links: ["owns"] });
   const key = (
