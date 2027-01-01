@@ -58,7 +58,11 @@ import {
 } from "./network-graph-layout";
 import styles from "./network-graph.module.css";
 
-export { NetworkGraphLegend, type NetworkGraphLegendProps } from "./network-graph-legend";
+export {
+  NetworkGraphLegend,
+  type NetworkGraphLegendGroup,
+  type NetworkGraphLegendProps,
+} from "./network-graph-legend";
 export type {
   NetworkGraphHiddenKinds,
   NetworkGraphLink,
@@ -114,6 +118,16 @@ export interface NetworkGraphNodeState {
   pinned: boolean;
 }
 
+/** Where the reader asked for something new. See `onCreate`. */
+export interface NetworkGraphCreateRequest {
+  /** The node the reader drew a link from, or `null` when they pressed twice on an empty spot. */
+  sourceId: string | null;
+  /** Where in the window they asked, in pixels from its left edge. */
+  clientX: number;
+  /** Where in the window they asked, in pixels from its top edge. */
+  clientY: number;
+}
+
 export interface NetworkGraphProps {
   /**
    * The things in the graph. A node keeps its place for as long as its `id`
@@ -166,6 +180,14 @@ export interface NetworkGraphProps {
    * graph draws nothing new until `links` has it.
    */
   onConnect?: (sourceId: string, targetId: string) => void;
+  /**
+   * Lets the reader ask for something new from the drawing. Called when a
+   * link they draw ends on an empty spot (with `onConnect`), when they
+   * double-click an empty spot, and when they press N on a focused node. Ask
+   * what it should be in a window; the graph draws nothing until `nodes` has
+   * it. Offer a button for it as well, since none of these can be seen.
+   */
+  onCreate?: (request: NetworkGraphCreateRequest) => void;
   /** Shown in place of the drawing when `nodes` is empty. Defaults to "No data to show". */
   empty?: React.ReactNode;
   /** Merged onto the root element. Set the graph's height here or on its parent. */
@@ -198,6 +220,20 @@ export interface NetworkGraphProps {
   fullscreenToolbar?: React.ReactNode;
   /** Shown on a card at the inline end in full screen, such as the details of the selected node. */
   fullscreenAside?: React.ReactNode;
+  /** Shown on a card at the inline start in full screen, such as the legend. On a narrow window it sits under the toolbar. */
+  fullscreenStart?: React.ReactNode;
+  /**
+   * Whether the graph is in full screen, when the parent holds it, such as
+   * to open it from a button of its own or an address. Change it in
+   * `onFullscreenChange`; leave it as it is to keep the reader there.
+   */
+  fullscreen?: boolean;
+  /**
+   * What the Full screen button fills. `browser` (the default) asks for the
+   * browser's full screen too; `window` covers only the browser's window, for
+   * a view people work in with their tabs at hand.
+   */
+  fullscreenMode?: "browser" | "window";
   /** Called with `true` when the graph enters full screen and `false` when it leaves. */
   onFullscreenChange?: (fullscreen: boolean) => void;
   /**
@@ -259,6 +295,8 @@ const HANDLE_GAP = 14;
 const HANDLE_RADIUS = 7;
 /** How far outside a node's edge a link being drawn still lands on it. */
 const CONNECT_REACH = 8;
+/** How far from its node's edge a link must be drawn before an empty spot counts as somewhere, so a slip of the hand asks for nothing. */
+const CREATE_REACH = 40;
 /** Height kept clear at the bottom when fitting: the zoom buttons and their inset. */
 const CONTROLS_STRIP = 48;
 const NAVIGATION_KEYS: readonly string[] = [
@@ -349,8 +387,8 @@ interface Gesture {
   handleOf: string | null;
   /** Whether the gesture is moving that node, not the view. */
   dragging: boolean;
-  /** The last click on a node, to tell a double-click. */
-  lastClick: { nodeId: string; at: number } | null;
+  /** The last click, on a node or (`null`) the background, to tell a double-click. */
+  lastClick: { nodeId: string | null; at: number } | null;
 }
 
 /**
@@ -374,6 +412,7 @@ export function NetworkGraph({
   onLinkSelectionChange,
   linkLabels: linkLabelsShown = "in-use",
   onConnect,
+  onCreate,
   empty,
   className,
   style,
@@ -383,6 +422,9 @@ export function NetworkGraph({
   allowFullscreen = false,
   fullscreenToolbar,
   fullscreenAside,
+  fullscreenStart,
+  fullscreen: heldFullscreen,
+  fullscreenMode = "browser",
   onFullscreenChange,
   hoverHighlight = "none",
   layout: layoutMode = "static",
@@ -399,6 +441,7 @@ export function NetworkGraph({
   const sceneRef = React.useRef<SVGGElement>(null);
   const toolbarRef = React.useRef<HTMLDivElement>(null);
   const asideRef = React.useRef<HTMLDivElement>(null);
+  const startRef = React.useRef<HTMLDivElement>(null);
   const nodeElements = React.useRef(new Map<string, SVGGElement>());
   const linkElements = React.useRef(new Map<string, SVGGElement>());
   const gesture = React.useRef<Gesture>({ pointers: new Map(), travel: 0, nodeId: null, linkId: null, handleOf: null, dragging: false, lastClick: null });
@@ -509,13 +552,14 @@ export function NetworkGraph({
   const [connecting, setConnecting] = React.useState<{ from: string; at: { x: number; y: number } | null } | null>(null);
   const [draggingId, setDraggingId] = React.useState<string | null>(null);
   const [ownPinnedIds, setOwnPinnedIds] = React.useState<readonly string[]>(defaultPinnedIds ?? []);
-  const [fullscreen, setFullscreen] = React.useState(false);
+  const [ownFullscreen, setOwnFullscreen] = React.useState(false);
+  const fullscreen = heldFullscreen ?? ownFullscreen;
   const [leaving, setLeaving] = React.useState<{ items: Leaving[]; ms: number; easing: string } | null>(null);
   /** A view move in progress: its animation frame and the view it last drew. */
   const tween = React.useRef<{ frame: number; view: GraphView } | null>(null);
   const fitKey = React.useRef<string | null>(null);
   /** Fit once more after the next change of size, as entering or leaving full screen makes. */
-  const pendingFit = React.useRef(false);
+  const pendingFit = React.useRef(fullscreen);
   const browserFullscreen = React.useRef(false);
   const lastShown = React.useRef(new Map<string, Leaving>());
   const leavingTimer = React.useRef<number | undefined>(undefined);
@@ -587,6 +631,13 @@ export function NetworkGraph({
     if (connectingFrom !== null && id !== null) onConnect?.(connectingFrom, id);
     setConnecting(null);
   };
+  /** Ends the link being drawn where the pointer is: at a node, or on an empty spot far enough from its own node to mean it. */
+  const connectAt = (from: string, over: string | null, clientX: number, clientY: number) => {
+    const point = toGraph(clientX, clientY);
+    const id = over ?? nodeAt(point);
+    if (id === null && onCreate && isAway(from, point)) onCreate({ sourceId: from, clientX, clientY });
+    connectTo(id);
+  };
 
   const togglePin = (id: string) => {
     const next = pinned.has(id) ? [...pinned].filter((pinnedId) => pinnedId !== id) : [...pinned, id];
@@ -599,14 +650,15 @@ export function NetworkGraph({
   const hasNodes = shown.nodes.length > 0;
   // Fit above the strip the zoom buttons sit in, so no node lands under them,
   // and in full screen clear of the toolbar and the aside.
-  const fitted = (box: { width: number; height: number }, { top, end } = { top: 0, end: 0 }): GraphView => {
+  const fitted = (box: { width: number; height: number }, { top, end, start, bottom } = { top: 0, end: 0, start: 0, bottom: 0 }): GraphView => {
+    const below = Math.max(CONTROLS_STRIP, bottom);
     const fit = fitView(
       shown.nodes.map((node) => positions[node.id]).filter(Boolean),
-      Math.max(1, box.width - end),
-      Math.max(1, box.height - CONTROLS_STRIP - top),
+      Math.max(1, box.width - end - start),
+      Math.max(1, box.height - below - top),
       maxFitZoom,
     );
-    return { ...fit, x: fit.x - end / 2, y: fit.y + (top - CONTROLS_STRIP) / 2 };
+    return { ...fit, x: fit.x + (start - end) / 2, y: fit.y + (top - below) / 2 };
   };
   let currentView = view;
   if (view === null && size && hasNodes) {
@@ -617,17 +669,22 @@ export function NetworkGraph({
     setView(null);
   }
 
-  /** The room the full screen toolbar and aside take, measured when a fit runs from an event. */
+  /** The room the full screen toolbar, start and aside take, measured when a fit runs from an event. */
   const overlayRoom = () => {
     const element = rootRef.current;
     const root = element?.getBoundingClientRect();
     const toolbar = fullscreen ? toolbarRef.current?.getBoundingClientRect() : undefined;
     const aside = fullscreen ? asideRef.current?.getBoundingClientRect() : undefined;
+    const start = fullscreen ? startRef.current?.getBoundingClientRect() : undefined;
+    // On a narrow window the start is under the toolbar and the aside is along the bottom.
+    const stacked = root ? [start, aside].some((card) => card && card.width > root.width / 2) : false;
     // The theme's gap between the overlay and the nodes, as the stylesheet uses it.
     const gap = element ? parseFloat(getComputedStyle(element).getPropertyValue(OVERLAY_GAP_VAR)) || 0 : 0;
     return {
-      top: root && toolbar ? Math.max(0, toolbar.bottom - root.top + gap) : 0,
-      end: root && aside ? Math.max(0, root.right - aside.left + gap) : 0,
+      top: root ? Math.max(0, ...[toolbar, stacked ? start : undefined].map((card) => (card ? card.bottom - root.top + gap : 0))) : 0,
+      end: root && aside && !stacked ? Math.max(0, root.right - aside.left + gap) : 0,
+      start: root && start && !stacked ? Math.max(0, start.right - root.left + gap) : 0,
+      bottom: root && aside && stacked ? Math.max(0, root.bottom - aside.top + gap) : 0,
     };
   };
 
@@ -681,24 +738,36 @@ export function NetworkGraph({
     [],
   );
 
-  // In full screen, the room the toolbar and aside take, as it changes: an
+  // In full screen, the room the overlay's cards take, as it changes: an
   // aside appears when a node is selected, and a toolbar can wrap or grow.
   const [overlaySize, setOverlaySize] = React.useState("");
   const hasToolbar = Boolean(fullscreenToolbar);
   const hasAside = Boolean(fullscreenAside);
+  const hasStart = Boolean(fullscreenStart);
+  // The cards are drawn once the box has a size, which is later when the graph starts in full screen.
+  const measured = size !== null;
   React.useEffect(() => {
-    if (!fullscreen || typeof ResizeObserver === "undefined") return;
+    if (!fullscreen || !measured || typeof ResizeObserver === "undefined") return;
     // The observer reports each element as soon as it starts watching it, and on every change after.
     const observer = new ResizeObserver(() => {
       const toolbar = toolbarRef.current?.getBoundingClientRect();
       const aside = asideRef.current?.getBoundingClientRect();
-      setOverlaySize(`${Math.round(toolbar?.height ?? 0)}x${Math.round(aside?.width ?? 0)}`);
+      const start = startRef.current?.getBoundingClientRect();
+      setOverlaySize(`${Math.round(toolbar?.height ?? 0)}x${Math.round(aside?.width ?? 0)}x${Math.round(start?.width ?? 0)}`);
     });
-    for (const element of [toolbarRef.current, asideRef.current]) if (element) observer.observe(element);
+    for (const element of [toolbarRef.current, asideRef.current, startRef.current]) if (element) observer.observe(element);
     return () => observer.disconnect();
-  }, [fullscreen, hasToolbar, hasAside]);
+  }, [fullscreen, measured, hasToolbar, hasAside, hasStart]);
   // An aside that goes away stops being observed, so its room is read again here.
-  const overlayKey = fullscreen ? `${overlaySize}\u0003${hasToolbar}\u0003${hasAside}` : "";
+  const overlayKey = fullscreen ? `${overlaySize}\u0003${hasToolbar}\u0003${hasAside}\u0003${hasStart}` : "";
+
+  // Entering and leaving full screen each fit once.
+  const fitFullscreen = React.useRef(fullscreen);
+  React.useEffect(() => {
+    if (fitFullscreen.current === fullscreen) return;
+    fitFullscreen.current = fullscreen;
+    pendingFit.current = true;
+  }, [fullscreen]);
 
   // Fit again when what shows, the box or the full screen overlay changes:
   // always with `autoFit`, and once after entering or leaving full screen.
@@ -745,8 +814,7 @@ export function NetworkGraph({
   }, [leaving]);
 
   const changeFullscreen = (on: boolean) => {
-    pendingFit.current = true;
-    setFullscreen(on);
+    if (heldFullscreen === undefined) setOwnFullscreen(on);
     onFullscreenChange?.(on);
   };
   const enterFullscreen = () => {
@@ -754,7 +822,7 @@ export function NetworkGraph({
     // The whole page goes full screen, not the graph alone, so menus and
     // popovers the toolbar opens still show.
     const page = document.documentElement;
-    if (document.fullscreenEnabled && !document.fullscreenElement && typeof page.requestFullscreen === "function") {
+    if (fullscreenMode === "browser" && document.fullscreenEnabled && !document.fullscreenElement && typeof page.requestFullscreen === "function") {
       page.requestFullscreen().then(
         () => {
           browserFullscreen.current = true;
@@ -763,13 +831,13 @@ export function NetworkGraph({
       );
     }
   };
-  const exitFullscreen = () => {
-    changeFullscreen(false);
-    if (browserFullscreen.current) {
-      browserFullscreen.current = false;
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
-    }
-  };
+  const exitFullscreen = () => changeFullscreen(false);
+  // Once the graph has left full screen, whoever asked for it, so does the browser.
+  React.useEffect(() => {
+    if (fullscreen || !browserFullscreen.current) return;
+    browserFullscreen.current = false;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+  }, [fullscreen]);
 
   // Escape leaves full screen, unless something inside used it first: a
   // selection to clear, or a field. The browser's own full screen leaves on
@@ -809,16 +877,24 @@ export function NetworkGraph({
   // gives focus back to the Full screen button. Menus and popovers the toolbar
   // opens later attach after this runs, so they stay usable.
   const wasFullscreen = React.useRef(false);
+  const openedFrom = React.useRef<HTMLElement | null>(null);
   React.useEffect(() => {
     const root = rootRef.current;
     if (!fullscreen || !root) {
       if (wasFullscreen.current) {
         wasFullscreen.current = false;
-        root?.querySelector<HTMLButtonElement>('button[aria-label="Full screen"]')?.focus();
+        const back = openedFrom.current?.isConnected
+          ? openedFrom.current
+          : root?.querySelector<HTMLButtonElement>('button[aria-label="Full screen"]');
+        openedFrom.current = null;
+        back?.focus();
       }
       return;
     }
     wasFullscreen.current = true;
+    // A button of the page's own that opened it gets the focus back.
+    const active = document.activeElement;
+    openedFrom.current = active instanceof HTMLElement && active !== document.body && !root.contains(active) ? active : null;
     const behind = [...document.body.children].filter(
       (element): element is HTMLElement => element !== root && element instanceof HTMLElement && !element.inert,
     );
@@ -953,6 +1029,12 @@ export function NetworkGraph({
     return best?.id ?? null;
   };
 
+  /** Whether a point is far enough from a node for an empty spot there to be meant. */
+  const isAway = (id: string, point: { x: number; y: number } | null) => {
+    const at = positions[id];
+    return Boolean(point && at) && Math.hypot(at.x - point!.x, at.y - point!.y) > nodeRadius(byId.get(id)) + CREATE_REACH;
+  };
+
   /** Moves a dragged node: in the live layout it pulls its neighbours; otherwise it moves alone. */
   const moveNode = (id: string, clientX: number, clientY: number) => {
     const point = toGraph(clientX, clientY);
@@ -1063,7 +1145,7 @@ export function NetworkGraph({
       if (cancelled) return setConnecting(null);
       // Pressed, not dragged: the next node pressed ends the link.
       if (state.travel < CLICK_TRAVEL) return setConnecting(connectingFrom === from ? null : { from, at: null });
-      return connectTo(nodeAt(toGraph(event.clientX, event.clientY)));
+      return connectAt(from, null, event.clientX, event.clientY);
     }
     if (state.dragging && state.nodeId !== null) {
       endDrag(state.nodeId);
@@ -1071,7 +1153,7 @@ export function NetworkGraph({
       return;
     }
     if (cancelled || state.travel >= CLICK_TRAVEL) return;
-    if (connectingFrom !== null) return connectTo(state.nodeId ?? nodeAt(toGraph(event.clientX, event.clientY)));
+    if (connectingFrom !== null) return connectAt(connectingFrom, state.nodeId, event.clientX, event.clientY);
     // A second click on the same node soon after the first pins or unpins it.
     const now = event.timeStamp;
     const previous = state.lastClick;
@@ -1080,7 +1162,13 @@ export function NetworkGraph({
       togglePin(state.nodeId);
       return;
     }
-    state.lastClick = state.nodeId !== null ? { nodeId: state.nodeId, at: now } : null;
+    // And on an empty spot it asks for something new there.
+    if (onCreate && state.nodeId === null && state.linkId === null && previous?.nodeId === null && now - previous.at < DOUBLE_CLICK_MS) {
+      state.lastClick = null;
+      onCreate({ sourceId: null, clientX: event.clientX, clientY: event.clientY });
+      return;
+    }
+    state.lastClick = state.linkId === null || state.nodeId !== null ? { nodeId: state.nodeId, at: now } : null;
     if (state.nodeId === null && state.linkId !== null) return selectLink(state.linkId);
     // A click: on a node it selects (or, on the selected node, clears);
     // on the background it clears.
@@ -1097,6 +1185,13 @@ export function NetworkGraph({
     if (onConnect && (event.key === "c" || event.key === "C") && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       setConnecting(connectingFrom === id ? null : { from: id, at: null });
+      return;
+    }
+    if (onCreate && (event.key === "n" || event.key === "N") && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      const box = event.currentTarget.getBoundingClientRect();
+      setConnecting(null);
+      onCreate({ sourceId: connectingFrom ?? id, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 });
       return;
     }
     if (pinnable && (event.key === "p" || event.key === "P") && !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -1390,6 +1485,25 @@ export function NetworkGraph({
                     ) : null,
                   )}
                 </g>
+                {/* Under the nodes: on a short link the label would otherwise lie over a node and take its pointer. */}
+                <g aria-hidden="true">
+                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed, selectable, selected }) =>
+                    geometry && labelled && text && drawnLabels.has(linkLabelId(index)) ? (
+                      <text
+                        key={`${link.source}\u0001${link.target}\u0001${index}`}
+                        className={styles.linkLabel}
+                        data-dimmed={dimmed || undefined}
+                        data-selected={selected || undefined}
+                        data-link-id={selectable ? link.id : undefined}
+                        onPointerEnter={selectable ? () => setHoveredLink(index) : undefined}
+                        onPointerLeave={selectable ? () => setHoveredLink((current) => (current === index ? null : current)) : undefined}
+                        style={labelAt(geometry.labelX, geometry.labelY)}
+                      >
+                        {truncateLabel(text, 32)}
+                      </text>
+                    ) : null,
+                  )}
+                </g>
                 <g>
                   {shown.nodes.map((node) => {
                     const point = drawnAt[node.id];
@@ -1497,12 +1611,16 @@ export function NetworkGraph({
                           <g
                             className={styles.handle}
                             data-connect-handle=""
-                            transform={`translate(${radius + HANDLE_GAP} 0)`}
+                            transform={`translate(${radius} 0)`}
                             aria-hidden="true"
                           >
-                            <circle className={styles.handleHit} r={HANDLE_RADIUS + 5} />
-                            <circle className={styles.handleDot} r={HANDLE_RADIUS} />
-                            <path className={styles.handleCross} d="M-3,0H3M0,-3V3" />
+                            <g className={styles.steady}>
+                              <g transform={`translate(${HANDLE_GAP} 0)`}>
+                                <circle className={styles.handleHit} r={HANDLE_RADIUS + 5} />
+                                <circle className={styles.handleDot} r={HANDLE_RADIUS} />
+                                <path className={styles.handleCross} d="M-3,0H3M0,-3V3" />
+                              </g>
+                            </g>
                           </g>
                         ) : null}
                         {drawnLabels.has(node.id) ? (
@@ -1524,24 +1642,14 @@ export function NetworkGraph({
                     aria-hidden="true"
                   />
                 ) : null}
-                <g aria-hidden="true">
-                  {drawnLinks.map(({ link, index, text, geometry, labelled, dimmed, selectable, selected }) =>
-                    geometry && labelled && text && drawnLabels.has(linkLabelId(index)) ? (
-                      <text
-                        key={`${link.source}\u0001${link.target}\u0001${index}`}
-                        className={styles.linkLabel}
-                        data-dimmed={dimmed || undefined}
-                        data-selected={selected || undefined}
-                        data-link-id={selectable ? link.id : undefined}
-                        onPointerEnter={selectable ? () => setHoveredLink(index) : undefined}
-                        onPointerLeave={selectable ? () => setHoveredLink((current) => (current === index ? null : current)) : undefined}
-                        style={labelAt(geometry.labelX, geometry.labelY)}
-                      >
-                        {truncateLabel(text, 32)}
-                      </text>
-                    ) : null,
-                  )}
-                </g>
+                {onCreate && connectingFrom !== null && connecting?.at && nodeAt(connecting.at) === null && isAway(connectingFrom, connecting.at) ? (
+                  <g className={styles.ghost} transform={`translate(${connecting.at.x} ${connecting.at.y})`} data-create-ghost="" aria-hidden="true">
+                    <g className={styles.steady}>
+                      <circle className={styles.ghostShape} r={NODE_RADIUS} />
+                      <path className={styles.handleCross} d="M-5,0H5M0,-5V5" />
+                    </g>
+                  </g>
+                ) : null}
               </g>
             ) : null}
           </svg>
@@ -1571,7 +1679,7 @@ export function NetworkGraph({
               </div>
               {onConnect ? (
                 <div className={styles.visuallyHidden} role="status">
-                  {connectingFrom !== null ? `Linking from ${labels.get(connectingFrom) ?? connectingFrom}. Choose where it goes, or press Escape.` : ""}
+                  {connectingFrom !== null ? `Linking from ${labels.get(connectingFrom) ?? connectingFrom}. Choose where it goes${onCreate ? ", press N for something new" : ""}, or press Escape.` : ""}
                 </div>
               ) : null}
               <div className={styles.visuallyHidden}>
@@ -1622,18 +1730,25 @@ export function NetworkGraph({
           )}
           {/* In full screen the overlay and the way out stay, even when a search
               leaves nothing to draw. Last, so it draws over the rest. */}
-          {fullscreen && (fullscreenToolbar || fullscreenAside) ? (
+          {fullscreen && (fullscreenToolbar || fullscreenStart || fullscreenAside) ? (
             <div className={styles.overlay}>
               {fullscreenToolbar ? (
                 <div ref={toolbarRef} className={styles.overlayToolbar}>
                   {fullscreenToolbar}
                 </div>
               ) : null}
-              {fullscreenAside ? (
-                <div ref={asideRef} className={styles.overlayAside}>
-                  {fullscreenAside}
-                </div>
-              ) : null}
+              <div className={styles.overlayRow}>
+                {fullscreenStart ? (
+                  <div ref={startRef} className={styles.overlayStart}>
+                    {fullscreenStart}
+                  </div>
+                ) : null}
+                {fullscreenAside ? (
+                  <div ref={asideRef} className={styles.overlayAside}>
+                    {fullscreenAside}
+                  </div>
+                ) : null}
+              </div>
             </div>
           ) : null}
         </>,

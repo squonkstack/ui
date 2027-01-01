@@ -5,10 +5,12 @@ import React from "react";
 import { ToggleButton } from "react-aria-components";
 import { useThemeCssVars } from "../../../theme/use-theme-css-vars";
 import { Motion } from "../../animation/motion/motion";
+import { Checkbox } from "../checkbox/checkbox";
 import {
   legendKinds,
   resolveLinkKind,
   resolveNodeKind,
+  setHiddenKinds,
   toggleHiddenKind,
   type NetworkGraphHiddenKinds,
   type NetworkGraphLink,
@@ -18,6 +20,16 @@ import {
 } from "./network-graph-kinds";
 import { shapePath } from "./network-graph-layout";
 import styles from "./network-graph.module.css";
+
+/** A heading in the legend and the kinds under it. */
+export interface NetworkGraphLegendGroup {
+  /** What the kinds have in common, in a word or two: "People", "What they use". */
+  label: string;
+  /** The node kinds in it, by key, in order. */
+  nodes?: readonly string[];
+  /** The link kinds in it, by key, in order. */
+  links?: readonly string[];
+}
 
 export interface NetworkGraphLegendProps {
   /** The node kinds to list: pass the same object the graph gets. */
@@ -38,6 +50,13 @@ export interface NetworkGraphLegendProps {
    * Without it the legend is a plain key that cannot be pressed.
    */
   onHiddenKindsChange?: (hiddenKinds: NetworkGraphHiddenKinds) => void;
+  /**
+   * Puts the kinds under headings, for a graph with many. With
+   * `onHiddenKindsChange` each heading is a checkbox that hides or shows its
+   * whole group. Kinds in no group come last. The groups sit side by side,
+   * or one below the other in a narrow panel.
+   */
+  groups?: readonly NetworkGraphLegendGroup[];
   /** Merged onto the root element. */
   className?: string;
   /** Merged onto the root element. */
@@ -62,14 +81,15 @@ export function NetworkGraphLegend({
   links,
   hiddenKinds,
   onHiddenKindsChange,
+  groups,
   className,
   style,
 }: NetworkGraphLegendProps) {
   const themeVars = useThemeCssVars();
 
-  const entries = (group: "nodes" | "links") => {
-    const listed = group === "nodes" ? legendKinds(nodeKinds, nodes) : legendKinds(linkKinds, links);
-    return listed.map(({ key, count }) => {
+  const listed = { nodes: legendKinds(nodeKinds, nodes), links: legendKinds(linkKinds, links) };
+  const entries = (group: "nodes" | "links", kinds: { key: string; count: number | undefined }[] = listed[group]) =>
+    kinds.map(({ key, count }) => {
       const hidden = Boolean(hiddenKinds?.[group]?.includes(key));
       let label: string;
       let keyMark: React.ReactNode;
@@ -148,7 +168,51 @@ export function NetworkGraphLegend({
         </li>
       );
     });
-  };
+
+  if (groups) {
+    const grouped = { nodes: new Set(groups.flatMap((one) => one.nodes ?? [])), links: new Set(groups.flatMap((one) => one.links ?? [])) };
+    const inOrder = (group: "nodes" | "links", keys: readonly string[] = []) =>
+      keys.flatMap((key) => listed[group].find((one) => one.key === key) ?? []);
+    const blocks = [
+      ...groups.map((one) => ({ label: one.label, nodes: inOrder("nodes", one.nodes), links: inOrder("links", one.links) })),
+      {
+        label: undefined,
+        nodes: listed.nodes.filter((one) => !grouped.nodes.has(one.key)),
+        links: listed.links.filter((one) => !grouped.links.has(one.key)),
+      },
+    ].filter((one) => one.nodes.length + one.links.length > 0);
+    return (
+      <div className={clsx(styles.legend, className)} data-grouped="" style={{ ...themeVars.style, ...style }}>
+        {themeVars.provide(
+          blocks.map((block) => {
+            const own = { nodes: block.nodes.map((one) => one.key), links: block.links.map((one) => one.key) };
+            const total = own.nodes.length + own.links.length;
+            const off =
+              own.nodes.filter((key) => hiddenKinds?.nodes?.includes(key)).length +
+              own.links.filter((key) => hiddenKinds?.links?.includes(key)).length;
+            return (
+              <div key={block.label ?? ""} className={styles.legendBlock}>
+                {block.label === undefined ? null : onHiddenKindsChange ? (
+                  <Checkbox
+                    label={<span className={styles.legendHeading}>{block.label}</span>}
+                    checked={off === 0}
+                    indeterminate={off > 0 && off < total}
+                    onChange={() => onHiddenKindsChange(setHiddenKinds(hiddenKinds, own, off === 0))}
+                  />
+                ) : (
+                  <span className={styles.legendHeading}>{block.label}</span>
+                )}
+                <ul className={styles.legendGroup} aria-label={block.label ?? "Other kinds"}>
+                  {entries("nodes", block.nodes)}
+                  {entries("links", block.links)}
+                </ul>
+              </div>
+            );
+          }),
+        )}
+      </div>
+    );
+  }
 
   const nodeEntries = entries("nodes");
   const linkEntries = entries("links");

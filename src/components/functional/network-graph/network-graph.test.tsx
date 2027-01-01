@@ -10,6 +10,7 @@ import {
   GraphHarness,
   IconHarness,
   KeyHarness,
+  HeldFullscreenHarness,
   LegendHarness,
   LiveHarness,
   PinHarness,
@@ -530,4 +531,135 @@ test("NetworkGraph draws a link by dragging the handle, by two presses and from 
   await page.keyboard.press("c");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("status")).toHaveText("");
+});
+
+test("NetworkGraph asks for something new where a link is let go on an empty spot, on a double-click and with N", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const svg = (await page.locator("svg").first().boundingBox())!;
+  const spot = { x: svg.x + 24, y: svg.y + 24 };
+  await page.locator('[data-node-id="avery"]').hover();
+  await page.locator('[data-node-id="avery"] [data-connect-handle]').hover();
+  await page.mouse.down();
+  await page.mouse.move(spot.x, spot.y, { steps: 8 });
+  await expect(page.locator("[data-create-ghost]")).toHaveCount(1);
+  await page.mouse.up();
+  await expect(page.getByText("New from: avery")).toBeVisible();
+  await expect(page.locator("[data-create-ghost]")).toHaveCount(0);
+  await expect(page.getByText("Joined: nothing")).toBeVisible();
+
+  await page.mouse.dblclick(spot.x, spot.y);
+  await expect(page.getByText("New from: nobody")).toBeVisible();
+
+  await node(page, "Priya Singh").focus();
+  await page.keyboard.press("n");
+  await expect(page.getByText("New from: priya")).toBeVisible();
+});
+
+test("NetworkGraph drops a link let go beside its own node without asking for anything", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  await page.locator('[data-node-id="avery"]').hover();
+  const box = (await page.locator('[data-node-id="avery"] [data-connect-handle]').boundingBox())!;
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(at.x, at.y);
+  await page.mouse.down();
+  await page.mouse.move(at.x + 8, at.y, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.getByText("New from: nothing")).toBeVisible();
+  await expect(page.getByText("Joined: nothing")).toBeVisible();
+});
+
+test("NetworkGraph in full screen fits clear of a card on each side @desktop", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  await expect(page.locator("[data-fullscreen]")).toBeVisible();
+  const start = (await page.getByText("Who").boundingBox())!;
+  const end = (await page.getByText("Details").boundingBox())!;
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id]").all()).map((one) => one.boundingBox()));
+      return boxes.every((box) => box!.x > start.x + start.width && box!.x < end.x);
+    })
+    .toBe(true);
+});
+
+test("NetworkGraph goes full screen when the page says so, stays while the page holds it, and gives focus back", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const graph = page.locator("[data-fullscreen]");
+  await expect(graph).toBeVisible();
+  // The page may keep the reader there.
+  await page.getByRole("checkbox", { name: "Stay" }).check();
+  await page.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(graph).toBeVisible();
+  await page.getByRole("checkbox", { name: "Stay" }).uncheck();
+  await page.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(graph).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Full view" })).toBeFocused();
+});
+
+test("NetworkGraph in full screen on a phone keeps the aside along the bottom and the graph above it", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const end = (await page.getByText("Details").boundingBox())!;
+  expect(end.y).toBeGreaterThan(390);
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id] circle:first-of-type").all()).map((one) => one.boundingBox()));
+      return Math.max(...boxes.map((box) => box!.y + box!.height)) < end.y;
+    })
+    .toBe(true);
+});
+
+test("NetworkGraphLegend hides and shows a whole group from its heading", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const heading = page.getByRole("checkbox", { name: "Chapters and money" });
+  await expect(heading).toHaveJSProperty("indeterminate", true);
+  await heading.press("Space");
+  await expect(heading).toBeChecked();
+  await expect(page.getByRole("button", { name: /^Funds/, pressed: true }).first()).toBeVisible();
+  await heading.press("Space");
+  await expect(heading).not.toBeChecked();
+  await expect(page.locator('[data-node-id="waikato"]')).toHaveCount(0);
+  await expect(page.locator('[data-node-id="avery"]')).toHaveCount(1);
+  await page.getByRole("checkbox", { name: "Who" }).press("Space");
+  await expect(page.locator('[data-node-id="avery"]')).toHaveCount(0);
+  // A kind in no group stays, and keeps its own key.
+  await expect(page.getByRole("button", { name: /^Household/ })).toBeVisible();
+});
+
+test("NetworkGraph that starts in full screen fits clear of its cards, and its legend entries are big enough to press", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 860, height: 620 });
+  await mount(<HeldFullscreenHarness open />);
+  const start = (await page.getByText("Who").boundingBox())!;
+  const end = (await page.getByText("Details").boundingBox())!;
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id]").all()).map((one) => one.boundingBox()));
+      return boxes.every((box) => box!.x + box!.width / 2 > start.x + start.width && box!.x + box!.width / 2 < end.x);
+    })
+    .toBe(true);
+  expect((await page.getByRole("button", { name: /^Member/ }).boundingBox())!.height).toBeGreaterThanOrEqual(24);
+});
+
+test("NetworkGraph keeps the handle a link is drawn from big enough to press, and under the pointer, when zoomed out @desktop", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const avery = page.locator('[data-node-id="avery"]');
+  const handle = avery.locator("[data-connect-handle]");
+  const point = async () => {
+    const box = (await avery.boundingBox())!;
+    // Near the top of the node, which has its label below it.
+    await page.mouse.move(box.x + box.width / 2, box.y + 6);
+  };
+  await point();
+  const before = (await handle.boundingBox())!;
+  for (let step = 0; step < 4; step++) await page.getByRole("button", { name: "Zoom out" }).click();
+  // A short link's label stays under the node, so it doesn't take the pointer from it.
+  await expect(async () => {
+    await point();
+    await page.waitForTimeout(200);
+    await expect(handle).toHaveCount(1);
+    expect(Math.abs((await handle.boundingBox())!.width - before.width)).toBeLessThan(1);
+  }).toPass({ timeout: 6000 });
 });
