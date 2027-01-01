@@ -243,6 +243,7 @@ export function PinHarness({ controlled = false }: { controlled?: boolean }) {
 
 /** A small model to edit: links can be selected and drawn, and what was asked for is written below. */
 export function EditHarness() {
+  const [made, setMade] = React.useState("");
   const [said, setSaid] = React.useState("");
   const [selected, setSelected] = React.useState<{ node: string | null; link: string | null }>({ node: null, link: null });
   return (
@@ -260,10 +261,53 @@ export function EditHarness() {
           selectedLinkId={selected.link}
           onLinkSelectionChange={(link) => setSelected((was) => ({ ...was, link }))}
           onConnect={(from, to) => setSaid(`${from} to ${to}`)}
+          onCreate={({ sourceId }) => setMade(sourceId ?? "nobody")}
         />
       </div>
       <p>Joined: {said || "nothing"}</p>
+      <p>New from: {made || "nothing"}</p>
       <p>Selected: {selected.node ?? selected.link ?? "nothing"}</p>
+    </div>
+  );
+}
+
+/** A graph the page opens in full screen with its own button, with a grouped legend at the start, and that can refuse to leave. */
+export function HeldFullscreenHarness() {
+  const [fullscreen, setFullscreen] = React.useState(false);
+  const [stay, setStay] = React.useState(false);
+  const [hiddenKinds, setHiddenKinds] = React.useState<NetworkGraphHiddenKinds>({ links: ["owns"] });
+  const key = (
+    <NetworkGraphLegend
+      nodeKinds={nodeKinds}
+      linkKinds={linkKinds}
+      nodes={nodes}
+      links={links}
+      hiddenKinds={hiddenKinds}
+      onHiddenKindsChange={setHiddenKinds}
+      groups={[{ label: "Who", nodes: ["person"] }, { label: "Chapters and money", nodes: ["company"], links: ["owns"] }]}
+    />
+  );
+  return (
+    <div>
+      <button type="button" onClick={() => setFullscreen(true)}>Full view</button>
+      <div style={frame}>
+        <NetworkGraph
+          label="Chapter links in the Waikato region"
+          nodes={nodes}
+          links={links}
+          nodeKinds={nodeKinds}
+          linkKinds={linkKinds}
+          hiddenKinds={hiddenKinds}
+          autoFit
+          fullscreen={fullscreen}
+          fullscreenMode="window"
+          onFullscreenChange={(on) => { if (on || !stay) setFullscreen(on); }}
+          allowFullscreen
+          fullscreenToolbar={<label><input type="checkbox" checked={stay} onChange={(event) => setStay(event.target.checked)} /> Stay</label>}
+          fullscreenStart={key}
+          fullscreenAside={<p>Details</p>}
+        />
+      </div>
     </div>
   );
 }

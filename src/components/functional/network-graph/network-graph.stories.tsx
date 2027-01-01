@@ -680,6 +680,33 @@ export const WithLegend: Story = {
   },
 };
 
+/** Kinds under headings. Each heading hides or shows its whole group. */
+export const GroupedLegend: Story = {
+  render: (args) => {
+    const Example = () => {
+      const [hiddenKinds, setHiddenKinds] = React.useState<NetworkGraphHiddenKinds>({ nodes: [], links: ["owns"] });
+      return (
+        <VStack gap="sm">
+          <NetworkGraphLegend
+            nodeKinds={nodeKinds}
+            linkKinds={linkKinds}
+            nodes={nodes}
+            links={links}
+            hiddenKinds={hiddenKinds}
+            onHiddenKindsChange={setHiddenKinds}
+            groups={[
+              { label: "People", nodes: ["person", "trust"], links: ["directs"] },
+              { label: "Chapters and money", nodes: ["company"], links: ["owns"] },
+            ]}
+          />
+          <NetworkGraph {...args} hiddenKinds={hiddenKinds} />
+        </VStack>
+      );
+    };
+    return <Example />;
+  },
+};
+
 /** Without `onHiddenKindsChange` the legend is a plain key. */
 export const LegendAsKey: Story = {
   render: (args) => (

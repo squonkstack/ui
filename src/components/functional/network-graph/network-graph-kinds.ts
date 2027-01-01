@@ -263,3 +263,17 @@ export function toggleHiddenKind(
   const next = current.includes(key) ? current.filter((k) => k !== key) : [...current, key];
   return { nodes: [...(hidden?.nodes ?? [])], links: [...(hidden?.links ?? [])], [group]: next };
 }
+
+/** `hidden` with every one of `kinds` hidden, or every one shown. */
+export function setHiddenKinds(
+  hidden: NetworkGraphHiddenKinds | undefined,
+  kinds: { nodes?: readonly string[]; links?: readonly string[] },
+  hide: boolean,
+): NetworkGraphHiddenKinds {
+  const change = (group: "nodes" | "links") => {
+    const own = kinds[group] ?? [];
+    const others = (hidden?.[group] ?? []).filter((key) => !own.includes(key));
+    return hide ? [...others, ...own] : others;
+  };
+  return { nodes: change("nodes"), links: change("links") };
+}

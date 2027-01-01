@@ -127,6 +127,8 @@ Give links an `id` and pass `onLinkSelectionChange`, and the reader can select a
 
 `onConnect` lets the reader join two nodes. The node pointed at, focused or selected gets a handle: drag it to another node, or press it and then press the other node, which also works by touch. The graph reports the two ids and draws nothing new until `links` has it, so you can ask what the relationship is called first, or refuse it.
 
+`onCreate` lets the reader ask for something new from the drawing. It is called when a link they draw ends on an empty spot, with the node it came from, when they double-click an empty spot, and when they press N on a focused node. While they drag over an empty spot, an outline shows what letting go there would make. Open a window that asks what the new thing is; the graph draws nothing until `nodes` has it. Keep a visible **Add** button too, because none of the three can be seen.
+
 `linkLabels="always"` keeps the relationships' names on the drawing. Use it for a small graph where the names are the point, such as a data model.
 
 <Canvas of={NetworkGraphStories.EditableModel} />
@@ -143,6 +145,7 @@ Give links an `id` and pass `onLinkSelectionChange`, and the reader can select a
   selectedLinkId={selected?.link ?? null}
   onLinkSelectionChange={(link) => setSelected(link ? { link } : null)}
   onConnect={(from, to) => askForRelationship(from, to)}
+  onCreate={({ sourceId }) => askForSomethingNew(sourceId)}
 />
 ```
 
@@ -168,6 +171,22 @@ const [hiddenKinds, setHiddenKinds] = useState<NetworkGraphHiddenKinds>({});
   onHiddenKindsChange={setHiddenKinds}
 />
 <NetworkGraph label="…" nodes={nodes} links={links} nodeKinds={nodeKinds} linkKinds={linkKinds} hiddenKinds={hiddenKinds} />
+```
+
+With many kinds, put them under headings with `groups`. Each heading is then a checkbox that hides or shows its whole group, with a dash while only some of it shows. Kinds in no group come last. The groups sit side by side, and one below the other in a narrow panel.
+
+<Canvas of={NetworkGraphStories.GroupedLegend} />
+
+```tsx
+<NetworkGraphLegend
+  {...kindsAndData}
+  hiddenKinds={hiddenKinds}
+  onHiddenKindsChange={setHiddenKinds}
+  groups={[
+    { label: "People", nodes: ["person"], links: ["leads"] },
+    { label: "Money", links: ["funds"] },
+  ]}
+/>
 ```
 
 Without `onHiddenKindsChange` the legend is a plain key. Use that when the graph is small enough that hiding things is no help.
@@ -287,8 +306,13 @@ The page's own controls are out of sight in full screen, so pass the ones the re
 
 - `fullscreenToolbar` shows across the top, for the search and filters the page shows above the graph.
 - `fullscreenAside` shows on a card at the end, for the details of the selected node. Pass `null` when nothing is selected.
+- `fullscreenStart` shows on a card at the start, for the legend.
 
-Pass the same elements the page shows, so their state is shared. A fit keeps the nodes clear of both. `onFullscreenChange` says when the graph enters and leaves full screen.
+On a narrow window the start sits under the toolbar and the aside along the bottom, each up to about half the height, so some of the graph stays in sight. A whole legend is too much there: pass it only on a wider window.
+
+Pass the same elements the page shows, so their state is shared. A fit keeps the nodes clear of them. `onFullscreenChange` says when the graph enters and leaves full screen.
+
+For a view people work in, hold `fullscreen` yourself: open it from a button of your own or from the address, and keep the reader there while something is not saved by leaving `fullscreen` as it is. `fullscreenMode="window"` covers the browser's window and leaves its tabs in reach. Give the aside more room by setting `--squonk-components-network-graph-aside-width` in `style`.
 
 <Canvas of={NetworkGraphStories.SearchAndFullScreen} />
 
@@ -328,6 +352,7 @@ Colours come from `tone` and `slot`, never from a colour you pass in. A theme tu
 | `--squonk-components-network-graph-overlay-gap` | In full screen, between the toolbar or aside and the nodes, and between the toolbar and the aside | `roles.space.separated` |
 | `--squonk-components-network-graph-controls-room` | In full screen, the height kept clear for the zoom buttons below the aside | `48px` |
 | `--squonk-components-network-graph-aside-width` | In full screen, the most width the aside takes | `22rem` |
+| `--squonk-components-network-graph-legend-column` | The least width of a group in a grouped legend, before the groups stack | `11rem` |
 
 The usual node size, link length and arrowheads are fixed geometry: the layout depends on them. Scale a node with `size` and a line with `thickness`.
 
@@ -346,6 +371,7 @@ The usual node size, link length and arrowheads are fixed geometry: the layout d
   | Escape | Clear the selection |
   | P | Pin or unpin the focused node, when pinning is on |
   | C | Start a link from the focused node, when `onConnect` is given. Move to another node and press Enter to end it there, or Escape to drop it. |
+  | N | Ask for something new from the focused node, or from the node a link is being drawn from, when `onCreate` is given |
 
   Selectable links are a second tab stop, before the nodes: arrow keys go from link to link, and Enter selects one. Each is named with its label and its two ends.
 

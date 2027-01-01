@@ -5404,9 +5404,9 @@
       "documentation": "src/components/functional/network-graph/network-graph.mdx",
       "storySource": "src/components/functional/network-graph/network-graph.stories.tsx",
       "hashes": {
-        "source": "6de3591c0bc3eda12094e54c19fa476b48887c46657fb2c998e7da08b89f3bf8",
-        "documentation": "37953204a9579e99d7b1e2ebe266d5bd5ba1ad5c217040332935dca2f28c0b6d",
-        "stories": "d188be5343f0e207430bf51f5954115d6d77ef06dfa8c1c5fd8d4d452b400ba7"
+        "source": "99f97d65374d2e20bd6111849fab838929169b42fd78fef8423c7961a4f6b259",
+        "documentation": "4630ff0818a72bcc2be83b2c046f87e3bcffd8ad3ffe4bd32a9254dcbe0c4bd1",
+        "stories": "ac169a2354534d4ff8b7b5f71db5b407ac1d741462b375ae48c40a366424a9eb"
       },
       "docsUrl": "?path=/docs/functional-network-graph--docs",
       "purpose": "`NetworkGraph` draws things as nodes and the relationships between them as arrows, and arranges them so that connected things sit together. The reader can pan, zoom and select a node to see what it connects to. `NetworkGraphLegend` is its key, and can hide and show each kind of node and link.",
@@ -5414,7 +5414,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph-kinds.test.ts",
           "kind": "Vitest unit",
-          "sha256": "552bc8fb8970b19e8ab1aff2eef86d20186d6945f079f21b5e79ca9593a8ee16"
+          "sha256": "a9415dd98d149d016cd95dcf4687a1f8041245778afab2fadfbb600875c1ecb2"
         },
         {
           "path": "src/components/functional/network-graph/network-graph-layout.test.ts",
@@ -5424,7 +5424,7 @@
         {
           "path": "src/components/functional/network-graph/network-graph.test.tsx",
           "kind": "Playwright component",
-          "sha256": "dd321efc26f1196e6d8e91015a0f2765f93f42f174c904dc69dbc35586e5f777"
+          "sha256": "cb36db878aa52309b9bc59002230738ae0c82e75fdbdab7337b3c0d1fcd23cee"
         }
       ],
       "patterns": [
@@ -5458,7 +5458,7 @@
         "Common pitfalls"
       ],
       "guidance": {
-        "Accessibility": "- **Name the graph.** `label` is required and names both the graph and its tables. Say what the nodes and links are: \"Funding and map sharing between chapters in the Waikato region\", not \"Graph\".\n- **Every node is a button** named with its label, its kind, its `description` and how many connections it has (\"Waikato Chapter, Chapter, 5 connections\"). `aria-pressed` says whether it is selected.\n- **Keyboard.** The graph is one tab stop. Inside it:\n\n  | Key | Does |\n  | --- | --- |\n  | Arrow keys | Move to the connected node that lies most nearly in that direction. Nothing happens when no linked node lies that way. |\n  | Page Down, Page Up | Move to the next or previous node in the order of `nodes`, so nodes with no links can be reached |\n  | Home, End | Move to the first or last node |\n  | Enter, Space | Select the focused node, or clear it if it is already selected |\n  | Escape | Clear the selection |\n  | P | Pin or unpin the focused node, when pinning is on |\n  | C | Start a link from the focused node, when `onConnect` is given. Move to another node and press Enter to end it there, or Escape to drop it. |\n\n  Selectable links are a second tab stop, before the nodes: arrow keys go from link to link, and Enter selects one. Each is named with its label and its two ends.\n\n  A focused node shows its links' labels and lights the `hoverHighlight` structure, and the view pans to keep it in sight. A pinned node's name ends in \"pinned\". Zoom in, Zoom out and Fit to view are buttons after the drawing.\n- **The same data as tables.** Screen readers get two visually hidden tables after the drawing: the nodes (name, kind, description, what each connects to) and the links (from, to, relationship). They list what is on show, so a hidden kind is left out of them too.\n- **Not colour alone.** Kinds differ by shape, dashed nodes and links by their line, the selection by a ring and bold text, a hidden legend entry by a strike-through. Give each kind its own `shape`, and explain a dashed node in its `description`.\n- **Motion.** With the `static` layout, the layout is worked out before anything is drawn, so nothing moves while the reader looks at it. With `force`, nodes move only while the reader drags one. New nodes fade in; with reduced motion, or motion turned off, they are simply there. Link animations stop under reduced motion.\n- **Pointer.** Drag pans (or moves a node, when nodes are draggable), the wheel and a pinch zoom. Moving a node is never the only way to reach information: every node stays reachable from the keyboard. While the pointer is over the graph the wheel zooms it instead of scrolling the page, so do not make the graph taller than the screen.",
+        "Accessibility": "- **Name the graph.** `label` is required and names both the graph and its tables. Say what the nodes and links are: \"Funding and map sharing between chapters in the Waikato region\", not \"Graph\".\n- **Every node is a button** named with its label, its kind, its `description` and how many connections it has (\"Waikato Chapter, Chapter, 5 connections\"). `aria-pressed` says whether it is selected.\n- **Keyboard.** The graph is one tab stop. Inside it:\n\n  | Key | Does |\n  | --- | --- |\n  | Arrow keys | Move to the connected node that lies most nearly in that direction. Nothing happens when no linked node lies that way. |\n  | Page Down, Page Up | Move to the next or previous node in the order of `nodes`, so nodes with no links can be reached |\n  | Home, End | Move to the first or last node |\n  | Enter, Space | Select the focused node, or clear it if it is already selected |\n  | Escape | Clear the selection |\n  | P | Pin or unpin the focused node, when pinning is on |\n  | C | Start a link from the focused node, when `onConnect` is given. Move to another node and press Enter to end it there, or Escape to drop it. |\n  | N | Ask for something new from the focused node, or from the node a link is being drawn from, when `onCreate` is given |\n\n  Selectable links are a second tab stop, before the nodes: arrow keys go from link to link, and Enter selects one. Each is named with its label and its two ends.\n\n  A focused node shows its links' labels and lights the `hoverHighlight` structure, and the view pans to keep it in sight. A pinned node's name ends in \"pinned\". Zoom in, Zoom out and Fit to view are buttons after the drawing.\n- **The same data as tables.** Screen readers get two visually hidden tables after the drawing: the nodes (name, kind, description, what each connects to) and the links (from, to, relationship). They list what is on show, so a hidden kind is left out of them too.\n- **Not colour alone.** Kinds differ by shape, dashed nodes and links by their line, the selection by a ring and bold text, a hidden legend entry by a strike-through. Give each kind its own `shape`, and explain a dashed node in its `description`.\n- **Motion.** With the `static` layout, the layout is worked out before anything is drawn, so nothing moves while the reader looks at it. With `force`, nodes move only while the reader drags one. New nodes fade in; with reduced motion, or motion turned off, they are simply there. Link animations stop under reduced motion.\n- **Pointer.** Drag pans (or moves a node, when nodes are draggable), the wheel and a pinch zoom. Moving a node is never the only way to reach information: every node stays reachable from the keyboard. While the pointer is over the graph the wheel zooms it instead of scrolling the page, so do not make the graph taller than the screen.",
         "Common pitfalls": "- **Using a graph as a lookup.** If people come to find one chapter and read its details, give them a searchable Table, and at most a small graph of that chapter's neighbourhood.\n- **Too many nodes.** Hundreds of nodes make a hairball that shows nothing. Filter before you draw: one neighbourhood, one kind, one time period.\n- **Colour as the only difference between kinds.** Set a `shape` for each kind. About one in twelve men cannot tell some of the palette's colours apart.\n- **A status tone for a category.** `tone=\"error\"` on a kind called \"Chapter\" tells the reader something is wrong. Keep tones for statuses and let categories take the palette.\n- **Unstable ids.** If a node's `id` changes between updates (an array index, a new random id), the graph treats it as a new node and it moves. Use the record's own key.\n- **No height.** The graph fills its container. In a container with no height it falls back to 160px, which is too small for more than a handful of nodes.\n- **A row of flex items with no width.** The graph takes the width it is given and has no width of its own, so in a row (`HStack`) give it or its wrapper a width.\n- **Meaning in position.** The layout only keeps linked things close. Left, right, up and down mean nothing, and a node near the middle is not more important. If order or rank matters, use a Table or a list.\n- **Motion everywhere.** Animate the links that carry something now, not every link. A graph where everything moves draws the eye nowhere.\n- **Meaning only in motion, weight or size.** Reduced motion stops the animation, and widths and sizes are hard to compare. Put the number or the state in the label or `description` too.\n- **Every link labelled.** Label the links that carry a detail. A link with no `label` shows its kind's name, which is usually enough."
       },
       "stories": [
@@ -5516,6 +5516,11 @@
           "export": "ForceLayout",
           "id": "functional-network-graph--force-layout",
           "url": "?path=/story/functional-network-graph--force-layout"
+        },
+        {
+          "export": "GroupedLegend",
+          "id": "functional-network-graph--grouped-legend",
+          "url": "?path=/story/functional-network-graph--grouped-legend"
         },
         {
           "export": "HoverStructures",
@@ -5595,9 +5600,11 @@
         "NetworkGraphLegend"
       ],
       "types": [
+        "NetworkGraphCreateRequest",
         "NetworkGraphHiddenKinds",
         "NetworkGraphHighlight",
         "NetworkGraphLayout",
+        "NetworkGraphLegendGroup",
         "NetworkGraphLegendProps",
         "NetworkGraphLink",
         "NetworkGraphLinkAnimation",

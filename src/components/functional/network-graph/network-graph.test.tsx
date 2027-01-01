@@ -10,6 +10,7 @@ import {
   GraphHarness,
   IconHarness,
   KeyHarness,
+  HeldFullscreenHarness,
   LegendHarness,
   LiveHarness,
   PinHarness,
@@ -530,4 +531,94 @@ test("NetworkGraph draws a link by dragging the handle, by two presses and from 
   await page.keyboard.press("c");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("status")).toHaveText("");
+});
+
+test("NetworkGraph asks for something new where a link is let go on an empty spot, on a double-click and with N", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  const svg = (await page.locator("svg").first().boundingBox())!;
+  const spot = { x: svg.x + 24, y: svg.y + 24 };
+  await page.locator('[data-node-id="avery"]').hover();
+  await page.locator('[data-node-id="avery"] [data-connect-handle]').hover();
+  await page.mouse.down();
+  await page.mouse.move(spot.x, spot.y, { steps: 8 });
+  await expect(page.locator("[data-create-ghost]")).toHaveCount(1);
+  await page.mouse.up();
+  await expect(page.getByText("New from: avery")).toBeVisible();
+  await expect(page.locator("[data-create-ghost]")).toHaveCount(0);
+  await expect(page.getByText("Joined: nothing")).toBeVisible();
+
+  await page.mouse.dblclick(spot.x, spot.y);
+  await expect(page.getByText("New from: nobody")).toBeVisible();
+
+  await node(page, "Priya Singh").focus();
+  await page.keyboard.press("n");
+  await expect(page.getByText("New from: priya")).toBeVisible();
+});
+
+test("NetworkGraph drops a link let go beside its own node without asking for anything", async ({ mount, page }) => {
+  await mount(<EditHarness />);
+  await page.locator('[data-node-id="avery"]').hover();
+  const box = (await page.locator('[data-node-id="avery"] [data-connect-handle]').boundingBox())!;
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(at.x, at.y);
+  await page.mouse.down();
+  await page.mouse.move(at.x + 8, at.y, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.getByText("New from: nothing")).toBeVisible();
+  await expect(page.getByText("Joined: nothing")).toBeVisible();
+});
+
+test("NetworkGraph goes full screen when the page says so, clear of a card on each side, and gives focus back", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const graph = page.locator("[data-fullscreen]");
+  await expect(graph).toBeVisible();
+  const start = (await page.getByText("Who").boundingBox())!;
+  const end = (await page.getByText("Details").boundingBox())!;
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id]").all()).map((one) => one.boundingBox()));
+      return boxes.every((box) => box!.x > start.x + start.width && box!.x < end.x);
+    })
+    .toBe(true);
+  // The page may keep the reader there.
+  await page.getByRole("checkbox", { name: "Stay" }).check();
+  await page.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(graph).toBeVisible();
+  await page.getByRole("checkbox", { name: "Stay" }).uncheck();
+  await page.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(graph).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Full view" })).toBeFocused();
+});
+
+test("NetworkGraph in full screen on a phone keeps the aside along the bottom and the graph above it", async ({ mount, page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const end = (await page.getByText("Details").boundingBox())!;
+  expect(end.y).toBeGreaterThan(390);
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all((await page.locator("[data-node-id] circle:first-of-type").all()).map((one) => one.boundingBox()));
+      return Math.max(...boxes.map((box) => box!.y + box!.height)) < end.y;
+    })
+    .toBe(true);
+});
+
+test("NetworkGraphLegend hides and shows a whole group from its heading", async ({ mount, page }) => {
+  await mount(<HeldFullscreenHarness />);
+  await page.getByRole("button", { name: "Full view" }).click();
+  const heading = page.getByRole("checkbox", { name: "Chapters and money" });
+  await expect(heading).toHaveJSProperty("indeterminate", true);
+  await heading.press("Space");
+  await expect(heading).toBeChecked();
+  await expect(page.getByRole("button", { name: /^Funds/, pressed: true }).first()).toBeVisible();
+  await heading.press("Space");
+  await expect(heading).not.toBeChecked();
+  await expect(page.locator('[data-node-id="waikato"]')).toHaveCount(0);
+  await expect(page.locator('[data-node-id="avery"]')).toHaveCount(1);
+  await page.getByRole("checkbox", { name: "Who" }).press("Space");
+  await expect(page.locator('[data-node-id="avery"]')).toHaveCount(0);
+  // A kind in no group stays, and keeps its own key.
+  await expect(page.getByRole("button", { name: /^Household/ })).toBeVisible();
 });

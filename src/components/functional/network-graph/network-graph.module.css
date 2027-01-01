@@ -161,6 +161,18 @@
     cursor: crosshair;
   }
 
+  /* What a link let go on an empty spot would make. */
+  .ghost {
+    pointer-events: none;
+  }
+
+  .ghostShape {
+    fill: var(--squonk-components-network-graph-canvas);
+    stroke: var(--squonk-roles-color-focus-ring);
+    stroke-width: 2px;
+    stroke-dasharray: 5 4;
+  }
+
   /* The handle a link is drawn from: a plus beside the node. */
   .handle {
     cursor: crosshair;
@@ -343,7 +355,7 @@
     pointer-events: none;
   }
 
-  /* Full screen overlay: a toolbar across the top and an aside at the end,
+  /* Full screen overlay: a toolbar across the top, a card at the start and an aside at the end,
      kept clear of the zoom buttons. It comes last in the graph, so it draws
      over the drawing without a layer of its own. Only its cards take the
      pointer, so the graph between them still pans and zooms. */
@@ -358,7 +370,19 @@
     pointer-events: none;
   }
 
+  /* On a narrow window the start sits under the toolbar and the aside along
+     the bottom, each leaving some of the graph in sight. */
+  .overlayRow {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--squonk-components-network-graph-overlay-gap);
+    min-height: 0;
+  }
+
   .overlayToolbar,
+  .overlayStart,
   .overlayAside {
     pointer-events: auto;
     box-sizing: border-box;
@@ -370,11 +394,40 @@
     box-shadow: var(--squonk-roles-elevation-floating);
   }
 
+  .overlayStart,
   .overlayAside {
-    align-self: flex-end;
-    width: min(var(--squonk-components-network-graph-aside-width), 100%);
+    flex: 0 1 auto;
     min-height: 0;
+    max-height: 55%;
     overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .overlayAside {
+    margin-block-start: auto;
+  }
+
+  @media (min-width: 768px) {
+    .overlayRow {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .overlayStart,
+    .overlayAside {
+      max-height: 100%;
+    }
+
+    .overlayStart {
+      max-width: min(var(--squonk-components-network-graph-aside-width), 40%);
+    }
+
+    .overlayAside {
+      width: var(--squonk-components-network-graph-aside-width);
+      max-width: 60%;
+      margin-block-start: 0;
+      margin-inline-start: auto;
+    }
   }
 
   .empty {
@@ -458,6 +511,63 @@
   }
 
   .legendItem[data-kind-hidden] .legendKey {
+    opacity: var(--squonk-components-network-graph-dim-opacity);
+  }
+
+  /* Grouped: each group is a block with its own heading, side by side while there is room and one below the other in a narrow panel. */
+  .legend[data-grouped] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--squonk-components-network-graph-legend-column)), 1fr));
+    align-items: start;
+  }
+
+  .legendBlock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--squonk-roles-space-adjoining);
+    min-width: 0;
+  }
+
+  .legendHeading {
+    font-weight: var(--squonk-roles-type-strong);
+  }
+
+  .legendBlock .legendGroup {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .legendBlock .legendItem {
+    width: 100%;
+    text-align: start;
+  }
+
+  .legendBlock .legendCount {
+    margin-inline-start: auto;
+  }
+
+  /* In a group a hidden kind is an empty outline of its shape: the box above says which are on. */
+  .legendBlock .legendItem[data-kind-hidden] {
+    text-decoration: none;
+  }
+
+  .legendBlock .legendItem[data-kind-hidden] .legendKey {
+    opacity: 1;
+  }
+
+  .legendBlock .legendItem[data-kind-hidden] .legendKeyShape {
+    fill: none;
+    stroke: var(--squonk-roles-color-text-supporting);
+    stroke-width: 1px;
+    stroke-dasharray: 2 2;
+  }
+
+  .legendBlock .legendItem[data-kind-hidden] .legendKeyIcon {
+    color: var(--squonk-roles-color-text-supporting);
+  }
+
+  .legendBlock .legendItem[data-kind-hidden] .legendKeyLine,
+  .legendBlock .legendItem[data-kind-hidden] .legendKeyArrow {
     opacity: var(--squonk-components-network-graph-dim-opacity);
   }
 

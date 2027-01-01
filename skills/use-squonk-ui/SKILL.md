@@ -245,10 +245,14 @@ node -e "const {guides}=require(require.resolve('@squonkstack/ui/guides.json'));
   of their own, give each an `id` and hold `selectedLinkId` and
   `onLinkSelectionChange`. In an editor, pass `onConnect(sourceId, targetId)`
   so people can draw a link by dragging, by two presses or with the C key, and
-  ask what the link means in a window. For a small graph whose link names are
+  ask what the link means in a window, and `onCreate({ sourceId })` so a link
+  let go on an empty spot, a double-click there or the N key asks for something
+  new; keep a visible Add button too. With many kinds, give the legend `groups`
+  (`{ label, nodes, links }`) so each heading hides or shows its group. For a small graph whose link names are
   the point, set `linkLabels="always"`. `allowFullscreen` adds a Full screen button. Pass the page's
   search and filters as `fullscreenToolbar` and the selected node's details
-  as `fullscreenAside` so they stay usable in full screen. A node or kind can
+  as `fullscreenAside`, and the legend as `fullscreenStart`, so they stay usable in full screen.
+  For a full view people work in, hold `fullscreen` yourself and set `fullscreenMode="window"`. A node or kind can
   carry an `icon` (a library icon), a node an `image` URL and a `size`
   (0.5–3) for a measure; `renderNode` draws a node's inside as SVG for
   anything else. A link or link kind takes `thickness` (px) for a measure and

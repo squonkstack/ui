@@ -6,6 +6,7 @@ import {
   nodeColor,
   resolveLinkKind,
   resolveNodeKind,
+  setHiddenKinds,
   toggleHiddenKind,
   type NetworkGraphLinkKinds,
   type NetworkGraphNodeKinds,
@@ -160,5 +161,19 @@ describe("link thickness and animation", () => {
     expect(linkThickness(0, plain)).toBe(0.5);
     expect(linkThickness(Number.NaN, plain)).toBeUndefined();
     expect(linkAnimationDuration(10, plain)).toBe(200);
+  });
+});
+
+describe("setHiddenKinds", () => {
+  const group = { nodes: ["person"], links: ["owns"] };
+  it("hides every kind of the group once and leaves the others alone", () => {
+    expect(setHiddenKinds({ nodes: ["risk", "person"] }, group, true)).toEqual({ nodes: ["risk", "person"], links: ["owns"] });
+    expect(setHiddenKinds(undefined, group, true)).toEqual({ nodes: ["person"], links: ["owns"] });
+  });
+  it("shows every kind of the group again", () => {
+    expect(setHiddenKinds({ nodes: ["risk", "person"], links: ["owns", "directs"] }, group, false)).toEqual({
+      nodes: ["risk"],
+      links: ["directs"],
+    });
   });
 });
