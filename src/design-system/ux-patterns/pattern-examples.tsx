@@ -40,9 +40,9 @@ import {
   VStack,
   useToast,
   InfoIcon,
-  MoreIcon,
   FilterIcon,
   ErrorIcon,
+  type DropdownMenuEntry,
 } from "../../components";
 
 // ---- App navigation ---------------------------------------------------------
@@ -123,7 +123,7 @@ export function RowActionsExample() {
         <Badge tone="warning">Due soon</Badge>
         <DropdownMenu
           triggerLabel="Actions for statement 1042"
-          trigger={<MoreIcon size="control" />}
+          triggerVariant="icon"
           items={[
             { key: "view", label: "View", onSelect: () => setDone("Opened statement 1042") },
             { key: "copy", label: "Duplicate", onSelect: () => setDone("Duplicated statement 1042") },
@@ -135,6 +135,35 @@ export function RowActionsExample() {
       </Cluster>
       <Text tone="secondary" role="status">{done ?? "Choose an action from the menu."}</Text>
     </VStack>
+  );
+}
+
+const PAGE_ACTIONS: DropdownMenuEntry[] = [
+  { key: "rename", label: "Rename" },
+  { key: "versions", label: "Versions" },
+  "separator",
+  { key: "delete", label: "Delete", tone: "danger" },
+];
+
+/** A heading's two main actions as buttons, and the rest behind a "…". */
+export function HeaderActionsExample() {
+  return (
+    <Cluster gap="xs" align="center">
+      <Button variant="secondary">Share</Button>
+      <Button variant="primary">Publish</Button>
+      <DropdownMenu triggerVariant="icon" iconVariant="secondary" triggerLabel="More for Winter newsletter" align="end" items={PAGE_ACTIONS} />
+    </Cluster>
+  );
+}
+
+/** The same menu behind bare words, which don't look like a button. */
+export function BareMoreExample() {
+  return (
+    <Cluster gap="xs" align="center">
+      <Button variant="secondary">Share</Button>
+      <Button variant="primary">Publish</Button>
+      <DropdownMenu trigger="More" items={PAGE_ACTIONS} />
+    </Cluster>
   );
 }
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { expect, test } from "@playwright/experimental-ct-react";
 import { DropdownMenu } from "./dropdown-menu";
+import { Button } from "../button/button";
 import { settleAnimations } from "../../../../test-setup/animations";
 
 // when updating the snapshot, add .only so that you don"t update the snapshot for all tests, then run npm run test:update
@@ -133,6 +134,24 @@ test("An icon trigger is an icon button named by its label", async ({ mount, pag
   await page.getByRole("menuitem", { name: "Edit" }).click();
   await expect.poll(() => selected).toBe("edit");
   await expect(trigger).toBeFocused();
+});
+
+test("A secondary icon trigger matches the buttons beside it", async ({ mount, page }) => {
+  await mount(
+    <div style={{ display: "flex", gap: 8 }}>
+      <Button variant="secondary">Share</Button>
+      <DropdownMenu triggerVariant="icon" iconVariant="secondary" triggerLabel="More for this page" items={[{ key: "edit", label: "Edit" }]} />
+    </div>
+  );
+  const share = page.getByRole("button", { name: "Share" });
+  const more = page.getByRole("button", { name: "More for this page" });
+  const look = (el: Element) => { const s = getComputedStyle(el); return [s.borderTopColor, s.borderTopWidth, s.backgroundColor, s.borderRadius]; };
+  expect(await more.evaluate(look)).toEqual(await share.evaluate(look));
+  const [a, b] = await Promise.all([share.boundingBox(), more.boundingBox()]);
+  expect(b!.height).toBeCloseTo(a!.height, 0);
+  expect(b!.width).toBeCloseTo(b!.height, 0);
+  await more.click();
+  await expect(page.getByRole("menuitem", { name: "Edit" })).toBeVisible();
 });
 
 test("A row of choices sits on one line, and hints follow their entries", async ({ mount, page }) => {

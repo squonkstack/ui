@@ -82,12 +82,49 @@ const noColorLiterals = {
   },
 };
 
+/** The text a JSX attribute holds when it is written out in place. */
+const writtenText = (value) => {
+  const node = value?.type === "JSXExpressionContainer" ? value.expression : value;
+  if (node?.type === "Literal" && typeof node.value === "string") return node.value;
+  return node?.type === "TemplateLiteral" ? "text" : undefined;
+};
+
+const menuTrigger = {
+  meta: {
+    type: "suggestion",
+    docs: { description: "Give a DropdownMenu a trigger that looks like a button." },
+    schema: [],
+    messages: {
+      text: 'Text alone in `trigger` is drawn as plain words, not as a button. For a "…" menu use triggerVariant="icon" (with iconVariant="secondary" beside buttons); for words use trigger={<Button as="span">…</Button>}.',
+      icon: 'A bare icon in `trigger` has no button around it. Add triggerVariant="icon", which draws an IconButton.',
+    },
+  },
+  create(context) {
+    return {
+      JSXOpeningElement(node) {
+        if (node.name.type !== "JSXIdentifier" || node.name.name !== "DropdownMenu") return;
+        const attribute = (name) => node.attributes.find((a) => a.type === "JSXAttribute" && a.name.name === name);
+        const trigger = attribute("trigger");
+        const variant = attribute("triggerVariant");
+        // A variant worked out while the app runs may well be "icon".
+        if (!trigger || (variant && writtenText(variant.value) !== "plain")) return;
+        const shown = trigger.value?.type === "JSXExpressionContainer" ? trigger.value.expression : trigger.value;
+        if (writtenText(trigger.value) !== undefined) context.report({ node: trigger, messageId: "text" });
+        else if (shown?.type === "JSXElement" && shown.openingElement.name.type === "JSXIdentifier" && /Icon$/.test(shown.openingElement.name.name)) {
+          context.report({ node: trigger, messageId: "icon" });
+        }
+      },
+    };
+  },
+};
+
 const plugin = {
   meta: { name: "@squonkstack/ui" },
   rules: {
     "prefer-components": preferComponents,
     "no-internal-imports": noInternalImports,
     "no-color-literals": noColorLiterals,
+    "menu-trigger": menuTrigger,
   },
   configs: {},
 };
@@ -101,6 +138,7 @@ plugin.configs.recommended = [
       "@squonkstack/ui/prefer-components": "warn",
       "@squonkstack/ui/no-internal-imports": "error",
       "@squonkstack/ui/no-color-literals": "warn",
+      "@squonkstack/ui/menu-trigger": "warn",
     },
   },
 ];

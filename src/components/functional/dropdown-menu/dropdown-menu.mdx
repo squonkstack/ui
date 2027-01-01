@@ -62,6 +62,14 @@ and up and down pass it as one line. Up to eight fit on a phone.
 focus and tooltip match the icon buttons next to it. It shows "…" unless you
 pass another icon as `trigger`. Name what it acts on with `triggerLabel`.
 
+At the end of a row of buttons, add `iconVariant="secondary"`: the "…" gets
+their outline and height, so it reads as one of them.
+
+<ResizableCanvas of={DropdownMenuStories.IconTriggerBesideButtons} />
+
+When to use a "…" and what goes behind it is on
+[Menus and commands](?path=/docs/patterns-menus-and-commands--docs).
+
 ```tsx
 <DropdownMenu triggerVariant="icon" triggerLabel="More for statement 1042" align="end" items={items} />
 ```
@@ -118,6 +126,10 @@ Uncontrolled usage can seed the initial state with `defaultOpen`.
 
 ## Pitfalls
 
+- Don't pass bare text or a bare icon as `trigger`: it is drawn as it is, with
+  no button around it. Use `triggerVariant="icon"` for a "…", or a
+  `<Button as="span">` for words. The lint rule `menu-trigger` in
+  `@squonkstack/ui/eslint` finds these.
 - Don't nest another `<button>` inside `trigger` — the trigger already renders
   one. Use `<Button as="span">` if you want button styling inside it.
 - The panel opens below the trigger and flips or shifts to stay inside the

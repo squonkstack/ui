@@ -147,8 +147,8 @@ imports and their dependencies: the charts bring in Recharts, and the network
 graph d3-force.
 
 **Lint rules.** `@squonkstack/ui/eslint` warns when code rebuilds a control
-the library already has, imports from internals or hard-codes a colour. It
-needs ESLint 9 or later with a flat config (`eslint.config.js`); some app
+the library already has, imports from internals, hard-codes a colour or gives a
+`DropdownMenu` a trigger that doesn't look like a button. It needs ESLint 9 or later with a flat config (`eslint.config.js`); some app
 templates now ship a different linter, so install ESLint first if yours has
 none. Then add `...squonkUi.configs.recommended` to `eslint.config.js`.
 

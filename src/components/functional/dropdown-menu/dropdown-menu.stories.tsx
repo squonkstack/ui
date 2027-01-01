@@ -11,6 +11,7 @@ const meta: Meta<typeof DropdownMenu> = {
   argTypes: {
     align: { control: "radio", options: ["start", "end"] },
     triggerVariant: { control: "radio", options: ["plain", "icon"] },
+    iconVariant: { control: "radio", options: ["ghost", "secondary"], if: { arg: "triggerVariant", eq: "icon" } },
     disabled: { control: "boolean" },
     triggerLabel: { control: "text" },
     trigger: { control: false },
@@ -100,6 +101,23 @@ export const DisabledTrigger: Story = {
 /** The "…" beside a row: an `IconButton`, so it matches the ones next to it. */
 export const IconTrigger: Story = {
   args: { triggerVariant: "icon", triggerLabel: "More for statement 1042", items: accountItems },
+};
+
+/** The "…" that ends a row of buttons: outlined and as tall as they are. */
+export const IconTriggerBesideButtons: Story = {
+  args: { triggerVariant: "icon", iconVariant: "secondary", triggerLabel: "More for Winter newsletter", align: "end", items: [
+    { key: "rename", label: "Rename" },
+    { key: "versions", label: "Versions" },
+    "separator",
+    { key: "delete", label: "Delete", tone: "danger" },
+  ] },
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--squonk-spacing-xs)" }}>
+      <Button variant="secondary">Share</Button>
+      <Button variant="primary">Publish</Button>
+      <DropdownMenu {...args} />
+    </div>
+  ),
 };
 
 /** Small choices side by side, and a few quiet words at the end of an entry. */

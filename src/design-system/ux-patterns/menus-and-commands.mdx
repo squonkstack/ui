@@ -1,7 +1,7 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { HideSbBar } from "../../documentation-imports/index.ts";
 import { Do, DoDont, Dont, Example } from "./pattern-blocks.tsx";
-import { RowActionsExample, VagueMenuExample } from "./pattern-examples.tsx";
+import { BareMoreExample, HeaderActionsExample, RowActionsExample, VagueMenuExample } from "./pattern-examples.tsx";
 
 <Meta title="Patterns/Menus and commands" />
 
@@ -16,6 +16,35 @@ choice. Your app owns what each command does, and any confirmation after it.
 <Example caption="Open it with the keyboard (Enter or ↓), move with the arrows, choose with Enter, close with Escape: focus returns to the trigger.">
   <RowActionsExample />
 </Example>
+
+## More actions: the "…" button
+
+When an item has more actions than fit, show the one or two people use most as
+buttons and put the rest behind a "…" at the end. That is `DropdownMenu` with
+`triggerVariant="icon"`: a real button with the three-dot icon, a tooltip and a
+name.
+
+| Where | Use |
+| --- | --- |
+| Beside buttons, such as a page's or a card's heading | `triggerVariant="icon" iconVariant="secondary"`, last in the row, with `align="end"` |
+| In a table row, a list, a message or a toolbar of icon buttons | `triggerVariant="icon"`, quiet until it is pointed at |
+| A menu of one kind of thing, such as **Add** | A `<Button as="span">` with that word as `trigger` |
+
+- **Use the horizontal dots everywhere.** Mixing in the vertical ones makes
+  people wonder what the difference is.
+- **Don't write "More".** The icon says it; `triggerLabel` says what for, in the
+  tooltip and to assistive technology.
+- **Don't hide the main action, or a lone one.** If only one action would be in
+  the menu and there is room, show it as a button.
+
+<DoDont>
+  <Do caption="The two main actions are buttons. The rest are behind a “…” with the same outline and height.">
+    <HeaderActionsExample />
+  </Do>
+  <Dont caption="“More” as bare words doesn't look like something to press, and doesn't match the buttons beside it.">
+    <BareMoreExample />
+  </Dont>
+</DoDont>
 
 ## The rules
 

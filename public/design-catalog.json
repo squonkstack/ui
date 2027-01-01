@@ -2621,9 +2621,9 @@
       "documentation": "src/components/functional/dropdown-menu/dropdown-menu.mdx",
       "storySource": "src/components/functional/dropdown-menu/dropdown-menu.stories.tsx",
       "hashes": {
-        "source": "f80b90628c404a3de887089be4124fd873f4afd3a6d544dd05f553bb783dc409",
-        "documentation": "31802223c62ccb7b3593a8cefc9318c1bbd726e01a6744116d7ec690c25f7112",
-        "stories": "02f550a911f53b876ff59cbd5db62c03a902915dbcc6999e017f3de45129d157"
+        "source": "5371d019cfaecd0d0b091ad8fa3a322cc84ff674db700ed215996623d8c266d4",
+        "documentation": "467fbe4260d88b2fabda492b50ceca7fc394e2a9fdf7449491394d6e081a71b0",
+        "stories": "8e7a016fa468be88f294fdec2267686421969d1b28793b3568febf1cf99c913b"
       },
       "docsUrl": "?path=/docs/functional-dropdown-menu--docs",
       "purpose": "`DropdownMenu` is a trigger button with an attached menu of actions — the primitive behind user menus, row-action menus, and \"…\" overflow menus. It owns the open/close behaviour (click, outside-press, `Escape`) unless you control it via `open` / `onOpenChange`, and implements the WAI-ARIA menu-button keyboard pattern.",
@@ -2631,7 +2631,7 @@
         {
           "path": "src/components/functional/dropdown-menu/dropdown-menu.test.tsx",
           "kind": "Playwright component",
-          "sha256": "584e441760f438f145291af9658297bb0d817768cce32ec6cd7ea276a198f75f"
+          "sha256": "3eb238a30722916fd320654094df90cff295e2780683907c53ea758905ed69c5"
         }
       ],
       "patterns": [
@@ -2658,7 +2658,7 @@
       ],
       "guidance": {
         "Accessibility": "- The trigger is a real `<button>` with `aria-haspopup=\"menu\"` /\n  `aria-expanded`; the panel is `role=\"menu\"` with `role=\"menuitem\"` children.\n- `Enter` / `Space` / `ArrowDown` open the menu and focus the first item;\n  `ArrowUp` opens and focuses the last. Arrows move focus between items,\n  typing jumps to a matching item, `Home` / `End` jump, `Enter` activates,\n  `Escape` and `Tab` close, and closing refocuses the trigger.\n- Focus moves onto each item (roving focus), so screen readers announce items\n  as you move. Disabled items are skipped. Opened by pointer, the menu itself\n  takes focus and items follow the pointer; the first arrow key focuses the\n  first item.\n- The panel fades and scales in and out; reduced-motion users get no\n  animation.",
-        "Pitfalls": "- Don't nest another `<button>` inside `trigger` — the trigger already renders\n  one. Use `<Button as=\"span\">` if you want button styling inside it.\n- The panel opens below the trigger and flips or shifts to stay inside the\n  viewport. It renders in a portal on `<body>`, so an ancestor with\n  `overflow: hidden` never clips it.",
+        "Pitfalls": "- Don't pass bare text or a bare icon as `trigger`: it is drawn as it is, with\n  no button around it. Use `triggerVariant=\"icon\"` for a \"…\", or a\n  `<Button as=\"span\">` for words. The lint rule `menu-trigger` in\n  `@squonkstack/ui/eslint` finds these.\n- Don't nest another `<button>` inside `trigger` — the trigger already renders\n  one. Use `<Button as=\"span\">` if you want button styling inside it.\n- The panel opens below the trigger and flips or shifts to stay inside the\n  viewport. It renders in a portal on `<body>`, so an ancestor with\n  `overflow: hidden` never clips it.",
         "Placement contract": "The menu renders in a portal on `<body>` and is positioned against its trigger, with `align` choosing the start or end edge (following writing direction). It flips and shifts around viewport collisions, and overflow ancestors can't clip it."
       },
       "stories": [
@@ -2686,6 +2686,11 @@
           "export": "IconTrigger",
           "id": "functional-dropdown-menu--icon-trigger",
           "url": "?path=/story/functional-dropdown-menu--icon-trigger"
+        },
+        {
+          "export": "IconTriggerBesideButtons",
+          "id": "functional-dropdown-menu--icon-trigger-beside-buttons",
+          "url": "?path=/story/functional-dropdown-menu--icon-trigger-beside-buttons"
         },
         {
           "export": "Open",
